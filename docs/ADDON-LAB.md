@@ -1,13 +1,13 @@
-# Add-on lab: a USB stick, a GPS and a card that remembers
+# Add-on lab: a USB stick, a GPS, a card that remembers, sound and the HUD
 
 Runs an unchanged add-on kit on the original firmware of
-[GPU-COMPOSITOR.md](GPU-COMPOSITOR.md): install from a stick, restart, drive, show it
-over CarPlay, remove. Checked with Traffic Alert 2.2.2. All results are [pc]: not a
+[GPU-COMPOSITOR.md](GPU-COMPOSITOR.md): install from a stick, restart, drive, hear it,
+read the head-up display, show it over CarPlay, remove. Checked with Traffic Alert 2.2.2. All results are [pc]: not a
 car result.
 
 ## Run
 
-Build QEMU with patch `0030`. Linux host with `mke2fs`, `mkfs.vfat` and `mcopy`.
+Build QEMU with patches up to `0034`. Linux host with `mke2fs`, `mkfs.vfat` and `mcopy`.
 
 ```
 python3 scripts/run-firmware.py --up FIRMWARE.up --out DIR --prepare-only
@@ -16,7 +16,7 @@ python3 scripts/check-traffic-alert.py --qemu QEMU --kernel DIR/firmware/boot/zI
 ```
 
 `STICK` is the plain stick folder from `tools/build_kit.py` of `mzd-traffic-alert`, with
-no map and no car key. The check makes its own straight road. Pictures and `report.json`
+no map and no car key, but with its voice clips. The check makes its own straight road. Pictures and `report.json`
 are in `NEW_DIR`. About eight minutes here, two guests at a time.
 
 ## What the car sees
@@ -27,6 +27,8 @@ are in `NEW_DIR`. About eight minutes here, two guests at a time.
 | USB stick | FAT32, plugged in while the car runs. The original `usb-storage`, `udevd` and USB manager mount it read-only on `/tmp/mnt/sda1` |
 | GPS | A made-up receiver sends one fix a guest second to `ttymxc2`. The original `jciLDS` reads it and answers `GetPosition` |
 | Start | The original `stage_wifi` service runs `/jci/scripts/stage_wifi.sh`, where the installer adds its line |
+| Sound | The car's audio manager, `asound.conf` and ALSA programs. Card 0 is a loopback in place of the codec: what the car plays is recorded at its other end |
+| Head-up display | QEMU's stand-in VIP says that one is fitted and keeps the last 128 frames for it (`cmu.vip-stub` property `hud`, off by default) |
 | Another add-on | A small `developer_mode_GuiConfig.js` is there before the install and must be the same after the removal |
 
 ## Result, 24 December 2026
@@ -37,12 +39,29 @@ are in `NEW_DIR`. About eight minutes here, two guests at a time.
 | Install with `--yes` | done; line and block added, `/` read-only again |
 | Restart | the add-on starts by itself and reads the car's GPS service |
 | Camera ahead on a 60 road | camera and distance within 60 m of the made-up place; dial shows 60 |
+| The same camera, HUD | `CAMERA 60 500M` and limit 60, the distance in steps of 50 m, sent by the original navigation and VIM services |
+| The same camera, voice over music | the whole clip on the left, no gap; music silent there under it, untouched on the right, back on both sides after it |
 | 72 km/h | dial turns red |
-| No GPS | dial empties |
-| Road changes to 50, then CarPlay | dial over the film, bottom right; film 230,048 pixels checked, 0 wrong |
+| No GPS | dial and HUD empty |
+| Road changes to 50, then CarPlay | HUD shows 50; dial over the film, bottom right; film 230,048 pixels checked, 0 wrong |
 | Removal with `--purge`, restart | both files as before the install, nothing left or running, no dial |
 
 Before the install and after the removal the same place on Home has no dial (controls).
+Without the `hud` property the car says that no HUD is fitted. The same clip played past the
+audio manager is silent: the manager keeps that input shut until it grants the focus.
+
+## Reading sound and HUD
+
+`Lab.hud()` in `scripts/addon-lab.py` gives what the HUD shows now, `heard(recording, clip)` looks for a
+clip in a recording. In the guest, `arecord -D hw:0,1 -f S16_LE -r 48000 -c 2 FILE` records the car's
+output. The raw frames, one a line (number, guest ms, bytes):
+
+```json
+{"execute": "qom-get", "arguments": {"path": "/machine/soc", "property": "hud-log"}}
+```
+
+The loopback card has one stream, like the codec: with its usual eight, the original mixer refused every
+second program. The music is a made-up tone that enters where the car's players end, not a real player.
 
 ## What `jciLDS` waits for [fw]
 
@@ -57,7 +76,9 @@ Three things kept it from reading, all found in its code:
 
 ## Limits
 
-- Not tested: sound of the warnings, the HUD, WiFi, the update over the air, signed
+- Sound ends at the card: no codec, amplifier, volume knob or loudness. The HUD's own picture is not
+  modelled, only what it is told.
+- Not tested: sound during a call, voice or a real CarPlay session, another HUD sender, WiFi, the update over the air, signed
   customer kits, a map card, other firmware versions.
 - The receiver is always exact, with nine satellites. The chip's own commands get no answer.
 - The guest is slower than the car: no speed or memory result.

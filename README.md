@@ -31,7 +31,7 @@ window with buttons, keys and touch. Home takes two to three minutes. Details:
 | --- | --- | --- |
 | Home, menus, Settings | Original compositor, Opera and MMUI on the modelled GPU, no Mesa | [Compositor](docs/GPU-COMPOSITOR.md), [GPU](docs/GPU-3D.md) |
 | CarPlay and Android Auto picture | Original players and H.264 path with a synthetic stream; no phone | [Players](docs/GPU-COMPOSITOR.md#the-original-carplay-player-23-december-2026) |
-| Add-ons | Install from a USB stick, restart, drive with a made-up GPS, remove | [Add-on lab](docs/ADDON-LAB.md) |
+| Add-ons | Install from a USB stick, restart, drive with a made-up GPS, hear the voice over music, read the head-up display, remove | [Add-on lab](docs/ADDON-LAB.md) |
 | Radio | Original FM and AM screens with a stand-in tuner: seek, scan, station list, AF, TA; no sound | [Radio](docs/RADIO.md) |
 | Bluetooth phone | Original pairing, call, contacts and phone book screens with a made-up phone; no sound, music or messages | [Phone](docs/PHONE.md) |
 | Navigation | Original service and NNG program start and judge the card; no maps, so no routes | [Navigation](docs/NAVIGATION.md) |

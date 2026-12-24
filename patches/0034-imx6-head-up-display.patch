@@ -1,0 +1,84 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -1283,6 +1283,13 @@
+     /* Optional tuner unit behind the peer. */
+     bool tuner;
+     CmuTuner radio;
++    /* Optional head-up display behind the peer: the last frames for it. */
++    bool hud;
++    struct {
++        int64_t ms;
++        uint8_t length, data[14];
++    } shown[128];
++    unsigned shows;
+ } CmuVipStub;
+ 
+ static void cmu_vip_reply(CmuVipStub *s, uint16_t id, const uint8_t *data, unsigned length)
+@@ -1316,6 +1323,19 @@
+     }
+     if (id == 0x144 && s->tx[2] == 1 && s->tx[3] <= 1) {
+         cmu_vip_reply(s, 0x144, s->tx + 3, 1);          /* VBS ready */
++        if (s->hud) {
++            /* Display control record: a head-up display is fitted, all other fields 0. */
++            static const uint8_t fitted[16] = { [0] = 1, [9] = 1 };
++
++            cmu_vip_reply(s, 0x124, fitted, sizeof(fitted));
++        }
++    } else if (s->hud && id == 0x145 && s->tx[3] == 0xde &&
++               ((s->tx[2] == 10 && s->tx[4] == 0x5e) || (s->tx[2] == 14 && s->tx[4] == 0x5f))) {
++        unsigned slot = s->shows++ % ARRAY_SIZE(s->shown);
++
++        s->shown[slot].ms = qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL);
++        s->shown[slot].length = s->tx[2];
++        memcpy(s->shown[slot].data, s->tx + 3, s->tx[2]);
+     } else if (id == 0x1d5 && s->tx[2] == 2 && s->tx[3] == 0x95 && s->tx[4] == 1) {
+         static const uint8_t tau[2] = { 0x08, 1 }, tuner[3] = { 0x0a, 2, 1 };
+ 
+@@ -1347,12 +1367,31 @@
+     }
+ }
+ 
++/* One line a frame: number, guest milliseconds, bytes. */
++static char *cmu_vip_hud_log(Object *obj, Error **errp)
++{
++    CmuVipStub *s = (CmuVipStub *)obj;
++    GString *text = g_string_new(NULL);
++
++    for (unsigned i = s->shows - MIN(s->shows, ARRAY_SIZE(s->shown)); i != s->shows; i++) {
++        unsigned slot = i % ARRAY_SIZE(s->shown);
++
++        g_string_append_printf(text, "%u %" PRId64 " ", i + 1, s->shown[slot].ms);
++        for (unsigned j = 0; j < s->shown[slot].length; j++) {
++            g_string_append_printf(text, "%02x", s->shown[slot].data[j]);
++        }
++        g_string_append_c(text, '\n');
++    }
++    return g_string_free(text, false);
++}
++
+ static void cmu_vip_instance_init(Object *obj)
+ {
+     CmuVipStub *s = (CmuVipStub *)obj;
+ 
+     cmu_tuner_init(&s->radio, cmu_vip_radio_send, s);
+     object_property_add_str(obj, "tuner-event", NULL, cmu_vip_radio_event);
++    object_property_add_str(obj, "hud-log", cmu_vip_hud_log, NULL);
+ }
+ 
+ static void cmu_vip_packet(CmuVipStub *s)
+@@ -1467,6 +1506,7 @@
+     DEFINE_PROP_BOOL("enabled", CmuVipStub, enabled, false),
+     DEFINE_PROP_BOOL("peer", CmuVipStub, peer, false),
+     DEFINE_PROP_BOOL("tuner", CmuVipStub, tuner, false),
++    DEFINE_PROP_BOOL("hud", CmuVipStub, hud, false),
+ };
+ 
+ static void cmu_vip_class_init(ObjectClass *klass, void *data)
+@@ -1932,6 +1972,7 @@
+         SSIBus *vip_bus = (SSIBus *)qdev_get_child_bus(DEVICE(&s->spi[1]), "spi");
+         DeviceState *vip = ssi_create_peripheral(vip_bus, "cmu.vip-stub");
+         object_property_add_alias(OBJECT(s), "tuner-event", OBJECT(vip), "tuner-event");
++        object_property_add_alias(OBJECT(s), "hud-log", OBJECT(vip), "hud-log");
+         qdev_connect_gpio_out(vip, 0, qdev_get_gpio_in(DEVICE(&s->gpio[1]), 10));
+     }
+ 

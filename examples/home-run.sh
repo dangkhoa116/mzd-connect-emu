@@ -7,9 +7,10 @@ for name in jci/com.jci.cpp.drivers.Log jci/com.jci.cpp.drivers.GpioChip drivers
     drivers/input/misc/uinput drivers/spi/spidev drivers/misc/cmu_io net/ipv6/ipv6; do
     insmod $modules/$name.ko || echo "CMUEMU_INSMOD_FAILED $name"
 done
-# Loopback cards in place of the codec, Bluetooth and mixer cards.
+# Loopback cards in place of the codec, Bluetooth and mixer cards. The first two have one
+# stream, like real chips: with more, the stock mixer (dmix) refuses a second program.
 insmod $modules/sound/drivers/snd-aloop.ko index=0,1,2,3,4 enable=1,1,1,1,1 \
-    id=CMU,Bluetooth,Loopback0,Loopback1,Loopback2
+    id=CMU,Bluetooth,Loopback0,Loopback1,Loopback2 pcm_substreams=1,1,8,8,8
 mkdir -p /tmp/var/run/dbus /tmp/var/lib/dbus /tmp/var/log /tmp/mnt/data /tmp/mnt/data_persist /tmp/root
 mount -t tmpfs tmpfs /dev/shm
 cp /jci/integration/config-mfg-bak/passwd /config-mfg/passwd

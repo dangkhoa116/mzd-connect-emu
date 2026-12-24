@@ -21,6 +21,7 @@ Default off (patch `0024`):
 - `cmu.vip-stub` property `peer` (patch `0027`): the stand-in VIP also answers
   "VBS ready" and "tuner connected". No other request is answered.
 - `cmu.vip-stub` property `tuner` (patch `0031`, needs `peer`): [a radio tuner](RADIO.md).
+- `cmu.vip-stub` property `hud` (patch `0034`, needs `peer`): [a head-up display](ADDON-LAB.md#reading-sound-and-hud).
 
 ## From an update file
 
@@ -234,7 +235,8 @@ lab creates one with `uinput`.
 
 ## Not proven
 
-- **Much of the HMI.** One screen per menu was opened. Sound was not checked.
+- **Much of the HMI.** One screen per menu was opened. Sound was checked only for
+  [add-ons](ADDON-LAB.md).
 - **CarPlay and Android Auto.** Both players, the decoder and the screen run
   with a lab stream: no phone, no full session, no stream from a real phone.
 - **Glyphs** are compared only in the manual Mesa comparison.

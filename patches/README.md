@@ -148,3 +148,8 @@ Exact scope, source evidence, tests and reproduction:
   deinterlacer of the display unit, gear pin. `cmu-camera-probe`, off by default.
 
 [Reverse camera](../docs/CAMERA.md).
+
+- `0034`: `cmu.vip-stub` property `hud`: the stand-in VIP says that a head-up display is
+  fitted and keeps the last 128 frames the original services send to it (`hud-log`).
+
+[Sound and head-up display](../docs/ADDON-LAB.md#reading-sound-and-hud).

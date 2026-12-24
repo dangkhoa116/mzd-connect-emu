@@ -1,17 +1,21 @@
 """An add-on lab around the guest of run-firmware.py: used by check-traffic-alert.py.
 
-A card that keeps its changes, a USB stick, a GPS receiver's serial output and shell
-lines for the guest. Linux host only; needs mke2fs, mkfs.vfat and mcopy.
+A card that keeps its changes, a USB stick, a GPS receiver's serial output, shell
+lines for the guest, the sound at the end of its card and the frames for the head-up display. Linux host only; needs mke2fs, mkfs.vfat and mcopy.
 """
+from array import array
 import importlib.util
 import math
+from operator import mul
 from pathlib import Path
 import select
 import socket
 import struct
 import subprocess
+import sys
 import threading
 import time
+import wave
 
 
 def module(name):
@@ -20,6 +24,9 @@ def module(name):
     spec.loader.exec_module(loaded)
     return loaded
 
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from native_mcp.hud import HudReceiver  # noqa: E402
 
 firmware = module('run-firmware')
 compositor, Refused = firmware.compositor, firmware.Refused
@@ -77,6 +84,90 @@ def stick(content, folder):
     partitions(target, size + 1, [(0x0c, image)])
     image.unlink()
     return target
+
+
+def kept(card, name, target):
+    """Copy the file NAME of a stopped guest's /data_persist from its CARD."""
+    part = target.with_suffix('.ext2')
+    with card.open('rb') as disk, part.open('xb') as out:
+        disk.seek(446 + 16 + 8)
+        start, count = struct.unpack('<II', disk.read(8))
+        disk.seek(start * 512)
+        for _ in range(count // 2048):
+            block = disk.read(MIB)
+            out.seek(MIB, 1) if not any(block) else out.write(block)
+        out.truncate(count * 512)
+    firmware.tool('debugfs', '-R', f'dump /{name} {target}', part)
+    part.unlink()
+    return target
+
+
+def sides(recording):
+    """Left and right of a 48 kHz stereo recording, also of one that was cut off."""
+    raw = recording.read_bytes()[44:]
+    data = array('h', raw[:len(raw) // 4 * 4])
+    return data[::2], data[1::2]
+
+
+def heard(recording, clip):
+    """Is CLIP (mono) in RECORDING (48 kHz stereo)? Every loud tenth of a second is looked for near its place.
+
+    It must start after a tenth of a second of silence on the left. Returns the loudest value of
+    each side, and for the left side the share of the clip's pieces found (correlation above .97),
+    their level against the clip, how far apart in seconds they were moved (a gap or a dropped
+    piece shows there), and from when to when the clip was heard.
+    """
+    left, right = sides(recording)
+    result = {'loudest': [max(map(abs, side), default=0) for side in (left, right)], 'found': 0}
+    if result['loudest'][0] < 100:
+        return result
+    with wave.open(str(clip)) as handle:
+        rate, source = handle.getframerate(), array('h', handle.readframes(handle.getnframes()))
+    sound = []
+    for i in range((len(source) - 1) * 48000 // rate):
+        whole, part = divmod(i * rate, 48000)
+        sound.append(source[whole] + (source[whole + 1] - source[whole]) * part / 48000)
+    size = 4800
+
+    def match(piece, power, at):
+        there = left[at:at + size]
+        if at < 0 or len(there) < size:
+            return 0, 0
+        both = sum(map(mul, there, piece))
+        return both / math.sqrt((sum(map(mul, there, there)) or 1) * power), both / power
+    onsets, quiet = [], 0
+    for i, value in enumerate(left):
+        if abs(value) > 60:
+            if quiet >= size:
+                onsets.append(i)
+            quiet = 0
+        else:
+            quiet += 1
+    ahead = next(i for i, value in enumerate(sound) if abs(value) > 200)
+    lag, moved, levels, pieces = None, [], [], 0
+    for first in range(0, len(sound) - size, size):
+        piece = sound[first:first + size]
+        power = sum(map(mul, piece, piece))
+        if power < size * 500 ** 2:
+            continue
+        pieces += 1
+        near = lag
+        if lag is None:     # the first loud piece: coarse, then fine
+            if pieces > 1 or not onsets:
+                break
+            near = max((x for start in onsets for x in range(start - ahead - 2400, start - ahead + 2400, 4)),
+                       key=lambda x: match(piece, power, x + first)[0])
+        best = max(range(near - 24, near + 25), key=lambda x: match(piece, power, x + first)[0])
+        same, level = match(piece, power, best + first)
+        if same > .97:
+            lag = best
+            moved.append(best)
+            levels.append(level)
+    if moved:
+        result.update(found=round(len(moved) / pieces, 2), level=[round(min(levels), 3), round(max(levels), 3)],
+                      moved=round((max(moved) - min(moved)) / 48000, 4),
+                      at=[round(moved[0] / 48000, 2), round((moved[-1] + len(sound)) / 48000, 2)])
+    return result
 
 
 def sentence(body):
@@ -236,6 +327,14 @@ class Lab:
     def shown(self, name):
         """Wait until NAME is the newest screen in the original page's log."""
         self.until(f"grep -oE '>>> [A-Za-z.]*' /tmp/syslog.log | tail -1 | grep -q '[.]{name}$'")
+
+    def hud(self):
+        """What the head-up display shows now, from the frames the original services sent (cmu.vip-stub.hud)."""
+        text = compositor.monitor(self.folder / 'qmp', 'qom-get', path='/machine/soc', property='hud-log')
+        receiver = HudReceiver()
+        for number, ms, data in (line.split() for line in text.splitlines()):
+            receiver.feed({'sequence': int(number), 'ms': int(ms), 'id': 0x145, 'payload': list(bytes.fromhex(data))})
+        return receiver.current
 
     def plug(self):
         """Put the stick in, as a driver does. The car's own USB manager mounts it, read-only."""

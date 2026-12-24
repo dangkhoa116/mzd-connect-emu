@@ -9,7 +9,7 @@ path. The older paths below stay because their checks still run.
 - [PHONE](PHONE.md): the original Bluetooth services and phone screens with a made-up phone
 - [NAVIGATION](NAVIGATION.md): the original navigation service and program; no maps
 - [CAMERA](CAMERA.md): the original reverse camera view with a made-up camera
-- [ADDON-LAB](ADDON-LAB.md): USB install, GPS and removal of an add-on
+- [ADDON-LAB](ADDON-LAB.md): USB install, GPS, sound, head-up display and removal of an add-on
 - [SOFTWARE-SYSTEM](SOFTWARE-SYSTEM.md): older guest with Mesa graphics, base of the labs below
 - [SETUP](SETUP.md): oldest path, Opera alone under user-mode QEMU
 - [ARCHITECTURE](ARCHITECTURE.md): what is original, what is replaced

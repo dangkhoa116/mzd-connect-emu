@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install Traffic Alert from a USB stick, drive with it, show it over CarPlay and remove it.
+"""Install Traffic Alert from a USB stick, drive with it, hear it, read the HUD, show it over CarPlay, remove it.
 
 Linux host only. --kit is the plain stick folder made by build_kit.py of mzd-traffic-alert
 (no map, no car key); the road is made here. The add-on, its installer and the car's
@@ -13,6 +13,7 @@ import importlib.util
 import json
 import math
 from pathlib import Path
+import re
 import shutil
 import struct
 import time
@@ -28,6 +29,10 @@ SLOWER = 106.63                 # 50 from here on
 EPOCH = 1798000000              # December 2026
 FILES = '/jci/scripts/stage_wifi.sh /data/integration/developer_mode_GuiConfig.js'
 DATA = '/tmp/traffic-alert/data.json'
+SETTINGS = 'http://127.0.0.1:8767/cfg?layout=halo&over=3&beat=1&reach=1&cp=1&lang=vi&voice=say&hud=1&show=4.10.11'
+VOICE = '/data_persist/traffic-alert/voice/vi/'
+HUD_FITTED = ('dbus-send --address=unix:path=/tmp/dbus_service_socket --print-reply --dest=com.jci.vbs.navi '
+              '/com/jci/vbs/navi com.jci.vbs.navi.GetHUDStatus | grep byte')
 HOME, OVERLAY = (655, 66, 785, 194), (640, 320, 800, 480)    # where the dial is
 
 
@@ -79,13 +84,13 @@ def until(lab, good, seconds=40):
     return data, False
 
 
-def lab(args, name, card, words='', stick=None, kmh=54):
+def lab(args, name, card, words='', stick=None, kmh=54, vip=()):
     receiver = addon.Receiver(args.out / name, LATITUDE, 106.6, kmh, EPOCH)
-    return addon.Lab(args_with(args, card), args.out / name, words, stick, receiver), receiver
+    return addon.Lab(args_with(args, card, vip), args.out / name, words, stick, receiver), receiver
 
 
-def args_with(args, card):
-    return argparse.Namespace(**{**vars(args), 'card': card})
+def args_with(args, card, vip):
+    return argparse.Namespace(**{**vars(args), 'card': card, 'vip': vip})
 
 
 def install(args, stick, card):
@@ -105,17 +110,70 @@ def install(args, stick, card):
                          len(lines) == 2 and all(a != b for a, b in lines) and ' ro,' in root)}
 
 
+def hud(guest, good, seconds=20):
+    """The HUD's content when GOOD(content) holds, else the last one."""
+    end = time.monotonic() + seconds
+    while True:
+        now = guest.hud()
+        if (now and good(now)) or time.monotonic() > end:
+            return now and {'limit': now['speed_limit'], 'text': now['road'].strip(), 'arrow': now['icon']}, bool(now and good(now))
+        time.sleep(1)
+
+
+def record(guest, name):
+    """Start recording what comes out of the car's sound card (the other end of the loopback)."""
+    file = f'/data_persist/{name}.wav'
+    code, _ = guest.shell(f'arecord -q -D hw:0,1 -f S16_LE -r 48000 -c 2 {file} > /tmp/{name}.log 2>&1 & echo $! > /tmp/{name}.pid; '
+                          f'n=0; until [ "$(wc -c < {file})" -gt 40000 ]; do n=$((n+1)); [ $n -gt 30 ] && exit 1; sleep 1; done', 120)
+    if code:
+        raise Refused(f'The sound card gave nothing to record. See {guest.folder}')
+
+
+def music(guest):
+    """A steady tone where the car's media players end: past their own inputs, before the driver's side mute."""
+    guest.shell('''lua -e "local t = {} for i = 0, 95 do local v = math.floor(3000 * math.sin(i * math.pi / 48)) % 65536 '''
+                '''local c = string.char(v % 256, math.floor(v / 256)) t[#t + 1] = c .. c end '''
+                '''local s = string.rep(table.concat(t), 500) for i = 1, 90 do io.write(s) end" > /tmp/music''')
+    guest.shell('aplay -q -t raw -f S16_LE -r 48000 -c 2 -D plug:genericLRCrossover /tmp/music > /tmp/music.log 2>&1 & echo $! > /tmp/music.pid')
+
+
+def ducked(recording, start):
+    """The music's loudness (3000) in tenths of a second: gone on the left under the clip only, there on the right."""
+    left, right = ([max(map(abs, side[i:i + 4800])) for i in range(0, len(side) - 4800, 4800)] for side in addon.sides(recording))
+    start = int(start * 10)
+    before = next((i for i, value in enumerate(left) if value == 3000), start)
+    return {'left before': left[before + 2:before + 5], 'left after': left[-5:],
+            'right': [min(right[before + 2:-1]), max(right)], 'silent before the clip': min(left[max(0, start - 10):start], default=-1)}
+
+
+def stop(guest, name):
+    guest.shell(f'sleep 3; kill -INT $(cat /tmp/{name}.pid); sleep 1; sync')
+
+
 def drive(args, card):
     result, checks = {}, {}
-    guest, car = lab(args, 'drive', card, ' cmuemu.video cmuemu.carplay')
+    guest, car = lab(args, 'drive', card, ' cmuemu.video cmuemu.carplay', vip=('hud',), kmh=0)     # standing until the card was tried
     with guest:
         guest.home()
         result['first'], checks['gps'] = until(guest, lambda d: d['gps'].get('ok') and d['gps'].get('src') == 'gps', 90)
-        car.longitude = CAMERA - .0045
+        checks['settings'] = guest.shell(f"wget -q -O - '{SETTINGS}'")[1].strip() == 'ok'
+        result['hud'] = {'fitted': guest.shell(HUD_FITTED)[1].strip()}
+        # Control: the same clip past the car's audio manager, which keeps this input shut.
+        record(guest, 'past')
+        guest.shell(f'aplay -q -D informationNavi {VOICE}cam10.wav')
+        stop(guest, 'past')
+        record(guest, 'voice')
+        music(guest)
+        car.kmh, car.longitude = 54, CAMERA - .0045
         result['camera'], checks['camera'] = until(guest, lambda d: d.get('cam', {}).get('type') == 10 and
                                                    abs(d['cam']['dist'] - ahead(car)) < 60 and d['road']['limit'] == 60)
         time.sleep(1)
         result['dials'] = {'camera': dial(guest.picture('camera'), HOME)}
+        result['hud']['camera'], checks['hud camera'] = hud(guest, lambda h: h['speed_limit'] == 60 and near(h['road'], car))
+        guest.shell('n=0; until grep -q SAY_AM /tmp/traffic-alert/say.log; do n=$((n+1)); [ $n -gt 30 ] && exit 1; sleep 1; done', 120)
+        stop(guest, 'voice')
+        guest.shell('kill $(cat /tmp/music.pid)')
+        result['said'] = guest.shell('cat /tmp/traffic-alert/say.log')[1].split()
         car.kmh = 72
         result['over'], checks['over'] = until(guest, lambda d: d.get('over') and d['gps'].get('kmh') == 72)
         time.sleep(1)
@@ -124,9 +182,11 @@ def drive(args, card):
         result['lost'], checks['lost'] = until(guest, lambda d: not d['gps'].get('ok'))
         time.sleep(1)
         result['dials']['lost'] = dial(guest.picture('lost'), HOME)
+        result['hud']['lost'], checks['hud lost'] = hud(guest, lambda h: h['clear'])
         car.sending, car.kmh, car.longitude = True, 45, SLOWER + .002
         result['slower'], checks['slower'] = until(guest, lambda d: d.get('road', {}).get('limit') == 50 and
                                                    not d.get('over'))
+        result['hud']['slower'], checks['hud slower'] = hud(guest, lambda h: h['speed_limit'] == 50)
         # On to carplay-run.sh: one picture before the film is allowed, one of the film.
         guest.guest.console.sendall(b'0\n')
         for number, name in enumerate(('refused', 'carplay'), 2):
@@ -137,10 +197,27 @@ def drive(args, card):
                 pixels = guest.pixels
             guest.guest.console.sendall(b'\n')
     result['film'] = film(pixels)
+    clips = args.kit / 'traffic-alert-kit/voice/vi'
+    past, voice = (addon.kept(card, name + '.wav', guest.folder / (name + '.wav')) for name in ('past', 'voice'))
+    result['sound'] = {'past the audio manager': addon.heard(past, clips / 'cam10.wav'),
+                       'camera': addon.heard(voice, clips / result['said'][2])}
+    checks['said'] = result['said'][2] == 'cam10.wav' and result['said'][3:5] == ['SAY_AM', 'ok']
+    checks['heard'] = result['sound']['camera']['found'] >= .95 and result['sound']['camera']['moved'] < .01
+    if checks['heard']:
+        duck = result['sound']['music'] = ducked(voice, result['sound']['camera']['at'][0])
+        checks['music'] = (min(duck['left before']) > 2900 and min(duck['left after']) > 2900 and duck['right'] == [3000, 3000] and
+                           duck['silent before the clip'] == 0)
+    checks['shut without the manager'] = result['sound']['past the audio manager']['loudest'][0] < 100
     red = {name: value[1] for name, value in result['dials'].items()}
     checks['pictures'] = red['over'] > 3 * max(red['camera'], 1) and red['lost'] < 50 and result['dials']['carplay'][0] > 2000
     result.update(checks=checks, **{'pass': bool(all(checks.values()) and result['film']['pass'])})
     return result
+
+
+def near(text, car):
+    """The HUD's line names the camera's limit and its distance, in steps of 50 m."""
+    found = re.match(r'CAMERA 60 (\d+)M', text)
+    return bool(found) and abs(int(found[1]) - ahead(car)) < 100
 
 
 def film(pixels):
@@ -153,6 +230,7 @@ def remove(args, stick, card, stock):
     guest, _ = lab(args, 'remove', card, stick=stick)
     with guest:
         guest.home()
+        no_hud = guest.shell(HUD_FITTED)[1].strip()
         running = until(guest, lambda d: d['gps'].get('ok'), 90)[1]
         guest.plug()
         code, text = guest.shell(f'sh {STICK}/traffic-alert-rollback.sh --purge', 120)
@@ -165,8 +243,8 @@ def remove(args, stick, card, stock):
         again = guest.shell('md5sum ' + FILES)[1]
         started = guest.shell(f'ps | grep traffic-alert | grep -v grep; ls {DATA}')[1]
         face = dial(guest.picture('after'), HOME)
-    return {'output': text, 'files': files, 'left': left, 'after': started, 'dial': face,
-            'pass': bool(running and code == 0 and files == again == stock and
+    return {'output': text, 'files': files, 'left': left, 'after': started, 'dial': face, 'hud fitted': no_hud,
+            'pass': bool(running and no_hud == 'byte 0' and code == 0 and files == again == stock and
                          '/traffic-alert-' not in left + started and 'No such file' in left and 'No such file' in started)}
 
 
