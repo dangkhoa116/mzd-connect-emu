@@ -9,3 +9,4 @@ results/2026-11-11/filter-kernels/original.jsonl text eol=lf
 hmi_lab/stock_lab.patch text eol=lf -whitespace
 *.h264 binary
 tests/fixtures/h264/index.txt text eol=lf
+*.cmd text eol=crlf

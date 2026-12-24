@@ -183,12 +183,13 @@ def degrees(value, width, signs):
 
 
 class Receiver(threading.Thread):
-    """NMEA sentences for a car on a straight road to the east, one fix for each guest second."""
+    """NMEA sentences for a car on a straight road, to the east at first, one fix for each guest second."""
 
     def __init__(self, folder, latitude, longitude, kmh, epoch, phone=None):
         super().__init__(daemon=True)
         self.paths = folder / 'gps', folder / 'tick'
         self.latitude, self.longitude, self.kmh, self.epoch = latitude, longitude, kmh, epoch
+        self.heading = 90.0
         self.sending, self.sent, self.last = True, 0, None
         self.phone = phone      # a bluetooth_phone.Phone
         self.asked = b''        # what the guest wrote to the chip
@@ -204,7 +205,7 @@ class Receiver(threading.Thread):
         clock = time.gmtime(self.epoch + int(uptime))
         now, day = time.strftime('%H%M%S.000', clock), time.strftime('%d%m%y', clock)
         place = degrees(self.latitude, 2, 'NS') + ',' + degrees(self.longitude, 3, 'EW')
-        return (sentence(f'GPRMC,{now},A,{place},{self.kmh / 1.852:.2f},90.0,{day},,,A') +
+        return (sentence(f'GPRMC,{now},A,{place},{self.kmh / 1.852:.2f},{self.heading:.1f},{day},,,A') +
                 sentence(f'GPGGA,{now},{place},1,09,0.9,12.0,M,0.0,M,,') +
                 sentence('GPGSA,A,3,02,05,07,09,12,15,18,21,24,,,,1.6,0.9,1.3'))
 
@@ -223,13 +224,17 @@ class Receiver(threading.Thread):
         while True:
             # QEMU stops as a whole while a port's reader is behind, so read both at once.
             ready, _, _ = select.select(links, [], [])
+            try:
+                asked, ticks = (link.recv(4096) if link in ready else None for link in links)
+            except ConnectionResetError:    # QEMU was stopped with something unread
+                return
             if gps in ready:
-                data = gps.recv(4096)
+                data = asked
                 if not data:
                     return
                 self.asked = (self.asked + data)[-4096:]
             if tick in ready:
-                data = tick.recv(4096)
+                data = ticks
                 if not data:
                     return
                 *lines, text = (text + data).split(b'\n')
@@ -243,7 +248,10 @@ class Receiver(threading.Thread):
             return
         if self.last is not None:
             metres = max(0, uptime - self.last) * self.kmh / 3.6
-            self.longitude += metres * METRE / math.cos(math.radians(self.latitude))
+            way = math.radians(self.heading)
+            self.longitude += math.sin(way) * metres * METRE / math.cos(math.radians(self.latitude))
+            if self.heading % 180 != 90:
+                self.latitude += math.cos(way) * metres * METRE
         self.last = uptime
         if self.sending:
             try:

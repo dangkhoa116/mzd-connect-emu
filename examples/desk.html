@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Bàn điều khiển Mazda Connect giả lập</title>
+<style>
+:root { color-scheme: dark; --line: #3a3c40; --soft: #a2a5aa; --red: #c2323f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #1b1c1e; color: #dfe0e2; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+#state { flex: 1; color: var(--soft); }
+#state.bad { color: #f0a0a6; }
+main { display: grid; grid-template-columns: minmax(480px, 1.55fr) minmax(330px, 1fr); gap: 24px; padding: 20px; max-width: 1500px; margin: auto; }
+#left { position: sticky; top: 20px; align-self: start; min-width: 0; }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } #left { position: static; } }
+#screen { display: block; width: 100%; aspect-ratio: 5 / 3; background: #000; border-radius: 4px; touch-action: none; }
+#screen.ready { cursor: pointer; }
+#under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-top: 16px; }
+#knobs { display: flex; align-items: center; gap: 16px; }
+#knob { display: grid; grid-template-columns: repeat(3, 52px); grid-auto-rows: 44px; gap: 4px; }
+#knob button { padding: 0; }
+.side { display: flex; flex-direction: column; gap: 8px; }
+#hud { flex: 1; min-width: 250px; max-width: 380px; height: 132px; background: #000; border-radius: 4px; padding: 10px 14px;
+       display: grid; grid-template-columns: 1fr auto; align-content: space-between; color: #eaf6ee; }
+#hud small { grid-column: 1 / 3; color: #8b9691; font-size: 12px; }
+#turn { font-size: 24px; min-height: 36px; }
+#limit { width: 54px; height: 54px; border: 6px solid #d8303c; border-radius: 50%; background: #fff; color: #111;
+         font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; visibility: hidden; }
+#road { grid-column: 1 / 3; min-height: 22px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+section { padding: 0 0 18px; margin: 0 0 18px; border-bottom: 1px solid var(--line); }
+section:last-child { border: 0; }
+h2 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+p { margin: 8px 0 0; color: var(--soft); font-size: 13px; }
+button, input { min-height: 40px; border: 1px solid #4a4c50; border-radius: 6px; background: #2a2c2f; color: inherit; font: inherit; }
+button { padding: 0 14px; cursor: pointer; }
+button:hover:enabled:not([aria-pressed=true]) { background: #383b3f; }
+button:active:enabled, button[aria-pressed=true] { background: #7d1822; border-color: #a53642; }
+button.main { background: #8f1f2b; border-color: #b53a47; }
+button.main:hover:enabled { background: #a52835; }
+button:disabled, input:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid #e0a0a6; outline-offset: 1px; }
+input { padding: 0 10px; min-width: 0; }
+input[type=range] { padding: 0; accent-color: var(--red); flex: 1; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row + .row { margin-top: 10px; }
+.row .grow { flex: 1; min-width: 140px; }
+label { color: var(--soft); font-size: 13px; }
+label input { display: block; width: 118px; color: #dfe0e2; font-size: 15px; }
+output { min-width: 72px; text-align: right; font-variant-numeric: tabular-nums; }
+pre { margin: 10px 0 0; height: 230px; overflow: auto; background: #101112; border-radius: 4px; padding: 10px; white-space: pre-wrap;
+      overflow-wrap: anywhere; font: 13px/1.45 Consolas, monospace; }
+ul { margin: 10px 0 0; padding: 0; list-style: none; color: var(--soft); font-size: 13px; }
+dialog { background: #242629; color: inherit; border: 1px solid #4a4c50; border-radius: 8px; max-width: 420px; padding: 20px; }
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+dialog p { font-size: 15px; margin: 0 0 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-t="name">Mazda Connect giả lập</h1>
+  <span id="state" role="status" data-t="connecting">Đang kết nối</span>
+  <button id="language" lang="en" title="English">EN</button>
+  <button id="start" class="main" data-t="on">Bật</button>
+  <button id="fresh" data-t="new">Bật xe mới</button>
+  <button id="stop" data-t="off">Tắt</button>
+</header>
+<main>
+<div id="left">
+  <canvas id="screen" width="800" height="480" aria-label="Màn hình xe" data-label="lscreen"></canvas>
+  <div id="under">
+    <div id="knobs">
+      <div class="side"><button data-key="home">Home</button><button data-key="back" data-t="back">Quay lại</button></div>
+      <div id="knob">
+        <button data-key="ccw" title="Xoay trái (N)" data-tip="lccw">⟲</button>
+        <button data-key="up" aria-label="Lên" data-label="lup">▲</button>
+        <button data-key="cw" title="Xoay phải (M)" data-tip="lcw">⟳</button>
+        <button data-key="left" aria-label="Trái" data-label="lleft">◀</button>
+        <button data-key="enter" data-t="enter">Chọn</button>
+        <button data-key="right" aria-label="Phải" data-label="lright">▶</button>
+        <span></span><button data-key="down" aria-label="Xuống" data-label="ldown">▼</button><span></span>
+      </div>
+      <button id="save" data-t="save">Lưu ảnh</button>
+    </div>
+    <div id="hud"><small data-t="hud">HUD: nội dung xe gửi đi</small><span id="turn"></span><span id="limit"></span><span id="road"></span></div>
+  </div>
+  <p data-t="touch">Bấm vào màn hình để chạm. Phím: mũi tên, Enter, Backspace, H, lăn chuột để xoay. Đổi màn hình mất 4–14 giây.</p>
+</div>
+<div id="right">
+  <section>
+    <h2 data-t="drive">Lái xe</h2>
+    <div class="row"><input id="kmh" type="range" min="0" max="140" step="1" aria-label="Tốc độ" data-label="lspeed"><output id="speed"></output></div>
+    <div class="row">
+      <button id="gps">GPS</button><button id="reverse" data-ready data-t="reverse">Số lùi</button>
+    </div>
+    <div class="row">
+      <label><span data-t="latitude">Vĩ độ</span><input id="latitude" inputmode="decimal"></label>
+      <label><span data-t="longitude">Kinh độ</span><input id="longitude" inputmode="decimal"></label>
+      <label><span data-t="heading">Hướng (độ)</span><input id="heading" inputmode="decimal"></label>
+      <button id="go" data-t="set">Đặt</button>
+    </div>
+    <p data-t="straight">Xe chạy thẳng theo hướng đã đặt. 0 là bắc, 90 là đông.</p>
+  </section>
+  <section>
+    <h2>USB</h2>
+    <div class="row"><input id="folder" class="grow" placeholder="C:\...\thư mục kit" data-hint="pfolder" aria-label="Thư mục đưa vào USB" data-label="lfolder"><button id="plug" data-ready>Cắm</button></div>
+    <p id="stick" data-t="stick">Các file trong thư mục này sẽ nằm trên USB. Xe gắn nó ở /tmp/mnt/sda1.</p>
+  </section>
+  <section>
+    <h2 data-t="command">Dòng lệnh trên xe</h2>
+    <form class="row" id="shell"><input id="line" class="grow" spellcheck="false" autocomplete="off" placeholder="ls /tmp/mnt/sda1" aria-label="Lệnh" data-label="lline"><button id="run" data-ready data-t="run">Chạy</button><button id="cancel" type="button" data-t="cancel">Dừng</button></form>
+    <pre id="output" tabindex="0" aria-label="Kết quả lệnh" data-label="lout"></pre>
+  </section>
+  <section>
+    <h2 data-t="phone">Điện thoại</h2>
+    <div class="row">
+      <button data-do="phone" data-action="connect" data-t="connect">Kết nối</button><button data-do="phone" data-action="ring" data-t="ring">Gọi tới xe</button>
+      <button data-do="phone" data-action="answer" data-t="answer">Bên kia nghe</button><button data-do="phone" data-action="hangup" data-t="hangup">Gác máy</button>
+      <button data-do="phone" data-action="leave" data-t="leave">Ngắt</button>
+    </div>
+    <p id="phone"></p>
+    <ul id="events"></ul>
+  </section>
+  <section>
+    <h2>Radio</h2>
+    <div class="row">
+      <button data-do="radio" data-event="weak" data-t="weak">Sóng yếu</button><button data-do="radio" data-event="traffic" data-t="traffic">Tin giao thông</button>
+      <button data-do="radio" data-event="traffic-end" data-t="trafficend">Hết tin</button>
+    </div>
+    <p data-t="radio">Đài là giả, không có tiếng. Tin giao thông chỉ hiện khi TA đang bật.</p>
+  </section>
+</div>
+</main>
+<dialog id="sure"><p data-t="sure">Xe mới sẽ xoá mọi add-on và cài đặt đã lưu trên xe giả lập này. Tiếp tục?</p>
+  <form method="dialog" class="row"><button value="no" autofocus data-t="keep">Giữ lại</button><button value="yes" class="main" data-t="erase">Xoá và bật</button></form></dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const screen = $('screen'), draw = screen.getContext('2d');
+const words = {
+  vi: {
+    title: "Bàn điều khiển Mazda Connect giả lập",
+    name: "Mazda Connect giả lập",
+    on: "Bật",
+    new: "Bật xe mới",
+    off: "Tắt",
+    back: "Quay lại",
+    enter: "Chọn",
+    save: "Lưu ảnh",
+    hud: "HUD: nội dung xe gửi đi",
+    touch: "Bấm vào màn hình để chạm. Phím: mũi tên, Enter, Backspace, H, lăn chuột để xoay. Đổi màn hình mất 4–14 giây.",
+    drive: "Lái xe",
+    reverse: "Số lùi",
+    latitude: "Vĩ độ",
+    longitude: "Kinh độ",
+    heading: "Hướng (độ)",
+    set: "Đặt",
+    straight: "Xe chạy thẳng theo hướng đã đặt. 0 là bắc, 90 là đông.",
+    stick: "Các file trong thư mục này sẽ nằm trên USB. Xe gắn nó ở /tmp/mnt/sda1.",
+    command: "Dòng lệnh trên xe",
+    run: "Chạy",
+    cancel: "Dừng",
+    phone: "Điện thoại",
+    connect: "Kết nối",
+    ring: "Gọi tới xe",
+    answer: "Bên kia nghe",
+    hangup: "Gác máy",
+    leave: "Ngắt",
+    weak: "Sóng yếu",
+    traffic: "Tin giao thông",
+    trafficend: "Hết tin",
+    radio: "Đài là giả, không có tiếng. Tin giao thông chỉ hiện khi TA đang bật.",
+    sure: "Xe mới sẽ xoá mọi add-on và cài đặt đã lưu trên xe giả lập này. Tiếp tục?",
+    keep: "Giữ lại",
+    erase: "Xoá và bật",
+    off_: "Đang tắt",
+    starting: "Đang khởi động, Home hiện sau 2–4 phút",
+    ready: "Đang chạy",
+    stopping: "Đang lưu và tắt",
+    lost: "Mất kết nối với bàn điều khiển",
+    connecting: "Đang kết nối",
+    gpson: "GPS đang có",
+    gpsoff: "GPS đang mất",
+    in: "Cắm",
+    out: "Rút",
+    exit: "mã thoát",
+    call: "Cuộc gọi: ",
+    incoming: "đang gọi tới",
+    outgoing: "xe đang gọi đi",
+    active: "đang nói chuyện",
+    linked: "Đã kết nối với xe",
+    pair: "Trên xe: Communication, Add New Device. Sau đó bấm Kết nối ở đây và chọn Yes trên xe.",
+    numbers: "Vị trí và hướng phải là số",
+    arrow: "mũi tên",
+    lscreen: "Màn hình xe",
+    lcw: "Xoay phải (M)",
+    lccw: "Xoay trái (N)",
+    lup: "Lên",
+    ldown: "Xuống",
+    lleft: "Trái",
+    lright: "Phải",
+    lspeed: "Tốc độ",
+    lfolder: "Thư mục đưa vào USB",
+    lline: "Lệnh",
+    lout: "Kết quả lệnh",
+    pfolder: "C:\\...\\thư mục kit",
+    arrow1: "↑ đi thẳng",
+    arrow2: "← rẽ trái",
+    arrow3: "→ rẽ phải",
+    arrow4: "↖ chếch trái",
+    arrow5: "↗ chếch phải",
+    arrow8: "⚑ điểm đến",
+    arrow9: "↘ ngoặt phải",
+    arrow10: "↷ quay đầu",
+    arrow11: "↙ ngoặt trái",
+    arrow12: "⚑ điểm đến",
+    arrow13: "↶ quay đầu"
+  },
+  en: {
+    title: "Mazda Connect emulator desk",
+    name: "Mazda Connect emulator",
+    on: "Start",
+    new: "Start a new car",
+    off: "Turn off",
+    back: "Back",
+    enter: "Enter",
+    save: "Save picture",
+    hud: "Head-up display: what the car sends",
+    touch: "Click the screen to touch it. Keys: arrows, Enter, Backspace, H; the wheel turns the knob. A change of screen takes 4 to 14 seconds.",
+    drive: "Driving",
+    reverse: "Reverse",
+    latitude: "Latitude",
+    longitude: "Longitude",
+    heading: "Heading (degrees)",
+    set: "Set",
+    straight: "The car drives straight on in this heading. 0 is north, 90 is east.",
+    stick: "The files in this folder will be on the stick. The car has it at /tmp/mnt/sda1.",
+    command: "Command line in the car",
+    run: "Run",
+    cancel: "Stop",
+    phone: "Phone",
+    connect: "Connect",
+    ring: "Call the car",
+    answer: "Other side answers",
+    hangup: "Hang up",
+    leave: "Disconnect",
+    weak: "Weak signal",
+    traffic: "Traffic news",
+    trafficend: "End of news",
+    radio: "The stations are made up and silent. Traffic news shows only while TA is on.",
+    sure: "A new car erases all add-ons and settings saved in this emulated car. Go on?",
+    keep: "Keep it",
+    erase: "Erase and start",
+    off_: "Off",
+    starting: "Starting, Home shows after 2 to 4 minutes",
+    ready: "Running",
+    stopping: "Saving and turning off",
+    lost: "No connection to the desk",
+    connecting: "Connecting",
+    gpson: "GPS on",
+    gpsoff: "GPS lost",
+    in: "Put in",
+    out: "Pull out",
+    exit: "exit code",
+    call: "Call: ",
+    incoming: "ringing in the car",
+    outgoing: "the car is calling",
+    active: "talking",
+    linked: "Connected to the car",
+    pair: "In the car: Communication, Add New Device. Then press Connect here and choose Yes in the car.",
+    numbers: "Place and heading must be numbers",
+    arrow: "arrow",
+    lscreen: "The car’s screen",
+    lcw: "Turn right (M)",
+    lccw: "Turn left (N)",
+    lup: "Up",
+    ldown: "Down",
+    lleft: "Left",
+    lright: "Right",
+    lspeed: "Speed",
+    lfolder: "Folder for the stick",
+    lline: "Command",
+    lout: "Output of the command",
+    pfolder: "C:\\...\\kit folder",
+    arrow1: "↑ straight on",
+    arrow2: "← left",
+    arrow3: "→ right",
+    arrow4: "↖ slight left",
+    arrow5: "↗ slight right",
+    arrow8: "⚑ destination",
+    arrow9: "↘ sharp right",
+    arrow10: "↷ U-turn",
+    arrow11: "↙ sharp left",
+    arrow12: "⚑ destination",
+    arrow13: "↶ U-turn"
+  }
+};
+// What desk.py says, in Vietnamese; {} stands for a number or a path.
+const said_vi = [
+  ["There is no such folder on this computer", "Không thấy thư mục này trên máy"],
+  ["The folder is empty", "Thư mục trống"],
+  ["The folder has {} MB, a stick here holds {} MB at most", "Thư mục có {} MB, USB ở đây chứa tối đa {} MB"],
+  ["The car does not answer", "Máy ảo không trả lời"],
+  ["The car is on already", "Giả lập đang chạy"],
+  ["The car is not on", "Giả lập chưa chạy"],
+  ["Wait until Home is on the screen", "Chờ màn hình Home hiện ra đã"],
+  ["Busy with something else, wait a moment", "Đang làm việc khác, chờ một chút"],
+  ["Starting", "Đang khởi động"],
+  ["The saved car is from an older version of this emulator. Start a new car.", "Xe đang lưu thuộc bản giả lập cũ. Chọn \"Bật xe mới\"."],
+  ["The car stopped by itself. See {}", "Máy ảo tự dừng. Xem {}"],
+  ["Still preparing, try again in a few seconds", "Đang chuẩn bị, thử lại sau vài giây"],
+  ["Turning the reverse camera on", "Đang bật camera lùi"],
+  ["First open Communication on the car and choose Add New Device", "Trên màn hình xe, mở Communication rồi chọn Add New Device trước"],
+  ["The phone is not connected, or a call is on", "Chưa kết nối điện thoại, hoặc đang có cuộc gọi"],
+  ["Pull out the stick that is in first", "Rút USB đang cắm ra trước"],
+  ["Putting the stick in", "Đang cắm USB"],
+  ["The stick is in, but the car did not take it. Pull it out and try again.", "Đã cắm nhưng xe không nhận USB. Rút ra rồi cắm lại."],
+  ["There is no stick in", "Chưa cắm USB"],
+  ["Pulling the stick out", "Đang rút USB"],
+  ["The last command is still running", "Lệnh trước còn đang chạy"],
+  ["It could not be started", "Không chạy được"],
+  ["Not a valid request", "Yêu cầu không hợp lệ"]
+].map(([en, vi]) => [new RegExp('^' + en.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replaceAll('{}', '(.*)') + '$'), vi]);
+let language = navigator.language.startsWith('vi') ? 'vi' : 'en';
+try { language = localStorage.getItem('language') || language; } catch (error) { }
+if (!words[language]) language = 'en';
+const t = key => words[language][key];
+function server(text) {
+  if (language === 'vi') for (const [english, vi] of said_vi) {
+    const found = english.exec(text);
+    if (found) return found.slice(1).reduce((line, part) => line.replace('{}', () => part), vi);
+  }
+  return text;
+}
+function speak() {
+  document.documentElement.lang = language;
+  document.title = t('title');
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+  document.querySelectorAll('[data-label]').forEach(e => e.setAttribute('aria-label', t(e.dataset.label)));
+  document.querySelectorAll('[data-tip]').forEach(e => { e.title = t(e.dataset.tip); });
+  document.querySelectorAll('[data-hint]').forEach(e => { e.placeholder = t(e.dataset.hint); });
+  const other = language === 'vi' ? 'en' : 'vi';
+  Object.assign($('language'), { textContent: other.toUpperCase(), lang: other, title: other === 'vi' ? 'Tiếng Việt' : 'English' });
+}
+let now = '', last = {}, said = '', saidUntil = 0, filled = false;
+
+function say(text) { said = text; saidUntil = Date.now() + 7000; header(); }
+function header() {
+  const note = Date.now() < saidUntil ? said : '';
+  const state = { off: t('off_'), starting: t('starting'), ready: t('ready'), stopping: t('stopping') }[now];
+  const text = server(note || last.note || last.busy || '') || state || t('lost');
+  $('state').textContent = text;
+  $('state').classList.toggle('bad', !!(note || last.note || !state));
+}
+async function post(path, body) {
+  try {
+    const answer = await fetch(path, { method: 'POST', headers: { 'X-CMU': '1' }, body: JSON.stringify(body) });
+    if (!answer.ok && path === '/do') say(await answer.text());
+    return answer.ok;
+  } catch (error) { return false; }
+}
+async function ask(body) { const ok = await post('/do', body); await look(); return ok; }
+function send(body) { if (now === 'ready') post('/input', body); }
+
+function show() {
+  const ready = now === 'ready', d = last.driving, job = last.job || {}, phone = last.phone;
+  document.querySelectorAll('[data-key], [data-ready], [data-do]').forEach(b => { b.disabled = !ready; });
+  $('start').hidden = $('fresh').hidden = now !== 'off';
+  $('start').textContent = t(last.kept ? 'on' : 'new');
+  if (!last.kept) $('fresh').hidden = true;
+  $('stop').hidden = now !== 'starting' && now !== 'ready';
+  screen.classList.toggle('ready', ready);
+  if (d) {
+    if (document.activeElement !== $('kmh')) $('kmh').value = d.kmh;
+    $('speed').textContent = Math.round(d.kmh) + ' km/h';
+    $('gps').textContent = t(d.gps ? 'gpson' : 'gpsoff');
+    $('gps').setAttribute('aria-pressed', d.gps);
+    if (!filled || (d.kmh > 0 && !['latitude', 'longitude', 'heading'].includes(document.activeElement.id) && !edited))
+      ['latitude', 'longitude', 'heading'].forEach(k => { $(k).value = d[k]; });
+    filled = true;
+  }
+  $('reverse').setAttribute('aria-pressed', !!last.reverse);
+  $('plug').textContent = t(last.stick ? 'out' : 'in');
+  $('folder').disabled = !!last.stick;
+  $('run').disabled = !ready || job.running;
+  $('cancel').disabled = !ready || !job.running;
+  const out = $('output'), end = out.scrollTop + out.clientHeight > out.scrollHeight - 30;
+  const text = job.line ? '# ' + job.line + '\n' + job.text + (job.running ? '' : '\n[' + t('exit') + ' ' + job.code + ']') : '';
+  if (out.textContent !== text) { out.textContent = text; if (end) out.scrollTop = out.scrollHeight; }
+  $('phone').textContent = !phone ? '' : phone.call ? t('call') + t(phone.call)
+    : phone.linked ? t('linked') : t('pair');
+  $('events').replaceChildren(...(phone ? phone.events.slice(-5) : []).map(e => Object.assign(document.createElement('li'), { textContent: e[0] + ' s: ' + e[1] })));
+  const h = last.hud;
+  $('limit').style.visibility = h && h.speed_limit ? 'visible' : 'hidden';
+  $('limit').textContent = h ? h.speed_limit : '';
+  $('road').textContent = h ? h.road.trim() : '';
+  $('turn').textContent = !h || !h.icon ? '' : (t('arrow' + h.icon) || t('arrow') + ' ' + h.icon) + (h.distance ? ', ' + h.distance + ' ' + ({ 1: 'm', 2: 'mi', 3: 'km', 4: 'yd', 5: 'ft' }[h.unit] || '') : '');
+  header();
+}
+async function look() {
+  try { last = await (await fetch('/status')).json(); now = last.state; } catch (error) { now = ''; }
+  show();
+}
+async function follow() {
+  let seen = 0;
+  for (;;) {
+    try {
+      const answer = await fetch('/frame?after=' + seen);
+      if (answer.status === 200) {
+        const picture = await createImageBitmap(await answer.blob());
+        draw.drawImage(picture, 0, 0);
+        picture.close();
+      }
+      seen = +answer.headers.get('X-Frame');
+    } catch (error) { seen = 0; await new Promise(done => setTimeout(done, 1500)); }
+  }
+}
+let edited = false;
+['latitude', 'longitude', 'heading'].forEach(k => $(k).addEventListener('input', () => { edited = true; }));
+$('start').addEventListener('click', () => ask({ do: 'start', fresh: !last.kept }));
+$('fresh').addEventListener('click', () => $('sure').showModal());
+$('sure').addEventListener('close', () => { if ($('sure').returnValue === 'yes') ask({ do: 'start', fresh: true }); $('sure').returnValue = ''; });
+$('stop').addEventListener('click', () => ask({ do: 'stop' }));
+$('kmh').addEventListener('input', () => { $('speed').textContent = $('kmh').value + ' km/h'; });
+$('kmh').addEventListener('change', () => { ask({ do: 'drive', kmh: +$('kmh').value }); $('kmh').blur(); });
+$('gps').addEventListener('click', () => ask({ do: 'drive', gps: !last.driving.gps }));
+$('reverse').addEventListener('click', () => ask({ do: 'reverse', on: !last.reverse }));
+$('go').addEventListener('click', async () => {
+  const place = {};
+  for (const k of ['latitude', 'longitude', 'heading']) {
+    place[k] = parseFloat($(k).value.replace(',', '.'));
+    if (Number.isNaN(place[k])) { say(t('numbers')); $(k).focus(); return; }
+  }
+  edited = false;
+  await ask({ do: 'drive', ...place });
+});
+$('plug').addEventListener('click', () => {
+  if (last.stick) { ask({ do: 'unplug' }); return; }
+  try { localStorage.setItem('folder', $('folder').value); } catch (error) { }
+  ask({ do: 'plug', folder: $('folder').value });
+});
+$('shell').addEventListener('submit', event => {
+  event.preventDefault();
+  if ($('line').value.trim()) ask({ do: 'run', line: $('line').value });
+});
+$('cancel').addEventListener('click', () => ask({ do: 'cancel' }));
+document.querySelectorAll('[data-do]').forEach(b => b.addEventListener('click', () => ask({ ...b.dataset })));
+document.querySelectorAll('[data-key]').forEach(b => b.addEventListener('click', () => { send({ key: b.dataset.key }); b.blur(); }));
+$('save').addEventListener('click', () => screen.toBlob(blob => {
+  const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'man-hinh-xe.png' });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+}));
+screen.addEventListener('click', event => {
+  const box = screen.getBoundingClientRect();
+  send({ x: Math.min(799, Math.floor((event.clientX - box.left) * 800 / box.width)),
+         y: Math.min(479, Math.floor((event.clientY - box.top) * 480 / box.height)) });
+});
+let turned = 0;
+screen.addEventListener('wheel', event => {
+  event.preventDefault();
+  if (event.timeStamp - turned < 120) return;
+  turned = event.timeStamp;
+  send({ key: event.deltaY > 0 ? 'cw' : 'ccw' });
+}, { passive: false });
+const keys = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'enter',
+               Backspace: 'back', Home: 'home', h: 'home', m: 'cw', n: 'ccw' };
+addEventListener('keydown', event => {
+  const key = keys[event.key.length === 1 ? event.key.toLowerCase() : event.key], on = event.target.tagName;
+  if (!key || event.ctrlKey || event.altKey || event.metaKey || on === 'INPUT' || on === 'PRE' || $('sure').open) return;
+  if (event.key === 'Enter' && on === 'BUTTON') return;
+  event.preventDefault();
+  if (!event.repeat) send({ key });
+});
+try { $('folder').value = localStorage.getItem('folder') || ''; } catch (error) { }
+$('language').addEventListener('click', () => {
+  language = language === 'vi' ? 'en' : 'vi';
+  try { localStorage.setItem('language', language); } catch (error) { }
+  speak();
+  show();
+});
+speak();
+look();
+setInterval(look, 1000);
+follow();
+</script>
+</body>
+</html>

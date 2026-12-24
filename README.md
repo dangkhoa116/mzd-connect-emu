@@ -25,6 +25,9 @@ This reads the update, builds a disk image and opens the live screen in a browse
 window with buttons, keys and touch. Home takes two to three minutes. Details:
 [start from an update file](docs/GPU-COMPOSITOR.md#from-an-update-file).
 
+To drive, plug in a USB stick, install an add-on and read the head-up display from one page, use the
+[control desk](docs/DESK.md): `python3 scripts/desk.py --out ~/cmu`, or `desk.cmd` on Windows.
+
 ## What works
 
 | Area | State | More |

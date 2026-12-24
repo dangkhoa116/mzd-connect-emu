@@ -5,6 +5,7 @@ path. The older paths below stay because their checks still run.
 
 **Run the original system**
 - [GPU-COMPOSITOR](GPU-COMPOSITOR.md): from an update file to Home, video, CarPlay picture
+- [DESK](DESK.md): one page to use the car by hand: screen, driving, USB, commands, phone
 - [RADIO](RADIO.md): the original radio screens with a stand-in tuner
 - [PHONE](PHONE.md): the original Bluetooth services and phone screens with a made-up phone
 - [NAVIGATION](NAVIGATION.md): the original navigation service and program; no maps

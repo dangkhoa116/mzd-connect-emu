@@ -2,7 +2,8 @@
 
 Used by run-firmware.py --window. Serves this computer only (127.0.0.1): requests
 with another host name are refused, and input needs a header that other web pages
-cannot send. The page is examples/firmware-window.html.
+cannot send. The page is examples/firmware-window.html. scripts/desk.py uses the same
+server with its own page and two more addresses: /status and /do.
 """
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -32,9 +33,12 @@ def command(request):
 
 
 class Window:
-    """GRAB() gives the picture as PNG bytes or None; SEND(line) goes to the guest."""
+    """GRAB() gives the picture as PNG bytes or None; SEND(line) goes to the guest.
 
-    def __init__(self, port, grab, send, idle=120, rate=10):
+    With a DESK, /status answers DESK.status() and /do gives a request to DESK.do(), which
+    returns None or a reason why not. IDLE None: go on without a page."""
+
+    def __init__(self, port, grab, send, idle=120, rate=10, page=PAGE, desk=None):
         self.grab, self.send, self.idle, self.pause = grab, send, idle, 1 / rate
         self.changed = threading.Condition()
         self.image, self.number, self.state = b'', 0, 'starting'
@@ -70,7 +74,9 @@ class Window:
                     return
                 path, _, after = self.path.partition('?after=')
                 if path == '/':
-                    self.answer(200, PAGE.read_bytes(), 'text/html; charset=utf-8')
+                    self.answer(200, page.read_bytes(), 'text/html; charset=utf-8')
+                elif path == '/status' and desk:
+                    self.answer(200, json.dumps(desk.status()).encode(), 'application/json')
                 elif path == '/frame' and after.isdigit() and len(after) < 12:
                     image, number, state = window.next(int(after))
                     self.answer(200 if image else 204, image, 'image/png', X_Frame=number, X_State=state)
@@ -81,7 +87,7 @@ class Window:
                 if not self.local():
                     return
                 size = self.headers.get('Content-Length', '')
-                if self.headers.get('X-CMU') != '1' or not size.isdigit() or int(size) > 200:
+                if self.headers.get('X-CMU') != '1' or not size.isdigit() or int(size) > (4000 if desk and self.path == '/do' else 200):
                     self.close_connection = True
                     self.answer(403)
                     return
@@ -89,6 +95,13 @@ class Window:
                 if self.path == '/stop':
                     self.answer(204)
                     window.stop.set()
+                    return
+                if self.path == '/do' and desk:
+                    try:
+                        reason = desk.do(json.loads(body))
+                    except (ValueError, KeyError, TypeError):
+                        reason = 'Not a valid request'
+                    self.answer(409 if reason else 204, (reason or '').encode(), 'text/plain; charset=utf-8')
                     return
                 try:
                     line = command(json.loads(body))
@@ -120,7 +133,7 @@ class Window:
         while not self.stop.wait(self.pause):
             if self.last_seen is None:
                 continue
-            if time.monotonic() - self.last_seen > self.idle:
+            if self.idle and time.monotonic() - self.last_seen > self.idle:
                 self.stop.set()     # the page was closed
                 return
             image = self.grab()
@@ -134,12 +147,12 @@ class Window:
             self.state = state
             self.changed.notify_all()
 
-    def open(self):
+    def open(self, size='860,760'):
         """Show the page in its own window on Windows; False if there is no way to."""
         for program in EDGE:
             if program.is_file():
                 try:
-                    subprocess.Popen([str(program), '--app=' + self.url, '--window-size=860,760'], cwd='/mnt/c',
+                    subprocess.Popen([str(program), '--app=' + self.url, '--window-size=' + size], cwd='/mnt/c',
                                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     return True
                 except OSError:
