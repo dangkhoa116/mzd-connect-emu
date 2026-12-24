@@ -128,8 +128,14 @@ python3 scripts/run-mcu-probe.py --simulator RUN --image vip.mot --can-modes --g
   counted (`can_live` in `probe.json`).
 
 `tests/test_can_bridge.py` sends real frames over a `vcan` in a private network to the
-controller model, and checks the answer and that receive-only stays silent. Not done yet: a
-physical adapter, a car, and the original firmware behind the bridge.
+controller model, and checks the answer and that receive-only stays silent.
+
+`check-can-live.py --simulator RUN --image vip.mot --out DIR` puts the original firmware behind
+the bridge, on two `vcan`s, in a few seconds. Firmware 74.00.333A takes made-up frames 0x390 on CAN0
+with one more interrupt for each. Its own frames, on CAN1, reach the other bus only with
+`--can-transmit` and a peer that acknowledges. Whether it understood the made-up data was not checked.
+
+Not done yet: a physical adapter and a car.
 
 The ABI/unit fixtures validate decoding and bounded replay formatting. A real
 adapter capture and original-MCU/VBS consumer result must be recorded separately

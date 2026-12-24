@@ -29,15 +29,17 @@ source = out / 'gdb-13.2'
 build = out / 'build'
 build.mkdir()
 patch = repo / 'patches/gdb-13.2-m16c-board-probe.patch'
-subprocess.run(['git', 'apply', '--check', str(patch)], cwd=source, check=True)
-subprocess.run(['git', 'apply', str(patch)], cwd=source, check=True)
+# A Windows checkout may contain CRLF; the GDB source uses LF.
+patch_data = patch.read_bytes().replace(b'\r\n', b'\n')
+subprocess.run(['git', 'apply', '--check', '-'], input=patch_data, cwd=source, check=True)
+subprocess.run(['git', 'apply', '-'], input=patch_data, cwd=source, check=True)
 shutil.copyfile(repo / 'src/mcu-probe.c', source / 'sim/m32c/cmu-probe.c')
 for name in ('mcu-can.h', 'mcu-can-live.h'):
     shutil.copyfile(repo / 'src' / name, source / 'sim/m32c' / name)
 commands = [[source / 'configure', '--target=m32c-elf', '--disable-gdb',
              '--disable-gdbserver', '--disable-binutils', '--disable-gas',
              '--disable-ld', '--disable-gprof', '--disable-nls', '--disable-werror',
-             '--without-guile', '--without-python'],
+             '--without-guile', '--without-python', '--without-zstd'],
             ['make', '-j' + str(args.jobs), 'MAKEINFO=true', 'all-sim']]
 with (out / 'build.log').open('w') as log:
     for command in commands:
@@ -50,7 +52,7 @@ for name in ('core', 'peripherals'):
     subprocess.run([os.environ.get('CC', 'gcc'), '-O2', '-I' + str(source / 'sim/m32c'),
                     str(repo / ('tests/mcu-' + name + '.c')), str(build / 'sim/m32c/libsim.a'),
                     str(build / 'bfd/.libs/libbfd.a'), str(build / 'opcodes/.libs/libopcodes.a'),
-                    str(build / 'libiberty/libiberty.a'), '-lz', '-lzstd', '-ldl', '-o', str(test)], check=True)
+                    str(build / 'libiberty/libiberty.a'), '-lz', '-ldl', '-o', str(test)], check=True)
     with (out / (name + '-test.log')).open('w') as log:
         subprocess.run([str(test)], env=test_env, stdout=log, stderr=subprocess.STDOUT, check=True)
 can_test = out / 'mcu-can-test'
@@ -62,7 +64,7 @@ with (out / 'can-test.log').open('w') as log:
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 result = {'source_url': 'https://ftp.gnu.org/gnu/gdb/gdb-13.2.tar.xz',
-          'source_sha256': digest, 'patch_sha256': sha(patch),
+          'source_sha256': digest, 'patch_sha256': hashlib.sha256(patch_data).hexdigest(),
           'board_sha256': sha(repo / 'src/mcu-probe.c'),
           'can_model_sha256': sha(repo / 'src/mcu-can.h'),
           'can_live_sha256': sha(repo / 'src/mcu-can-live.h'),

@@ -88,7 +88,7 @@ python3 scripts/run-mcu-probe.py --simulator local/mcu-sim/build/sim/m32c/run \
   --timer0-instruction-ticks --steps 5000000 --out runs/vip-cpu
 ```
 
-Build prerequisites: host C/C++ compiler, GNU Make, Python, Git and zlib/zstd
+Build prerequisites: host C/C++ compiler, GNU Make, Python, Git and zlib
 development libraries. The SHA-pinned GDB source is extracted and patched in a
 fresh tree. `MAKEINFO=true` skips documentation generation. The builder runs
 CPU conformance checks. Runner exit **2** denotes a bounded diagnostic,

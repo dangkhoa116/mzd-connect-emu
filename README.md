@@ -39,7 +39,7 @@ window with buttons, keys and touch. Home takes two to three minutes. Details:
 | Head-up display | Turns and signs through the original services, drawn by a model | [HUD lab](docs/HUD-LAB.md) |
 | Sound, buttons, sleep | Original audio services on a virtual card, encoder, RTC wake | [Device lab](docs/DEVICE-LAB.md) |
 | VIP controller | Original M16C firmware linked to the original Linux driver | [MCU](docs/MCU-SYSTEM.md) |
-| CAN buses | Bridge from the VIP model to a Linux CAN interface; receive-only by default; tried on virtual CAN only | [CAN](docs/MCU-CAN.md) |
+| CAN buses | Bridge from the original VIP firmware to Linux CAN interfaces; receive-only by default; tried on virtual CAN only | [CAN](docs/MCU-CAN.md) |
 | Automation | 41 MCP tools for the guest | [MCP tools](docs/NATIVE-MCP.md) |
 | Fast UI tests | HMI in Chromium with a mock backend, 16 MCP tools | [HMI lab](hmi_lab/README.md) |
 
