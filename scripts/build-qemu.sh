@@ -15,6 +15,6 @@ python3 "$repo_dir/scripts/apply-qemu-patches.py" --source "$source_dir"
 mkdir -p "$build_dir"
 cd "$build_dir"
 "$source_dir/configure" --target-list=arm-softmmu --without-default-features \
- --enable-fdt --enable-pixman --disable-docs --disable-werror --disable-tools --disable-user "$@"
+ --enable-fdt --enable-pixman --enable-slirp --enable-lto -Doptimization=3 --disable-docs --disable-werror --disable-tools --disable-user "$@"
 ninja -j "${CMU_BUILD_JOBS:-4}" qemu-system-arm
 printf 'Built: %s/qemu-system-arm\n' "$build_dir"

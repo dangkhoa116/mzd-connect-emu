@@ -1,7 +1,10 @@
 # MCP coverage of emulator work
 
-The repository provides two separate stdio servers. **Native has 41 tools**
+The repository provides three separate stdio servers. **Native has 41 tools**
 for the original ARM guest. **HMI lab has 16 tools** for Chromium/mock MMUI.
+**The control desk has 21 tools** for the guest that runs from an update file on the modelled
+i.MX6 ([DESK](DESK.md#for-an-agent-mcp)); it is the one to use for installing and trying an add-on.
+The tables below are about the other two.
 Tool counts and successful schema checks do not establish native firmware,
 UI or physical-hardware behavior.
 See the [2026-11-13 stdio and ARM audit evidence](../results/2026-11-13/mcp-coverage/).
@@ -66,12 +69,12 @@ Sync, stopped kit inventory, known-tone analysis, owned HTTPS fixture lifecycle
 and prepared capability reporting are now exposed. Client validation uses a
 150-second deadline so the bounded 120-second beep probe is not preempted.
 
-No MCP addition completes physical CAN, calibrated DSP/call suppression,
+These two servers do not complete physical CAN, calibrated DSP/call suppression,
 real Wi-Fi/Bluetooth, CarPlay, i.MX6 deep sleep or full vendor GPU rendering.
 
 ## Client availability
 
 This inventory describes repository servers, not automatically registered
-tools in every client. Both servers were exercised as real stdio subprocesses.
+tools in every client. All of them are exercised as real stdio subprocesses.
 Register the desired server using [Native MCP](NATIVE-MCP.md) or
 [HMI MCP](../hmi_lab/MCP.md), then check its advertised tools in that client.

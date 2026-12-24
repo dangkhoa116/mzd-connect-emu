@@ -158,3 +158,16 @@ Exact scope, source evidence, tests and reproduction:
   does: at once after a frame with content, else every 6 ms (was 3 and 50).
 
 [How it was measured](../docs/ADDON-LAB.md#two-senders-on-one-hud).
+
+- `0036`: the SD card reads 128 KiB from the host at a time. A write to that place, a new
+  card or a restored state drops what was read ahead.
+- `0037`: blocks of translated code stay findable after a TLB flush. The guest flushes at
+  almost every change of process, and QEMU then searched its whole table again. Also a larger
+  jump cache, and no wake-up for timer lists that are empty.
+
+Both change the host's speed only. [Speed](../docs/GPU-3D.md#speed).
+
+- `0038`: `usb-net` may be put in a port that only takes high speed, as those of the i.MX6
+  model do.
+
+[Network and sound](../docs/DESK.md#network-and-sound).

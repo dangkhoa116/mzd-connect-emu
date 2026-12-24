@@ -12,6 +12,7 @@ next. The page is served to this computer only. See docs/DESK.md.
 import argparse
 import errno
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -21,6 +22,7 @@ import signal
 import sys
 import threading
 import time
+import wave
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('addon_lab', HERE / 'addon-lab.py')
@@ -34,6 +36,7 @@ PAGE = HERE.parent / 'examples/desk.html'
 CAMERA = ['-global', 'driver=fsl-imx6,property=cmu-camera-probe,value=on']
 PLACE = 10.7769, 106.7009       # Ho Chi Minh City
 STICK_LIMIT = 2048              # MiB
+LONGEST = 120                   # seconds of one sound recording
 OUTPUT = 60000                  # characters of a command's output that the page keeps
 USB_HUB = ('dbus-send --address=unix:path=/tmp/dbus_service_socket --type=signal /com/jci/usbmgr '
            'com.jci.usbmgr.USBHubScheme int32:1')
@@ -47,12 +50,7 @@ def number(value, low, high):
 
 
 def host_folder(text):
-    """A folder of this computer; C:\\x is /mnt/c/x in WSL."""
-    text = text.strip().strip('"')
-    drive = re.fullmatch(r'([A-Za-z]):[\\/](.*)', text)
-    if drive:
-        text = f'/mnt/{drive[1].lower()}/' + drive[2].replace('\\', '/')
-    folder = Path(text)
+    folder = host_path(text)
     if not folder.is_absolute() or not folder.is_dir():
         raise Refused('There is no such folder on this computer')
     size = sum(path.stat().st_size for path in folder.rglob('*') if path.is_file()) >> 20
@@ -61,6 +59,36 @@ def host_folder(text):
     if size > STICK_LIMIT:
         raise Refused(f'The folder has {size} MB, a stick here holds {STICK_LIMIT} MB at most')
     return folder
+
+
+def route_points(text):
+    """The points of a GPX track or route, or of lines 'latitude,longitude'."""
+    points = []
+    for tag in re.findall(r'<(?:\w+:)?(?:trkpt|rtept)\s[^>]*>', text) or text.splitlines():
+        if tag.startswith('<'):
+            found = [re.search(name + r'''\s*=\s*["']([^"']+)["']''', tag) for name in ('lat', 'lon')]
+            pair = [each[1] for each in found if each]
+        else:
+            pair = re.split(r'[,;\t]', tag)[:2]
+        try:
+            latitude, longitude = map(float, pair)
+        except ValueError:
+            if points or tag.startswith('<'):
+                raise Refused('The route has a line that is not a place') from None
+            continue        # headings
+        if not (abs(latitude) <= 85 and abs(longitude) <= 179):
+            raise Refused('The route has a line that is not a place')
+        points.append((latitude, longitude))
+    if len(points) < 2:
+        raise Refused('The file has no route: GPX, or lines latitude,longitude')
+    return points
+
+
+def host_path(text):
+    """A path of this computer; C:\\x is /mnt/c/x in WSL."""
+    text = text.strip().strip('"')
+    drive = re.fullmatch(r'([A-Za-z]):[\\/](.*)', text)
+    return Path(f'/mnt/{drive[1].lower()}/' + drive[2].replace('\\', '/') if drive else text)
 
 
 def background(line):
@@ -122,8 +150,8 @@ class Desk:
         self.clear()
 
     def clear(self):
-        self.busy, self.stick, self.sticks, self.sign = '', '', 0, None
-        self.reverse = self.camera = False
+        self.busy, self.stick, self.sticks, self.sign, self.route_name = '', '', 0, None, ''
+        self.reverse = self.camera = self.wifi = self.recording = self.card_in = False
         self.job = {'line': '', 'running': False, 'code': None, 'text': '', 'read': 0}
 
     # --- what the page reads -----------------------------------------------------------------
@@ -131,11 +159,30 @@ class Desk:
         car, phone = self.receiver, self.phone
         return {'state': self.state, 'note': self.note, 'busy': self.busy, 'kept': self.card.is_file(),
                 'version': self.args.version, 'stick': self.stick, 'reverse': self.reverse,
+                'route': {'file': self.route_name, 'points_left': len(car.route) if car else 0},
+                'wifi': self.wifi, 'sound': {'recording': self.recording, 'seconds': round(self.recorded() / addon.RATE, 1)},
                 'driving': {'kmh': car.kmh, 'heading': car.heading, 'latitude': round(car.latitude, 6),
                             'longitude': round(car.longitude, 6), 'gps': car.sending} if car else self.driving,
                 'hud': self.sign, 'job': {key: self.job[key] for key in ('line', 'running', 'code', 'text')},
                 'phone': {'linked': phone.gateway, 'call': phone.call, 'number': phone.confirm,
                           'visible': bool(phone.scan & 2), 'events': phone.events[-8:]} if phone else None}
+
+    def recorded(self):
+        try:
+            return (self.folder / 'run/guest/sound.raw').stat().st_size
+        except OSError:
+            return 0
+
+    def sound(self):
+        """The last recording as a WAV file."""
+        size = self.recorded() // 4 * 4
+        if not size:
+            return None
+        out = io.BytesIO()
+        with wave.open(out, 'wb') as file, (self.folder / 'run/guest/sound.raw').open('rb') as raw:
+            file.setparams((2, 2, 48000, 0, 'NONE', None))
+            file.writeframes(raw.read(size))
+        return out.getvalue()
 
     def set_state(self, state, note=''):
         self.state, self.note = state, note
@@ -156,10 +203,15 @@ class Desk:
     # --- what the page asks ------------------------------------------------------------------
     def do(self, request):
         name = request.pop('do')
-        if name not in ('start', 'stop', 'drive', 'reverse', 'radio', 'phone', 'plug', 'unplug', 'run', 'cancel'):
+        if name not in ('start', 'stop', 'drive', 'reverse', 'radio', 'phone', 'plug', 'unplug', 'run', 'cancel', 'wifi', 'record', 'route'):
             raise ValueError(name)
         if name == 'drive':
             return self.do_drive(**request)
+        if name == 'route':
+            try:
+                return self.do_route(**request)
+            except (Refused, OSError) as reason:
+                return str(reason)
         if name == 'start' and self.state != 'off':
             return 'The car is on already'
         if name == 'stop' and self.state not in ('starting', 'ready'):
@@ -180,9 +232,34 @@ class Desk:
             else:
                 change[name] = number(value, *checks[name])
         self.driving.update(change)
+        if set(change) & {'heading', 'latitude', 'longitude'}:
+            self.no_route()
         if self.receiver:
             for name, value in change.items():
                 setattr(self.receiver, 'sending' if name == 'gps' else name, value)
+
+    def no_route(self):
+        self.route_name = ''
+        if self.receiver:
+            self.receiver.route = []
+
+    def do_route(self, file):
+        """Put the car at the start of the route in FILE; '' ends the route where the car is."""
+        if type(file) is not str:
+            raise ValueError('file')
+        if not file.strip():
+            return self.no_route()
+        if not self.receiver:
+            return 'Wait until Home is on the screen'
+        path = host_path(file)
+        if not path.is_absolute() or not path.is_file():
+            return 'There is no such file on this computer'
+        if path.stat().st_size > 20 << 20:
+            return 'The route file is too big'
+        points = route_points(path.read_text(encoding='utf-8', errors='replace'))
+        self.receiver.route = []
+        self.receiver.latitude, self.receiver.longitude = points[0]
+        self.receiver.route, self.route_name = points[1:], file.strip()
 
     def later(self, words, work, *args):
         """WORK in the background; the page shows WORDS, then the reason if it failed."""
@@ -250,6 +327,8 @@ class Desk:
                 return
             try:
                 self.sign = car.hud()
+                if self.recording and self.recorded() >= LONGEST * addon.RATE:
+                    self.recording = False
                 if self.job['running']:
                     self.output(car)
                 if not hub and not car.shell("grep -q 'jciBCA,SM_SVC_CMD_STARTED' /tmp/smevents.log")[0]:
@@ -360,6 +439,35 @@ class Desk:
             except RuntimeError:
                 time.sleep(.5)
         shutil.rmtree(self.folder / 'run' / name, ignore_errors=True)
+
+    def do_wifi(self, on):
+        if type(on) is not bool:
+            raise ValueError('on')
+        if self.recording:
+            return 'Stop the recording first'
+        return self.later('Changing the network', self.connect, on)
+
+    def connect(self, on):
+        self.wifi = self.card_in = False
+        self.car.network(internet=True) if on else self.car.no_network()
+        self.card_in = self.wifi = on
+
+    def do_record(self, on):
+        if type(on) is not bool:
+            raise ValueError('on')
+        if on == self.recording:
+            return 'It is recording already' if on else 'Nothing is being recorded'
+        return self.later('Starting the recording' if on else 'Ending the recording', self.record, on)
+
+    def record(self, on):
+        if on:
+            if not self.card_in:
+                self.car.network()
+                self.card_in = True
+            self.car.record(LONGEST)
+        else:
+            self.car.shell('kill $(cat /tmp/sound.pid); sleep 1')
+        self.recording = on
 
     def do_run(self, line):
         if type(line) is not str or not line.strip() or not line.isprintable() or len(line.encode()) > 1000:

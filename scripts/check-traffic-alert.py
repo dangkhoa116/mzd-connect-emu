@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Install Traffic Alert from a USB stick, drive with it, hear it, read the HUD, show it over CarPlay, remove it.
+"""Install Traffic Alert from a USB stick, drive with it, hear it, read the HUD, show it over CarPlay, update its map, remove it.
 
 Linux host only. --kit is the plain stick folder made by build_kit.py of mzd-traffic-alert
 (no map, no car key); the road is made here. The add-on, its installer and the car's
-programs are unchanged. Five guests: install; then, each from a copy of that card, the
-drive, the HUD shared with another sender, and the removal with one more start.
+programs are unchanged. Six guests: install; then, each from a copy of that card, the
+drive, the HUD shared with another sender, the map update from a server on this computer,
+and the removal with one more start.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import functools
 import hashlib
+import http.server
 import importlib.util
 import json
 import math
@@ -16,6 +19,7 @@ from pathlib import Path
 import re
 import shutil
 import struct
+import threading
 import time
 
 spec = importlib.util.spec_from_file_location('addon_lab', Path(__file__).with_name('addon-lab.py'))
@@ -260,6 +264,49 @@ def share(args, card):
     return {**result, 'checks': checks, 'pass': all(checks.values())}
 
 
+def update(args, card):
+    """A newer map from a server on this computer, through the guest's network card and the add-on's own updater."""
+    site = args.out / 'site'
+    site.mkdir()
+    fresh = road_map(round(LATITUDE * 1e6), 106500000, 106800000, [(0, 40)], [], 20261225)
+    (site / 'map.bin').write_bytes(fresh)
+    asked = []
+
+    class Site(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *what):
+            asked.append(self.path)
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Site, directory=site))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f'http://10.0.2.2:{server.server_port}/'
+    result, checks = {}, {}
+
+    def offer(digest):
+        (site / 'manifest.json').write_text(json.dumps({'version': 20261225, 'date': '2026-12-25', 'size': len(fresh), 'sha256': digest,
+                                                        'url': base + 'map.bin'}))
+
+    def check(name):
+        code, _ = guest.shell('sh /data_persist/traffic-alert/traffic-alert-update.sh --once', 180)
+        result[name] = {'exit': code, **json.loads(guest.shell('cat /tmp/traffic-alert/update.json')[1])}
+        return code
+    guest, _ = lab(args, 'update', card, kmh=0)
+    with guest:
+        guest.home()
+        guest.shell(f'echo "BASE={base}manifest.json" > /data_persist/traffic-alert/update.cfg; echo RESERVE_K=1000 >> /data_persist/traffic-alert/update.cfg')
+        checks['old map'] = until(guest, lambda d: d.get('road', {}).get('limit') == 60, 90)[1]
+        offer(hashlib.sha256(fresh).hexdigest())
+        checks['no network'] = check('no network') == 2 and not asked
+        guest.network(internet=True)
+        offer('0' * 64)
+        checks['wrong checksum'] = check('wrong checksum') == 1 and until(guest, lambda d: d.get('road', {}).get('limit') == 60)[1]
+        offer(hashlib.sha256(fresh).hexdigest())
+        checks['updated'] = check('updated') == 0 and result['updated']['state'] == 'updated'
+        checks['new map'] = until(guest, lambda d: d.get('road', {}).get('limit') == 40, 60)[1]
+        checks['nothing newer'] = check('again') == 0 and result['again']['state'] == 'uptodate'
+        result['log'] = guest.shell('cat /tmp/traffic-alert/update.log')[1]
+    server.shutdown()
+    return {**result, 'asked': asked, 'checks': checks, 'pass': all(checks.values())}
+
+
 def near(text, car):
     """The HUD's line names the camera's limit and its distance, in steps of 50 m."""
     found = re.match(r'CAMERA 60 (\d+)M', text)
@@ -311,17 +358,20 @@ def main():
               'qemu_sha256': hashlib.sha256(args.qemu.read_bytes()).hexdigest(),
               'lab': json.loads((args.lab / 'manifest.json').read_text()), 'install': install(args, stick, card)}
     if report['install']['pass']:
-        copies = [args.out / name for name in ('drive.img', 'remove.img', 'share.img', 'remove-stick.img')]
-        for source, target in zip((card, card, card, stick), copies):
+        copies = [args.out / name for name in ('drive.img', 'remove.img', 'share.img', 'remove-stick.img', 'update.img')]
+        for source, target in zip((card, card, card, stick, card), copies):
             shutil.copyfile(source, target)
         with ThreadPoolExecutor(3) as pool:
             driving = pool.submit(drive, args, copies[0])
             removing = pool.submit(remove, args, copies[3], copies[1], report['install']['files'])
             sharing = pool.submit(share, args, copies[2])
-            report['drive'], report['remove'], report['share'] = driving.result(), removing.result(), sharing.result()
+            updating = pool.submit(update, args, copies[4])
+            report['drive'], report['remove'] = driving.result(), removing.result()
+            report['share'], report['update'] = sharing.result(), updating.result()
         faces = [report['install']['dial'][0], report['remove']['dial'][0]]
         report['no_dial_without_it'] = max(faces) * 5 < report['drive']['dials']['camera'][0]
-    report['pass'] = bool(report.get('drive', {}).get('pass') and report['remove']['pass'] and report['share']['pass'] and report['no_dial_without_it'])
+    report['pass'] = bool(report.get('drive', {}).get('pass') and report['remove']['pass'] and report['share']['pass'] and
+                          report['update']['pass'] and report['no_dial_without_it'])
     (args.out / 'report.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
     for path in args.out.glob('*.img'):
         path.unlink()

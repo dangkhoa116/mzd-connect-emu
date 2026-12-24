@@ -46,6 +46,17 @@ class AddonLab(unittest.TestCase):
             car.second(None, line)
         self.assertAlmostEqual((car.longitude - 106.6) * 111320 * .98129, 20, places=2)
 
+    def test_receiver_follows_a_route(self):
+        car = addon.Receiver(Path('.'), 0, 0, 36, 1798000000)
+        north, east = 30 * addon.METRE, 40 * addon.METRE
+        car.sending, car.route = False, [(0, 0), (north, 0), (north, east)]
+        places = []
+        for second in range(9):
+            car.second(None, b'%d' % second)
+            places.append((round(car.latitude / addon.METRE), round(car.longitude / addon.METRE), round(car.heading), car.kmh))
+        self.assertEqual(places[1:5], [(10, 0, 0, 36), (20, 0, 0, 36), (30, 0, 0, 36), (30, 10, 90, 36)])
+        self.assertEqual(places[7:], [(30, 40, 90, 0), (30, 40, 90, 0)])
+
     def test_road_map(self):
         data = check.road_map(11100000, 106618000, 106622000, [(0, 60), (106620000, 50)], [(106621000, 10, 60)])
         magic, _, cells, index, size, _ = struct.unpack_from('<8s5I', data)

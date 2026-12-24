@@ -61,6 +61,10 @@ class Desk(unittest.TestCase):
         for bad in ({'do': 'grab'}, {'do': '__init__'}, {'do': 'radio', 'event': 'x'}, {'do': 'run', 'line': 'a\n5 b'}, {'do': 'run', 'line': 'x' * 1001}):
             with self.assertRaises(ValueError):
                 self.desk.do(bad)
+        for name in ('wifi', 'record'):
+            with self.assertRaises(ValueError):
+                self.desk.do({'do': name, 'on': 1})
+        self.assertTrue(self.desk.do({'do': 'record', 'on': False}))
 
     def test_input(self):
         car = self.ready()
@@ -86,6 +90,25 @@ class Desk(unittest.TestCase):
                 desk.host_folder(str(bad))
         (self.work / 'kit/a.sh').write_text('x')
         self.assertEqual(desk.host_folder(f' "{self.work}/kit" '), self.work / 'kit')
+
+    def test_route(self):
+        track = '<gpx><trk><trkpt lat="10.1" lon="106.2"><ele>3</ele></trkpt>\n<trkpt lon=\'106.3\' lat=\'10.1\'/></trk></gpx>'
+        self.assertEqual(desk.route_points(track), [(10.1, 106.2), (10.1, 106.3)])
+        self.assertEqual(desk.route_points('lat,lon\n1,2,9\n-3;4\n'), [(1, 2), (-3, 4)])
+        for bad in ('', '1,2', '1,2\n3,4\nx', '1,2\n95,4', '1,2\nnan,4', '<trkpt lat="1"/>'):
+            with self.assertRaises(desk.Refused, msg=bad):
+                desk.route_points(bad)
+        file = self.work / 'a.csv'
+        file.write_text('1,2\n1,3\n')
+        self.assertTrue(self.desk.do({'do': 'route', 'file': str(file)}))       # no car yet
+        car = self.desk.receiver = desk.addon.Receiver(self.work, 10, 106, 60, 0)
+        self.assertTrue(self.desk.do({'do': 'route', 'file': str(self.work / 'none')}))
+        self.assertIsNone(self.desk.do({'do': 'route', 'file': str(file)}))
+        self.assertEqual((car.latitude, car.longitude, car.route, self.desk.status()['route']['points_left']), (1, 2, [(1, 3)], 1))
+        self.desk.do({'do': 'drive', 'kmh': 40})
+        self.assertTrue(car.route)
+        self.desk.do({'do': 'drive', 'heading': 0})
+        self.assertEqual((car.route, self.desk.status()['route']['file']), ([], ''))
 
     def test_two_languages(self):
         """The page has the same words in both languages, uses no others, and knows what the desk says."""
@@ -119,6 +142,12 @@ class Desk(unittest.TestCase):
             self.assertEqual(ask('POST', '/do', body, **{'X-CMU': '1'})[0], 409, body)
         self.assertEqual(ask('POST', '/do', '{"do":"drive","kmh":50}', **{'X-CMU': '1'})[0], 204)
         self.assertEqual(json.loads(ask('GET', '/status')[1])['driving']['kmh'], 50)
+        self.assertEqual(ask('GET', '/sound')[0], 404)
+        raw = self.work / 'desk/run/guest/sound.raw'
+        raw.parent.mkdir(parents=True)
+        raw.write_bytes(b'ab' * 5)      # the last sample is not whole yet
+        code, body = ask('GET', '/sound?after=1.5')
+        self.assertEqual((code, body[:4], body[44:]), (200, b'RIFF', b'ab' * 4))
 
 
 if __name__ == '__main__':

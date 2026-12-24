@@ -7,7 +7,7 @@ car result.
 
 ## Run
 
-Build QEMU with patches up to `0035`. Linux host with `mke2fs`, `mkfs.vfat` and `mcopy`.
+Build QEMU with patches up to `0038`. Linux host with `mke2fs`, `mkfs.vfat` and `mcopy`.
 
 ```
 python3 scripts/run-firmware.py --up FIRMWARE.up --out DIR --prepare-only
@@ -17,7 +17,7 @@ python3 scripts/check-traffic-alert.py --qemu QEMU --kernel DIR/firmware/boot/zI
 
 `STICK` is the plain stick folder from `tools/build_kit.py` of `mzd-traffic-alert`, with
 no map and no car key, but with its voice clips. The check makes its own straight road. Pictures and `report.json`
-are in `NEW_DIR`. About nine minutes here, three guests at a time.
+are in `NEW_DIR`. About eight minutes here, three guests at a time.
 
 ## What the car sees
 
@@ -29,6 +29,7 @@ are in `NEW_DIR`. About nine minutes here, three guests at a time.
 | Start | The original `stage_wifi` service runs `/jci/scripts/stage_wifi.sh`, where the installer adds its line |
 | Sound | The car's audio manager, `asound.conf` and ALSA programs. Card 0 is a loopback in place of the codec: what the car plays is recorded at its other end |
 | Head-up display | QEMU's stand-in VIP says that one is fitted and keeps the last 128 frames for it (`cmu.vip-stub` property `hud`, off by default) |
+| Network | `Lab.network()`: a USB network card as `wlan0`, address and names from QEMU's own router; none until asked for. `Lab.record()` sends the car's sound out through it |
 | Another add-on | A small `developer_mode_GuiConfig.js` is there before the install and must be the same after the removal |
 
 ## Result, 24 December 2026
@@ -45,6 +46,9 @@ are in `NEW_DIR`. About nine minutes here, three guests at a time.
 | No GPS | dial and HUD empty |
 | Road changes to 50, then CarPlay | HUD shows 50; dial over the film, bottom right; film 230,048 pixels checked, 0 wrong |
 | A phone's navigation on the same HUD | see [below](#two-senders-on-one-hud) |
+| Map update, no network (control) | the add-on's updater says offline (exit 2), nothing asked from the server |
+| A newer map with a wrong checksum (control) | refused (exit 1), the old map still drives: limit 60 |
+| The same map with the right checksum | downloaded, checked, put in; the same road now says 40; a second check says up to date |
 | Removal with `--purge`, restart | both files as before the install, nothing left or running, no dial |
 
 Before the install and after the removal the same place on Home has no dial (controls).
@@ -122,8 +126,8 @@ Three things kept it from reading, all found in its code:
 - Sound ends at the card: no codec, amplifier, volume knob or loudness. The HUD's own picture is not
   modelled, only what it is told.
 - Not tested: sound during a call, voice or a real CarPlay session, the real CarPlay and Android Auto
-  HUD libraries in this guest, WiFi, the update over the air, signed
-  customer kits, a map card, other firmware versions.
+  HUD libraries in this guest, the car's WiFi chip and screens, an update of the add-on's
+  program, HTTPS to its server, signed customer kits, a map card, other firmware versions.
 - The receiver is always exact, with nine satellites. The chip's own commands get no answer.
 - The guest is slower than the car: no speed or memory result.
 - `/data` and `/data_persist` start empty; sizes are the lab's.

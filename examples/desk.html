@@ -48,6 +48,7 @@ input[type=range] { padding: 0; accent-color: var(--red); flex: 1; }
 .row .grow { flex: 1; min-width: 140px; }
 label { color: var(--soft); font-size: 13px; }
 label input { display: block; width: 118px; color: #dfe0e2; font-size: 15px; }
+audio { flex: 1 0 100%; height: 40px; }
 output { min-width: 72px; text-align: right; font-variant-numeric: tabular-nums; }
 pre { margin: 10px 0 0; height: 230px; overflow: auto; background: #101112; border-radius: 4px; padding: 10px; white-space: pre-wrap;
       overflow-wrap: anywhere; font: 13px/1.45 Consolas, monospace; }
@@ -100,7 +101,8 @@ dialog p { font-size: 15px; margin: 0 0 16px; }
       <label><span data-t="heading">Hướng (độ)</span><input id="heading" inputmode="decimal"></label>
       <button id="go" data-t="set">Đặt</button>
     </div>
-    <p data-t="straight">Xe chạy thẳng theo hướng đã đặt. 0 là bắc, 90 là đông.</p>
+    <div class="row"><input id="track" class="grow" placeholder="C:\...\tuyến.gpx" data-hint="ptrack" aria-label="File tuyến đường" data-label="ltrack"><button id="route" data-ready data-t="follow">Chạy theo tuyến</button></div>
+    <p id="way" data-t="straight">Xe chạy thẳng theo hướng đã đặt. 0 là bắc, 90 là đông.</p>
   </section>
   <section>
     <h2>USB</h2>
@@ -111,6 +113,12 @@ dialog p { font-size: 15px; margin: 0 0 16px; }
     <h2 data-t="command">Dòng lệnh trên xe</h2>
     <form class="row" id="shell"><input id="line" class="grow" spellcheck="false" autocomplete="off" placeholder="ls /tmp/mnt/sda1" aria-label="Lệnh" data-label="lline"><button id="run" data-ready data-t="run">Chạy</button><button id="cancel" type="button" data-t="cancel">Dừng</button></form>
     <pre id="output" tabindex="0" aria-label="Kết quả lệnh" data-label="lout"></pre>
+  </section>
+  <section>
+    <h2 data-t="network">Mạng và âm thanh</h2>
+    <div class="row"><button id="wifi" data-ready>WiFi</button><button id="record" data-ready data-t="record">Ghi âm</button>
+      <audio id="play" controls hidden></audio></div>
+    <p data-t="netnote"></p>
   </section>
   <section>
     <h2 data-t="phone">Điện thoại</h2>
@@ -156,11 +164,23 @@ const words = {
     longitude: "Kinh độ",
     heading: "Hướng (độ)",
     set: "Đặt",
+    follow: "Chạy theo tuyến",
+    unfollow: "Bỏ tuyến",
+    ptrack: "C:\\...\\tuyến.gpx",
+    ltrack: "File tuyến đường",
+    onroute: "Đang theo tuyến, số điểm còn lại: ",
+    arrived: "Đã tới cuối tuyến.",
     straight: "Xe chạy thẳng theo hướng đã đặt. 0 là bắc, 90 là đông.",
     stick: "Các file trong thư mục này sẽ nằm trên USB. Xe gắn nó ở /tmp/mnt/sda1.",
     command: "Dòng lệnh trên xe",
     run: "Chạy",
     cancel: "Dừng",
+    network: "Mạng và âm thanh",
+    wifion: "WiFi đang bật",
+    wifioff: "WiFi đang tắt",
+    record: "Ghi âm",
+    recordend: "Dừng ghi",
+    netnote: "WiFi cho xe dùng Internet của máy này. Ghi âm lấy tiếng xe phát ra, tối đa 2 phút; dừng ghi rồi nghe lại.",
     phone: "Điện thoại",
     connect: "Kết nối",
     ring: "Gọi tới xe",
@@ -234,11 +254,23 @@ const words = {
     longitude: "Longitude",
     heading: "Heading (degrees)",
     set: "Set",
+    follow: "Follow route",
+    unfollow: "Leave route",
+    ptrack: "C:\\...\\route.gpx",
+    ltrack: "Route file",
+    onroute: "On the route, points left: ",
+    arrived: "At the end of the route.",
     straight: "The car drives straight on in this heading. 0 is north, 90 is east.",
     stick: "The files in this folder will be on the stick. The car has it at /tmp/mnt/sda1.",
     command: "Command line in the car",
     run: "Run",
     cancel: "Stop",
+    network: "Network and sound",
+    wifion: "WiFi on",
+    wifioff: "WiFi off",
+    record: "Record sound",
+    recordend: "Stop recording",
+    netnote: "WiFi lets the car use this computer’s Internet. Recording takes what the car plays, two minutes at most; stop it to listen.",
     phone: "Phone",
     connect: "Connect",
     ring: "Call the car",
@@ -318,6 +350,18 @@ const said_vi = [
   ["The stick is in, but the car did not take it. Pull it out and try again.", "Đã cắm nhưng xe không nhận USB. Rút ra rồi cắm lại."],
   ["There is no stick in", "Chưa cắm USB"],
   ["Pulling the stick out", "Đang rút USB"],
+  ["The route has a line that is not a place", "File tuyến có dòng không phải toạ độ"],
+  ["The file has no route: GPX, or lines latitude,longitude", "File không có tuyến: cần GPX, hoặc các dòng vĩ độ,kinh độ"],
+  ["There is no such file on this computer", "Không thấy file này trên máy"],
+  ["The route file is too big", "File tuyến quá lớn"],
+  ["Stop the recording first", "Dừng ghi âm trước đã"],
+  ["Changing the network", "Đang đổi mạng"],
+  ["It is recording already", "Đang ghi âm rồi"],
+  ["Nothing is being recorded", "Chưa ghi âm"],
+  ["Starting the recording", "Đang bắt đầu ghi âm"],
+  ["Ending the recording", "Đang dừng ghi âm"],
+  ["The car did not take the network card. See {}", "Xe không nhận card mạng. Xem {}"],
+  ["The sound card gave nothing to record: {}", "Card âm thanh không có gì để ghi: {}"],
   ["The last command is still running", "Lệnh trước còn đang chạy"],
   ["It could not be started", "Không chạy được"],
   ["Not a valid request", "Yêu cầu không hợp lệ"]
@@ -380,7 +424,22 @@ function show() {
       ['latitude', 'longitude', 'heading'].forEach(k => { $(k).value = d[k]; });
     filled = true;
   }
+  const route = last.route || {};
+  $('route').textContent = t(route.file ? 'unfollow' : 'follow');
+  $('track').disabled = !!route.file;
+  $('way').textContent = !route.file ? t('straight') : route.points_left ? t('onroute') + route.points_left : t('arrived');
   $('reverse').setAttribute('aria-pressed', !!last.reverse);
+  const sound = last.sound || {};
+  $('wifi').textContent = t(last.wifi ? 'wifion' : 'wifioff');
+  $('wifi').setAttribute('aria-pressed', !!last.wifi);
+  $('record').textContent = t(sound.recording ? 'recordend' : 'record') + (sound.recording ? ' ' + Math.floor(sound.seconds) + ' s' : '');
+  $('record').setAttribute('aria-pressed', !!sound.recording);
+  const heard = sound.recording || !sound.seconds ? '' : '/sound?after=' + sound.seconds;
+  if ($('play').dataset.src !== heard) {
+    $('play').dataset.src = heard;
+    $('play').hidden = !heard;
+    if (heard) $('play').src = heard; else $('play').removeAttribute('src');
+  }
   $('plug').textContent = t(last.stick ? 'out' : 'in');
   $('folder').disabled = !!last.stick;
   $('run').disabled = !ready || job.running;
@@ -425,6 +484,9 @@ $('stop').addEventListener('click', () => ask({ do: 'stop' }));
 $('kmh').addEventListener('input', () => { $('speed').textContent = $('kmh').value + ' km/h'; });
 $('kmh').addEventListener('change', () => { ask({ do: 'drive', kmh: +$('kmh').value }); $('kmh').blur(); });
 $('gps').addEventListener('click', () => ask({ do: 'drive', gps: !last.driving.gps }));
+$('route').addEventListener('click', () => ask({ do: 'route', file: last.route && last.route.file ? '' : $('track').value }));
+$('wifi').addEventListener('click', () => ask({ do: 'wifi', on: !last.wifi }));
+$('record').addEventListener('click', () => ask({ do: 'record', on: !(last.sound && last.sound.recording) }));
 $('reverse').addEventListener('click', () => ask({ do: 'reverse', on: !last.reverse }));
 $('go').addEventListener('click', async () => {
   const place = {};

@@ -44,7 +44,9 @@ files = ['hw/misc/imx6_ccm.c', 'hw/arm/fsl-imx6.c', 'include/hw/arm/fsl-imx6.h',
          'hw/timer/imx_gpt.c', 'include/hw/timer/imx_gpt.h',
          'target/arm/kvm-consts.h', 'target/arm/tcg/psci.c', 'hw/rtc/pl031.c',
          'hw/char/imx_serial.c', 'hw/gpio/imx_gpio.c', 'include/hw/gpio/imx_gpio.h',
-         'hw/usb/dev-storage-classic.c', 'include/hw/usb/msd.h']
+         'hw/usb/dev-storage-classic.c', 'include/hw/usb/msd.h', 'hw/sd/sd.c', 'hw/usb/dev-network.c',
+         'accel/tcg/cpu-exec.c', 'accel/tcg/tb-context.h', 'accel/tcg/tb-jmp-cache.h', 'accel/tcg/tb-maint.c',
+         'util/qemu-timer.c']
 original = {name: subprocess.check_output(['git', '-C', str(source), 'show', 'HEAD:' + name]) for name in files}
 with tempfile.TemporaryDirectory() as directory:
     work = Path(directory)

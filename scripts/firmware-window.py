@@ -75,6 +75,9 @@ class Window:
                 path, _, after = self.path.partition('?after=')
                 if path == '/':
                     self.answer(200, page.read_bytes(), 'text/html; charset=utf-8')
+                elif path == '/sound' and desk:
+                    sound = desk.sound()
+                    self.answer(200, sound, 'audio/wav') if sound else self.answer(404)
                 elif path == '/status' and desk:
                     self.answer(200, json.dumps(desk.status()).encode(), 'application/json')
                 elif path == '/frame' and after.isdigit() and len(after) < 12:

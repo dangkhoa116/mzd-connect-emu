@@ -16,7 +16,7 @@ Linux or WSL, about 1.3 GB on a Linux file system, and your own `.up` update fil
 
 ```sh
 sudo apt-get install build-essential git python3-venv ninja-build pkg-config \
-    libglib2.0-dev libpixman-1-dev zlib1g-dev e2fsprogs gcc-arm-linux-gnueabi
+    libglib2.0-dev libpixman-1-dev libslirp-dev zlib1g-dev e2fsprogs gcc-arm-linux-gnueabi
 bash scripts/build-qemu.sh
 python3 scripts/run-firmware.py --up FIRMWARE.up --out ~/cmu --window
 ```
@@ -34,20 +34,22 @@ To drive, plug in a USB stick, install an add-on and read the head-up display fr
 | --- | --- | --- |
 | Home, menus, Settings | Original compositor, Opera and MMUI on the modelled GPU, no Mesa | [Compositor](docs/GPU-COMPOSITOR.md), [GPU](docs/GPU-3D.md) |
 | CarPlay and Android Auto picture | Original players and H.264 path with a synthetic stream; no phone | [Players](docs/GPU-COMPOSITOR.md#the-original-carplay-player-23-december-2026) |
-| Add-ons | Install from a USB stick, restart, drive with a made-up GPS, hear the voice over music, read the head-up display, also while a phone's navigation uses it, remove | [Add-on lab](docs/ADDON-LAB.md) |
+| Add-ons | Install from a USB stick, restart, drive with a made-up GPS or along a route file, update a map over WiFi, hear the voice over music, read the head-up display, also while a phone's navigation uses it, remove | [Add-on lab](docs/ADDON-LAB.md) |
 | Radio | Original FM and AM screens with a stand-in tuner: seek, scan, station list, AF, TA; no sound | [Radio](docs/RADIO.md) |
 | Bluetooth phone | Original pairing, call, contacts and phone book screens with a made-up phone; no sound, music or messages | [Phone](docs/PHONE.md) |
 | Navigation | Original service and NNG program start and judge the card; no maps, so no routes | [Navigation](docs/NAVIGATION.md) |
 | Reverse camera | Original driver, video controller and reverse view with a made-up camera | [Camera](docs/CAMERA.md) |
 | Head-up display | Turns and signs through the original services, drawn by a model | [HUD lab](docs/HUD-LAB.md) |
+| Network | A USB network card as `wlan0` with the PC's Internet, on request; the WiFi chip and its screens are not emulated | [Control desk](docs/DESK.md#network-and-sound) |
 | Sound, buttons, sleep | Original audio services on a virtual card, encoder, RTC wake | [Device lab](docs/DEVICE-LAB.md) |
 | VIP controller | Original M16C firmware linked to the original Linux driver | [MCU](docs/MCU-SYSTEM.md) |
 | CAN buses | Frames on a virtual bus go through the original VIP firmware to the original Linux services; receive-only by default; made-up data, no adapter or car yet | [CAN](docs/MCU-CAN.md) |
 | Automation | 41 MCP tools for the guest | [MCP tools](docs/NATIVE-MCP.md) |
+| Control desk | One page for a person, 21 MCP tools for an agent, the same car | [Control desk](docs/DESK.md) |
 | Fast UI tests | HMI in Chromium with a mock backend, 16 MCP tools | [HMI lab](hmi_lab/README.md) |
 
 **Not emulated:** a phone session (CarPlay needs Apple's authentication chip, Android Auto needs
-Google's certificates), maps and routes, sound of the radio and of calls. The guest is much slower
+Google's certificates), maps and routes, the WiFi chip, sound of the radio and of calls. The guest is much slower
 than the car. A pass here is not a car result: test on a car, with a way back.
 
 All documents: [docs/](docs/README.md). Recorded evidence: [results/](results/README.md).

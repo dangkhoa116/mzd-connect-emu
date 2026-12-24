@@ -57,9 +57,20 @@ From key press to the last new frame on a 16-thread PC, 24 December 2026 [pc]
 
 Six settled screens were the same byte for byte in the old and the new build.
 
-Start-up to Home gains less (about 155 to 130 seconds): it is mostly guest code on
-one emulated processor. `-icount` cannot be removed; without it Home did not
-appear within 300 seconds.
+Start-up to Home gained less from this: it runs on one emulated processor. Only 16 to
+27 % of that thread's time was translated guest code; the rest was QEMU itself. Patches `0036` and
+`0037` (card reads, finding translated blocks) and a build with `-O3` and link-time optimisation
+take about 40 % off. Old and new build in turn, two runs each, the control desk's guest idle beside them:
+
+| | Before | Now |
+| --- | --- | --- |
+| Start to Home | 186 s, 214 s | 118 s, 124 s |
+| Open the radio from Home | 10.5 s, 12.2 s | 8.6 s, 9.3 s |
+| Back to Home | 5.9 s, 5.8 s | 4.9 s, 4.5 s |
+
+`-icount` cannot be removed; without it Home did not appear within 300 seconds. A larger
+`shift` (4 or 5) did not reach Home in 310 seconds either. `-march=native` is not used: it may
+change the rounding of the modelled shaders.
 
 ## Implemented
 

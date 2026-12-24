@@ -4,6 +4,7 @@ A card that keeps its changes, a USB stick, a GPS receiver's serial output, shel
 lines for the guest, the sound at the end of its card and the frames for the head-up display. Linux host only; needs mke2fs, mkfs.vfat and mcopy.
 """
 from array import array
+import functools
 import importlib.util
 import math
 from operator import mul
@@ -33,6 +34,8 @@ compositor, Refused = firmware.compositor, firmware.Refused
 MIB = 1 << 20
 STICK = '/tmp/mnt/sda1'         # where the car has it
 METRE = 1 / 111320              # degrees of latitude
+RECORDER = '10.0.2.100', 7777   # QEMU's own network: what is sent here ends in sound.raw
+RATE = 48000 * 4                # its bytes a second
 
 
 def partitions(target, size, parts):
@@ -183,13 +186,15 @@ def degrees(value, width, signs):
 
 
 class Receiver(threading.Thread):
-    """NMEA sentences for a car on a straight road, to the east at first, one fix for each guest second."""
+    """NMEA sentences for a car on a straight road, to the east at first, one fix for each guest second.
+
+    With a ROUTE, a list of (latitude, longitude), it drives from point to point and stops at the last."""
 
     def __init__(self, folder, latitude, longitude, kmh, epoch, phone=None):
         super().__init__(daemon=True)
         self.paths = folder / 'gps', folder / 'tick'
         self.latitude, self.longitude, self.kmh, self.epoch = latitude, longitude, kmh, epoch
-        self.heading = 90.0
+        self.heading, self.route = 90.0, []
         self.sending, self.sent, self.last = True, 0, None
         self.phone = phone      # a bluetooth_phone.Phone
         self.asked = b''        # what the guest wrote to the chip
@@ -241,17 +246,31 @@ class Receiver(threading.Thread):
                 for line in lines:
                     self.second(gps, line)
 
+    def move(self, metres):
+        route, narrow = self.route, math.cos(math.radians(self.latitude))
+        while route and metres > 0:
+            north, east = route[0][0] - self.latitude, (route[0][1] - self.longitude) * narrow
+            left = math.hypot(north, east) / METRE
+            if left > .01:
+                self.heading = math.degrees(math.atan2(east, north)) % 360
+            if left > metres:
+                break
+            self.latitude, self.longitude = route.pop(0)
+            metres -= left
+            if not route:
+                self.kmh = metres = 0.0
+        way = math.radians(self.heading)
+        self.longitude += math.sin(way) * metres * METRE / narrow
+        if self.heading % 180 != 90:
+            self.latitude += math.cos(way) * metres * METRE
+
     def second(self, gps, line):
         try:
             uptime = float(line)
         except ValueError:
             return
         if self.last is not None:
-            metres = max(0, uptime - self.last) * self.kmh / 3.6
-            way = math.radians(self.heading)
-            self.longitude += math.sin(way) * metres * METRE / math.cos(math.radians(self.latitude))
-            if self.heading % 180 != 90:
-                self.latitude += math.cos(way) * metres * METRE
+            self.move(max(0, uptime - self.last) * self.kmh / 3.6)
         self.last = uptime
         if self.sending:
             try:
@@ -270,7 +289,7 @@ class Lab:
         if stick:
             extra += ['-drive', f'file={stick},format=raw,if=none,id=stick']
         self.guest = firmware.Guest(args, folder, ' cmuemu.addon cmuemu.shell' + words, extra)
-        self.count, self.folder = 0, folder
+        self.count, self.cards, self.folder = 0, 0, folder
         self.guest.connect()
         if receiver:
             receiver.start()
@@ -367,6 +386,40 @@ class Lab:
         if numbers and numbers != list(range(first, numbers[-1] + 1)):
             raise Refused('Frames for the HUD were lost between two readings')
         return [frames[number] for number in numbers]
+
+    def network(self, internet=False):
+        """A network card for the guest: wlan0 with this computer's own access, or lab0, which reaches only the recorder."""
+        monitor, sound = functools.partial(compositor.monitor, self.folder / 'qmp'), self.folder / 'sound.raw'
+        self.no_network()
+        self.cards += 1         # QEMU keeps the last card's way to the file, so each one gets its own
+        monitor('chardev-add', id=f'sound{self.cards}', backend={'type': 'file', 'data': {'out': str(sound), 'append': True}})
+        monitor('netdev_add', type='user', id='net', restrict=not internet, guestfwd=[{'str': f'tcp:{RECORDER[0]}:{RECORDER[1]}-chardev:sound{self.cards}'}])
+        monitor('device_add', driver='usb-net', netdev='net', bus='usb-bus.1', id='netcard', mac='02:00:00:00:00:01')
+        name, modules = 'wlan0' if internet else 'lab0', '/lib/modules/3.0.35/kernel/drivers/net/usb'
+        code, text = self.shell(f'for m in usbnet cdc_ether; do grep -q "^$m " /proc/modules || insmod {modules}/$m.ko; done; '
+                                'n=0; until [ -e /sys/class/net/usb0 ]; do n=$((n+1)); [ $n -gt 15 ] && exit 1; sleep 1; done; '
+                                f'ip link set usb0 name {name} && ' +
+                                (f'udhcpc -i {name} -n -q -t 5 && echo nameserver 10.0.2.3 > /tmp/resolv.conf' if internet else
+                                 f'ifconfig {name} 10.0.2.15 netmask 255.255.255.0'), 120)
+        if code:
+            raise Refused(f'The car did not take the network card. See {self.folder}')
+        return text
+
+    def no_network(self):
+        try:
+            compositor.monitor(self.folder / 'qmp', 'device_del', id='netcard')
+        except RuntimeError:
+            return      # none in
+        self.shell('n=0; while [ -e /sys/class/net/wlan0 -o -e /sys/class/net/lab0 ] && [ $n -lt 15 ]; do n=$((n+1)); sleep 1; done')
+        compositor.monitor(self.folder / 'qmp', 'netdev_del', id='net')
+
+    def record(self, seconds):
+        """Record what leaves the car's sound card into sound.raw (RATE bytes a second), from now on. Needs a network card."""
+        (self.folder / 'sound.raw').write_bytes(b'')
+        code, text = self.shell(f'{{ arecord -q -D hw:0,1 -t raw -f S16_LE -r 48000 -c 2 -d {seconds} 2> /tmp/sound.log & echo $! > /tmp/sound.pid; wait; }} '
+                                f'| nc {RECORDER[0]} {RECORDER[1]} > /dev/null 2>&1 & sleep 1; cat /tmp/sound.log; kill -0 $(cat /tmp/sound.pid)')
+        if code:
+            raise Refused(f'The sound card gave nothing to record: {text.strip()[-200:]}')
 
     def plug(self):
         """Put the stick in, as a driver does. The car's own USB manager mounts it, read-only."""

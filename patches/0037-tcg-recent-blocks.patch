@@ -1,0 +1,82 @@
+--- a/accel/tcg/cpu-exec.c
++++ b/accel/tcg/cpu-exec.c
+@@ -197,6 +197,7 @@ static TranslationBlock *tb_htable_lookup(CPUState *cpu, vaddr pc,
+                                           uint64_t cs_base, uint32_t flags,
+                                           uint32_t cflags)
+ {
++    TranslationBlock *tb;
+     tb_page_addr_t phys_pc;
+     struct tb_desc desc;
+     uint32_t h;
+@@ -213,7 +214,15 @@ static TranslationBlock *tb_htable_lookup(CPUState *cpu, vaddr pc,
+     desc.page_addr0 = phys_pc;
+     h = tb_hash_func(phys_pc, (cflags & CF_PCREL ? 0 : pc),
+                      flags, cs_base, cflags);
+-    return qht_lookup_custom(&tb_ctx.htable, &desc, h, tb_lookup_cmp);
++    tb = qatomic_read(&tb_ctx.recent[h % TB_RECENT_SIZE]);
++    if (tb && tb_lookup_cmp(tb, &desc)) {
++        return tb;
++    }
++    tb = qht_lookup_custom(&tb_ctx.htable, &desc, h, tb_lookup_cmp);
++    if (tb) {
++        qatomic_set(&tb_ctx.recent[h % TB_RECENT_SIZE], tb);
++    }
++    return tb;
+ }
+ 
+ /**
+--- a/accel/tcg/tb-context.h
++++ b/accel/tcg/tb-context.h
+@@ -28,9 +28,17 @@
+ 
+ typedef struct TBContext TBContext;
+ 
++/*
++ * The last blocks found in the table, by the same hash. Unlike tb_jmp_cache it
++ * outlives a TLB flush: an entry is compared like one of the table, with its
++ * physical pages. Only tb_flush() frees blocks, so only it clears this.
++ */
++#define TB_RECENT_SIZE (1 << 16)
++
+ struct TBContext {
+ 
+     struct qht htable;
++    TranslationBlock *recent[TB_RECENT_SIZE];
+ 
+     /* statistics */
+     unsigned tb_flush_count;
+--- a/accel/tcg/tb-jmp-cache.h
++++ b/accel/tcg/tb-jmp-cache.h
+@@ -12,7 +12,7 @@
+ #include "qemu/rcu.h"
+ #include "exec/cpu-common.h"
+ 
+-#define TB_JMP_CACHE_BITS 12
++#define TB_JMP_CACHE_BITS 14
+ #define TB_JMP_CACHE_SIZE (1 << TB_JMP_CACHE_BITS)
+ 
+ /*
+--- a/accel/tcg/tb-maint.c
++++ b/accel/tcg/tb-maint.c
+@@ -776,6 +776,7 @@ static void do_tb_flush(CPUState *cpu, run_on_cpu_data tb_flush_count)
+     }
+ 
+     qht_reset_size(&tb_ctx.htable, CODE_GEN_HTABLE_SIZE);
++    memset(tb_ctx.recent, 0, sizeof(tb_ctx.recent));
+     tb_remove_all();
+ 
+     tcg_region_reset_all();
+--- a/util/qemu-timer.c
++++ b/util/qemu-timer.c
+@@ -143,7 +143,10 @@ void qemu_clock_notify(QEMUClockType type)
+     QEMUTimerList *timer_list;
+     QEMUClock *clock = qemu_clock_ptr(type);
+     QLIST_FOREACH(timer_list, &clock->timerlists, list) {
+-        timerlist_notify(timer_list);
++        /* A list without timers has nothing to do; a new timer notifies itself. */
++        if (timerlist_has_timers(timer_list)) {
++            timerlist_notify(timer_list);
++        }
+     }
+ }
+ 
