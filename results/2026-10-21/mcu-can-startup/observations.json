@@ -1,0 +1,491 @@
+{
+  "scope": "Finite guest observations; no physical timing, leak-rate or complete-hardware claim",
+  "cases": [
+    {
+      "case": "mcu-can-id-scan",
+      "guest_observation_seconds": 60,
+      "host_wall_seconds": 76.96488909100299,
+      "parallel_host_run": false,
+      "tau_wait_ms": 5000,
+      "can_received": [
+        24,
+        0
+      ],
+      "can_ack_peer_mask": 1,
+      "spi_frames_each_direction": 541,
+      "frame_errors": 0,
+      "mcu_instructions": 60971060,
+      "mcu_stop_reason": "spi-transport-closed",
+      "guest_completed": true,
+      "opera_alive_at_final_sample": true,
+      "visual_inspection": "HomeScreen",
+      "home_screen_verified": true,
+      "memory_samples": [
+        {
+          "name": "winston",
+          "rss_kib": 6100,
+          "threads": 1
+        },
+        {
+          "name": "ld-linux.so.3",
+          "rss_kib": 120716,
+          "threads": 7
+        },
+        {
+          "name": "L_jciMMUI",
+          "rss_kib": 26244,
+          "threads": 154
+        },
+        {
+          "name": "L_jciVBS",
+          "rss_kib": 15916,
+          "threads": 55
+        },
+        {
+          "name": "L_jciBLMSetting",
+          "rss_kib": 10836,
+          "threads": 16
+        },
+        {
+          "name": "L_system_mazda_",
+          "rss_kib": 8020,
+          "threads": 22
+        },
+        {
+          "name": "L_settings",
+          "rss_kib": 9132,
+          "threads": 10
+        },
+        {
+          "name": "L_jciDbapi",
+          "rss_kib": 8428,
+          "threads": 13
+        },
+        {
+          "name": "L_jciAppsdk",
+          "rss_kib": 8940,
+          "threads": 8
+        }
+      ],
+      "diagnostic_extract_succeeded": true,
+      "startup_events": {
+        "tau_disconnected": [
+          20.757448432,
+          21.914459311999998
+        ],
+        "tau_timeout": [
+          20.885415136
+        ],
+        "boot_finished": [
+          20.886268688
+        ],
+        "normal_state": [
+          20.892863408
+        ],
+        "audio_manager_started": [
+          21.898720096
+        ]
+      },
+      "build_provenance": "interim development build; not final provenance"
+    },
+    {
+      "case": "mcu-can-control-verified",
+      "guest_observation_seconds": 60,
+      "host_wall_seconds": 80.4952197290113,
+      "parallel_host_run": true,
+      "tau_wait_ms": 5000,
+      "can_received": [
+        0,
+        0
+      ],
+      "can_ack_peer_mask": 0,
+      "spi_frames_each_direction": 567,
+      "frame_errors": 0,
+      "mcu_instructions": 66923217,
+      "mcu_stop_reason": "spi-transport-closed",
+      "guest_completed": true,
+      "opera_alive_at_final_sample": true,
+      "visual_inspection": "Partial HomeScreen graphics",
+      "home_screen_verified": false,
+      "memory_samples": [
+        {
+          "name": "winston",
+          "rss_kib": 6264,
+          "threads": 1
+        },
+        {
+          "name": "ld-linux.so.3",
+          "rss_kib": 111488,
+          "threads": 7
+        },
+        {
+          "name": "L_jciMMUI",
+          "rss_kib": 26540,
+          "threads": 154
+        },
+        {
+          "name": "L_jciVBS",
+          "rss_kib": 15972,
+          "threads": 55
+        },
+        {
+          "name": "L_jciBLMSetting",
+          "rss_kib": 10832,
+          "threads": 16
+        },
+        {
+          "name": "L_system_mazda_",
+          "rss_kib": 7824,
+          "threads": 22
+        },
+        {
+          "name": "L_settings",
+          "rss_kib": 9196,
+          "threads": 10
+        },
+        {
+          "name": "L_jciDbapi",
+          "rss_kib": 8784,
+          "threads": 13
+        },
+        {
+          "name": "L_jciAppsdk",
+          "rss_kib": 8764,
+          "threads": 8
+        }
+      ],
+      "diagnostic_extract_succeeded": false,
+      "startup_events": null,
+      "build_provenance": "interim development build; not final provenance"
+    },
+    {
+      "case": "mcu-can-repeat-verified",
+      "guest_observation_seconds": 60,
+      "host_wall_seconds": 82.37412461399799,
+      "parallel_host_run": true,
+      "tau_wait_ms": 5000,
+      "can_received": [
+        24,
+        0
+      ],
+      "can_ack_peer_mask": 1,
+      "spi_frames_each_direction": 591,
+      "frame_errors": 0,
+      "mcu_instructions": 67947066,
+      "mcu_stop_reason": "spi-transport-closed",
+      "guest_completed": true,
+      "opera_alive_at_final_sample": true,
+      "visual_inspection": "Partial HomeScreen graphics",
+      "home_screen_verified": false,
+      "memory_samples": [
+        {
+          "name": "winston",
+          "rss_kib": 6204,
+          "threads": 1
+        },
+        {
+          "name": "ld-linux.so.3",
+          "rss_kib": 109340,
+          "threads": 7
+        },
+        {
+          "name": "L_jciMMUI",
+          "rss_kib": 26704,
+          "threads": 154
+        },
+        {
+          "name": "L_jciVBS",
+          "rss_kib": 15744,
+          "threads": 55
+        },
+        {
+          "name": "L_jciBLMSetting",
+          "rss_kib": 10584,
+          "threads": 16
+        },
+        {
+          "name": "L_system_mazda_",
+          "rss_kib": 8000,
+          "threads": 22
+        },
+        {
+          "name": "L_settings",
+          "rss_kib": 9464,
+          "threads": 10
+        },
+        {
+          "name": "L_jciDbapi",
+          "rss_kib": 8424,
+          "threads": 13
+        },
+        {
+          "name": "L_jciAppsdk",
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "diagnostic_extract_succeeded": false,
+      "startup_events": null,
+      "build_provenance": "interim development build; not final provenance"
+    },
+    {
+      "case": "mcu-can-final-control",
+      "guest_observation_seconds": 90,
+      "host_wall_seconds": 105.50566998998693,
+      "parallel_host_run": false,
+      "tau_wait_ms": 5000,
+      "can_received": [
+        0,
+        0
+      ],
+      "can_ack_peer_mask": 0,
+      "spi_frames_each_direction": 783,
+      "frame_errors": 0,
+      "mcu_instructions": 90411060,
+      "mcu_stop_reason": "spi-transport-closed",
+      "guest_completed": true,
+      "opera_alive_at_final_sample": true,
+      "visual_inspection": "Black / IntroAnimation",
+      "home_screen_verified": false,
+      "memory_samples": [
+        {
+          "name": "winston",
+          "rss_kib": 6280,
+          "threads": 1
+        },
+        {
+          "name": "ld-linux.so.3",
+          "rss_kib": 111376,
+          "threads": 7
+        },
+        {
+          "name": "L_jciMMUI",
+          "rss_kib": 26556,
+          "threads": 154
+        },
+        {
+          "name": "L_jciVBS",
+          "rss_kib": 15868,
+          "threads": 55
+        },
+        {
+          "name": "L_jciBLMSetting",
+          "rss_kib": 10780,
+          "threads": 16
+        },
+        {
+          "name": "L_system_mazda_",
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "name": "L_settings",
+          "rss_kib": 9208,
+          "threads": 10
+        },
+        {
+          "name": "L_jciDbapi",
+          "rss_kib": 8684,
+          "threads": 13
+        },
+        {
+          "name": "L_jciAppsdk",
+          "rss_kib": 9116,
+          "threads": 8
+        }
+      ],
+      "diagnostic_extract_succeeded": true,
+      "startup_events": {
+        "boot_finished": [
+          20.544469264
+        ],
+        "tau_disconnected": [
+          20.596982271999998,
+          21.56427344
+        ],
+        "tau_timeout": [
+          20.811152928
+        ],
+        "audio_manager_started": [
+          21.554768976
+        ]
+      },
+      "build_provenance": "clean-final"
+    },
+    {
+      "case": "mcu-tau-wait-control",
+      "guest_observation_seconds": 90,
+      "host_wall_seconds": 106.77722684000037,
+      "parallel_host_run": false,
+      "tau_wait_ms": 10000,
+      "can_received": [
+        0,
+        0
+      ],
+      "can_ack_peer_mask": 0,
+      "spi_frames_each_direction": 794,
+      "frame_errors": 0,
+      "mcu_instructions": 91884818,
+      "mcu_stop_reason": "spi-transport-closed",
+      "guest_completed": true,
+      "opera_alive_at_final_sample": true,
+      "visual_inspection": "HomeScreen",
+      "home_screen_verified": true,
+      "memory_samples": [
+        {
+          "name": "winston",
+          "rss_kib": 6204,
+          "threads": 1
+        },
+        {
+          "name": "ld-linux.so.3",
+          "rss_kib": 117940,
+          "threads": 7
+        },
+        {
+          "name": "L_jciMMUI",
+          "rss_kib": 26516,
+          "threads": 154
+        },
+        {
+          "name": "L_jciVBS",
+          "rss_kib": 15972,
+          "threads": 55
+        },
+        {
+          "name": "L_jciBLMSetting",
+          "rss_kib": 10844,
+          "threads": 16
+        },
+        {
+          "name": "L_system_mazda_",
+          "rss_kib": 7636,
+          "threads": 22
+        },
+        {
+          "name": "L_settings",
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "name": "L_jciDbapi",
+          "rss_kib": 8460,
+          "threads": 13
+        },
+        {
+          "name": "L_jciAppsdk",
+          "rss_kib": 8840,
+          "threads": 8
+        }
+      ],
+      "diagnostic_extract_succeeded": true,
+      "startup_events": {
+        "tau_disconnected": [
+          19.899841312,
+          21.133465792
+        ],
+        "boot_finished": [
+          20.103320384
+        ],
+        "audio_manager_started": [
+          21.121136432
+        ],
+        "tau_timeout": [
+          25.631444224
+        ],
+        "normal_state": [
+          25.632788144
+        ]
+      },
+      "build_provenance": "clean-final"
+    },
+    {
+      "case": "mcu-tau-wait-can",
+      "guest_observation_seconds": 90,
+      "host_wall_seconds": 107.28324897499988,
+      "parallel_host_run": false,
+      "tau_wait_ms": 10000,
+      "can_received": [
+        24,
+        0
+      ],
+      "can_ack_peer_mask": 1,
+      "spi_frames_each_direction": 800,
+      "frame_errors": 0,
+      "mcu_instructions": 92971130,
+      "mcu_stop_reason": "spi-transport-closed",
+      "guest_completed": true,
+      "opera_alive_at_final_sample": true,
+      "visual_inspection": "HomeScreen",
+      "home_screen_verified": true,
+      "memory_samples": [
+        {
+          "name": "winston",
+          "rss_kib": 6160,
+          "threads": 1
+        },
+        {
+          "name": "ld-linux.so.3",
+          "rss_kib": 117780,
+          "threads": 7
+        },
+        {
+          "name": "L_jciMMUI",
+          "rss_kib": 26512,
+          "threads": 154
+        },
+        {
+          "name": "L_jciVBS",
+          "rss_kib": 15908,
+          "threads": 55
+        },
+        {
+          "name": "L_jciBLMSetting",
+          "rss_kib": 10764,
+          "threads": 16
+        },
+        {
+          "name": "L_system_mazda_",
+          "rss_kib": 7808,
+          "threads": 22
+        },
+        {
+          "name": "L_settings",
+          "rss_kib": 9132,
+          "threads": 10
+        },
+        {
+          "name": "L_jciDbapi",
+          "rss_kib": 8436,
+          "threads": 13
+        },
+        {
+          "name": "L_jciAppsdk",
+          "rss_kib": 8924,
+          "threads": 8
+        }
+      ],
+      "diagnostic_extract_succeeded": true,
+      "startup_events": {
+        "tau_disconnected": [
+          20.58874992,
+          21.649854656
+        ],
+        "boot_finished": [
+          20.626625376
+        ],
+        "audio_manager_started": [
+          21.636730624
+        ],
+        "tau_timeout": [
+          25.87499192
+        ],
+        "normal_state": [
+          25.876404368
+        ]
+      },
+      "build_provenance": "clean-final"
+    }
+  ],
+  "startup_causality": "CAN injection is not established as the reason HomeScreen appears. The controlled no-CAN lab timeout override changes readiness-event ordering."
+}

@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "checks": {
+    "masked_start_is_no_kick": true,
+    "axis_0_source_0x0_no_pixels_or_event": true,
+    "axis_0_source_0x1020304_no_pixels_or_event": true,
+    "axis_1_source_0x0_no_pixels_or_event": true,
+    "axis_1_source_0x1020304_no_pixels_or_event": true,
+    "one_pass_no_completion": true,
+    "reserved_bit_no_completion": true,
+    "unsupported_format_no_completion": true
+  },
+  "qemu_sha256": "1ffa427efee6c2278fc2b011390190de9ae83f48834dbe89fbeb042d0a4b2da7",
+  "scope": "Synthetic ARM loop + qtest; VR plan decode only, all kicks stop without pixels/events"
+}

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Colours and places are repeated in scripts/check-compositor.py. The body
+     stays transparent in this Opera build: the compositor background shows. -->
+<html><head><style>
+body{margin:0}
+div{position:absolute}
+#solid{left:40px;top:40px;width:200px;height:120px;background:#e03020}
+#half{left:300px;top:40px;width:200px;height:120px;background:#20c040;opacity:.5}
+#frame{left:560px;top:40px;width:180px;height:120px;border:4px solid #ff0}
+#fill{left:0;top:300px;width:800px;height:100px;background:#204080}
+#over{left:100px;top:320px;width:300px;height:60px;background:#fff;opacity:.25}
+#fade{left:500px;top:310px;width:200px;height:80px;background:-o-linear-gradient(top,#ffffff,#000000)}
+#text{left:40px;top:200px;color:#fff;font:32px sans-serif}
+</style></head><body>
+<div id=solid></div><div id=half></div><div id=frame></div>
+<div id=fill></div><div id=over></div><div id=fade></div>
+<div id=text>Opera 0123456789</div>
+</body></html>

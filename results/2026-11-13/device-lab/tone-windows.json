@@ -1,0 +1,549 @@
+{
+  "scope": "Known synthetic lab tones at virtual output; not physical DSP gain or speech validation",
+  "rate": 44100,
+  "channels": 2,
+  "frames": 198645,
+  "threshold_pcm16": 500,
+  "windows": [
+    {
+      "start_frame": 0,
+      "end_frame": 4410,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "present": []
+    },
+    {
+      "start_frame": 4410,
+      "end_frame": 8820,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "present": []
+    },
+    {
+      "start_frame": 8820,
+      "end_frame": 13230,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "present": []
+    },
+    {
+      "start_frame": 13230,
+      "end_frame": 17640,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "present": []
+    },
+    {
+      "start_frame": 17640,
+      "end_frame": 22050,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "present": []
+    },
+    {
+      "start_frame": 22050,
+      "end_frame": 26460,
+      "amplitude_pcm16": {
+        "media": 2036.16,
+        "alert": 14.29,
+        "call": 10.21
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 26460,
+      "end_frame": 30870,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 30870,
+      "end_frame": 35280,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 35280,
+      "end_frame": 39690,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 39690,
+      "end_frame": 44100,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 44100,
+      "end_frame": 48510,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 48510,
+      "end_frame": 52920,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 52920,
+      "end_frame": 57330,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 57330,
+      "end_frame": 61740,
+      "amplitude_pcm16": {
+        "media": 4985.84,
+        "alert": 125.33,
+        "call": 12.11
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 61740,
+      "end_frame": 66150,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 66150,
+      "end_frame": 70560,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 70560,
+      "end_frame": 74970,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 74970,
+      "end_frame": 79380,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 79380,
+      "end_frame": 83790,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 83790,
+      "end_frame": 88200,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 88200,
+      "end_frame": 92610,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 92610,
+      "end_frame": 97020,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 97020,
+      "end_frame": 101430,
+      "amplitude_pcm16": {
+        "media": 4545.74,
+        "alert": 4545.14,
+        "call": 0.44
+      },
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 101430,
+      "end_frame": 105840,
+      "amplitude_pcm16": {
+        "media": 13.08,
+        "alert": 23.27,
+        "call": 4971.72
+      },
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 105840,
+      "end_frame": 110250,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 110250,
+      "end_frame": 114660,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 114660,
+      "end_frame": 119070,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 119070,
+      "end_frame": 123480,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 123480,
+      "end_frame": 127890,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 127890,
+      "end_frame": 132300,
+      "amplitude_pcm16": {
+        "media": 2262.09,
+        "alert": 22.77,
+        "call": 2303.25
+      },
+      "present": [
+        "media",
+        "call"
+      ]
+    },
+    {
+      "start_frame": 132300,
+      "end_frame": 136710,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 136710,
+      "end_frame": 141120,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 141120,
+      "end_frame": 145530,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 145530,
+      "end_frame": 149940,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 149940,
+      "end_frame": 154350,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 154350,
+      "end_frame": 158760,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 158760,
+      "end_frame": 163170,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 163170,
+      "end_frame": 167580,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 167580,
+      "end_frame": 171990,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 171990,
+      "end_frame": 176400,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 176400,
+      "end_frame": 180810,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 180810,
+      "end_frame": 185220,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 185220,
+      "end_frame": 189630,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 189630,
+      "end_frame": 194040,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 194040,
+      "end_frame": 198450,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "present": [
+        "media"
+      ]
+    }
+  ]
+}

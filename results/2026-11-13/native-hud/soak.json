@@ -1,0 +1,994 @@
+{
+  "session_id": "ee2fe3a759f84e3088c05c95962b75b7",
+  "requested_seconds": 1800,
+  "elapsed_seconds": 1814.88746949099,
+  "updates": 109,
+  "samples": 55,
+  "final": {
+    "generation": "ee2fe3a759f84e3088c05c95962b75b7:23e83c76-e503-41cf-a95c-c88b247e2f5f",
+    "cursor": 456,
+    "guidance": {
+      "type": "guidance",
+      "schema": 2,
+      "distance_encoding": "display",
+      "icon": 3,
+      "distance": 150.0,
+      "unit": 1,
+      "speed_limit": 60,
+      "speed_unit": 1,
+      "sync": 1,
+      "road": "EMU HUD TEST",
+      "clear": false,
+      "wire": {
+        "icon": 3,
+        "distance_raw": 1500,
+        "unit": 1,
+        "speed_limit": 60,
+        "speed_unit": 1,
+        "sync": 1
+      },
+      "profile": "cmu150-vn-sender-tenths",
+      "physical_scaling_verified": false
+    },
+    "counters": {
+      "display": 114,
+      "text_chunks": 342,
+      "committed": 113,
+      "invalid": 0,
+      "mismatch": 1,
+      "expired": 1,
+      "wire_gap": 0
+    },
+    "retained_events": 128,
+    "source": "original-vim-vip",
+    "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+    "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+    "last_wire_ms": 1908531,
+    "pair_pending": false,
+    "physical_hud_verified": false
+  },
+  "after_reboot": {
+    "hud": {
+      "generation": "ee2fe3a759f84e3088c05c95962b75b7:ef5dd506-b1b5-4eef-9cc6-3a09697f58c6",
+      "cursor": 0,
+      "guidance": null,
+      "counters": {
+        "display": 0,
+        "text_chunks": 0,
+        "committed": 0,
+        "invalid": 0,
+        "mismatch": 0,
+        "expired": 0,
+        "wire_gap": 0
+      },
+      "retained_events": 0,
+      "source": "original-vim-vip",
+      "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+      "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+      "last_wire_ms": null,
+      "pair_pending": false,
+      "physical_hud_verified": false
+    },
+    "cursor": {
+      "generation": "ee2fe3a759f84e3088c05c95962b75b7:ef5dd506-b1b5-4eef-9cc6-3a09697f58c6",
+      "events": [],
+      "next_cursor": 0,
+      "history_lost": false,
+      "cursor_reset_required": true
+    }
+  },
+  "reboot": {
+    "boot_ids": [
+      "23e83c76-e503-41cf-a95c-c88b247e2f5f",
+      "ef5dd506-b1b5-4eef-9cc6-3a09697f58c6"
+    ],
+    "boot_count": 2,
+    "qemu_reset_count": 1,
+    "stopped": true
+  },
+  "rss_kib_descriptive": {
+    "opera": {
+      "first": 122344,
+      "last": 122360,
+      "min": 122344,
+      "max": 122360
+    },
+    "compositor": {
+      "first": 13140,
+      "last": 13140,
+      "min": 13140,
+      "max": 13140
+    },
+    "sm": {
+      "first": 7924,
+      "last": 7924,
+      "min": 7924,
+      "max": 7924
+    }
+  },
+  "rss_stability_claim": false,
+  "rss_limit": "Concurrent USB guest during part of this run; single run, no matched controls/repeat, no MCP-host RSS. Excluded from Opera stability conclusions.",
+  "scope": "Bounded receiver exercise through original OEM ARM client/VBS/VIM and actual stdio MCP; no physical timing calibration",
+  "samples_bounded": [
+    {
+      "seconds": 14.7,
+      "updates": 1,
+      "cursor": 24,
+      "retained_events": 12,
+      "rss_kib": {
+        "opera": 122344,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 46.1,
+      "updates": 3,
+      "cursor": 32,
+      "retained_events": 16,
+      "rss_kib": {
+        "opera": 122344,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 77.6,
+      "updates": 5,
+      "cursor": 40,
+      "retained_events": 20,
+      "rss_kib": {
+        "opera": 122348,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 109.0,
+      "updates": 7,
+      "cursor": 48,
+      "retained_events": 24,
+      "rss_kib": {
+        "opera": 122348,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 140.5,
+      "updates": 9,
+      "cursor": 56,
+      "retained_events": 28,
+      "rss_kib": {
+        "opera": 122352,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 173.0,
+      "updates": 11,
+      "cursor": 64,
+      "retained_events": 32,
+      "rss_kib": {
+        "opera": 122352,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 205.5,
+      "updates": 13,
+      "cursor": 72,
+      "retained_events": 36,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 236.9,
+      "updates": 15,
+      "cursor": 80,
+      "retained_events": 40,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 270.5,
+      "updates": 17,
+      "cursor": 88,
+      "retained_events": 44,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 304.0,
+      "updates": 19,
+      "cursor": 96,
+      "retained_events": 48,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 336.7,
+      "updates": 21,
+      "cursor": 104,
+      "retained_events": 52,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 370.3,
+      "updates": 23,
+      "cursor": 112,
+      "retained_events": 56,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 403.9,
+      "updates": 25,
+      "cursor": 120,
+      "retained_events": 60,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 437.5,
+      "updates": 27,
+      "cursor": 128,
+      "retained_events": 64,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 471.1,
+      "updates": 29,
+      "cursor": 136,
+      "retained_events": 68,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 504.7,
+      "updates": 31,
+      "cursor": 144,
+      "retained_events": 72,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 538.3,
+      "updates": 33,
+      "cursor": 152,
+      "retained_events": 76,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 571.9,
+      "updates": 35,
+      "cursor": 160,
+      "retained_events": 80,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 605.5,
+      "updates": 37,
+      "cursor": 168,
+      "retained_events": 84,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 639.0,
+      "updates": 39,
+      "cursor": 176,
+      "retained_events": 88,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 672.6,
+      "updates": 41,
+      "cursor": 184,
+      "retained_events": 92,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 705.2,
+      "updates": 43,
+      "cursor": 192,
+      "retained_events": 96,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 738.8,
+      "updates": 45,
+      "cursor": 200,
+      "retained_events": 100,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 772.4,
+      "updates": 47,
+      "cursor": 208,
+      "retained_events": 104,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 806.0,
+      "updates": 49,
+      "cursor": 216,
+      "retained_events": 108,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 839.6,
+      "updates": 51,
+      "cursor": 224,
+      "retained_events": 112,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 873.2,
+      "updates": 53,
+      "cursor": 232,
+      "retained_events": 116,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 906.8,
+      "updates": 55,
+      "cursor": 240,
+      "retained_events": 120,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 940.4,
+      "updates": 57,
+      "cursor": 248,
+      "retained_events": 124,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 974.1,
+      "updates": 59,
+      "cursor": 256,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1007.7,
+      "updates": 61,
+      "cursor": 264,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1041.3,
+      "updates": 63,
+      "cursor": 272,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1074.9,
+      "updates": 65,
+      "cursor": 280,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1108.7,
+      "updates": 67,
+      "cursor": 288,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1142.3,
+      "updates": 69,
+      "cursor": 296,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1175.9,
+      "updates": 71,
+      "cursor": 304,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1209.6,
+      "updates": 73,
+      "cursor": 312,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1243.3,
+      "updates": 75,
+      "cursor": 320,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1276.9,
+      "updates": 77,
+      "cursor": 328,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1310.5,
+      "updates": 79,
+      "cursor": 336,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1344.0,
+      "updates": 81,
+      "cursor": 344,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1377.7,
+      "updates": 83,
+      "cursor": 352,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1411.3,
+      "updates": 85,
+      "cursor": 360,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1444.8,
+      "updates": 87,
+      "cursor": 368,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1478.4,
+      "updates": 89,
+      "cursor": 376,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1512.0,
+      "updates": 91,
+      "cursor": 384,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1545.6,
+      "updates": 93,
+      "cursor": 392,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1579.1,
+      "updates": 95,
+      "cursor": 400,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1612.7,
+      "updates": 97,
+      "cursor": 408,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1646.2,
+      "updates": 99,
+      "cursor": 416,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122356,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1679.8,
+      "updates": 101,
+      "cursor": 424,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122360,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1713.3,
+      "updates": 103,
+      "cursor": 432,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122360,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1746.8,
+      "updates": 105,
+      "cursor": 440,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122360,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1780.3,
+      "updates": 107,
+      "cursor": 448,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122360,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    },
+    {
+      "seconds": 1813.9,
+      "updates": 109,
+      "cursor": 456,
+      "retained_events": 128,
+      "rss_kib": {
+        "opera": 122360,
+        "compositor": 13140,
+        "sm": 7924
+      },
+      "alive": {
+        "opera_alive": true,
+        "compositor_alive": true,
+        "sm_alive": true
+      }
+    }
+  ]
+}

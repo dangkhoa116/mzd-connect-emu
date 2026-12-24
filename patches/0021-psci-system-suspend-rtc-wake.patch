@@ -1,0 +1,168 @@
+Arm PSCI SYSTEM_SUSPEND for TCG and PL031 wake-up (opt-in by the guest).
+
+The core is powered off with its state lost, memory is retained, and an RTC
+alarm or the QMP command system_wakeup starts it at the entry point. No claim
+about i.MX6 power domains, DRAM self-refresh, the MCU or current draw.
+
+diff --git a/hw/rtc/pl031.c b/hw/rtc/pl031.c
+index ed439bd..7d52a93 100644
+--- a/hw/rtc/pl031.c
++++ b/hw/rtc/pl031.c
+@@ -20,6 +20,7 @@
+ #include "qemu/timer.h"
+ #include "system/system.h"
+ #include "system/rtc.h"
++#include "system/runstate.h"
+ #include "qemu/cutils.h"
+ #include "qemu/log.h"
+ #include "qemu/module.h"
+@@ -46,6 +47,9 @@ static void pl031_update(PL031State *s)
+ 
+     trace_pl031_irq_state(flags);
+     qemu_set_irq(s->irq, flags);
++    if (flags && runstate_check(RUN_STATE_SUSPENDED)) {
++        qemu_system_wakeup_request(QEMU_WAKEUP_REASON_RTC, NULL);
++    }
+ }
+ 
+ static void pl031_interrupt(void * opaque)
+diff --git a/target/arm/kvm-consts.h b/target/arm/kvm-consts.h
+index c44d23d..0ce5883 100644
+--- a/target/arm/kvm-consts.h
++++ b/target/arm/kvm-consts.h
+@@ -78,6 +78,8 @@ MISMATCH_CHECK(QEMU_PSCI_0_1_FN_MIGRATE, KVM_PSCI_FN_MIGRATE);
+ #define QEMU_PSCI_0_2_FN64_MIGRATE QEMU_PSCI_0_2_FN64(5)
+ 
+ #define QEMU_PSCI_1_0_FN_PSCI_FEATURES QEMU_PSCI_0_2_FN(10)
++#define QEMU_PSCI_1_0_FN_SYSTEM_SUSPEND QEMU_PSCI_0_2_FN(14)
++#define QEMU_PSCI_1_0_FN64_SYSTEM_SUSPEND QEMU_PSCI_0_2_FN64(14)
+ 
+ MISMATCH_CHECK(QEMU_PSCI_0_2_FN_CPU_SUSPEND, PSCI_0_2_FN_CPU_SUSPEND);
+ MISMATCH_CHECK(QEMU_PSCI_0_2_FN_CPU_OFF, PSCI_0_2_FN_CPU_OFF);
+@@ -87,6 +89,9 @@ MISMATCH_CHECK(QEMU_PSCI_0_2_FN64_CPU_SUSPEND, PSCI_0_2_FN64_CPU_SUSPEND);
+ MISMATCH_CHECK(QEMU_PSCI_0_2_FN64_CPU_ON, PSCI_0_2_FN64_CPU_ON);
+ MISMATCH_CHECK(QEMU_PSCI_0_2_FN64_MIGRATE, PSCI_0_2_FN64_MIGRATE);
+ MISMATCH_CHECK(QEMU_PSCI_1_0_FN_PSCI_FEATURES, PSCI_1_0_FN_PSCI_FEATURES);
++MISMATCH_CHECK(QEMU_PSCI_1_0_FN_SYSTEM_SUSPEND, PSCI_1_0_FN_SYSTEM_SUSPEND);
++MISMATCH_CHECK(QEMU_PSCI_1_0_FN64_SYSTEM_SUSPEND,
++               PSCI_1_0_FN64_SYSTEM_SUSPEND);
+ 
+ /* PSCI v0.2 return values used by TCG emulation of PSCI */
+ 
+diff --git a/target/arm/tcg/psci.c b/target/arm/tcg/psci.c
+index cabed43..e76cb1f 100644
+--- a/target/arm/tcg/psci.c
++++ b/target/arm/tcg/psci.c
+@@ -26,6 +26,81 @@
+ #include "arm-powerctl.h"
+ #include "target/arm/multiprocessing.h"
+ 
++/*
++ * SYSTEM_SUSPEND: the calling core loses its state, memory is retained, and a
++ * wake-up starts the core at the given entry point. This describes the PSCI
++ * interface, not the power domains or the current draw of any board.
++ */
++static struct {
++    bool registered;
++    bool active;
++    uint64_t mpidr;
++    uint64_t entry;
++    uint64_t context_id;
++    uint32_t target_el;
++    bool target_aa64;
++    Notifier suspend;
++    Notifier wakeup;
++    QEMUBH *pending_irq_bh;
++} psci_suspend;
++
++static void psci_pending_irq_bh(void *opaque)
++{
++    CPUState *cs = arm_get_cpu_by_id(psci_suspend.mpidr);
++
++    /* An interrupt from before the suspend was complete also wakes it. */
++    if (psci_suspend.active && cs &&
++        (cs->interrupt_request & (CPU_INTERRUPT_HARD | CPU_INTERRUPT_FIQ))) {
++        qemu_system_wakeup_request(QEMU_WAKEUP_REASON_OTHER, NULL);
++    }
++}
++
++static void psci_suspend_notify(Notifier *notifier, void *data)
++{
++    /* The run state changes after the notifiers, so look at it later. */
++    qemu_bh_schedule(psci_suspend.pending_irq_bh);
++}
++
++static void psci_wakeup_notify(Notifier *notifier, void *data)
++{
++    int ret;
++
++    if (!psci_suspend.active) {
++        return;
++    }
++    psci_suspend.active = false;
++    ret = arm_set_cpu_on(psci_suspend.mpidr, psci_suspend.entry,
++                         psci_suspend.context_id, psci_suspend.target_el,
++                         psci_suspend.target_aa64);
++    assert(ret == QEMU_ARM_POWERCTL_RET_SUCCESS);
++}
++
++static void psci_suspend_register(void)
++{
++    if (psci_suspend.registered) {
++        return;
++    }
++    psci_suspend.registered = true;
++    psci_suspend.pending_irq_bh = qemu_bh_new(psci_pending_irq_bh, NULL);
++    psci_suspend.suspend.notify = psci_suspend_notify;
++    psci_suspend.wakeup.notify = psci_wakeup_notify;
++    qemu_register_suspend_notifier(&psci_suspend.suspend);
++    qemu_register_wakeup_notifier(&psci_suspend.wakeup);
++    qemu_register_wakeup_support();
++}
++
++static bool psci_other_cpu_on(ARMCPU *cpu)
++{
++    CPUState *cs;
++
++    CPU_FOREACH(cs) {
++        if (cs != CPU(cpu) && ARM_CPU(cs)->power_state != PSCI_OFF) {
++            return true;
++        }
++    }
++    return false;
++}
++
+ bool arm_is_psci_call(ARMCPU *cpu, int excp_type)
+ {
+     /*
+@@ -155,6 +230,21 @@ void arm_handle_psci_call(ARMCPU *cpu)
+     case QEMU_PSCI_0_1_FN_CPU_OFF:
+     case QEMU_PSCI_0_2_FN_CPU_OFF:
+         goto cpu_off;
++    case QEMU_PSCI_1_0_FN_SYSTEM_SUSPEND:
++    case QEMU_PSCI_1_0_FN64_SYSTEM_SUSPEND:
++        if (psci_other_cpu_on(cpu)) {
++            ret = QEMU_PSCI_RET_DENIED;
++            break;
++        }
++        psci_suspend_register();
++        psci_suspend.active = true;
++        psci_suspend.mpidr = arm_cpu_mp_affinity(cpu);
++        psci_suspend.entry = param[1];
++        psci_suspend.context_id = param[2];
++        psci_suspend.target_el = arm_feature(env, ARM_FEATURE_EL2) ? 2 : 1;
++        psci_suspend.target_aa64 = arm_el_is_aa64(env, psci_suspend.target_el);
++        qemu_system_suspend_request();
++        goto cpu_off;
+     case QEMU_PSCI_0_1_FN_CPU_SUSPEND:
+     case QEMU_PSCI_0_2_FN_CPU_SUSPEND:
+     case QEMU_PSCI_0_2_FN64_CPU_SUSPEND:
+@@ -188,6 +278,8 @@ void arm_handle_psci_call(ARMCPU *cpu)
+         case QEMU_PSCI_0_2_FN_CPU_SUSPEND:
+         case QEMU_PSCI_0_2_FN64_CPU_SUSPEND:
+         case QEMU_PSCI_1_0_FN_PSCI_FEATURES:
++        case QEMU_PSCI_1_0_FN_SYSTEM_SUSPEND:
++        case QEMU_PSCI_1_0_FN64_SYSTEM_SUSPEND:
+             if (!(param[1] & QEMU_PSCI_0_2_64BIT) || is_a64(env)) {
+                 ret = 0;
+                 break;

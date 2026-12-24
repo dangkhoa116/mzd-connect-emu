@@ -1,0 +1,201 @@
+{
+  "pattern": {
+    "sha256": "187ad82d76c34f5cd795e2a6c994ceadc2b42cf1381b5c67cf84d20843b5a64f",
+    "size": [
+      800,
+      480
+    ],
+    "nonblack_pixels": 384000,
+    "exact_colorbars": true
+  },
+  "ui": {
+    "sha256": "c0852ca5e9483773c9c59893ba43dd37afbe44f57fbbb41d1e941a7bac633dfd",
+    "size": [
+      800,
+      480
+    ],
+    "nonblack_pixels": 383991,
+    "exact_colorbars": false
+  },
+  "frame_callback": true,
+  "service_last_events": {
+    "audio_config": "SM_SVC_CMD_STARTED",
+    "jciAppsdk": "SM_SVC_CMD_STARTED",
+    "jciDbapi": "SM_SVC_CMD_STARTED",
+    "settings": "SM_SVC_CMD_STARTED",
+    "system_mazda_my14": "SM_SVC_CMD_STARTED",
+    "audio_start": "SM_SVC_CMD_STARTED",
+    "jciBLMSettings": "SM_SVC_CMD_STARTED",
+    "jciVBS": "SM_SVC_CMD_STARTED",
+    "jciMMUI": "SM_SVC_CMD_STARTED",
+    "xsesvc2dbus_service": "SM_SVC_CMD_STARTED",
+    "xsesvc2dbus_tau": "SM_SVC_CMD_STARTED",
+    "audio_amplifier": "SM_SVC_CMD_STARTED",
+    "audio_control": "SM_SVC_CMD_STARTED",
+    "audio_manager": "SM_SVC_CMD_STARTED",
+    "tranlogo": "SM_SVC_CMD_STOPPED"
+  },
+  "started_events": [
+    {
+      "service": "audio_config",
+      "guest_timestamp": 14.532
+    },
+    {
+      "service": "jciDbapi",
+      "guest_timestamp": 15.339
+    },
+    {
+      "service": "jciAppsdk",
+      "guest_timestamp": 15.697
+    },
+    {
+      "service": "system_mazda_my14",
+      "guest_timestamp": 15.84
+    },
+    {
+      "service": "settings",
+      "guest_timestamp": 16.058
+    },
+    {
+      "service": "audio_start",
+      "guest_timestamp": 16.538
+    },
+    {
+      "service": "jciBLMSettings",
+      "guest_timestamp": 16.809
+    },
+    {
+      "service": "jciVBS",
+      "guest_timestamp": 19.019
+    },
+    {
+      "service": "xsesvc2dbus_service",
+      "guest_timestamp": 19.11
+    },
+    {
+      "service": "xsesvc2dbus_tau",
+      "guest_timestamp": 19.111
+    },
+    {
+      "service": "audio_control",
+      "guest_timestamp": 20.1
+    },
+    {
+      "service": "audio_amplifier",
+      "guest_timestamp": 21.15
+    },
+    {
+      "service": "audio_manager",
+      "guest_timestamp": 21.151
+    },
+    {
+      "service": "jciMMUI",
+      "guest_timestamp": 21.789
+    },
+    {
+      "service": "tranlogo",
+      "guest_timestamp": 26.2
+    }
+  ],
+  "health_response_counters_observed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "intro_race_fix_enabled": true,
+  "opera_alive_marker": true,
+  "guest_completed": true,
+  "memory_samples": [
+    {
+      "name": "winston",
+      "rss_kib": 6280,
+      "threads": 1
+    },
+    {
+      "name": "ld-linux.so.3",
+      "rss_kib": 121080,
+      "threads": 7
+    },
+    {
+      "name": "L_jciMMUI",
+      "rss_kib": 26536,
+      "threads": 154
+    },
+    {
+      "name": "L_jciVBS",
+      "rss_kib": 15948,
+      "threads": 54
+    },
+    {
+      "name": "L_jciBLMSetting",
+      "rss_kib": 10772,
+      "threads": 16
+    },
+    {
+      "name": "L_system_mazda_",
+      "rss_kib": 8044,
+      "threads": 22
+    },
+    {
+      "name": "L_settings",
+      "rss_kib": 9492,
+      "threads": 10
+    },
+    {
+      "name": "L_jciDbapi",
+      "rss_kib": 8744,
+      "threads": 13
+    },
+    {
+      "name": "L_jciAppsdk",
+      "rss_kib": 8904,
+      "threads": 8
+    }
+  ],
+  "home_screen_verified": true,
+  "scope": "Rendering/service evidence; UI screen identity requires image inspection",
+  "full_cmu_boot": false,
+  "original_kernel": false,
+  "vivante_emulated": false,
+  "physical_performance_measurement": false,
+  "visual_inspection": "Original five-icon HomeScreen, Communication selected; PPM pixels exactly match the preceding successful run",
+  "fresh_dependency_fetch_integrity_checked": true,
+  "fresh_mesa_image_created_by_preparer": true,
+  "same_ui_pixels_as_previous_success": true,
+  "kernel_sha256": "332ca67e09069d478df259d0584feb3b42a7ff6ba6479fae61577b47a628223b",
+  "generated_sha256": {
+    "emu-mod-spidev.ko": "1ae2e5a6e141ed83a0cdb2b9a204af29d894bc61216ca9ca0693eb49ded998b6",
+    "emu-mod-snd_pcm.ko": "b08702c45dea13db75f656ef46f6bd3b9f3e4060cec7f54ec6333ae3c9cf1c21",
+    "emu-mod-snd_hda_core.ko": "d36cd667c9bb22d98c02afea05af66c1ada81e5330284860d1c39477bb8b8c3d",
+    "emu-mod-snd_hda_codec.ko": "daa6d20db86947e81bd12b35ef27748049f27410b6ce84a256c0f3aeae5ab9cd",
+    "emu-mod-snd_hda_codec_generic.ko": "89e050a258423661a454a774922269841ac13f00dc3f978fd9f1c4107c030ae4",
+    "emu-mod-snd_intel_dspcfg.ko": "e5baabfa7b2771a648d1b510fb9587f69a239975d469fd3a2336d3d49999b03b",
+    "emu-mod-snd_hda_intel.ko": "b2e8fca03888e05f02f421c603cec96b0fb0f9450e9570d6e6eb60dffd191985",
+    "emu-mod-snd_timer.ko": "fc614f4595cdf49cb2a592b2a3c1e9b706d96c4eb9ca5d664508766391ca0925",
+    "emu-mod-snd_aloop.ko": "918776ebca2a8da3faca50e38397c20c4c5f452bfa0d483f5e2fc1f482425d4f",
+    "emu-modules": "d6cdc73ec9ed30dfe018a69efee711a624fcd4195f673e9de3418e3068523c3e",
+    "emu-virt-init": "5f3c1df495035324a04b5669d19027606ef9490acb18a15cab805efbad1d4a91",
+    "emu-virt-services": "bc05e5b709b744ddd6270a7742ecb8ce700b4afe1b280f8b5faa724001d94914",
+    "emu-mazda-gpio.ko": "ac7af9335ffde1c485c8bc5913d2e57ee9a21e16fd898a9a914149ce564c19da",
+    "emu-libwlxs-software.so": "d1144b3b65319ef17abdd057b92c33c64048daa5b4568eed901fb4b1929bfa98",
+    "emu-component-fault.so": "773b38eed939a6a32d8013fdd3d2e8955a801a10c4a2f83dbd96455f587601d8",
+    "emu-shm-pattern": "25aeb8c8960ad7e560fff84b5194af78cddaef7880fe8a26d4dc303623e2530e",
+    "emu-input-devices": "dd97d82fee1aa3dfed77f645ab1cb7e44e64c314b41955fba0cea9a2a911de0f",
+    "emu-display-service": "2fdfca48ddfcd8b33a5fb6969e5db1f5e06264dcea463ba20779e2ee9377b584",
+    "emu-splashplayer": "16271cc81e9b7cc7166ecfbcf31a5c5cc457b75067e8a62733658d204f9a78dd",
+    "emu-sm-minimal.conf": "73b1708078bafa17590a81c4d1f9cd5bbd9afb4ab8b9f9e0df91cc4672a165bd",
+    "emu-seconds": "eea8254c7500ba3de996aa8ad6af399183f04e17d4a8102fde539dbc93a90012",
+    "emu-libjciuiasystem-intro-fix.so": "bc8e213013e9090e17acb287f1727b72d7873f0b357712fb335b2fb72e48b91c",
+    "emu-mazda-vip.ko": "fedf8f6f7b86240d0edc56aa10ca4874941034441d94bf5d7c0d47d3b1193216",
+    "emu-mazda-hda-mic.ko": "4f2506bd2fda18c1170da00e0b309d4cb3eed048544269104469512c02a43bd5",
+    "emu-vip-service": "45d8101bf41022f2e77d6b9e43e61687bfb5127debf96655f51b286aaaf015ff",
+    "emu-audio-adapter.conf": "1d3106ea57918d50185e7ca421e104f66192337dd671c949f3b888f5a3888954"
+  },
+  "traffic_alert_loaded": false
+}

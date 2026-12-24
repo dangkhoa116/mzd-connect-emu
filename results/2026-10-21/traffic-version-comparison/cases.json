@@ -1,0 +1,88 @@
+[
+  {
+    "version": "1.3.5",
+    "feed": "auto",
+    "guest_seconds_requested": 660,
+    "host_wall_seconds": 686.5904501400073,
+    "guest_completed": true,
+    "qemu_exit_code": 0,
+    "workload_checks_passed": false,
+    "failed_checks": [
+      "no_browser_errors_observed",
+      "original_mcu_link_completed"
+    ],
+    "browser_errors_observed": 6,
+    "mcu_reason": "unsupported-sfr-read",
+    "mcu_instructions": 163594900,
+    "spi_frames_each_way": 1373,
+    "protocol_errors_observed": {
+      "checksum": 0,
+      "unexpected_ack": 0,
+      "unexpected_nak": 0,
+      "bridge_timeout": 1
+    }
+  },
+  {
+    "version": "1.3.9",
+    "feed": "auto",
+    "guest_seconds_requested": 660,
+    "host_wall_seconds": 683.2154206390114,
+    "guest_completed": true,
+    "qemu_exit_code": 0,
+    "workload_checks_passed": false,
+    "failed_checks": [
+      "no_browser_errors_observed",
+      "original_mcu_link_completed"
+    ],
+    "browser_errors_observed": 11,
+    "mcu_reason": "unsupported-sfr-read",
+    "mcu_instructions": 163594897,
+    "spi_frames_each_way": 1378,
+    "protocol_errors_observed": {
+      "checksum": 0,
+      "unexpected_ack": 0,
+      "unexpected_nak": 0,
+      "bridge_timeout": 1
+    }
+  },
+  {
+    "version": "1.3.5",
+    "feed": "xhr-http",
+    "guest_seconds_requested": 150,
+    "host_wall_seconds": 171.20846647898725,
+    "guest_completed": true,
+    "qemu_exit_code": 0,
+    "workload_checks_passed": true,
+    "failed_checks": [],
+    "browser_errors_observed": 0,
+    "mcu_reason": "spi-transport-closed",
+    "mcu_instructions": 158251130,
+    "spi_frames_each_way": 1332,
+    "protocol_errors_observed": {
+      "checksum": 0,
+      "unexpected_ack": 0,
+      "unexpected_nak": 0,
+      "bridge_timeout": 0
+    }
+  },
+  {
+    "version": "1.3.9",
+    "feed": "xhr-http",
+    "guest_seconds_requested": 150,
+    "host_wall_seconds": 170.64889019099064,
+    "guest_completed": true,
+    "qemu_exit_code": 0,
+    "workload_checks_passed": true,
+    "failed_checks": [],
+    "browser_errors_observed": 0,
+    "mcu_reason": "spi-transport-closed",
+    "mcu_instructions": 157067197,
+    "spi_frames_each_way": 1327,
+    "protocol_errors_observed": {
+      "checksum": 0,
+      "unexpected_ack": 0,
+      "unexpected_nak": 0,
+      "bridge_timeout": 0
+    }
+  }
+]

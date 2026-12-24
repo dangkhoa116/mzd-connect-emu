@@ -1,0 +1,235 @@
+[
+  {
+    "name": "wl_ivi",
+    "version": 1,
+    "requests": [
+      {
+        "name": "register_surface",
+        "signature": "os",
+        "types": [
+          "wl_surface_interface",
+          null
+        ]
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "wl_ivi_animation_group",
+    "version": 1,
+    "requests": [
+      {
+        "name": "start",
+        "signature": "",
+        "types": []
+      },
+      {
+        "name": "stop",
+        "signature": "",
+        "types": []
+      },
+      {
+        "name": "finish",
+        "signature": "",
+        "types": []
+      },
+      {
+        "name": "destroy",
+        "signature": "",
+        "types": []
+      },
+      {
+        "name": "add_trigger",
+        "signature": "u",
+        "types": [
+          null
+        ]
+      },
+      {
+        "name": "animate_scalar",
+        "signature": "suuufuu",
+        "types": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "animate_cubicbezier2d",
+        "signature": "suuuffffffuu",
+        "types": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "events": [
+      {
+        "name": "trigger",
+        "signature": "uu",
+        "types": [
+          null,
+          null
+        ]
+      },
+      {
+        "name": "error",
+        "signature": "usus",
+        "types": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wl_ivi_shell",
+    "version": 1,
+    "requests": [
+      {
+        "name": "create_animation_group",
+        "signature": "n",
+        "types": [
+          "wl_ivi_animation_group_interface"
+        ]
+      },
+      {
+        "name": "set_keyboard_focus",
+        "signature": "o?s",
+        "types": [
+          "wl_seat_interface",
+          "wl_ivi_screenshot_interface"
+        ]
+      },
+      {
+        "name": "surface_snapshot",
+        "signature": "ns",
+        "types": [
+          "wl_ivi_screenshot_interface",
+          null
+        ]
+      },
+      {
+        "name": "observe",
+        "signature": "nsu",
+        "types": [
+          "wl_ivi_observer_interface",
+          null,
+          null
+        ]
+      },
+      {
+        "name": "output_snapshot",
+        "signature": "no",
+        "types": [
+          "wl_ivi_screenshot_interface",
+          "wl_output_interface"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "name": "surface_registered",
+        "signature": "s",
+        "types": [
+          null
+        ]
+      },
+      {
+        "name": "surface_deregistered",
+        "signature": "s",
+        "types": [
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wl_ivi_input_shell",
+    "version": 1,
+    "requests": [
+      {
+        "name": "disconnect",
+        "signature": "ss",
+        "types": [
+          null,
+          null
+        ]
+      },
+      {
+        "name": "connect",
+        "signature": "ss",
+        "types": [
+          null,
+          null
+        ]
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "wl_ivi_screenshot",
+    "version": 1,
+    "requests": [],
+    "events": [
+      {
+        "name": "done",
+        "signature": "huiiiu",
+        "types": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wl_ivi_observer",
+    "version": 1,
+    "requests": [
+      {
+        "name": "destroy",
+        "signature": "",
+        "types": []
+      }
+    ],
+    "events": [
+      {
+        "name": "attached",
+        "signature": "iiii",
+        "types": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "frame",
+        "signature": "u",
+        "types": [
+          null
+        ]
+      }
+    ]
+  }
+]

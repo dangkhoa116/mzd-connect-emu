@@ -1,0 +1,19 @@
+{
+  "model": "Unit factor10000 plus all17 center-delta phases, physical nonoverlapping canonical RAM",
+  "patch_sha256": "73f90382b749edd552b495c4795d549ccfcc3a6343587f5301903181c4f3a223",
+  "helper_sha256": "fbfce8f23edb98a2bbc4bff39bf7354b978711f276a76638aee1ad67aa860868",
+  "manual": {
+    "title": "Vivante GC320 TRM Rev1.0 July2012, section2.6 p11",
+    "sha256": "2c947ced60d4135e9805c220d8aa1e0dc6b3bef4f3a46733c1216db05fa6e45f",
+    "url": "https://web.archive.org/web/20121030091115id_/http://www.vivantecorp.com:80/Vivante_GC320_Technical_Reference_Manual_V1.0_A.pdf"
+  },
+  "fidelity_limits": [
+    "general FIR",
+    "fractional origins",
+    "partial destination subrect",
+    "prefetch/cache/fault order",
+    "physical timing",
+    "full native HMI"
+  ],
+  "physical_gpu_validated": false
+}

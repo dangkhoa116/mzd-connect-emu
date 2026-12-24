@@ -1,0 +1,229 @@
+{
+  "date": "2026-10-27",
+  "engine": "native-qemu-software-system",
+  "transport": "MCP stdio via official Python ClientSession",
+  "uses_chromium": false,
+  "firmware_update": "cmu150_ADR_74.00.333A_mass.up",
+  "firmware_sha256": {
+    "usr/bin/winston": "43d86d994ae178569bef0324f9f9f25fe238b5d06f19a6114e80ab5b7d7ed2e5",
+    "jci/opera/opera": "0807ab186b322f6b1c3f745ca0d438e838d40fa0fc068dfc0f5aa5cc2202b724"
+  },
+  "firmware_payloads": {
+    "linux1/e0000000001.dat.gz": {
+      "size": 3818701,
+      "sha256": "d289eadc79a35d94966e04b4739f65f38dcea4094787ba3c8d64700308a692d9",
+      "zip_crc32_verified": true
+    },
+    "rootfs1/e0000000001.dat.gz": {
+      "size": 230262076,
+      "sha256": "8304b6cd574b25a232b1a42bcad7f189d4e10df842ba66ea0a958bbc599e6566",
+      "zip_crc32_verified": true
+    }
+  },
+  "kernel": {
+    "release": "6.1.176-cmu-soft",
+    "source_archive_sha256": "78cb82f50374e337d973c32ebf60d16e162589e45032db30f7a0d5295272de5e",
+    "config_sha256": "951967e2c1cc37aed1aae08a11141b0d1b9bb623ac8bb1373431274da147bd65",
+    "kernel_sha256": "82e2368205ee52468cda3c2eebd6472daba2716c855941b4aca5d46da6e4aeac"
+  },
+  "prepared_guest": {
+    "agent_control": true,
+    "guest_seconds": 600,
+    "vehicle_services_selected": true,
+    "mcu_bridge": false,
+    "tau_timeout_override_ms": null,
+    "vip": "Synthetic protocol peer, not original MCU firmware",
+    "patches": [
+      {
+        "source_sha256": "32431c6b74c8ba531fcc10c50748075416e0f7dc1a3f903f182d816a0f3f5fc2",
+        "patched_sha256": "bc8e213013e9090e17acb287f1727b72d7873f0b357712fb335b2fb72e48b91c",
+        "code_address": "0x6f79c",
+        "state_address": "0x8ee54",
+        "purpose": "Resume original Disclaimer after completed intro when system is already Normal"
+      }
+    ],
+    "generated_sha256": {
+      "emu-mod-spidev.ko": "1ae2e5a6e141ed83a0cdb2b9a204af29d894bc61216ca9ca0693eb49ded998b6",
+      "emu-mod-snd_timer.ko": "fc614f4595cdf49cb2a592b2a3c1e9b706d96c4eb9ca5d664508766391ca0925",
+      "emu-mod-snd_pcm.ko": "7a3ac2c42b3ae5bb9234f719df9556e05ac08e42b0c63915251e8dad0ab1a004",
+      "emu-mod-snd_hda_core.ko": "d36cd667c9bb22d98c02afea05af66c1ada81e5330284860d1c39477bb8b8c3d",
+      "emu-mod-snd_hda_codec.ko": "daa6d20db86947e81bd12b35ef27748049f27410b6ce84a256c0f3aeae5ab9cd",
+      "emu-mod-snd_hda_codec_generic.ko": "89e050a258423661a454a774922269841ac13f00dc3f978fd9f1c4107c030ae4",
+      "emu-mod-snd_intel_dspcfg.ko": "e5baabfa7b2771a648d1b510fb9587f69a239975d469fd3a2336d3d49999b03b",
+      "emu-mod-snd_hda_intel.ko": "b2e8fca03888e05f02f421c603cec96b0fb0f9450e9570d6e6eb60dffd191985",
+      "emu-mod-snd_aloop.ko": "918776ebca2a8da3faca50e38397c20c4c5f452bfa0d483f5e2fc1f482425d4f",
+      "emu-modules": "ede02d8038855026e3afa54a02145270d25c675b7b0da8da4bc9d7dbdefa92b9",
+      "emu-virt-init": "22e14387f6b4697165db5e469c547c1b7ad7eec91b76c661b953a136e051760e",
+      "emu-virt-services": "6862a7da9a9b29d216e48eca90d9c6666113b8756437ca869c195038da47020c",
+      "emu-mazda-gpio.ko": "ac7af9335ffde1c485c8bc5913d2e57ee9a21e16fd898a9a914149ce564c19da",
+      "emu-libwlxs-software.so": "d1144b3b65319ef17abdd057b92c33c64048daa5b4568eed901fb4b1929bfa98",
+      "emu-component-fault.so": "773b38eed939a6a32d8013fdd3d2e8955a801a10c4a2f83dbd96455f587601d8",
+      "emu-shm-pattern": "25aeb8c8960ad7e560fff84b5194af78cddaef7880fe8a26d4dc303623e2530e",
+      "emu-input-devices": "dd97d82fee1aa3dfed77f645ab1cb7e44e64c314b41955fba0cea9a2a911de0f",
+      "emu-display-service": "2fdfca48ddfcd8b33a5fb6969e5db1f5e06264dcea463ba20779e2ee9377b584",
+      "emu-splashplayer": "16271cc81e9b7cc7166ecfbcf31a5c5cc457b75067e8a62733658d204f9a78dd",
+      "emu-sm-minimal.conf": "73b1708078bafa17590a81c4d1f9cd5bbd9afb4ab8b9f9e0df91cc4672a165bd",
+      "emu-seconds": "ab8e9a58c47abe1aeff8ae620a0ed614ee77d507ef52799d4c103d69ff35d85c",
+      "emu-agent-input": "d31d78dfa6d684108fe2e4350a7bfebf3bea00a0b7cf10fa510794f023befd6b",
+      "emu-agent-control": "a3713a47aa178d09d8605db3bbbe4355a46a40a4dc6e8b7a141b96dc394688d9",
+      "emu-libjciuiasystem-intro-fix.so": "bc8e213013e9090e17acb287f1727b72d7873f0b357712fb335b2fb72e48b91c",
+      "emu-mazda-vip.ko": "fedf8f6f7b86240d0edc56aa10ca4874941034441d94bf5d7c0d47d3b1193216",
+      "emu-mazda-hda-mic.ko": "4f2506bd2fda18c1170da00e0b309d4cb3eed048544269104469512c02a43bd5",
+      "emu-vip-service": "45d8101bf41022f2e77d6b9e43e61687bfb5127debf96655f51b286aaaf015ff",
+      "emu-audio-adapter.conf": "1d3106ea57918d50185e7ca421e104f66192337dd671c949f3b888f5a3888954"
+    }
+  },
+  "qemu": {
+    "version": "10.0.13",
+    "machine": "virt,highmem=off",
+    "cpu": "cortex-a15",
+    "vcpus": 2,
+    "ram_mib": 1024,
+    "disk_snapshot": true,
+    "guest_nic": false
+  },
+  "observed_state": {
+    "agent_ready": true,
+    "service_last_events": {
+      "audio_config": "SM_SVC_CMD_STARTED",
+      "jciAppsdk": "SM_SVC_CMD_STARTED",
+      "jciDbapi": "SM_SVC_CMD_STARTED",
+      "settings": "SM_SVC_CMD_STARTED",
+      "system_mazda_my14": "SM_SVC_CMD_STARTED",
+      "audio_start": "SM_SVC_CMD_STARTED",
+      "jciBLMSettings": "SM_SVC_CMD_STARTED",
+      "jciVBS": "SM_SVC_CMD_STARTED",
+      "jciMMUI": "SM_SVC_CMD_STARTED",
+      "xsesvc2dbus_service": "SM_SVC_CMD_STARTED",
+      "xsesvc2dbus_tau": "SM_SVC_CMD_STARTED",
+      "audio_amplifier": "SM_SVC_CMD_STARTED",
+      "audio_control": "SM_SVC_CMD_STARTED",
+      "audio_manager": "SM_SVC_CMD_STARTED",
+      "tranlogo": "SM_SVC_CMD_STOPPED"
+    },
+    "markers": [
+      "CMUEMU_AGENT_READY 1",
+      "CMUEMU_FRAME_GZIP_BASE64_BEGIN",
+      "CMUEMU_FRAME_GZIP_BASE64_END",
+      "CMUEMU_INTRO_RACE_FIX_ENABLED",
+      "CMUEMU_UINPUT_READY",
+      "CMUEMU_VIP_HANDSHAKE_OK",
+      "SOFTWARE_OUTPUT_READY 800x480"
+    ],
+    "guest_status": {
+      "opera_alive": true,
+      "compositor_alive": true,
+      "sm_alive": true,
+      "memory_kib": {
+        "MemTotal": 1032604,
+        "MemFree": 755320,
+        "MemAvailable": 876496
+      },
+      "rss_kib": {
+        "opera": 128156,
+        "compositor": 12988,
+        "sm": 7752
+      }
+    },
+    "guest_status_fresh": true,
+    "frame": {
+      "nonblack_pixels": 384000,
+      "exact_colorbars": false,
+      "home_screen_verified": false
+    }
+  },
+  "visual_review": {
+    "method": "Inspected actual native compositor PNGs, not inferred from process/service markers",
+    "home_screen_verified": true,
+    "home_image": "home.png",
+    "observed": [
+      "Home icons, Communication label and 00:00 clock",
+      "Commander cw changed Home focus to Navigation in the navigation run",
+      "Enter opened Loading Navigation; no completed navigation claimed",
+      "Enter from Communication opened No Phone Connected",
+      "Phone dialog displayed Connect selected, followed by Bluetooth Settings"
+    ],
+    "not_verified": [
+      "Physical Bluetooth connection",
+      "Navigation map readiness",
+      "Back returning to Home",
+      "Audible output",
+      "Original kernel/Vivante/physical CMU fidelity"
+    ],
+    "tool_home_screen_verified": false
+  },
+  "sessions": [
+    {
+      "id": "811d8b8ce7434c73b14eef6d41753b81",
+      "keys": [
+        "enter",
+        "cw",
+        "cw",
+        "enter",
+        "back"
+      ],
+      "settle_seconds": 12,
+      "key_settle_seconds": 3,
+      "automatic_outcome": "Native process liveness, nonblack framebuffer and MCP input/capture passed",
+      "final_observed_screen": "Bluetooth Settings",
+      "stop_requested": true,
+      "qemu_exit_code": 0,
+      "timeout": false
+    },
+    {
+      "id": "b2124c0077254d69b5518016b41d5916",
+      "keys": [
+        "cw",
+        "cw",
+        "enter",
+        "back"
+      ],
+      "settle_seconds": 12,
+      "key_settle_seconds": 3,
+      "final_observed_screen": "Loading Navigation",
+      "navigation_ready": false
+    }
+  ],
+  "initial_failure": {
+    "outcome": "Opera exited 139 before usable native UI; audio timer errors were also observed",
+    "corrections": [
+      "Installed ARM libegl1 (GLVND front-end), avoiding firmware EGL fallback",
+      "Enabled CONFIG_SND_PCM_TIMER and rebuilt matching sound modules"
+    ],
+    "isolated_causality_tested": false
+  },
+  "validation": {
+    "unittest_tests": 19,
+    "unittest_skipped": 0,
+    "unittest_result": "pass with CMU_FIRMWARE_ROOT",
+    "mcp_protocol": "pass; 12 tools/resources/prompt/schema/lazy startup",
+    "mcp_fixture": "pass; labelled test double, isolation/reset/logs/cleanup",
+    "native_firmware": "pass for process/control/capture; visual outcomes listed separately"
+  },
+  "screenshots": {
+    "home.png": {
+      "size": 328314,
+      "sha256": "9fd0a800e381f21c1ce535c739e8d8f63409b7c28dc13c35a37f6209249ac364"
+    },
+    "phone-connect.png": {
+      "size": 105770,
+      "sha256": "78ede0e10137ffb457a4a5750dc6a6a90977b8a882decf2328eced4fe2129c4b"
+    },
+    "bluetooth-settings.png": {
+      "size": 173258,
+      "sha256": "cb33d75ef798b8c75319a2a4904b44ceb726e2ff9d17e3f2c2243df7bec21db4"
+    },
+    "disclaimer.png": {
+      "size": 64229,
+      "sha256": "4f8f1fb6c54c187c847932dac1c479a2222fd118e3856d71c81a2b058b40945e"
+    },
+    "navigation-selected.png": {
+      "size": 325386,
+      "sha256": "463fafc2c96ea850e39d14e3248e6d70da8de5b4f91a46da65b008f953061f89"
+    },
+    "navigation-loading.png": {
+      "size": 69076,
+      "sha256": "6fa2a248355bf139df0650928a3b41c183d63b06eefb529b158768c94bb1b548"
+    }
+  }
+}

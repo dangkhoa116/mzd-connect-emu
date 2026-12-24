@@ -1,0 +1,4381 @@
+Adaptations to ScorpAL/mzd-emu. Upstream notice follows.
+
+MIT License
+
+Copyright (c) 2026 ScorpAL
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+diff --git a/client/ui-polyfills.html b/client/ui-polyfills.html
+index da15dcd..c697aa6 100644
+--- a/client/ui-polyfills.html
++++ b/client/ui-polyfills.html
+@@ -128,0 +129,4 @@
++        // WinkCtrl.js picks its prefix by opera.version(): 'o', or none from 12.10 on. Without the event a
++        // wink never closes, and Common.js shows no other one.
++        relayAsLegacyOperaEvent('animationend', 'oAnimationEnd');
++        relayAsLegacyOperaEvent('animationend', 'AnimationEnd');
+diff --git a/docs/NATIVE_MAP.md b/docs/NATIVE_MAP.md
+index 7338b34..4299817 100644
+--- a/docs/NATIVE_MAP.md
++++ b/docs/NATIVE_MAP.md
+@@ -162 +162,4 @@ Longer notes on the entertainment files are in [Behaviour notes](#behaviour-note
+-- Not emulated, with a row in `routing.js` stating the reason: presets (favorites), HD, iTunes tagging, the Japanese lists and the traffic announcement dialogs.
++- Not emulated, with a row in `routing.js` stating the reason: HD, iTunes tagging, the Japanese lists and the traffic announcement dialogs.
++- `favoritesApp.js` (`libjciuiafavorites.so`, radio tab): the presets of both bands, with the list in `services/radioFavorites.js`.
++  Messages: `AudioStatusRadioPlay`, `ActiveFavId`, `ResultFavoriteAdd`, `ResultFavoriteDelete`, `ResultFavoriteMove`, `ResultFavoriteReplace`.
++  The GUI reads the list over APPSDK (`fav.GetFavoriteList`).
+diff --git a/docs/features.md b/docs/features.md
+index 06912d8..eb6053e 100644
+--- a/docs/features.md
++++ b/docs/features.md
+@@ -20 +20 @@ Everything that has no hardware behind it (tuner, disc drive, USB sticks) uses m
+-Not emulated: navigation, phone calls, CarPlay and Android Auto sessions, Pandora, HD radio, DVD video,
++Not emulated: the map program, the picture and sound of CarPlay and Android Auto, Pandora, HD radio, DVD video,
+@@ -34,0 +35,2 @@ Works:
++- AF: a weak or lost programme moves to its strongest frequency with the same PI code. REG off also accepts a regional variant.
++- Traffic announcements (region EU, FM playing, TA on): the two dialogs, their ten-second timeout, Cancel and TA Off. As in the radio service, other sources and AM are not interrupted.
+@@ -38 +40,24 @@ Works:
+-Not emulated: presets (favorites), HD radio, other regions, the station-change notification in the status bar.
++Not emulated: HD radio, other regions.
++
++## Navigation
++
++- Without a map card, the compass with the position of the car. With one, the loading screen and the map screen.
++- The next turn in the status bar over any screen, the notifications of the card, and the dialog for an unknown address.
++
++Not emulated: the navigation program itself (NNG, which needs its licensed card), so the map area is empty; addresses, favorites and the split screen.
++
++## CarPlay and Android Auto
++
++- A phone on the USB hub (a vehicle with `carPlayAndroidAuto`): the first dialog, the connected notification, the icon on Home and in the lists, and the switches in Settings > Devices.
++- The phone's screen with the status bar on or off, its audio source, the error of a phone that stops answering, and the cable. Home and Back go to the phone while its screen shows.
++
++Not emulated: the phone's protocol, picture and sound (its screen is black), wireless CarPlay and its device list, a change between two phones, the dialogs of a moving car.
++
++## Phone calls
++
++- Dial pad, call history (all and missed), contacts with several numbers, and the count of missed calls.
++- Outgoing and incoming calls, call waiting (hold or end the first), swap, conference, mute, transfer to the handset, keypad tones.
++- The wink or status bar notification at the end of a call or when a call fails, and the loss of the phone during a call.
++- The contacts and the history are made up ([`phonebook.json`](../server/fixtures/phonebook.json)).
++
++Not emulated: the sound of a call (it does not mute the audio source), voice control, a third call, the Contacts and message applications.
+@@ -55 +80,13 @@ Works:
+-Not emulated: favorites, HD radio, iTunes tagging, the Japanese lists, the traffic announcement dialog.
++Not emulated: HD radio, iTunes tagging, the Japanese lists.
++
++### Radio favorites
++
++The star of the FM and AM screens opens one list for both bands; holding it stores the station that plays.
++
++- Add, play, replace, move and delete, from the list and from the edit screens.
++- At most 50 stations. The next one asks which favorite to replace.
++- Storing a station again (same band, frequency and PI code) updates its name.
++- The list is saved in `server/data/emulator-state.json`.
++
++Not emulated: the communication and the navigation tab.
++Which screen follows a move, a removal or a replacement is a choice of the emulator (the Radio tab).
+diff --git a/server/appsdk/services.js b/server/appsdk/services.js
+index e68057c..659945a 100644
+--- a/server/appsdk/services.js
++++ b/server/appsdk/services.js
+@@ -15,0 +16 @@ const usbBrowse = require('../mmui/services/usbBrowse');
++const radioFavorites = require('../mmui/services/radioFavorites');
+@@ -86,5 +87,20 @@ module.exports = {
+-        // params.return_category is the category of the request, favList.arr_fav the items
+-        GetFavoriteList: (params) => ({
+-            return_category: params && params.category,
+-            favList: { arr_fav: [] }
+-        })
++        // params.return_category is the category of the request (0 radio, 1 communication, which is empty),
++        // favList.arr_fav the items: id, name and type (0 AM, 1 FM). The other keys are the native reply's.
++        GetFavoriteList: ({ requestId, category, startIndex = 0, maxItems = 50 } = {}) => {
++            const all = category === 0 ? radioFavorites.list() : [];
++            const items = all.slice(startIndex, startIndex + maxItems).map((fav) => ({
++                id: fav.id,
++                name: fav.displayName,
++                type: fav.band === 'FM' ? 1 : 0,
++                stationName: fav.stationName,
++                relayName: ''
++            }));
++            return {
++                return_requestId: requestId,
++                return_category: category,
++                return_startIndex: startIndex,
++                return_numItems: items.length,
++                return_totItems: all.length,
++                favList: { arr_fav: items, arr_fav_sz: items.length }
++            };
++        }
+diff --git a/server/appsdk/services.test.js b/server/appsdk/services.test.js
+index 1defd60..85e03ec 100644
+--- a/server/appsdk/services.test.js
++++ b/server/appsdk/services.test.js
+@@ -47,2 +47,9 @@ describe('the APPSDK services', () => {
+-            { category: 1 },
+-            { return_category: 1, favList: { arr_fav: [] } }
++            { requestId: 7, category: 1, startIndex: 0, maxItems: 50 },
++            {
++                return_requestId: 7,
++                return_category: 1,
++                return_startIndex: 0,
++                return_numItems: 0,
++                return_totItems: 0,
++                favList: { arr_fav: [], arr_fav_sz: 0 }
++            }
+diff --git a/server/dbapi/dbapiServer.test.js b/server/dbapi/dbapiServer.test.js
+index 2eda3d6..ead94ff 100644
+--- a/server/dbapi/dbapiServer.test.js
++++ b/server/dbapi/dbapiServer.test.js
+@@ -71,2 +71,2 @@ describe('dbapiServer', () => {
+-        it('the plugin registry of the emulator has the radio plugin with the FM and AM methods', () => {
+-            assert.deepEqual(Object.keys(plugins), ['radio']);
++        it('the plugin registry of the emulator has the phonebook and the radio plugin with the FM and AM methods', () => {
++            assert.deepEqual(Object.keys(plugins).sort(), ['pb', 'radio']);
+@@ -75,0 +76 @@ describe('dbapiServer', () => {
++                'FmAutoMemoryList',
+diff --git a/server/dbapi/pbPlugin.js b/server/dbapi/pbPlugin.js
+new file mode 100644
+index 0000000..552ae77
+--- /dev/null
++++ b/server/dbapi/pbPlugin.js
+@@ -0,0 +1,80 @@
++const phoneCalls = require('../mmui/services/phoneCalls');
++const phoneLink = require('../mmui/services/phoneLink');
++
++// The "pb" DBAPI plugin (libdbapipb.so): the contacts and the call history of the connected phone. The data
++// is fake (server/fixtures/phonebook.json) and has no pictures. The keys are the ones the GUI reads
++// (server/testing/guiContract.js, CONTRACT.dbapi). The code for "no such data" is the one of the radio plugin
++// (emulator choice; the error table of this plugin is not decoded).
++const OK = { eCode: 0, eStr: '' };
++const NO_DATA = { eCode: -9998, eStr: 'The operation cannot be performed!' };
++
++function page(list, params) {
++    const offset = Number.isInteger(params?.offset) && params.offset > 0 ? params.offset : 0;
++    const limit = Number.isInteger(params?.limit) && params.limit > 0 ? params.limit : list.length;
++    return { offset, rows: list.slice(offset, offset + limit) };
++}
++
++// Every method needs the phone the database belongs to.
++function withPhone(method) {
++    return (params) => (phoneLink.isConnected() ? method(params || {}) : { ...NO_DATA });
++}
++
++function contact(entry) {
++    return { ...entry, ctoPath: '', dbSeqNo: 1, orderId: entry.contactId };
++}
++
++function getContacts(params) {
++    const all = phoneCalls.contacts();
++    const { offset, rows } = page(all, params);
++    const contacts = rows.map(({ contactId, displayName }) => ({
++        contactId,
++        displayName,
++        ctoPath: '',
++        dbSeqNo: 1
++    }));
++    return { ...OK, count: rows.length, offset, totalCount: all.length, contacts };
++}
++
++// The first contact of every letter.
++function getContactsIndex() {
++    const indexList = [];
++    phoneCalls.contacts().forEach((entry, index) => {
++        const label = entry.displayName[0].toUpperCase();
++        if (indexList.at(-1)?.label !== label) {
++            indexList.push({ label, index });
++        }
++    });
++    return { ...OK, count: indexList.length, indexList };
++}
++
++function getContactDetails(params) {
++    const entry = phoneCalls.contacts().find(({ contactId }) => contactId === params.contactId);
++    return entry ? { ...OK, ...contact(entry) } : { ...NO_DATA };
++}
++
++function contactsByNumber(params) {
++    const found = phoneCalls.contactsOf(params.number);
++    return found.length ? { ...OK, count: found.length, contacts: found.map(contact) } : { ...NO_DATA };
++}
++
++function getCallHistory(params) {
++    const all = phoneCalls.callHistory(params.category);
++    const { offset, rows } = page(all, params);
++    return { ...OK, count: rows.length, offset, totalCount: all.length, callHistories: rows };
++}
++
++const done = () => ({ ...OK });
++
++module.exports = {
++    OpenContactsDb: withPhone(done),
++    CloseContactsDb: done,
++    OpenCallHistoryDb: withPhone(done),
++    CloseCallHistoryDb: done,
++    FreeContactObjectsByIds: done,
++    GetContacts: withPhone(getContacts),
++    GetContactsIndex: withPhone(getContactsIndex),
++    GetContactDetails: withPhone(getContactDetails),
++    GetContactByMatchedNumber: withPhone(contactsByNumber),
++    FindContactsByNumber: withPhone(contactsByNumber),
++    GetCallHistory: withPhone(getCallHistory)
++};
+diff --git a/server/dbapi/plugins.js b/server/dbapi/plugins.js
+index 34a56cd..d902f65 100644
+--- a/server/dbapi/plugins.js
++++ b/server/dbapi/plugins.js
+@@ -5 +5,2 @@ module.exports = {
+-    radio: require('./radioPlugin')
++    radio: require('./radioPlugin'),
++    pb: require('./pbPlugin')
+diff --git a/server/dbapi/radioPlugin.js b/server/dbapi/radioPlugin.js
+index ef4a07d..c81d51f 100644
+--- a/server/dbapi/radioPlugin.js
++++ b/server/dbapi/radioPlugin.js
+@@ -100,0 +101,21 @@ function fmNowPlayingMetadata(params) {
++// FmAutoMemoryList {}: stored frequencies with the associated station fields.
++function fmAutoMemoryList() {
++    const { list } = tuner.getAutoMemory('FM');
++    if (!list.length) return failure(ERRORS.CANNOT_BE_PERFORMED);
++    const stations = new Map(tuner.stations().map((station) => [station.frequency, station]));
++    return {
++        ...OK,
++        totalCount: list.length,
++        autoMemoryList: list.map((khz) => {
++            const frequency = khz / 1000;
++            const station = stations.get(frequency);
++            return {
++                frequency,
++                stationName: station?.stationName ?? '',
++                piCode: station?.piCode ?? 0,
++                relayName: ''
++            };
++        })
++    };
++}
++
+@@ -140,0 +162 @@ module.exports = {
++    FmAutoMemoryList: fmAutoMemoryList,
+diff --git a/server/fixtures/phonebook.json b/server/fixtures/phonebook.json
+new file mode 100644
+index 0000000..58a69ca
+--- /dev/null
++++ b/server/fixtures/phonebook.json
+@@ -0,0 +1,23 @@
++{
++    "_fake": true,
++    "contacts": [
++        { "contactId": 1, "displayName": "Anna Test", "numbers": [{ "category": "Mobile", "number": "5550101" }] },
++        {
++            "contactId": 2,
++            "displayName": "Binh Test",
++            "numbers": [
++                { "category": "Mobile", "number": "5550102" },
++                { "category": "Work", "number": "5550112" }
++            ]
++        },
++        { "contactId": 3, "displayName": "Chi Test", "numbers": [{ "category": "Home", "number": "5550103" }] },
++        { "contactId": 4, "displayName": "Garage Test", "numbers": [{ "category": "Work", "number": "5550104" }] },
++        { "contactId": 5, "displayName": "Minh Test", "numbers": [{ "category": "Mobile", "number": "5550105" }] }
++    ],
++    "callHistory": [
++        { "category": "Dialled", "number": "5550101", "minutesAgo": 12 },
++        { "category": "Missed", "number": "5550199", "minutesAgo": 45 },
++        { "category": "Received", "number": "5550102", "minutesAgo": 130 },
++        { "category": "Missed", "number": "5550103", "minutesAgo": 1500 }
++    ]
++}
+diff --git a/server/mmui-server.js b/server/mmui-server.js
+index 9693bfe..03f80a7 100644
+--- a/server/mmui-server.js
++++ b/server/mmui-server.js
+@@ -17,0 +18,3 @@ const stitcherApp = require('./mmui/uia/stitcherApp');
++const callsApp = require('./mmui/uia/callsApp');
++const carplayApp = require('./mmui/uia/carplayApp');
++const androidautoApp = require('./mmui/uia/androidautoApp');
+@@ -166,0 +170,3 @@ async function createMmuiServers(options = {}) {
++    callsApp.register();
++    carplayApp.register();
++    androidautoApp.register();
+@@ -169 +175,2 @@ async function createMmuiServers(options = {}) {
+-    const guiifm = new WebSocketServer({ port: ports.guiifm });
++    const host = options.host;
++    const guiifm = new WebSocketServer({ host, port: ports.guiifm });
+@@ -171 +178 @@ async function createMmuiServers(options = {}) {
+-    const appsdk = new WebSocketServer({ port: ports.appsdk });
++    const appsdk = new WebSocketServer({ host, port: ports.appsdk });
+@@ -173 +180 @@ async function createMmuiServers(options = {}) {
+-    const dbapi = new WebSocketServer({ port: ports.dbapi });
++    const dbapi = new WebSocketServer({ host, port: ports.dbapi });
+@@ -178 +185 @@ async function createMmuiServers(options = {}) {
+-        servers.control = createControlServer(ports.control);
++        servers.control = createControlServer(ports.control, host);
+diff --git a/server/mmui/controlPanel.js b/server/mmui/controlPanel.js
+index c05248c..b9abb5a 100644
+--- a/server/mmui/controlPanel.js
++++ b/server/mmui/controlPanel.js
+@@ -50,2 +50,2 @@ function usbSocketsMessage() {
+-function createControlServer(port) {
+-    const server = new WebSocketServer({ port: port });
++function createControlServer(port, host) {
++    const server = new WebSocketServer({ port, host });
+diff --git a/server/mmui/dispatcher.js b/server/mmui/dispatcher.js
+index 0231039..d47954d 100644
+--- a/server/mmui/dispatcher.js
++++ b/server/mmui/dispatcher.js
+@@ -17,0 +18 @@ const amradioApp = require('./uia/amradioApp');
++const favoritesApp = require('./uia/favoritesApp');
+@@ -20,0 +22,4 @@ const usbaudioApp = require('./uia/usbaudioApp');
++const callsApp = require('./uia/callsApp');
++const emnaviApp = require('./uia/emnaviApp');
++const carplayApp = require('./uia/carplayApp');
++const androidautoApp = require('./uia/androidautoApp');
+@@ -41,0 +47 @@ const applications = [
++    favoritesApp,
+@@ -44 +50,5 @@ const applications = [
+-    usbaudioApp
++    usbaudioApp,
++    callsApp,
++    emnaviApp,
++    carplayApp,
++    androidautoApp
+diff --git a/server/mmui/protocol.js b/server/mmui/protocol.js
+index f61d7bb..32bc06b 100644
+--- a/server/mmui/protocol.js
++++ b/server/mmui/protocol.js
+@@ -59,0 +60,4 @@ const sendContextChange = function (ws, uiaId, ctxtId, params, contextSeq, skipG
++            uiaId === 'phone' ||
++            uiaId === 'carplay' ||
++            uiaId === 'androidauto' ||
++            uiaId === 'emnavi' ||
+@@ -61,0 +66 @@ const sendContextChange = function (ws, uiaId, ctxtId, params, contextSeq, skipG
++            uiaId === 'favorites' ||
+diff --git a/server/mmui/routing.js b/server/mmui/routing.js
+index 1a622c4..de8aaf2 100644
+--- a/server/mmui/routing.js
++++ b/server/mmui/routing.js
+@@ -22 +22,7 @@ const NO_APP = 'application not emulated';
+-const FAVORITES = 'presets are favorites (libjciuiafavorites.so); the favorites are a later phase';
++const FAVORITES_TAB = 'favorites of the communication and the navigation tab';
++// The star and the station lists of the radio screens, answered by favoritesApp.js
++const RADIO_FAVORITES = {
++    SelectFavorites: { handledBy: 'favorites' },
++    SelectFavoritesStation: { handledBy: 'favorites' },
++    NoFavoriteSelected: { handledBy: 'favorites' }
++};
+@@ -40,0 +47,2 @@ const system = {
++    // The Home screen's Navigation item
++    SelectNavigation: { handledBy: 'emnavi' },
+@@ -43 +51 @@ const system = {
+-    SelectCarPlay: { notEmulated: NO_APP },
++    SelectCarPlay: { handledBy: 'carplay' },
+@@ -45 +53 @@ const system = {
+-    SelectAndroidAuto: { notEmulated: NO_APP },
++    SelectAndroidAuto: { handledBy: 'androidauto' },
+@@ -64 +72 @@ const system = {
+-    SelectActiveCall: { notEmulated: NO_APP },
++    SelectActiveCall: { handledBy: 'phone' },
+@@ -68,2 +76,2 @@ const system = {
+-    SelectCallHistory: { notEmulated: NO_APP },
+-    SelectPhone: { notEmulated: NO_APP },
++    SelectCallHistory: { handledBy: 'phone' },
++    SelectPhone: { handledBy: 'phone' },
+@@ -104,0 +113,3 @@ function opens(contextId) {
++const WIRELESS_CARPLAY =
++    'a screen of wireless CarPlay or of a change between two phones; the emulator has one phone on USB';
++
+@@ -106,0 +118,20 @@ module.exports = {
++    carplay: {
++        AddNewDevice: { notEmulated: WIRELESS_CARPLAY },
++        CancelDialog: { notEmulated: WIRELESS_CARPLAY },
++        DeleteThisDevice: { notEmulated: WIRELESS_CARPLAY },
++        PrecheckSelectDevice: { notEmulated: WIRELESS_CARPLAY },
++        ResultStartUSBCP: { notEmulated: WIRELESS_CARPLAY },
++        SelectActiveDevice: { notEmulated: WIRELESS_CARPLAY },
++        SelectCPDevice: { notEmulated: WIRELESS_CARPLAY },
++        SelectRetry: { notEmulated: WIRELESS_CARPLAY },
++        TimeOut: { notEmulated: WIRELESS_CARPLAY },
++        WCPConnectFailed: { notEmulated: WIRELESS_CARPLAY },
++    },
++    androidauto: {
++        AAUIEntered: { ignored: 'the phone would start its picture; the emulator has none' },
++        SelectMTPNotSave: { notEmulated: NATIVE_DIALOG },
++        CancelTerminateCPAndLaunchAA: { notEmulated: WIRELESS_CARPLAY },
++        CancelTerminateCPForLaunchAA: { notEmulated: WIRELESS_CARPLAY },
++        StopCarPlayAppMenu: { notEmulated: WIRELESS_CARPLAY },
++        StopCarPlaySetup: { notEmulated: WIRELESS_CARPLAY },
++    },
+@@ -113,2 +143,0 @@ module.exports = {
+-        // Long press on the station, the star of the radio screens (fmradioApp.js:2193, 2740)
+-        'Global.AddToFavorites': { notEmulated: FAVORITES },
+@@ -124,7 +153 @@ module.exports = {
+-        SelectFavorites: { notEmulated: FAVORITES },
+-        SelectFavoritesStation: { notEmulated: FAVORITES },
+-        NoFavoriteSelected: { notEmulated: FAVORITES },
+-        SelectAutoMemory: {
+-            notEmulated:
+-                'Auto Memory: the firmware has it outside the EU and Japan; the EU screen has the station list'
+-        },
++        ...RADIO_FAVORITES,
+@@ -137,4 +160,28 @@ module.exports = {
+-        SelectiTunesTagging: { notEmulated: 'iTunes tagging: USA only' },
+-        SelectClose: {
+-            notEmulated: 'the traffic announcement dialog is opened by the native side only'
+-        }
++        SelectiTunesTagging: { notEmulated: 'iTunes tagging: USA only' }
++    },
++    // Favorites (libjciuiafavorites.so): what the radio tab does not use
++    favorites: {
++        ...Object.fromEntries(
++            [
++                'RenameFavorite',
++                'SelectAddContactAddress',
++                'SelectAddContactFull',
++                'SelectAddContactNumber',
++                'SelectAddDestination',
++                'SelectAddLocation',
++                'SelectContactList',
++                'SelectDeleteHome',
++                'SelectDetailsAddress',
++                'SelectDetailsNumber',
++                'SelectEditHome',
++                'SelectEditRename',
++                'SelectHome',
++                'SelectRename',
++                'SelectReplaceContactAddress',
++                'SelectReplaceContactFull',
++                'SelectReplaceContactNumber',
++                'SelectReplaceDestination',
++                'SelectReplaceLocation'
++            ].map((eventId) => [eventId, { notEmulated: FAVORITES_TAB }])
++        ),
++        SelectTuneMixChannels: { notEmulated: 'satellite radio: USA only' }
+@@ -213,3 +260 @@ module.exports = {
+-        SelectFavorites: { notEmulated: FAVORITES },
+-        SelectFavoritesStation: { notEmulated: FAVORITES },
+-        NoFavoriteSelected: { notEmulated: FAVORITES },
++        ...RADIO_FAVORITES,
+@@ -265,0 +311,7 @@ module.exports = {
++    phone: {
++        SelectFavoritesNumber: {
++            notEmulated: 'long press in the call history: the contacts tab of the favorites is not emulated'
++        },
++        SelectByName: { notEmulated: 'the screen NumberOrName opens by voice only' },
++        SelectByNumber: { notEmulated: 'the screen NumberOrName opens by voice only' }
++    },
+diff --git a/server/mmui/services/audioSourceManager.js b/server/mmui/services/audioSourceManager.js
+index db58cc2..1db090a 100644
+--- a/server/mmui/services/audioSourceManager.js
++++ b/server/mmui/services/audioSourceManager.js
+@@ -34 +34,3 @@ const SOURCES = [
+-    'usbb'
++    'usbb',
++    'carplay',
++    'androidauto'
+@@ -47 +49,3 @@ const GUI_SOURCE_IDS = {
+-    usbb: 'USB_B'
++    usbb: 'USB_B',
++    carplay: 'CarPlay',
++    androidauto: 'AndroidAuto'
+@@ -448,0 +453 @@ module.exports = {
++    isEntertainmentScreen: isEntertainmentScreen,
+diff --git a/server/mmui/services/firmwareVersion.js b/server/mmui/services/firmwareVersion.js
+index 1a8aa75..ecb6b31 100644
+--- a/server/mmui/services/firmwareVersion.js
++++ b/server/mmui/services/firmwareVersion.js
+@@ -5 +5 @@ const logger = require('../../logger');
+-const VERSION_INI_FILE = path.join(__dirname, '..', '..', '..', 'jci', 'version.ini');
++const VERSION_INI_FILE = path.join(process.env.MZD_JCI_DIR || path.join(__dirname, '..', '..', '..', 'jci'), 'version.ini');
+diff --git a/server/mmui/services/naviUnit.js b/server/mmui/services/naviUnit.js
+new file mode 100644
+index 0000000..9dc1a5b
+--- /dev/null
++++ b/server/mmui/services/naviUnit.js
+@@ -0,0 +1,140 @@
++// The navigation unit as libjciuiaemnavi.so sees it (svcjcinavi.so and the NNG program behind it): the map card,
++// whether the navigation runs, the position of the car and the next turn. The NNG program itself is not run:
++// it needs its own licensed map card and draws on a video layer below the GUI.
++const CARDS = ['none', 'valid', 'invalid'];
++const HEADINGS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
++const UNITS = ['No_Display', 'Meter', 'KiloMeter', 'Mile', 'Yard', 'Feet'];
++const TURN_TYPES = ['Far', 'Now'];
++
++// Emulator choice: how long the navigation needs to start, and to draw its first map.
++const config = { loadMs: 3000, drawMs: 500 };
++const listeners = new Set();
++
++let card;
++let status; // 'notAvailable' | 'loading' | 'available'
++let location; // null while the position is not known
++let turn;
++let timer = null;
++
++function reset() {
++    clearTimeout(timer);
++    card = 'none';
++    status = 'notAvailable';
++    location = null;
++    turn = null;
++}
++
++reset();
++
++function emit(type) {
++    listeners.forEach((listener) => listener(type));
++}
++
++function getState() {
++    return { card, status, location: location && { ...location }, turn: turn && { ...turn } };
++}
++
++function setCard(next) {
++    if (!CARDS.includes(next)) {
++        return false;
++    }
++    if (next === card) {
++        return true;
++    }
++    clearTimeout(timer);
++    const hadCard = card !== 'none';
++    card = next;
++    status = card === 'valid' ? 'loading' : 'notAvailable';
++    turn = null;
++    if (card === 'valid') {
++        emit('cardInserted');
++        timer = setTimeout(() => {
++            status = 'available';
++            emit('available');
++        }, config.loadMs);
++        timer.unref?.();
++    } else {
++        emit(card === 'invalid' ? 'cardInvalid' : 'cardRemoved');
++        if (hadCard) {
++            emit('notAvailable');
++        }
++    }
++    return true;
++}
++
++function inRange(value, limit) {
++    return typeof value === 'number' && Math.abs(value) <= limit;
++}
++
++// { latitude, longitude, altitude (m), heading }, or null for no fix.
++function setLocation(next) {
++    const valid =
++        next === null ||
++        (typeof next === 'object' &&
++            inRange(next.latitude, 90) &&
++            inRange(next.longitude, 180) &&
++            Number.isInteger(next.altitude) &&
++            HEADINGS.includes(next.heading));
++    if (!valid) {
++        return false;
++    }
++    location = next && {
++        latitude: next.latitude,
++        longitude: next.longitude,
++        altitude: next.altitude,
++        heading: next.heading
++    };
++    emit('location');
++    return true;
++}
++
++// { type, distance, unit, streetName, diriconID }, or null to end the guidance. The GUI shows a tenth of
++// `distance` and the picture IcnTbt<diriconID>.png of the firmware (0: no arrow).
++function setTurn(next) {
++    if (next === null) {
++        turn = null;
++        emit('turn');
++        return true;
++    }
++    if (
++        status !== 'available' ||
++        typeof next !== 'object' ||
++        !TURN_TYPES.includes(next.type) ||
++        !UNITS.includes(next.unit) ||
++        !Number.isInteger(next.distance) ||
++        next.distance < 0 ||
++        typeof next.streetName !== 'string' ||
++        next.streetName.length > 128 ||
++        !Number.isInteger(next.diriconID ?? 0) ||
++        (next.diriconID ?? 0) < 0
++    ) {
++        return false;
++    }
++    const { type, distance, unit, streetName, diriconID = 0 } = next;
++    turn = { type, distance, unit, streetName, diriconID };
++    emit('turn');
++    return true;
++}
++
++// The address sent to the navigation is not on the map.
++function addressNotFound() {
++    if (status !== 'available') {
++        return false;
++    }
++    emit('addressNotFound');
++    return true;
++}
++
++module.exports = {
++    config,
++    reset,
++    getState,
++    setCard,
++    setLocation,
++    setTurn,
++    addressNotFound,
++    onChange: (listener) => {
++        listeners.add(listener);
++        return () => listeners.delete(listener);
++    }
++};
+diff --git a/server/mmui/services/phoneCalls.js b/server/mmui/services/phoneCalls.js
+new file mode 100644
+index 0000000..a10a705
+--- /dev/null
++++ b/server/mmui/services/phoneCalls.js
+@@ -0,0 +1,308 @@
++const phoneLink = require('./phoneLink');
++const { loadFixture } = require('../../fixtures');
++
++// The calls of the mock phone, the part of the Bluetooth hands-free service (svcjcibthf.so) that
++// libjciuiaphone.so works with: one call that rings, and up to two calls that are connecting, active or on
++// hold, or merged into a conference. callsApp.js turns the changes into screens.
++//
++// The other side of a call is the emulator's: it answers after `answerMs` (null: only remoteAnswer() does).
++// The contacts and the call history are fake (server/fixtures/phonebook.json); calls made here are added to the
++// history until the process ends.
++const config = { answerMs: 3000 };
++const CALL_IDS = ['call1', 'call2'];
++const listeners = new Set();
++
++let calls; // callId -> { number, state: 'connecting' | 'active' | 'held', incoming }
++let ringing; // { number } or null
++let merged;
++let muted;
++let onHandset;
++let digits;
++let timer = null;
++let history;
++let contacts;
++let missed;
++
++function reset() {
++    clearTimeout(timer);
++    const book = loadFixture('phonebook');
++    const now = Math.floor(Date.now() / 1000);
++    contacts = book.contacts;
++    history = book.callHistory.map((entry, index) => ({
++        id: index + 1,
++        category: entry.category,
++        number: entry.number,
++        timestamp: now - entry.minutesAgo * 60
++    }));
++    missed = 0;
++    ringing = null;
++    clearCalls();
++}
++
++function clearCalls() {
++    clearTimeout(timer);
++    calls = new Map();
++    merged = false;
++    muted = false;
++    onHandset = false;
++    digits = '';
++}
++
++reset();
++
++function emit(type, extra = {}) {
++    listeners.forEach((listener) => listener({ type, ...extra }));
++}
++
++function idOf(state) {
++    return CALL_IDS.find((id) => calls.get(id)?.state === state) || null;
++}
++
++function getState() {
++    return {
++        connected: phoneLink.isConnected(),
++        ringing: ringing && { ...ringing },
++        calls: CALL_IDS.filter((id) => calls.has(id)).map((callId) => ({ callId, ...calls.get(callId) })),
++        merged,
++        muted,
++        onHandset,
++        digits,
++        missed
++    };
++}
++
++function isNumber(value) {
++    return typeof value === 'string' && /^\+?[0-9*#]{1,40}$/.test(value);
++}
++
++// The rows IsConferenceorconnectingCall and IsCannotAddCall: no third call, and none beside one that connects.
++function canAddCall() {
++    return !ringing && calls.size < 2 && !idOf('connecting');
++}
++
++function log(category, number) {
++    const id = history.reduce((highest, entry) => Math.max(highest, entry.id), 0) + 1;
++    history.unshift({ id, category, number, timestamp: Math.floor(Date.now() / 1000) });
++    if (category === 'Missed') {
++        missed += 1;
++    }
++}
++
++function hold() {
++    const active = idOf('active');
++    if (active) {
++        calls.get(active).state = 'held';
++    }
++}
++
++function resume() {
++    if (!idOf('active') && !idOf('connecting') && idOf('held')) {
++        calls.get(idOf('held')).state = 'active';
++    }
++}
++
++function add(number, state, incoming) {
++    const callId = CALL_IDS.find((id) => !calls.has(id));
++    calls.set(callId, { number, state, incoming });
++    return callId;
++}
++
++// The end of one call; the state of the line goes back to its start values with the last one.
++function remove(callId) {
++    calls.delete(callId);
++    merged = false;
++    digits = '';
++    if (calls.size === 0) {
++        clearCalls();
++    }
++    resume();
++}
++
++// The head unit calls a number. False when the phone cannot take another call.
++function dial(number) {
++    if (!phoneLink.isConnected() || !isNumber(number) || !canAddCall()) {
++        return false;
++    }
++    hold();
++    const callId = add(number, 'connecting', false);
++    log('Dialled', number);
++    emit('outgoing', { callId });
++    if (config.answerMs !== null) {
++        timer = setTimeout(remoteAnswer, config.answerMs);
++        timer.unref?.();
++    }
++    return true;
++}
++
++function remoteAnswer() {
++    const callId = idOf('connecting');
++    if (!callId) {
++        return false;
++    }
++    clearTimeout(timer);
++    calls.get(callId).state = 'active';
++    emit('active', { callId });
++    return true;
++}
++
++// The call that connects gets no answer or the number is wrong.
++function remoteFail() {
++    const callId = idOf('connecting');
++    if (!callId) {
++        return false;
++    }
++    clearTimeout(timer);
++    remove(callId);
++    emit('dialFailed', { callId });
++    return true;
++}
++
++// Somebody calls the phone. The emulator takes no third call (the firmware's MultipleCallWaiting).
++function receive(number) {
++    if (!phoneLink.isConnected() || !isNumber(number) || !canAddCall()) {
++        return false;
++    }
++    ringing = { number };
++    emit('incoming');
++    return true;
++}
++
++// The ringing call is refused, or the caller gives up: both are a missed call (emulator choice).
++function ignore() {
++    if (!ringing) {
++        return false;
++    }
++    log('Missed', ringing.number);
++    ringing = null;
++    emit('ignored');
++    return true;
++}
++
++// how: 'end' ends the active call first, 'hold' keeps it. Without a call both just answer.
++function answer(how = 'hold') {
++    if (!ringing) {
++        return false;
++    }
++    const { number } = ringing;
++    ringing = null;
++    if (how === 'end') {
++        clearCalls();
++    } else {
++        hold();
++    }
++    log('Received', number);
++    const callId = add(number, 'active', true);
++    emit('answered', { callId });
++    return true;
++}
++
++// The active (or connecting) call ends, whoever hangs up; a conference ends as a whole.
++function end() {
++    const callId = idOf('connecting') || idOf('active') || idOf('held');
++    if (!callId) {
++        return false;
++    }
++    clearTimeout(timer);
++    const wasActive = calls.get(callId).state !== 'connecting';
++    if (merged) {
++        clearCalls();
++    } else {
++        remove(callId);
++    }
++    emit('ended', { callId, wasActive });
++    return true;
++}
++
++function swap() {
++    const active = idOf('active');
++    const held = idOf('held');
++    if (merged || !active || !held) {
++        return false;
++    }
++    calls.get(active).state = 'held';
++    calls.get(held).state = 'active';
++    emit('changed');
++    return true;
++}
++
++function merge() {
++    if (merged || !idOf('active') || !idOf('held')) {
++        return false;
++    }
++    calls.get(idOf('held')).state = 'active';
++    merged = true;
++    emit('changed');
++    return true;
++}
++
++function toggleMute() {
++    if (calls.size > 0) {
++        muted = !muted;
++        emit('mute');
++    }
++}
++
++function toggleHandset() {
++    if (calls.size > 0) {
++        onHandset = !onHandset;
++        emit('changed');
++    }
++}
++
++function sendDigit(digit) {
++    if (calls.size > 0 && typeof digit === 'string' && /^[0-9*#]$/.test(digit)) {
++        digits += digit;
++    }
++}
++
++function clearMissed() {
++    if (missed > 0) {
++        missed = 0;
++        emit('missed');
++    }
++}
++
++// The phone went away: its calls are gone for the head unit.
++function dropAll() {
++    ringing = null;
++    clearCalls();
++}
++
++function contactsOf(number) {
++    return contacts.filter((contact) => contact.numbers.some((entry) => entry.number === number));
++}
++
++// Newest first, with the name of the contact.
++function callHistory(category) {
++    return history
++        .filter((entry) => category === 'LastAll' || entry.category === category)
++        .map((entry) => ({ ...entry, displayName: contactsOf(entry.number)[0]?.displayName || '' }));
++}
++
++module.exports = {
++    config,
++    reset,
++    getState,
++    canAddCall,
++    dial,
++    remoteAnswer,
++    remoteFail,
++    receive,
++    ignore,
++    answer,
++    end,
++    swap,
++    merge,
++    toggleMute,
++    toggleHandset,
++    sendDigit,
++    clearMissed,
++    dropAll,
++    callHistory,
++    contactsOf,
++    contacts: () => contacts,
++    onChange: (listener) => {
++        listeners.add(listener);
++        return () => listeners.delete(listener);
++    }
++};
+diff --git a/server/mmui/services/projection.js b/server/mmui/services/projection.js
+new file mode 100644
+index 0000000..6c204b6
+--- /dev/null
++++ b/server/mmui/services/projection.js
+@@ -0,0 +1,176 @@
++const vehicleState = require('./vehicleState');
++
++// A phone on the USB hub that offers CarPlay or Android Auto, as libjciuiacarplay.so and libjciuiaandroidauto.so
++// see it (blmjcicarplay.so and blmjciaapa.so behind them). The phone's side of the protocol is not run: its
++// picture, which the car draws on a video layer below the GUI, and its sound do not exist.
++//
++// The kind of the phone is the id of its application: 'carplay' or 'androidauto'.
++const KINDS = ['carplay', 'androidauto'];
++
++// Emulator choice: how long a session needs to start.
++const config = { startMs: 1000 };
++const KEY_LIMIT = 20;
++const listeners = new Set();
++
++let phone; // { kind, name } | null
++let session;
++let statusBar;
++let keys;
++let timer = null;
++// kind + name of the phone -> the answer of the first dialog (true or false). The car keeps it, the emulator
++// forgets it at its end.
++const answers = new Map();
++
++function reset() {
++    clearTimeout(timer);
++    phone = null;
++    session = false;
++    statusBar = true;
++    keys = [];
++    answers.clear();
++}
++
++reset();
++
++function emit(type, kind = phone?.kind) {
++    listeners.forEach((listener) => listener(type, kind));
++}
++
++const answerKey = () => `${phone.kind}/${phone.name}`;
++
++function getState() {
++    return {
++        phone: phone && { ...phone },
++        enabled: phone ? (answers.get(answerKey()) ?? null) : null,
++        session,
++        statusBar,
++        keys: [...keys]
++    };
++}
++
++const hasSession = (kind) => session && phone.kind === kind;
++const isConnected = (kind) => phone !== null && phone.kind === kind;
++const isEnabled = (kind) => isConnected(kind) && answers.get(answerKey()) === true;
++
++function startSession() {
++    clearTimeout(timer);
++    timer = setTimeout(() => {
++        session = true;
++        statusBar = true;
++        emit('session');
++    }, config.startMs);
++    timer.unref?.();
++}
++
++function endSession() {
++    clearTimeout(timer);
++    session = false;
++    statusBar = true;
++}
++
++// Only the USB hub of scheme 4 carries the two (vehicle/data/hardware.json).
++function connect(kind, name) {
++    const valid =
++        KINDS.includes(kind) && typeof name === 'string' && name.length > 0 && name.length <= 64;
++    if (!valid || phone || !vehicleState.current().derived.headUnit.carPlayAndroidAutoAvailable) {
++        return false;
++    }
++    phone = { kind, name };
++    const answer = answers.get(answerKey());
++    if (answer === undefined) {
++        emit('ask');
++    } else if (answer) {
++        startSession();
++    }
++    return true;
++}
++
++function disconnect() {
++    if (!phone) {
++        return false;
++    }
++    const { kind } = phone;
++    endSession();
++    phone = null;
++    emit('ended', kind);
++    return true;
++}
++
++// The first dialog, or the switch in Settings > Devices.
++function setEnabled(kind, enabled) {
++    if (!isConnected(kind)) {
++        return false;
++    }
++    answers.set(answerKey(), enabled);
++    if (enabled && !session) {
++        startSession();
++    } else if (!enabled && session) {
++        endSession();
++        emit('ended');
++    }
++    return true;
++}
++
++// The phone stops answering.
++function fail() {
++    if (!phone) {
++        return false;
++    }
++    endSession();
++    emit('failed');
++    return true;
++}
++
++// The phone asks for the screen or gives it back (the car's icon on the phone's own screen).
++function setDisplay(shown) {
++    if (!session || typeof shown !== 'boolean') {
++        return false;
++    }
++    emit(shown ? 'show' : 'release');
++    return true;
++}
++
++// The phone lets the car's status bar show over its picture.
++function setStatusBar(shown) {
++    if (!session || typeof shown !== 'boolean') {
++        return false;
++    }
++    statusBar = shown;
++    emit('statusBar');
++    return true;
++}
++
++// The phone starts to play.
++function play() {
++    if (!session) {
++        return false;
++    }
++    emit('play');
++    return true;
++}
++
++function sendKey(key) {
++    keys = [...keys, key].slice(-KEY_LIMIT);
++}
++
++module.exports = {
++    KINDS,
++    config,
++    reset,
++    getState,
++    hasSession,
++    isConnected,
++    isEnabled,
++    connect,
++    disconnect,
++    setEnabled,
++    fail,
++    setDisplay,
++    setStatusBar,
++    play,
++    sendKey,
++    onChange: (listener) => {
++        listeners.add(listener);
++        return () => listeners.delete(listener);
++    }
++};
+diff --git a/server/mmui/services/radioFavorites.js b/server/mmui/services/radioFavorites.js
+new file mode 100644
+index 0000000..1d39091
+--- /dev/null
++++ b/server/mmui/services/radioFavorites.js
+@@ -0,0 +1,115 @@
++const settings = require('./settings');
++const tuner = require('./tuner');
++
++// The FM and AM presets: the list that the favorites service of the firmware (svcjcifavorites.so,
++// registry Radio/List and Radio/NumberFavorites) keeps. It holds at most 50 stations of both bands in the
++// order of the screen; the id of a favorite is its place, counted from 1, so a move or a removal
++// renumbers the ones after it (the GUI does the same with its copy, favoritesApp.js:2838).
++//
++// An entry is { band, khz, stationName, piCode }, kept as the setting radioFavorites.
++
++const MAX = 50;
++
++// The rule of FAV_AddFavoriteRadio_svc: a station is there already when the band, the frequency and the
++// PI code are the same.
++const isSame = (a, b) => a.band === b.band && a.khz === b.khz && a.piCode === b.piCode;
++
++function entries() {
++    return settings.currentSettings.radioFavorites;
++}
++
++function save(list) {
++    settings.currentSettings.radioFavorites = list;
++    settings.saveUserSettings();
++}
++
++// The name on the screen: the station name of FM if there is one, else the frequency ("%0.1f" MHz for FM,
++// "%.0f" kHz for AM).
++function displayName({ band, khz, stationName }) {
++    if (band === 'AM') {
++        return String(khz);
++    }
++    return stationName || (khz / 1000).toFixed(1);
++}
++
++function describe(entry, index) {
++    return {
++        id: index + 1,
++        band: entry.band,
++        frequency: entry.band === 'FM' ? entry.khz / 1000 : entry.khz,
++        stationName: entry.stationName,
++        displayName: displayName(entry)
++    };
++}
++
++function list() {
++    return entries().map(describe);
++}
++
++function get(id) {
++    return list()[id - 1];
++}
++
++// A station as an entry; undefined when the tuner cannot receive the frequency.
++function entryOf({ band, frequency, stationName, piCode }) {
++    if (!['FM', 'AM'].includes(band) || !tuner.isFrequency(band, frequency)) {
++        return undefined;
++    }
++    return {
++        band,
++        khz: band === 'FM' ? Math.round(frequency * 1000) : frequency,
++        stationName: typeof stationName === 'string' ? stationName.trim().slice(0, 80) : '',
++        piCode: Number.isInteger(piCode) && piCode >= 0 && piCode <= 0xffff ? piCode : 0
++    };
++}
++
++// The id of the favorite that is this station, or 0.
++function idOf(station) {
++    const entry = entryOf(station);
++    return entry ? entries().findIndex((other) => isSame(other, entry)) + 1 : 0;
++}
++
++// Adds a station, or puts it in the place of favorite `replaceId`. Returns { result, id }:
++//   added, replaced   the list changed
++//   updated           the station was there already; its name is the new one (the firmware does this in the
++//                     European and the 4A region, the only two the emulator has a tuner for)
++//   full              50 favorites. As in the firmware this is found before a station that is there already,
++//                     and only when nothing is replaced.
++//   invalid           no such frequency or no such favorite
++function add(station, replaceId) {
++    const entry = entryOf(station);
++    const replacing = replaceId !== undefined;
++    if (!entry || (replacing && !get(replaceId))) {
++        return { result: 'invalid' };
++    }
++    const next = [...entries()];
++    if (!replacing && next.length >= MAX) {
++        return { result: 'full' };
++    }
++    const known = next.findIndex((other) => isSame(other, entry));
++    const index = known >= 0 ? known : replacing ? replaceId - 1 : next.length;
++    next[index] = entry;
++    save(next);
++    return { result: known >= 0 ? 'updated' : replacing ? 'replaced' : 'added', id: index + 1 };
++}
++
++function remove(id) {
++    if (!get(id)) {
++        return false;
++    }
++    save(entries().filter((_entry, index) => index !== id - 1));
++    return true;
++}
++
++// `position` is the new place, counted from 0. Returns the new id, or 0 when there is no such place.
++function move(id, position) {
++    const next = [...entries()];
++    if (!get(id) || !Number.isInteger(position) || position < 0 || position >= next.length) {
++        return 0;
++    }
++    next.splice(position, 0, ...next.splice(id - 1, 1));
++    save(next);
++    return position + 1;
++}
++
++module.exports = { MAX, list, get, idOf, add, remove, move };
+diff --git a/server/mmui/services/settings.test.js b/server/mmui/services/settings.test.js
+index a0d6b2a..ec49ca1 100644
+--- a/server/mmui/services/settings.test.js
++++ b/server/mmui/services/settings.test.js
+@@ -76,0 +77 @@ describe('settings', () => {
++                'fmAutoMemory',
+@@ -79,0 +81 @@ describe('settings', () => {
++                'radioFavorites',
+diff --git a/server/mmui/services/settingsTable.js b/server/mmui/services/settingsTable.js
+index cbb368f..eab3323 100644
+--- a/server/mmui/services/settingsTable.js
++++ b/server/mmui/services/settingsTable.js
+@@ -93,0 +94,25 @@ const KINDS = {
++    // The radio presets (services/radioFavorites.js); the tuner checks the grid when one is played.
++    radioFavorites: {
++        check: (_kind, value) =>
++            Array.isArray(value) &&
++            value.length <= 50 &&
++            value.every(
++                (item) =>
++                    item &&
++                    ['FM', 'AM'].includes(item.band) &&
++                    isInt(item.khz) &&
++                    item.khz > 0 &&
++                    typeof item.stationName === 'string' &&
++                    item.stationName.length <= 80 &&
++                    isInt(item.piCode) &&
++                    item.piCode >= 0 &&
++                    item.piCode <= 0xffff
++            )
++                ? value.map(({ band, khz, stationName, piCode }) => ({
++                      band,
++                      khz,
++                      stationName,
++                      piCode
++                  }))
++                : undefined
++    },
+@@ -641,0 +667,2 @@ const ROWS = [
++    state('fmAutoMemory', { type: 'intList', min: 87500, max: 108000, maxLength: 206 }, [],
++        'EC 145: FM Auto Memory in the lab'),
+@@ -642,0 +670,6 @@ const ROWS = [
++    state(
++        'radioFavorites',
++        { type: 'radioFavorites' },
++        [],
++        'firmware: svcjcifavorites.so Radio/NumberFavorites 0; at most 50'
++    ),
+diff --git a/server/mmui/services/splashVideo.js b/server/mmui/services/splashVideo.js
+index df3b328..3369f7b 100644
+--- a/server/mmui/services/splashVideo.js
++++ b/server/mmui/services/splashVideo.js
+@@ -4 +4 @@ const path = require('path');
+-const RESOURCES_DIR = path.join(__dirname, '..', '..', '..', 'jci', 'resources');
++const RESOURCES_DIR = path.join(process.env.MZD_JCI_DIR || path.join(__dirname, '..', '..', '..', 'jci'), 'resources');
+diff --git a/server/mmui/services/statusMenu.js b/server/mmui/services/statusMenu.js
+index 95f2f98..630301e 100644
+--- a/server/mmui/services/statusMenu.js
++++ b/server/mmui/services/statusMenu.js
+@@ -7,0 +8 @@ const connectedApps = require('./connectedApps');
++const projection = require('./projection');
+@@ -99,0 +101,3 @@ function isAvailable(appName) {
++    if (projection.KINDS.includes(appName)) {
++        return projection.hasSession(appName);
++    }
+diff --git a/server/mmui/services/tuner.js b/server/mmui/services/tuner.js
+index 202104c..0bb1ffa 100644
+--- a/server/mmui/services/tuner.js
++++ b/server/mmui/services/tuner.js
+@@ -32 +32,4 @@ const config = {
+-    autoMemoryMs: 3000
++    autoMemoryMs: 3000,
++    // With AF on, a station received below this level (percent) is given up for a stronger alternative.
++    // The TAU's own thresholds are not in the CMU image: emulator choice.
++    afWeakSignal: 30
+@@ -41,0 +45,5 @@ const GRIDS = {
++    // ADR uses the Australia branch in the firmware GUI's 4A tuner tables.
++    '4A': {
++        FM: [{ name: 'adr-fm', low: 87500, high: 108000, step: 100 }],
++        AM: [{ name: 'adr-am', low: 531, high: 1602, step: 9 }]
++    },
+@@ -60,0 +69,2 @@ let amTable = null;
++let fmFixture = null;
++const AUTO_MEMORY_KEYS = { FM: "fmAutoMemory", AM: "amAutoMemory" };
+@@ -107,0 +118 @@ function stations() {
++    if (fmFixture !== null) return fmFixture.slice();
+@@ -109 +120,2 @@ function stations() {
+-    const list = Object.hasOwn(stationTable, regionKey()) ? stationTable[regionKey()] : [];
++    const fixtureRegion = regionKey() === '4A' ? 'EU' : regionKey();
++    const list = Object.hasOwn(stationTable, fixtureRegion) ? stationTable[fixtureRegion] : [];
+@@ -116,0 +129,55 @@ function toKHz(band, frequency) {
++// Whether the tuner can receive a frequency of the band (MHz for FM, kHz for AM).
++function isFrequency(band, frequency) {
++    if (!Number.isFinite(frequency)) return false;
++    const khz = toKHz(band, frequency);
++    return fromKHz(band, khz) === frequency && isOnGrid(band, khz);
++}
++
++function isFmFrequency(frequency) {
++    return isFrequency('FM', frequency);
++}
++
++// Test stations describe the received signal independently of saved tuner settings.
++function setFmFixture(stations) {
++    fmFixture = stations === null ? null : stations.slice().sort((a, b) => a.frequency - b.frequency);
++    ensure();
++    if (state.band === 'FM' && ['NORMAL_MODE', 'SCAN_RECEIVE_MODE'].includes(state.operationMode)) {
++        receive();
++        if (state.picode) state.afPicode = state.picode;
++        if (!followAlternative()) emit({ type: 'status' });
++    }
++}
++
++function signalOf(station) {
++    return station ? station.signal ?? 100 : 0;
++}
++
++// RDS PI code: country, coverage area, programme (two digits). Area codes 4 to F are the regional
++// variants of one programme.
++function isRegionalVariant(a, b) {
++    const area = (pi) => (pi >> 8) & 0xf;
++    return (a & 0xf0ff) === (b & 0xf0ff) && area(a) >= 4 && area(b) >= 4;
++}
++
++// AF (alternative frequencies): when the programme is weak or gone, the tuner moves by itself to the
++// strongest other frequency of the same PI code. REG on keeps to that code; REG off also accepts a regional
++// variant, after the exact ones. The TAU does this alone: the CMU only sees a new Tuner_status.
++function followAlternative() {
++    const { AF_SETTING, REG_SETTING } = radioSettings();
++    if (AF_SETTING !== 'ON' || state.band !== 'FM' || state.operationMode !== 'NORMAL_MODE' ||
++        !state.afPicode || signalOf(stationAt(state.khz.FM)) >= config.afWeakSignal) {
++        return false;
++    }
++    const others = stations().filter((station) =>
++        toKHz('FM', station.frequency) !== state.khz.FM && signalOf(station) >= config.afWeakSignal)
++        .sort((a, b) => signalOf(b) - signalOf(a));
++    const found = others.find((station) => station.piCode === state.afPicode) ||
++        (REG_SETTING === 'OFF' &&
++            others.find((station) => isRegionalVariant(station.piCode, state.afPicode)));
++    if (!found) return false;
++    logger.info('tuner', 'AF: %s MHz to %s MHz', state.khz.FM / 1000, found.frequency);
++    state.khz.FM = toKHz('FM', found.frequency);
++    settle();
++    return true;
++}
++
+@@ -147,2 +214,5 @@ function amFrequencies() {
+-    const list = Object.hasOwn(amTable, regionKey()) ? amTable[regionKey()] : [];
+-    return list.map((station) => station.frequency).sort((a, b) => a - b);
++    const fixtureRegion = regionKey() === '4A' ? 'EU' : regionKey();
++    const list = Object.hasOwn(amTable, fixtureRegion) ? amTable[fixtureRegion] : [];
++    return list.map((station) => station.frequency)
++        .filter((frequency) => isOnGrid('AM', frequency))
++        .sort((a, b) => a - b);
+@@ -190 +260,8 @@ function ensure() {
+-            autoMemory: { status: 'NONE', list: [] }
++            // The programme that AF follows: the PI code last received after a tune.
++            afPicode: 0,
++            trafficAlert: false,
++            autoMemory: Object.fromEntries(BANDS.map((band) => {
++                const savedList = saved[AUTO_MEMORY_KEYS[band]] || [];
++                const list = savedList.filter((khz) => Number.isInteger(khz) && isOnGrid(band, khz));
++                return [band, { status: list.length ? 'AVAILABLE' : 'NONE', list }];
++            }))
+@@ -192,3 +268,0 @@ function ensure() {
+-        const savedList = Array.isArray(saved.amAutoMemory) ? saved.amAutoMemory : [];
+-        const list = savedList.filter((khz) => Number.isInteger(khz) && isOnGrid('AM', khz));
+-        state.autoMemory = { status: list.length > 0 ? 'AVAILABLE' : 'NONE', list };
+@@ -195,0 +270 @@ function ensure() {
++        state.afPicode = state.picode;
+@@ -226,2 +301,4 @@ function persist() {
+-    if (JSON.stringify(current.amAutoMemory) !== JSON.stringify(state.autoMemory.list)) {
+-        changes.amAutoMemory = [...state.autoMemory.list];
++    for (const band of BANDS) {
++        const key = AUTO_MEMORY_KEYS[band];
++        const { list } = state.autoMemory[band];
++        if (JSON.stringify(current[key]) !== JSON.stringify(list)) changes[key] = [...list];
+@@ -239,3 +316,4 @@ function halt() {
+-    if (state.autoMemory.status === 'UPDATING') {
+-        // An update that is cut short leaves the list as it was (EC 45).
+-        state.autoMemory.status = state.autoMemory.list.length > 0 ? 'AVAILABLE' : 'NONE';
++    const memory = state.autoMemory[state.band];
++    if (memory.status === 'UPDATING') {
++        // An update that is cut short leaves the previous list intact.
++        memory.status = memory.list.length ? 'AVAILABLE' : 'NONE';
+@@ -260,0 +339 @@ function settle() {
++    state.afPicode = state.picode;
+@@ -288 +367,2 @@ function getState() {
+-        autoMemory: { status: state.autoMemory.status, list: [...state.autoMemory.list] },
++        trafficAlert: state.trafficAlert,
++        autoMemory: getAutoMemory('AM'),
+@@ -292,0 +373,5 @@ function getState() {
++function getAutoMemory(band) {
++    const memory = ensure().autoMemory[band];
++    return { status: memory.status, list: [...memory.list] };
++}
++
+@@ -296 +381,2 @@ function currentStation() {
+-    return state.band === 'FM' ? stationAt(state.khz.FM) : undefined;
++    const receiving = ['NORMAL_MODE', 'SCAN_RECEIVE_MODE'].includes(state.operationMode);
++    return state.band === 'FM' && receiving ? stationAt(state.khz.FM) : undefined;
+@@ -306,0 +393 @@ function setBand(band) {
++        endTrafficAlert();
+@@ -403 +490,7 @@ function scanStep() {
+-        state.khz[state.band] = nextStation('up', state.khz[state.band]);
++        const found = nextStation('up', state.khz[state.band]);
++        if (found === undefined) {
++            interrupt();
++            settle();
++            return;
++        }
++        state.khz[state.band] = found;
+@@ -430,5 +523,3 @@ function toggleScan() {
+-// The AM Auto Memory update (UpdateStationList, "Auto_M_Req ... Saving Freq" in libjciuiaamradio.so):
+-// the tuner goes through the band in AUTO_M_MODE, stores the stations it finds and returns to the
+-// frequency it saved. Only the AM band is emulated; what is found is every fake AM station and the
+-// time it takes is the emulator's (EC 45). Returns false when the AM band is not the one that plays.
+-function updateAutoMemory() {
++// Auto Memory scans the active band and preserves its tuning. Reuse the AM
++// timing for FM; a physical TAU trace would be needed to match scan timing.
++function updateAutoMemory(band = 'AM') {
+@@ -436,2 +527,2 @@ function updateAutoMemory() {
+-    if (state.band !== 'AM') {
+-        logger.warn('tuner', 'Auto Memory is updated on the AM band only');
++    if (!isReady() || state.band !== band) {
++        logger.warn('tuner', 'Auto Memory is updated on the %s band only', band);
+@@ -441,2 +532,2 @@ function updateAutoMemory() {
+-    const saved = state.khz.AM;
+-    state.autoMemory.status = 'UPDATING';
++    const memory = state.autoMemory[band];
++    memory.status = 'UPDATING';
+@@ -450,2 +541,2 @@ function updateAutoMemory() {
+-        state.autoMemory = { status: 'AVAILABLE', list: amFrequencies() };
+-        state.khz.AM = saved;
++        memory.list = frequencies(band);
++        memory.status = memory.list.length ? 'AVAILABLE' : 'NONE';
+@@ -471,0 +563,15 @@ function setSetting(type, mode) {
++    if (type === 'TA_SETTING' && mode === 'OFF') endTrafficAlert();
++    if (type !== 'TA_SETTING') followAlternative();
++    return true;
++}
++
++// The station begins a traffic announcement (RDS TA). svcjciradio.so enters its Traffic state only from
++// the FM state, and drops the RDS signal outside Europe; the TAU raises it only with TA on.
++function startTrafficAlert() {
++    ensure();
++    if (regionKey() !== 'EU' || state.band !== 'FM' || radioSettings().TA_SETTING !== 'ON' ||
++        state.trafficAlert) {
++        return false;
++    }
++    state.trafficAlert = true;
++    emit({ type: 'trafficAlert' });
+@@ -474,0 +581,8 @@ function setSetting(type, mode) {
++// The announcement ended, or Cancel_Traffic_alert.
++function endTrafficAlert() {
++    ensure();
++    if (!state.trafficAlert) return;
++    state.trafficAlert = false;
++    emit({ type: 'trafficAlert' });
++}
++
+@@ -483,0 +598 @@ module.exports = {
++    usesFmAutoMemory: () => regionKey() === '4A',
+@@ -496,0 +612,4 @@ module.exports = {
++    getAutoMemory,
++    isFrequency,
++    isFmFrequency,
++    setFmFixture,
+@@ -497,0 +617,2 @@ module.exports = {
++    startTrafficAlert,
++    endTrafficAlert,
+@@ -506,0 +628 @@ module.exports = {
++        fmFixture = null;
+diff --git a/server/mmui/services/tuner.test.js b/server/mmui/services/tuner.test.js
+index 6d31919..9671ad5 100644
+--- a/server/mmui/services/tuner.test.js
++++ b/server/mmui/services/tuner.test.js
+@@ -115,0 +116 @@ describe('tuner', () => {
++                trafficAlert: false,
+@@ -557,0 +559,49 @@ describe('tuner', () => {
++    describe('AF and REG', () => {
++        const station = (frequency, piCode, signal) => ({ frequency, piCode, signal, stationName: 'X' });
++        const plan = (a, b, c) => [
++            station(90.1, 0x1401, a), station(95.3, 0x1401, b), station(99.9, 0x1501, c),
++            station(104.5, 0x1402, 100)
++        ];
++
++        function start(af, reg) {
++            settings.currentSettings.radioAf = af;
++            settings.currentSettings.radioReg = reg;
++            tuner.setFmFixture(plan(90, 50, 80));
++            tuner.tuneTo(90.1);
++        }
++
++        it('AF moves a weak programme to its strongest frequency, one status', (t) => {
++            start('On', 'On');
++            const events = listen(t);
++            tuner.setFmFixture(plan(29, 50, 80));
++            assert.deepEqual(events.map((e) => [e.type, e.freq]), [['status', 95.3]]);
++            assert.equal(settings.currentSettings.fmFreq, 95.3);
++        });
++
++        it('stays on a good signal, and without AF', () => {
++            start('On', 'Off');
++            tuner.setFmFixture(plan(30, 100, 100));
++            assert.equal(tuner.getState().freq, 90.1);
++            start('Off', 'Off');
++            tuner.setFmFixture(plan(0, 100, 100));
++            assert.equal(tuner.getState().freq, 90.1);
++        });
++
++        it('REG off takes a regional variant after the exact code, REG on never does', () => {
++            start('On', 'On');
++            tuner.setFmFixture(plan(0, 0, 80));
++            assert.equal(tuner.getState().freq, 90.1);
++            tuner.setSetting('REG_SETTING', 'OFF');
++            assert.equal(tuner.getState().freq, 99.9);
++        });
++
++        it('finds a programme that vanished, but not after the user tuned away', () => {
++            start('On', 'On');
++            tuner.setFmFixture(plan(90, 50, 80).slice(1));
++            assert.equal(tuner.getState().freq, 95.3);
++            tuner.tuneTo(88.0);
++            tuner.setFmFixture(plan(90, 50, 80));
++            assert.equal(tuner.getState().freq, 88);
++        });
++    });
++
+diff --git a/server/mmui/settingsPersistence.test.js b/server/mmui/settingsPersistence.test.js
+index 5e2ccb1..c7a7a84 100644
+--- a/server/mmui/settingsPersistence.test.js
++++ b/server/mmui/settingsPersistence.test.js
+@@ -11,0 +12 @@ const tuner = require('./services/tuner');
++const radioFavorites = require('./services/radioFavorites');
+@@ -458,0 +460,12 @@ const STATE_SPECS = {
++    fmAutoMemory: {
++        act: (t) => {
++            const timers = useMockTimers(t);
++            tuner.updateAutoMemory('FM');
++            timers.tick(tuner.config.autoMemoryMs);
++        },
++        value: (saved) => saved.fmAutoMemory
++    },
++    radioFavorites: {
++        act: () => radioFavorites.add({ band: 'AM', frequency: 603 }),
++        value: [{ band: 'AM', khz: 603, stationName: '', piCode: 0 }]
++    },
+diff --git a/server/mmui/uia/amradioApp.js b/server/mmui/uia/amradioApp.js
+index 0e26174..7c3dbaf 100644
+--- a/server/mmui/uia/amradioApp.js
++++ b/server/mmui/uia/amradioApp.js
+@@ -20,2 +20,3 @@ const sendContextChange = protocol.sendContextChange;
+-// Not emulated, each with its reason in routing.js: the favorites, HD radio, iTunes tagging, the
+-// Japanese lists and the traffic alert dialog (US, Japan and the other regions of the firmware).
++// The presets are favorites (favoritesApp.js). Not emulated, each with its reason in routing.js: HD
++// radio, iTunes tagging, the Japanese lists and the traffic alert dialog (US, Japan and the other
++// regions of the firmware).
+@@ -86 +87 @@ function sendState(ws) {
+-    send(ws, 'RegionInformation', radioCommon.buildRegionInformation());
++    radioCommon.sendRegionInformation(ws, UIA_ID);
+diff --git a/server/mmui/uia/amradioApp.test.js b/server/mmui/uia/amradioApp.test.js
+index 19fc744..4339980 100644
+--- a/server/mmui/uia/amradioApp.test.js
++++ b/server/mmui/uia/amradioApp.test.js
+@@ -337 +337 @@ describe('amradioApp', () => {
+-        it('the favorites, HD, tagging and the Japanese lists log and change nothing', (t) => {
++        it('HD, tagging and the Japanese lists log and change nothing', (t) => {
+@@ -341,3 +340,0 @@ describe('amradioApp', () => {
+-                'SelectFavorites',
+-                'SelectFavoritesStation',
+-                'NoFavoriteSelected',
+diff --git a/server/mmui/uia/androidautoApp.js b/server/mmui/uia/androidautoApp.js
+new file mode 100644
+index 0000000..1971795
+--- /dev/null
++++ b/server/mmui/uia/androidautoApp.js
+@@ -0,0 +1,57 @@
++const projection = require('../services/projection');
++const projectionApp = require('./projectionApp');
++const { sendMsg } = require('./radioCommon');
++
++// Counterpart of libjciuiaandroidauto.so, after its decision table (decoded from 74.00.333). Not emulated: the
++// dialogs that end a CarPlay session first and the ones of a moving car or an unsupported phone.
++
++const UIA_ID = 'androidauto';
++
++const app = projectionApp.create({
++    uiaId: UIA_ID,
++    screen: 'AndroidAutoUI',
++    keepBelow: false, // DisplayReleased@AndroidAutoUI: Idle, CLEAR
++    // DisplayFirstConnectionDialog
++    ask(ws) {
++        app.send(ws, 'DeviceName', { deviceName: projection.getState().phone.name });
++        app.show(ws, 'NoteOnUseData');
++    },
++    connected: (ws) => app.send(ws, 'TimedSbn_AndroidautoConnected', {}),
++    // AAConnectionError: the dialog over any screen, on an empty back stack
++    failed: (ws) => app.show(ws, 'ErrorCondition_DNR', { clear: true }),
++    statusBar: (ws, shown) => app.send(ws, 'SbnVisibleStatus', { sbnVisibleStatus: shown ? 1 : 0 }),
++    visible(ws, available) {
++        sendMsg(ws, 'system', 'StatusMenuVisibleAndroidAuto', {
++            appName: UIA_ID,
++            state: available ? 'Visible' : 'Hidden'
++        });
++    }
++});
++
++const events = {
++    SelectAndroidAuto(ws, params, uiaId) {
++        // The same name is the item in the lists of the system and the button Agree of the first dialog.
++        if (uiaId === UIA_ID) {
++            app.goHome(ws);
++            projection.setEnabled(UIA_ID, true);
++        } else {
++            app.select(ws);
++        }
++    },
++    ChangeDialogNoteOnUseAudio: (ws) => app.show(ws, 'NoteOnUseAudio'),
++    SelectMTP(ws) {
++        projection.setEnabled(UIA_ID, false);
++        app.goHome(ws);
++    }
++};
++
++// OK of "the phone does not respond": Idle, CLEAR
++function handleYes(ws, screen) {
++    if (screen?.uiaId !== UIA_ID || screen.ctxtId !== 'ErrorCondition_DNR') {
++        return false;
++    }
++    app.goHome(ws);
++    return true;
++}
++
++module.exports = { uiaId: UIA_ID, events, handleYes, register: app.register };
+diff --git a/server/mmui/uia/btpairingApp.js b/server/mmui/uia/btpairingApp.js
+index c811c91..dad91c6 100644
+--- a/server/mmui/uia/btpairingApp.js
++++ b/server/mmui/uia/btpairingApp.js
+@@ -6,0 +7 @@ const statusMenu = require('../services/statusMenu');
++const callsApp = require('./callsApp');
+@@ -58,0 +60 @@ function handleToggleBluetooth(ws, enabled) {
++    callsApp.refreshConnection();
+diff --git a/server/mmui/uia/callsApp.js b/server/mmui/uia/callsApp.js
+new file mode 100644
+index 0000000..8585a6d
+--- /dev/null
++++ b/server/mmui/uia/callsApp.js
+@@ -0,0 +1,445 @@
++const protocol = require('../protocol');
++const navigationState = require('../state/navigationState');
++const phoneCalls = require('../services/phoneCalls');
++const phoneLink = require('../services/phoneLink');
++const mediaInputs = require('../services/mediaInputs');
++const statusMenu = require('../services/statusMenu');
++const { sendMsg } = require('./radioCommon');
++
++const sendContextChange = protocol.sendContextChange;
++
++// Counterpart of libjciuiaphone.so. The screens follow its decision table (_UniqueCells, decoded from
++// 74.00.333): a button only asks the phone for something, and the screen changes when the phone reports it
++// (services/phoneCalls.js). The keys of the messages are in server/testing/guiContract.js.
++//
++// Not emulated: the voice rows, a third call (MultipleCallWaiting), a call of a second phone or of CarPlay
++// (BTMultipleCall), and the sound: a call does not mute the source that plays.
++
++const UIA_ID = 'phone';
++const DEVICE_ID = 1; // emulator choice
++const ALL_CALLS = 1;
++const MISSED_CALLS = 2;
++
++const RINGING = ['IncomingCall', 'CallWaiting'];
++const IN_CALL = ['ActiveCall', 'ActiveCall1', 'ActiveCall2', 'ActiveCallMerged'];
++const DTMF = IN_CALL.map((ctxtId) => `${ctxtId}DTMF`);
++const CALL_SCREENS = [...RINGING, ...IN_CALL, ...DTMF, 'AddCall'];
++
++let recentTab = ALL_CALLS;
++let dialNumber = '';
++let confirmNumber = '';
++let wasConnected = false;
++
++const send = (ws, msgId, payload) => sendMsg(ws, UIA_ID, msgId, payload);
++const clients = () => statusMenu.connections();
++
++function sendAlert(ws, alertId, payload = {}) {
++    ws.send(JSON.stringify({ msgType: 'alert', uiaId: UIA_ID, alertId, params: { payload } }));
++}
++
++function currentContext(ws) {
++    const screen = protocol.currentScreen(ws);
++    return screen?.uiaId === UIA_ID ? screen.ctxtId : null;
++}
++
++// ---- What the GUI is told ----
++
++function sendMissedCount(ws) {
++    sendMsg(ws, 'system', 'StatusUpdateMissedCallCount', { missedCallCount: phoneCalls.getState().missed });
++}
++
++function sendConnection(ws) {
++    const connected = phoneLink.isConnected();
++    const appStatus = connected ? 'Available' : 'Unavailable';
++    sendMsg(ws, 'system', 'StatusMenu', { statusMenu: { appName: 'phone', appStatus } });
++    sendMissedCount(ws);
++    send(ws, 'PbConnectStatus', {
++        connStatus: connected ? 'connected' : 'noDevice',
++        deviceId: DEVICE_ID
++    });
++    send(ws, 'DbGreyOut', { ContactsDb: !connected, CallHistoryDb: !connected });
++}
++
++function activeOf(state) {
++    return state.calls.find((call) => call.state !== 'held') || state.calls[0];
++}
++
++function sendCallInfo(ws) {
++    const state = phoneCalls.getState();
++    const call = activeOf(state);
++    const common = {
++        cmuorphone: state.onHandset ? 'Handset' : 'Vehicle',
++        mute: state.muted ? 'on' : 'off'
++    };
++    const phoneCallStatus = !call ? 'Idle' : call.state === 'connecting' ? 'Connecting' : 'ActiveCall';
++    sendMsg(ws, 'system', 'StatusPhoneCall', { phoneCallStatus });
++    if (state.calls.length === 1) {
++        send(ws, 'ActiveCallInfo', {
++            activeCallInfoMsg: {
++                ...common,
++                type: phoneCallStatus,
++                callId: call.callId,
++                phoneNumber: call.number,
++                isActive: call.state === 'active'
++            }
++        });
++    } else if (state.calls.length === 2) {
++        const [first, second] = state.calls;
++        send(ws, 'ConferenceCallInfo', {
++            conferenceCallInfoMsg: {
++                ...common,
++                type: phoneCallStatus,
++                phoneNumber1: first.number,
++                phoneNumber2: second.number,
++                isActive1: first.state === 'active',
++                isActive2: second.state === 'active'
++            }
++        });
++    } else {
++        send(ws, 'NoCallState', {});
++    }
++}
++
++// ---- Screens ----
++
++// The rows of Activate: merged call, call 1, call 2, one call; null without a call.
++function callContext() {
++    const state = phoneCalls.getState();
++    if (state.calls.length === 0) {
++        return null;
++    }
++    if (state.merged) {
++        return 'ActiveCallMerged';
++    }
++    if (state.calls.length === 1) {
++        return 'ActiveCall';
++    }
++    return activeOf(state).callId === 'call1' ? 'ActiveCall1' : 'ActiveCall2';
++}
++
++// Takes the screens of a call off the back stack, with the lists opened from Add Call.
++function stripCallScreens() {
++    const stack = navigationState.goBackStack;
++    let adding = false;
++    const kept = stack.filter(({ uiaId, ctxtId }) => {
++        if (uiaId !== UIA_ID) {
++            adding = false;
++            return true;
++        }
++        adding = ctxtId === 'AddCall' || (adding && !IN_CALL.includes(ctxtId));
++        return !adding && !CALL_SCREENS.includes(ctxtId);
++    });
++    stack.splice(0, Infinity, ...kept);
++}
++
++function show(ws, ctxtId, params) {
++    sendContextChange(ws, UIA_ID, ctxtId, params);
++}
++
++function showCall(ws) {
++    stripCallScreens();
++    show(ws, callContext());
++}
++
++// Every GUI connection shows the new screen; the back stack is one for all of them.
++function showEverywhere(open) {
++    const [first, ...others] = clients();
++    if (first) {
++        open(first);
++        const top = navigationState.goBackStack.at(-1);
++        others.forEach((ws) =>
++            sendContextChange(ws, top.uiaId, top.ctxtId, top.params, top.contextSeq, true)
++        );
++    }
++}
++
++// The call screens close: the one below them is shown again if one of them was in front.
++function closeCallScreens(inFocus) {
++    stripCallScreens();
++    const top = navigationState.goBackStack.at(-1);
++    if (inFocus && top) {
++        clients().forEach((ws) =>
++            sendContextChange(ws, top.uiaId, top.ctxtId, top.params, top.contextSeq, true)
++        );
++    } else if (inFocus) {
++        showEverywhere((ws) => sendContextChange(ws, 'system', 'HomeScreen'));
++    }
++}
++
++function callScreenInFocus() {
++    return clients().some((ws) => CALL_SCREENS.includes(currentContext(ws)));
++}
++
++phoneCalls.onChange((event) => {
++    const inFocus = callScreenInFocus();
++    const phoneFront = clients().some((ws) => currentContext(ws));
++    const everyone = (tell) => clients().forEach(tell);
++    switch (event.type) {
++        case 'incoming': {
++            const { ringing, calls } = phoneCalls.getState();
++            everyone((ws) =>
++                send(ws, 'CallIdInfo', {
++                    callIdInfoMsg: {
++                        callId: calls.length ? 'call2' : 'call1',
++                        cmuorphone: 'Vehicle',
++                        phoneNumber: ringing.number,
++                        deviceName: phoneLink.deviceName()
++                    }
++                })
++            );
++            showEverywhere((ws) => show(ws, calls.length ? 'CallWaiting' : 'IncomingCall'));
++            break;
++        }
++        case 'mute':
++            everyone((ws) =>
++                send(ws, 'MuteStatus', { mute: phoneCalls.getState().muted ? 'on' : 'off' })
++            );
++            break;
++        case 'missed':
++            everyone(sendMissedCount);
++            break;
++        case 'outgoing':
++        case 'answered':
++            if (event.type === 'answered' && phoneCalls.getState().calls.length === 1) {
++                everyone((ws) => send(ws, 'ResetTimer', { dummy: 1 }));
++            }
++            everyone(sendCallInfo);
++            showEverywhere(showCall);
++            break;
++        case 'active':
++            everyone(sendCallInfo);
++            // The one-call screen redraws itself; with two calls the buttons depend on the context.
++            if (inFocus && callContext() !== 'ActiveCall') {
++                showEverywhere(showCall);
++            }
++            break;
++        case 'changed':
++            everyone(sendCallInfo);
++            if (inFocus) {
++                showEverywhere(showCall);
++            }
++            break;
++        case 'ignored':
++            everyone(sendMissedCount);
++            navigationState.goBackStack.splice(
++                0,
++                Infinity,
++                ...navigationState.goBackStack.filter(
++                    ({ uiaId, ctxtId }) => uiaId !== UIA_ID || !RINGING.includes(ctxtId)
++                )
++            );
++            if (clients().some((ws) => RINGING.includes(currentContext(ws)))) {
++                const top = navigationState.goBackStack.at(-1);
++                everyone((ws) =>
++                    top
++                        ? sendContextChange(ws, top.uiaId, top.ctxtId, top.params, top.contextSeq, true)
++                        : sendContextChange(ws, 'system', 'HomeScreen')
++                );
++            }
++            break;
++        case 'dialFailed':
++        case 'ended': {
++            const failed = event.type === 'dialFailed';
++            // The wink and the notification read the time of the call, which NoCallState stops.
++            everyone((ws) => {
++                if (phoneCalls.getState().calls.length > 0 && !failed) {
++                    return;
++                }
++                if (failed) {
++                    if (phoneFront) sendAlert(ws, 'GUI_DialingFailed_Alert');
++                    else send(ws, 'ShowDialFailedSbn', { dummy: 1 });
++                } else if (event.wasActive) {
++                    if (phoneFront) sendAlert(ws, 'GUI_CallEnded_Alert', { callId: event.callId });
++                    else send(ws, 'ShowCallEndSbn', { callId: event.callId });
++                }
++            });
++            everyone(sendCallInfo);
++            if (!callContext()) {
++                closeCallScreens(inFocus);
++            } else if (inFocus) {
++                showEverywhere(showCall);
++            }
++            break;
++        }
++        default:
++            break;
++    }
++});
++
++// StatusUpdatePhone: without the phone the application goes to Idle and its screens are cleared.
++function refreshConnection() {
++    const connected = phoneLink.isConnected();
++    if (connected === wasConnected) {
++        return;
++    }
++    wasConnected = connected;
++    if (!connected) {
++        const inFocus = clients().some((ws) => currentContext(ws));
++        const hadCall = phoneCalls.getState().calls.length > 0;
++        phoneCalls.dropAll();
++        const stack = navigationState.goBackStack;
++        stack.splice(0, Infinity, ...stack.filter(({ uiaId }) => uiaId !== UIA_ID));
++        if (hadCall) {
++            clients().forEach(sendCallInfo);
++        }
++        closeCallScreens(inFocus);
++    }
++    clients().forEach(sendConnection);
++}
++
++function register() {
++    wasConnected = phoneLink.isConnected();
++    statusMenu.onNewConnection(sendConnection);
++    mediaInputs.onChange(refreshConnection);
++}
++
++// ---- Events ----
++
++// The rows a_aIsPhoneDisconnected: the system's window "No connection".
++function needPhone(handler) {
++    return (ws, params) => {
++        if (phoneLink.isConnected()) {
++            handler(ws, params);
++        } else {
++            sendContextChange(ws, 'system', 'NoConnectionNotify');
++        }
++    };
++}
++
++function openDialPad(ws) {
++    dialNumber = '';
++    send(ws, 'DialpadNumber', { phoneNumber: '' });
++    show(ws, 'DialPad');
++}
++
++function activate(ws) {
++    if (callContext()) {
++        sendCallInfo(ws);
++        showCall(ws);
++    } else {
++        openDialPad(ws);
++    }
++}
++
++function openRecentCalls(ws, tab) {
++    recentTab = tab;
++    phoneCalls.clearMissed();
++    show(ws, 'RecentCalls', { payload: { recentTab } });
++}
++
++function call(ws, number) {
++    if (typeof number !== 'string' || !number) {
++        return;
++    }
++    if (!phoneCalls.canAddCall()) {
++        sendAlert(ws, 'GUI_CannotAddCall_Alert');
++        return;
++    }
++    phoneCalls.dial(number);
++}
++
++// The Call key of the dial pad; with no digits the GUI is told to fetch the number dialled last.
++function handleCallDialpadNumber(ws) {
++    if (dialNumber) {
++        call(ws, dialNumber);
++    } else {
++        send(ws, 'GetLastDialledNo', {});
++    }
++}
++
++function handleUpdateNumericField(_ws, params) {
++    const number = params?.payload?.phoneNumber;
++    dialNumber = typeof number === 'string' ? number : '';
++}
++
++function handleRecentCallsToggle(ws, params) {
++    if (currentContext(ws) !== 'RecentCalls') {
++        return;
++    }
++    navigationState.goBackStack.pop();
++    openRecentCalls(ws, params?.payload?.recentTab === MISSED_CALLS ? MISSED_CALLS : ALL_CALLS);
++}
++
++function handleSelectContactName(ws, params) {
++    const { contactId, numberCount, phoneNumber } = params?.payload || {};
++    if (numberCount > 1) {
++        send(ws, 'NumberDisambiguation', { contactId, contactType: 'All' });
++        show(ws, 'NumberDisambiguation');
++    } else {
++        call(ws, phoneNumber);
++    }
++}
++
++function handleCallRecentByLine(ws, params) {
++    const number = params?.payload?.phoneNumber;
++    if (typeof number === 'string' && number) {
++        confirmNumber = number;
++        send(ws, 'CallConfirmation', { phoneNumber: number, contactId: 0, byVoice: true });
++        show(ws, 'CallConfirmation');
++    }
++}
++
++function handleDtmfShow(ws) {
++    const ctxtId = currentContext(ws);
++    if (IN_CALL.includes(ctxtId)) {
++        const { digits } = phoneCalls.getState();
++        if (digits) {
++            send(ws, 'ShowDtmfDigit', { number: digits });
++        }
++        show(ws, `${ctxtId}DTMF`);
++    }
++}
++
++function handleDtmfHide(ws) {
++    if (DTMF.includes(currentContext(ws))) {
++        protocol.popContext(ws);
++    }
++}
++
++// Global.Yes and Global.No of the call confirmation; true when it was open.
++function handleAnswer(ws, yes) {
++    if (currentContext(ws) !== 'CallConfirmation') {
++        return false;
++    }
++    protocol.popContext(ws);
++    if (yes) {
++        call(ws, confirmNumber);
++    }
++    return true;
++}
++
++const callNumber = (ws, params) => call(ws, params?.payload?.phoneNumber);
++
++const events = {
++    // From the Communication list of the system application
++    SelectPhone: needPhone(activate),
++    SelectActiveCall: needPhone(activate),
++    SelectCallHistory: needPhone((ws) => openRecentCalls(ws, recentTab)),
++    CallDialpadNumber: handleCallDialpadNumber,
++    CallRecent: callNumber,
++    CallRecentByLine: handleCallRecentByLine,
++    DialpadUpdateNumericField: handleUpdateNumericField,
++    SelectAddCall: (ws) => show(ws, 'AddCall'),
++    SelectAnswer: () => phoneCalls.answer(),
++    SelectCMUAudio: () => phoneCalls.toggleHandset(),
++    SelectComMenu: (ws) => sendContextChange(ws, 'system', 'Communication'),
++    SelectContactName: handleSelectContactName,
++    SelectContacts: needPhone((ws) => show(ws, 'ChoosePhoneContact')),
++    SelectDialPad: needPhone(openDialPad),
++    SelectDtmfHide: handleDtmfHide,
++    SelectDtmfShow: handleDtmfShow,
++    SelectEndAnswer: () => phoneCalls.answer('end'),
++    SelectEndCall: () => phoneCalls.end(),
++    SelectHoldAnswer: () => phoneCalls.answer('hold'),
++    SelectIgnore: () => phoneCalls.ignore(),
++    SelectKeypadDigit: (_ws, params) => phoneCalls.sendDigit(params?.payload?.digit),
++    SelectMergeCall: () => phoneCalls.merge(),
++    SelectMuteCall: () => phoneCalls.toggleMute(),
++    SelectPhoneNumber: callNumber,
++    SelectRecentCalls: needPhone((ws) => openRecentCalls(ws, recentTab)),
++    SelectRecentCallsToggle: handleRecentCallsToggle,
++    SelectSwitchCall: () => phoneCalls.swap(),
++    SystemRedial: callNumber
++};
++
++module.exports = { uiaId: UIA_ID, events, register, handleAnswer, refreshConnection };
+diff --git a/server/mmui/uia/callsApp.test.js b/server/mmui/uia/callsApp.test.js
+new file mode 100644
+index 0000000..0eedc3e
+--- /dev/null
++++ b/server/mmui/uia/callsApp.test.js
+@@ -0,0 +1,210 @@
++const { describe, it, beforeEach } = require('node:test');
++const assert = require('node:assert/strict');
++
++const dispatcher = require('../dispatcher');
++const phoneCalls = require('../services/phoneCalls');
++const mediaInputs = require('../services/mediaInputs');
++const statusMenu = require('../services/statusMenu');
++const protocol = require('../protocol');
++const pb = require('../../dbapi/pbPlugin');
++const callsApp = require('./callsApp');
++const { assertSendMatches, assertDbapiReply } = require('../../testing/guiContract');
++const { createMockWs } = require('../../testing/mockWs');
++const { useCleanState, setBackStack, backStackPaths } = require('../../testing/state');
++
++describe('phone', () => {
++    useCleanState();
++    let ws;
++
++    const send = (eventId, payload, uiaId = 'phone') =>
++        dispatcher(ws, uiaId, eventId, payload && { payload });
++    const top = () => backStackPaths().at(-1);
++    const last = (msgId) => ws.messages.filter((m) => m.msgId === msgId).at(-1)?.params.payload;
++    const alerts = () => ws.messages.filter((m) => m.msgType === 'alert').map((m) => m.alertId);
++
++    beforeEach(() => {
++        phoneCalls.config.answerMs = null;
++        mediaInputs.setPhoneConnected(true);
++        callsApp.register();
++        ws = createMockWs();
++        statusMenu.sendAll(ws);
++        setBackStack();
++        protocol.sendContextChange(ws, 'system', 'HomeScreen');
++        protocol.sendContextChange(ws, 'system', 'Communication');
++    });
++
++    function dial(number) {
++        send('SelectPhone', undefined, 'system');
++        send('DialpadUpdateNumericField', { phoneNumber: number });
++        send('CallDialpadNumber');
++    }
++
++    it('dials, connects, and closes with the wink of the ended call', () => {
++        dial('5550101');
++        assert.equal(top(), 'phone/ActiveCall');
++        assert.equal(last('ActiveCallInfo').activeCallInfoMsg.type, 'Connecting');
++        phoneCalls.remoteAnswer();
++        assert.equal(last('ActiveCallInfo').activeCallInfoMsg.type, 'ActiveCall');
++        send('SelectEndCall');
++        assert.equal(top(), 'phone/DialPad');
++        assert.deepEqual(alerts(), ['GUI_CallEnded_Alert']);
++        assert.equal(pb.GetCallHistory({ category: 'Dialled' }).callHistories[0].number, '5550101');
++        assertSendMatches(ws.messages);
++    });
++
++    it('an empty number asks the GUI for the last dialled one; a failed call has its own wink', () => {
++        dial('');
++        assert.deepEqual(last('GetLastDialledNo'), {});
++        assert.equal(top(), 'phone/DialPad');
++        dial('5550199');
++        phoneCalls.remoteFail();
++        assert.deepEqual(alerts(), ['GUI_DialingFailed_Alert']);
++        assert.equal(top(), 'phone/DialPad');
++    });
++
++    it('answers a call over any screen; hung up elsewhere it is only notified', () => {
++        phoneCalls.receive('5550102');
++        assert.equal(top(), 'phone/IncomingCall');
++        assert.equal(last('CallIdInfo').callIdInfoMsg.phoneNumber, '5550102');
++        send('SelectAnswer');
++        assert.equal(top(), 'phone/ActiveCall');
++        send('SelectComMenu');
++        assert.equal(top(), 'system/Communication');
++        phoneCalls.end();
++        assert.deepEqual(last('ShowCallEndSbn'), { callId: 'call1' });
++        assert.deepEqual(alerts(), []);
++        assert.deepEqual(backStackPaths(), [
++            'system/HomeScreen',
++            'system/Communication',
++            'system/Communication'
++        ]);
++    });
++
++    it('an ignored call is a missed one until the call history opens', () => {
++        phoneCalls.receive('5550103');
++        send('SelectIgnore');
++        assert.equal(top(), 'system/Communication');
++        assert.deepEqual(last('StatusUpdateMissedCallCount'), { missedCallCount: 1 });
++        send('SelectCallHistory', undefined, 'system');
++        assert.equal(top(), 'phone/RecentCalls');
++        assert.deepEqual(last('StatusUpdateMissedCallCount'), { missedCallCount: 0 });
++        send('SelectRecentCallsToggle', { recentTab: 2 });
++        assert.equal(backStackPaths().filter((path) => path === 'phone/RecentCalls').length, 1);
++        send('CallRecent', { phoneNumber: '5550103' });
++        assert.equal(top(), 'phone/ActiveCall');
++    });
++
++    it('two calls: hold and answer, swap, merge, end', () => {
++        phoneCalls.receive('5550101');
++        send('SelectAnswer');
++        phoneCalls.receive('5550102');
++        assert.equal(top(), 'phone/CallWaiting');
++        send('SelectHoldAnswer');
++        assert.equal(top(), 'phone/ActiveCall2');
++        send('SelectSwitchCall');
++        assert.equal(top(), 'phone/ActiveCall1');
++        const info = last('ConferenceCallInfo').conferenceCallInfoMsg;
++        assert.deepEqual([info.isActive1, info.isActive2], [true, false]);
++        send('SelectMergeCall');
++        assert.equal(top(), 'phone/ActiveCallMerged');
++        send('SelectEndCall');
++        assert.equal(top(), 'system/Communication');
++        assert.deepEqual(phoneCalls.getState().calls, []);
++        assertSendMatches(ws.messages);
++    });
++
++    it('End + Answer drops the first call; the end of one of two leaves the other active', () => {
++        phoneCalls.receive('5550101');
++        send('SelectAnswer');
++        phoneCalls.receive('5550102');
++        send('SelectEndAnswer');
++        assert.equal(top(), 'phone/ActiveCall');
++        assert.equal(last('ActiveCallInfo').activeCallInfoMsg.phoneNumber, '5550102');
++        phoneCalls.receive('5550103');
++        send('SelectHoldAnswer');
++        send('SelectEndCall');
++        assert.equal(top(), 'phone/ActiveCall');
++        assert.equal(last('ActiveCallInfo').activeCallInfoMsg.phoneNumber, '5550102');
++        assert.equal(phoneCalls.getState().calls[0].state, 'active');
++    });
++
++    it('adds a call from the contacts, and takes no third one', () => {
++        phoneCalls.receive('5550101');
++        send('SelectAnswer');
++        send('SelectAddCall');
++        send('SelectContacts');
++        assert.equal(top(), 'phone/ChoosePhoneContact');
++        send('SelectContactName', { contactId: 2, numberCount: 2, phoneNumber: '5550112' });
++        assert.equal(top(), 'phone/NumberDisambiguation');
++        assert.deepEqual(last('NumberDisambiguation'), { contactId: 2, contactType: 'All' });
++        send('SelectPhoneNumber', { phoneNumber: '5550102' });
++        assert.equal(top(), 'phone/ActiveCall2');
++        assert.equal(last('ConferenceCallInfo').conferenceCallInfoMsg.type, 'Connecting');
++        assert.equal(phoneCalls.receive('5550103'), false);
++        send('CallRecent', { phoneNumber: '5550103' });
++        assert.deepEqual(alerts(), ['GUI_CannotAddCall_Alert']);
++        phoneCalls.remoteAnswer();
++        assert.equal(last('ConferenceCallInfo').conferenceCallInfoMsg.type, 'ActiveCall');
++    });
++
++    it('mute, handset and the tones of the keypad', () => {
++        phoneCalls.receive('5550101');
++        send('SelectAnswer');
++        send('SelectMuteCall');
++        assert.deepEqual(last('MuteStatus'), { mute: 'on' });
++        send('SelectCMUAudio');
++        assert.equal(last('ActiveCallInfo').activeCallInfoMsg.cmuorphone, 'Handset');
++        send('SelectDtmfShow');
++        assert.equal(top(), 'phone/ActiveCallDTMF');
++        send('SelectKeypadDigit', { digit: '4' });
++        send('SelectKeypadDigit', { digit: '#' });
++        send('SelectDtmfHide');
++        assert.equal(top(), 'phone/ActiveCall');
++        send('SelectDtmfShow');
++        assert.deepEqual(last('ShowDtmfDigit'), { number: '4#' });
++    });
++
++    it('confirms a call chosen by voice', () => {
++        send('CallRecentByLine', { phoneNumber: '5550104' });
++        assert.equal(top(), 'phone/CallConfirmation');
++        send('Global.No', undefined, 'common');
++        assert.equal(top(), 'system/Communication');
++        send('CallRecentByLine', { phoneNumber: '5550104' });
++        send('Global.Yes', undefined, 'common');
++        assert.equal(top(), 'phone/ActiveCall');
++    });
++
++    it('losing the phone drops the call and its screens', () => {
++        phoneCalls.receive('5550101');
++        send('SelectAnswer');
++        mediaInputs.setPhoneConnected(false);
++        assert.equal(top(), 'system/Communication');
++        assert.deepEqual(phoneCalls.getState().calls, []);
++        assert.equal(last('PbConnectStatus').connStatus, 'noDevice');
++        assert.equal(phoneCalls.receive('5550101'), false);
++        send('SelectPhone', undefined, 'system');
++        assert.equal(top(), 'system/NoConnectionNotify');
++    });
++
++    it('the phonebook replies have the keys the GUI reads', () => {
++        const requests = {
++            OpenContactsDb: {},
++            OpenCallHistoryDb: {},
++            GetContacts: { limit: 2, offset: 1 },
++            GetContactsIndex: {},
++            GetContactDetails: { contactId: 2 },
++            GetContactByMatchedNumber: { number: '5550112' },
++            GetCallHistory: { category: 'LastAll', limit: 3, offset: 0 }
++        };
++        for (const [method, params] of Object.entries(requests)) {
++            const reply = pb[method](params);
++            assert.equal(reply.eCode, 0, method);
++            assertDbapiReply('pb', method, reply);
++        }
++        assert.deepEqual(
++            pb.GetContacts({ limit: 2, offset: 1 }).contacts.map((entry) => entry.contactId),
++            [2, 3]
++        );
++        assert.notEqual(pb.GetContactByMatchedNumber({ number: '1' }).eCode, 0);
++    });
++});
+diff --git a/server/mmui/uia/carplayApp.js b/server/mmui/uia/carplayApp.js
+new file mode 100644
+index 0000000..578e0af
+--- /dev/null
++++ b/server/mmui/uia/carplayApp.js
+@@ -0,0 +1,63 @@
++const projection = require('../services/projection');
++const projectionApp = require('./projectionApp');
++const { sendMsg } = require('./radioCommon');
++
++// Counterpart of libjciuiacarplay.so, after its decision table (decoded from 74.00.333), for a phone on USB.
++// Not emulated: wireless CarPlay (the device list and its dialogs), the dialog StopForSetup of a moving car.
++
++const UIA_ID = 'carplay';
++let lastName = '';
++
++const app = projectionApp.create({
++    uiaId: UIA_ID,
++    screen: 'CarPlayUI',
++    keepBelow: true, // ReleaseDisplay@CarPlayUI: POP
++    // ConfirmUseCarPlay
++    ask(ws) {
++        app.send(ws, 'SendDeviceNameFirstDialog', {
++            friendlyname: projection.getState().phone.name
++        });
++        app.show(ws, 'NoteOnUseData');
++    },
++    connected: (ws) => app.send(ws, 'TimedSbn_CarplayConnected', { type: 0 }),
++    // DeviceError: a dialog in place of the picture, a notification over any other screen
++    failed(ws, focused) {
++        if (focused) {
++            app.show(ws, 'ErrorCondition');
++        } else {
++            app.send(ws, 'TimedSbn_CarplayNotResponding', {});
++        }
++    },
++    statusBar: (ws, shown) => app.send(ws, 'StatusBarRequested', { display: shown ? 1 : 0 }),
++    visible(ws, available) {
++        lastName = available ? projection.getState().phone.name : lastName;
++        sendMsg(ws, 'system', 'StatusMenuVisibleCarPlay', {
++            appName: UIA_ID,
++            state: available ? 'Visible' : 'Hidden',
++            deviceName: available ? lastName : ''
++        });
++    }
++});
++
++const events = {
++    SelectCarPlay: app.select,
++    SelectAgree(ws) {
++        app.leave(ws);
++        projection.setEnabled(UIA_ID, true);
++    },
++    SelectDisagree(ws) {
++        projection.setEnabled(UIA_ID, false);
++        app.show(ws, 'NoteOnUseAudio');
++    }
++};
++
++// OK of NoteOnUseAudio and of ErrorCondition: Idle, CLEAR
++function handleYes(ws, screen) {
++    if (screen?.uiaId !== UIA_ID || !['NoteOnUseAudio', 'ErrorCondition'].includes(screen.ctxtId)) {
++        return false;
++    }
++    app.goHome(ws);
++    return true;
++}
++
++module.exports = { uiaId: UIA_ID, events, handleYes, register: app.register };
+diff --git a/server/mmui/uia/commonApp.js b/server/mmui/uia/commonApp.js
+index 6686757..0dc4e0a 100644
+--- a/server/mmui/uia/commonApp.js
++++ b/server/mmui/uia/commonApp.js
+@@ -13,0 +14,8 @@ const cdApp = require('./cdApp');
++const favoritesApp = require('./favoritesApp');
++const fmradioApp = require('./fmradioApp');
++const callsApp = require('./callsApp');
++const emnaviApp = require('./emnaviApp');
++const carplayApp = require('./carplayApp');
++const androidautoApp = require('./androidautoApp');
++const projectionApp = require('./projectionApp');
++const protocolScreen = protocol.currentScreen;
+@@ -56,0 +65,9 @@ function handleYes(ws, _params, uiaId) {
++        if (
++            favoritesApp.handleYes(ws) ||
++            callsApp.handleAnswer(ws, true) ||
++            emnaviApp.handleYes(ws) ||
++            carplayApp.handleYes(ws, protocolScreen(ws)) ||
++            androidautoApp.handleYes(ws, protocolScreen(ws))
++        ) {
++            return;
++        }
+@@ -72,0 +90,3 @@ function handleNo(ws, _params, uiaId) {
++    if (callsApp.handleAnswer(ws, false)) {
++        return;
++    }
+@@ -80,0 +101,3 @@ function handleCancel(ws, _params, uiaId) {
++    if (isCommon(uiaId) && fmradioApp.handleCancel(ws)) {
++        return;
++    }
+@@ -91,0 +115,3 @@ function handleGoBack(ws, _params, uiaId) {
++    if (projectionApp.takeKey(ws, 'back')) {
++        return;
++    }
+diff --git a/server/mmui/uia/emnaviApp.js b/server/mmui/uia/emnaviApp.js
+new file mode 100644
+index 0000000..3ef7828
+--- /dev/null
++++ b/server/mmui/uia/emnaviApp.js
+@@ -0,0 +1,158 @@
++const protocol = require('../protocol');
++const navigationState = require('../state/navigationState');
++const audioSourceManager = require('../services/audioSourceManager');
++const naviUnit = require('../services/naviUnit');
++const statusMenu = require('../services/statusMenu');
++const { sendMsg } = require('./radioCommon');
++
++const sendContextChange = protocol.sendContextChange;
++
++// Counterpart of libjciuiaemnavi.so, after its decision table (decoded from 74.00.333). Without a map card the
++// Navigation item opens the compass; with one it goes through NaviLoading and NaviPreparing to Active. Active is
++// a hole in the GUI through which the car shows the map of the NNG program, which the emulator does not run
++// (services/naviUnit.js), so the area stays empty. Not emulated: addresses, favorites and the split screen.
++
++const UIA_ID = 'emnavi';
++let drawTimer = null;
++
++const send = (ws, msgId, payload) => sendMsg(ws, UIA_ID, msgId, payload);
++
++function currentContext(ws) {
++    const screen = protocol.currentScreen(ws);
++    return screen?.uiaId === UIA_ID ? screen.ctxtId : null;
++}
++
++// The screens of the application replace each other: it has one entry on the back stack.
++function show(ws, ctxtId) {
++    if (navigationState.goBackStack.at(-1)?.uiaId === UIA_ID) {
++        navigationState.goBackStack.pop();
++    }
++    if (ctxtId === 'Active') {
++        sendContextChange(ws, UIA_ID, ctxtId, { payload: { ScreenType: 'Full' } });
++        return;
++    }
++    if (ctxtId === 'Compass') {
++        sendLocation(ws);
++    }
++    sendContextChange(ws, UIA_ID, ctxtId);
++    if (ctxtId === 'NaviPreparing') {
++        // ReadyToShowNavi: the first map is drawn.
++        clearTimeout(drawTimer);
++        drawTimer = setTimeout(() => showMap(), naviUnit.config.drawMs);
++        drawTimer.unref?.();
++    }
++}
++
++function showMap() {
++    replaceEverywhere(['NaviPreparing'], 'Active');
++}
++
++// Changes the screen of every connection that shows one of `from`; the back stack is one for all of them.
++function replaceEverywhere(from, ctxtId) {
++    const shown = statusMenu.connections().filter((ws) => from.includes(currentContext(ws)));
++    if (shown.length === 0) {
++        // In the background the entry of the application follows, so Back does not open a stale screen.
++        for (const entry of navigationState.goBackStack) {
++            if (entry.uiaId === UIA_ID && from.includes(entry.ctxtId)) {
++                entry.ctxtId = ctxtId;
++                entry.params = undefined;
++            }
++        }
++        return;
++    }
++    shown.forEach((ws) => show(ws, ctxtId));
++}
++
++function sendLocation(ws) {
++    const { location } = naviUnit.getState();
++    send(ws, 'CurrentLocationInfo', {
++        isValidInfo: location ? 1 : 0,
++        showNeedle: Boolean(location),
++        heading: location ? location.heading : 'Invalid',
++        latitude: location ? location.latitude : 0,
++        longitude: location ? location.longitude : 0,
++        altitude: location ? location.altitude : 0,
++        altitudeUnit: 'KM'
++    });
++}
++
++function sendTurn(ws) {
++    const { turn } = naviUnit.getState();
++    if (turn) {
++        send(ws, 'StateSbn_NextTurn', turn);
++    } else {
++        send(ws, 'EndStateSbn_NextTurn', {});
++    }
++}
++
++const CARD_SBN = { cardInserted: 'Inserted', cardRemoved: 'Removed', cardInvalid: 'Invalid' };
++
++naviUnit.onChange((type) => {
++    const everyone = (tell) => statusMenu.connections().forEach(tell);
++    if (CARD_SBN[type]) {
++        everyone((ws) => send(ws, 'TimedSbn_SDCardStatus', { status: CARD_SBN[type] }));
++    }
++    switch (type) {
++        case 'cardInserted':
++            replaceEverywhere(['Compass'], 'NaviLoading');
++            break;
++        case 'available':
++            replaceEverywhere(['Compass', 'NaviLoading'], 'NaviPreparing');
++            break;
++        case 'notAvailable':
++            clearTimeout(drawTimer);
++            everyone(sendTurn);
++            replaceEverywhere(['NaviLoading', 'NaviPreparing', 'Active'], 'Compass');
++            break;
++        case 'location':
++            everyone((ws) => currentContext(ws) === 'Compass' && sendLocation(ws));
++            break;
++        case 'turn':
++            everyone(sendTurn);
++            break;
++        case 'addressNotFound':
++            clearTimeout(drawTimer);
++            replaceEverywhere(['NaviPreparing', 'Active'], 'AddressNotFound');
++            break;
++        default:
++            break;
++    }
++});
++
++// SelectNavigation of the system application: the row Activate.
++function activate(ws) {
++    if (currentContext(ws) === 'Active') {
++        return;
++    }
++    const contexts = {
++        available: 'NaviPreparing',
++        loading: 'NaviLoading',
++        notAvailable: 'Compass'
++    };
++    show(ws, contexts[naviUnit.getState().status]);
++}
++
++// OK of the dialog "address not found"; true when it was open.
++function handleYes(ws) {
++    if (currentContext(ws) !== 'AddressNotFound') {
++        return false;
++    }
++    protocol.popContext(ws);
++    return true;
++}
++
++const events = {
++    SelectNavigation: activate,
++    // The split screen's player button
++    IntentNowPlayingScreen: (ws) => audioSourceManager.resume(ws),
++    // The GUI waited three seconds in NaviPreparing.
++    preparingStucked: (ws) => {
++        if (currentContext(ws) === 'NaviPreparing') {
++            show(ws, 'Active');
++        }
++    },
++    // Pictures of road signs in /tmp that the GUI no longer shows; the emulator writes none.
++    RemoveRoadShieldFiles: () => {}
++};
++
++module.exports = { uiaId: UIA_ID, events, handleYes };
+diff --git a/server/mmui/uia/emnaviApp.test.js b/server/mmui/uia/emnaviApp.test.js
+new file mode 100644
+index 0000000..c9a5ec6
+--- /dev/null
++++ b/server/mmui/uia/emnaviApp.test.js
+@@ -0,0 +1,76 @@
++const { describe, it, beforeEach } = require('node:test');
++const assert = require('node:assert/strict');
++
++const dispatcher = require('../dispatcher');
++const naviUnit = require('../services/naviUnit');
++const statusMenu = require('../services/statusMenu');
++const protocol = require('../protocol');
++const { assertSendMatches } = require('../../testing/guiContract');
++const { createMockWs } = require('../../testing/mockWs');
++const { useCleanState, setBackStack, backStackPaths } = require('../../testing/state');
++const { useMockTimers } = require('../../testing/timers');
++
++describe('emnavi', () => {
++    useCleanState();
++    let ws;
++    const send = (eventId, uiaId = 'emnavi') => dispatcher(ws, uiaId, eventId);
++    const top = () => backStackPaths().at(-1);
++    const last = (msgId) => ws.messages.filter((m) => m.msgId === msgId).at(-1)?.params.payload;
++
++    beforeEach(() => {
++        ws = createMockWs();
++        statusMenu.sendAll(ws);
++        setBackStack();
++        protocol.sendContextChange(ws, 'system', 'HomeScreen');
++    });
++
++    it('without a card it is the compass, which follows the position', () => {
++        send('SelectNavigation', 'system');
++        assert.equal(top(), 'emnavi/Compass');
++        assert.equal(last('CurrentLocationInfo').isValidInfo, 0);
++        const position = { latitude: 10.8, longitude: 106.7, altitude: 9, heading: 'NE' };
++        assert.equal(naviUnit.setLocation(position), true);
++        assert.equal(last('CurrentLocationInfo').heading, 'NE');
++        assert.equal(naviUnit.setLocation({ ...position, heading: 'up' }), false);
++        assertSendMatches(ws.messages);
++    });
++
++    it('a card starts the navigation, taking it out goes back to the compass', (t) => {
++        const clock = useMockTimers(t);
++        send('SelectNavigation', 'system');
++        naviUnit.setCard('valid');
++        assert.equal(top(), 'emnavi/NaviLoading');
++        clock.tick(naviUnit.config.loadMs);
++        assert.equal(top(), 'emnavi/NaviPreparing');
++        clock.tick(naviUnit.config.drawMs);
++        assert.equal(top(), 'emnavi/Active');
++        naviUnit.setTurn({ type: 'Far', distance: 5000, unit: 'Meter', streetName: 'Test' });
++        assert.equal(last('StateSbn_NextTurn').distance, 5000);
++        naviUnit.setCard('none');
++        assert.equal(top(), 'emnavi/Compass');
++        assert.deepEqual(last('EndStateSbn_NextTurn'), {});
++        assert.deepEqual(last('TimedSbn_SDCardStatus'), { status: 'Removed' });
++        assert.deepEqual(backStackPaths(), ['system/HomeScreen', 'emnavi/Compass']);
++        assertSendMatches(ws.messages);
++    });
++
++    it('a card in the background changes no screen; an invalid one only tells', (t) => {
++        const clock = useMockTimers(t);
++        naviUnit.setCard('invalid');
++        assert.deepEqual(last('TimedSbn_SDCardStatus'), { status: 'Invalid' });
++        assert.equal(
++            naviUnit.setTurn({ type: 'Now', distance: 0, unit: 'Meter', streetName: '' }),
++            false
++        );
++        naviUnit.setCard('valid');
++        clock.tick(naviUnit.config.loadMs);
++        assert.equal(top(), 'system/HomeScreen');
++        send('SelectNavigation', 'system');
++        send('preparingStucked');
++        assert.equal(top(), 'emnavi/Active');
++        naviUnit.addressNotFound();
++        assert.equal(top(), 'emnavi/AddressNotFound');
++        send('Global.Yes', 'common');
++        assert.equal(top(), 'system/HomeScreen');
++    });
++});
+diff --git a/server/mmui/uia/favoritesApp.js b/server/mmui/uia/favoritesApp.js
+new file mode 100644
+index 0000000..d2091cd
+--- /dev/null
++++ b/server/mmui/uia/favoritesApp.js
+@@ -0,0 +1,302 @@
++const logger = require('../../logger');
++const protocol = require('../protocol');
++const navigationState = require('../state/navigationState');
++const audioSourceManager = require('../services/audioSourceManager');
++const radioFavorites = require('../services/radioFavorites');
++const tuner = require('../services/tuner');
++const radioCommon = require('./radioCommon');
++
++// Counterpart of libjciuiafavorites.so, the radio tab: the FM and AM presets. The list itself is in
++// services/radioFavorites.js; the GUI reads it over the APPSDK (fav.GetFavoriteList) every time the tab
++// opens and follows the Result... messages in between.
++//
++// The strings, limits and results are the firmware's. Emulator choices: after a move, a removal or a
++// replacement the Radio tab is shown again (the library has JumpToTabMoveFavoriteId and
++// JumpToTabDeleteFavoriteId, whose rows are not decoded), and an addition from a radio screen leaves that
++// screen in place and shows the alert on it.
++//
++// Not emulated, with a row in routing.js: the communication and the navigation tab.
++
++const UIA_ID = 'favorites';
++const TAB = 'Radio';
++const SOURCES = { FM: 'fmradio', AM: 'amradio' };
++const STATION_LISTS = ['StationList', 'AutoMemory'];
++
++const clients = new Set();
++// The station that waits for a place while MaxFavoritesNotification and SelectFavoriteToReplace are open.
++let pendingStation = null;
++
++function send(ws, msgId, payload) {
++    radioCommon.sendMsg(ws, UIA_ID, msgId, payload);
++}
++
++function sendAlert(ws, uiaId, alertId) {
++    ws.send(JSON.stringify({ msgType: 'alert', uiaId, alertId, params: {} }));
++}
++
++function open(ws, ctxtId, payload) {
++    protocol.sendContextChange(ws, UIA_ID, ctxtId, payload && { payload });
++}
++
++function topContext() {
++    const stack = navigationState.goBackStack;
++    return stack[stack.length - 1];
++}
++
++// The context of this application that is on top, or undefined.
++function currentContext() {
++    const top = topContext();
++    return top && top.uiaId === UIA_ID ? top.ctxtId : undefined;
++}
++
++function payloadOf(params) {
++    return (params && params.payload) || {};
++}
++
++// The station that plays, or undefined while the source is no radio.
++function playingStation() {
++    const { band, freq, stationName, picode } = tuner.getState();
++    return audioSourceManager.slots().active === SOURCES[band]
++        ? { band, frequency: freq, stationName, piCode: picode }
++        : undefined;
++}
++
++function sendPlaying(ws) {
++    const station = playingStation();
++    const frequency =
++        station && (station.band === 'FM' ? station.frequency.toFixed(1) : `${station.frequency}`);
++    send(ws, 'AudioStatusRadioPlay', {
++        radioPlay: station ? station.band : 'None',
++        displayName: station ? station.stationName || frequency : '',
++        stationName: station ? station.stationName : ''
++    });
++    // The GUI marks its first row for an id that it does not know, so "playing" goes out for a favorite only.
++    const favId = station ? radioFavorites.idOf(station) : 0;
++    send(ws, 'ActiveFavId', { favId, favPlayStatus: favId > 0 });
++}
++
++tuner.onChange((change) => {
++    if (change.type !== 'status' || tuner.getState().operationMode !== 'NORMAL_MODE') {
++        return;
++    }
++    clients.forEach((ws) => {
++        const screen = protocol.currentScreen(ws);
++        if (screen && screen.uiaId === UIA_ID) {
++            sendPlaying(ws);
++        }
++    });
++});
++
++// The GUI reads the name and the band of an addition and a replacement only (`named`).
++function sendResult(ws, msgId, fav, extra = {}) {
++    const named = msgId === 'ResultFavoriteAdd' || msgId === 'ResultFavoriteReplace';
++    send(ws, msgId, {
++        resultInfo: {
++            result: 'Success',
++            favoritesTab: TAB,
++            favId: fav.id,
++            ...(named && { displayName: fav.displayName, radioType: fav.band })
++        },
++        ...extra
++    });
++}
++
++// Back to the Radio tab with favorite `updatedFavId` in view, or to the screen from which the station was
++// added when the tab is not below.
++function leave(ws, updatedFavId) {
++    const stack = navigationState.goBackStack;
++    while (stack.length > 1 && currentContext() && currentContext() !== 'FavoritesRadioTab') {
++        stack.pop();
++    }
++    const top = topContext();
++    if (currentContext()) {
++        top.params = updatedFavId ? { payload: { updatedFavId } } : undefined;
++        sendPlaying(ws);
++    }
++    protocol.sendContextChange(ws, top.uiaId, top.ctxtId, top.params, top.contextSeq, true);
++}
++
++function store(ws, station, replaceId) {
++    const { result, id } = radioFavorites.add(station, replaceId);
++    if (result === 'invalid') {
++        logger.warn(UIA_ID, 'Station %j cannot be stored', station);
++        return;
++    }
++    if (result === 'full') {
++        pendingStation = station;
++        open(ws, 'MaxFavoritesNotification', { favoritesTab: TAB });
++        return;
++    }
++    const inside = currentContext() !== undefined;
++    const fav = radioFavorites.get(id);
++    if (result === 'added') {
++        sendResult(ws, 'ResultFavoriteAdd', fav);
++    } else {
++        sendResult(ws, 'ResultFavoriteReplace', fav, { replaceFavId: id });
++    }
++    pendingStation = null;
++    if (inside) {
++        leave(ws, id);
++    }
++    sendAlert(ws, UIA_ID, result === 'updated' ? 'FavoriteUpdated' : 'FavoriteAdded');
++}
++
++function storePlaying(ws, replaceId) {
++    const station = playingStation();
++    if (station) {
++        store(ws, station, replaceId);
++    } else {
++        logger.info(UIA_ID, 'No radio station plays, nothing to store');
++    }
++}
++
++// The star of the radio screens (short press).
++function handleSelectFavorites(ws) {
++    clients.add(ws);
++    if (typeof ws.once === 'function') {
++        ws.once('close', () => clients.delete(ws));
++    }
++    sendPlaying(ws);
++    open(ws, 'FavoritesRadioTab');
++}
++
++// The star held, or the centre of the dial: the station that plays; on a station list the GUI is asked for
++// the focused one and answers SelectFavoritesStation or NoFavoriteSelected.
++function handleAddToFavorites(ws) {
++    const top = topContext();
++    if (!top || !Object.values(SOURCES).includes(top.uiaId)) {
++        logger.info(UIA_ID, 'Global.AddToFavorites outside the radio is not emulated');
++    } else if (STATION_LISTS.includes(top.ctxtId)) {
++        radioCommon.sendMsg(ws, top.uiaId, 'SelectFocusedStationAsFavorite', {});
++    } else {
++        storePlaying(ws);
++    }
++}
++
++function handleSelectFavoritesStation(ws, params) {
++    const { stationType, frequency, stationName, PICode } = payloadOf(params).radioData || {};
++    store(ws, { band: stationType, frequency, stationName, piCode: PICode });
++}
++
++function handleSelectFavoritesTab(ws, params) {
++    const { favoritesTab } = payloadOf(params);
++    if (favoritesTab !== TAB) {
++        logger.info(UIA_ID, 'The tab %s is not emulated', favoritesTab);
++    } else if (currentContext() !== 'FavoritesRadioTab') {
++        leave(ws);
++    }
++}
++
++// Tunes directly to the favorite; its band becomes the source and shows NowPlaying (IntentRadioFavorite).
++function play(ws, fav) {
++    if (audioSourceManager.activate(ws, SOURCES[fav.band])) {
++        tuner.tuneTo(fav.frequency);
++    }
++}
++
++// The list is on five screens; the one that is open says what the choice is for.
++function handleSelectFavoriteList(ws, params) {
++    const { favoritesTab, favId, position } = payloadOf(params);
++    const fav = favoritesTab === TAB ? radioFavorites.get(favId) : undefined;
++    if (!fav) {
++        logger.warn(UIA_ID, 'No radio favorite %s', favId);
++        return;
++    }
++    switch (currentContext()) {
++        case 'FavoritesRadioTab':
++            play(ws, fav);
++            break;
++        case 'SelectFavoriteToMove':
++            openPosition(ws, favId, position);
++            break;
++        case 'SelectFavoriteToDelete':
++            open(ws, 'DeleteConfirmation', { favoritesTab: TAB, favId });
++            break;
++        case 'SelectFavoriteToReplace':
++            if (pendingStation) {
++                store(ws, pendingStation, favId);
++            }
++            break;
++        default:
++            logger.info(UIA_ID, 'SelectFavoriteList outside a list is ignored');
++    }
++}
++
++function openPosition(ws, favId, currentPosition) {
++    open(ws, 'SelectPosition', { favoritesTab: TAB, favId, currentPosition });
++}
++
++// An item of the edit screen of one favorite: `action(ws, favId, position)`.
++function edit(action) {
++    return (ws, params) => {
++        const { favId, position } = payloadOf(params);
++        if (radioFavorites.get(favId)) {
++            action(ws, favId, position);
++        } else {
++            logger.warn(UIA_ID, 'No radio favorite %s', favId);
++        }
++    };
++}
++
++function handleMoveFavorite(ws, params) {
++    const { favoritesTab, favId, newPosition } = payloadOf(params);
++    const fav = favoritesTab === TAB ? radioFavorites.get(favId) : undefined;
++    const newId = fav ? radioFavorites.move(favId, newPosition) : 0;
++    if (!newId) {
++        logger.warn(UIA_ID, 'Favorite %s cannot move to %s', favId, newPosition);
++        return;
++    }
++    sendResult(ws, 'ResultFavoriteMove', fav, { newPosition });
++    leave(ws, newId);
++}
++
++// SelectDelete is an item of the add/edit screen and the button of the confirmation.
++function handleSelectDelete(ws) {
++    if (currentContext() !== 'DeleteConfirmation') {
++        open(ws, 'SelectFavoriteToDelete', { favoritesTab: TAB });
++        return;
++    }
++    const { favId } = topContext().params.payload;
++    const fav = radioFavorites.get(favId);
++    if (radioFavorites.remove(favId)) {
++        sendResult(ws, 'ResultFavoriteDelete', fav);
++    }
++    leave(ws);
++}
++
++// Global.Yes, the Replace button of MaxFavoritesNotification (commonApp.js). Returns whether it was open.
++function handleYes(ws) {
++    if (currentContext() !== 'MaxFavoritesNotification') {
++        return false;
++    }
++    navigationState.goBackStack.pop();
++    open(ws, 'SelectFavoriteToReplace', { favoritesTab: TAB });
++    return true;
++}
++
++const events = {
++    'Global.AddToFavorites': handleAddToFavorites,
++    // Sent by the radio applications (routing.js)
++    SelectFavorites: handleSelectFavorites,
++    SelectFavoritesStation: handleSelectFavoritesStation,
++    NoFavoriteSelected: (ws, _params, uiaId) =>
++        sendAlert(ws, uiaId, 'Global_NoFavoriteSelected_Alert'),
++    // Sent by the favorites screens
++    SelectFavoritesTab: handleSelectFavoritesTab,
++    SelectAddEditFavorite: (ws) => open(ws, 'AddEditFavoritesRadio'),
++    SelectAddRadioCurrent: (ws) => storePlaying(ws),
++    SelectMove: (ws) => open(ws, 'SelectFavoriteToMove', { favoritesTab: TAB }),
++    SelectDelete: handleSelectDelete,
++    SelectFavoriteList: handleSelectFavoriteList,
++    SelectFavoriteListLong: edit((ws, favId, position) =>
++        open(ws, 'EditFavoritesRadio', { favId, position })
++    ),
++    SelectEditReplace: edit(storePlaying),
++    SelectEditMove: edit(openPosition),
++    SelectEditDelete: edit((ws, favId) =>
++        open(ws, 'DeleteConfirmation', { favoritesTab: TAB, favId })
++    ),
++    MoveFavorite: handleMoveFavorite
++};
++
++module.exports = { uiaId: UIA_ID, events, handleYes };
+diff --git a/server/mmui/uia/favoritesApp.test.js b/server/mmui/uia/favoritesApp.test.js
+new file mode 100644
+index 0000000..5d85c59
+--- /dev/null
++++ b/server/mmui/uia/favoritesApp.test.js
+@@ -0,0 +1,282 @@
++const { describe, it, beforeEach } = require('node:test');
++const assert = require('node:assert/strict');
++
++const fmradioApp = require('./fmradioApp');
++const amradioApp = require('./amradioApp');
++const dispatcher = require('../dispatcher');
++const services = require('../../appsdk/services');
++const audioSourceManager = require('../services/audioSourceManager');
++const radioFavorites = require('../services/radioFavorites');
++const settings = require('../services/settings');
++const tuner = require('../services/tuner');
++const { CONTRACT, assertSendMatches } = require('../../testing/guiContract');
++const { captureLogs } = require('../../testing/logs');
++const { createMockWs, contextPaths } = require('../../testing/mockWs');
++const { useCleanState, backStackPaths } = require('../../testing/state');
++const { useMockTimers } = require('../../testing/timers');
++
++const FM = (khz, stationName = '', piCode = 0) => ({ band: 'FM', khz, stationName, piCode });
++const AM = (khz) => ({ band: 'AM', khz, stationName: '', piCode: 0 });
++
++function send(ws, eventId, payload, uiaId = 'favorites') {
++    dispatcher(ws, uiaId, eventId, payload === undefined ? {} : { payload });
++}
++
++const names = () => radioFavorites.list().map((fav) => fav.displayName);
++const alerts = (ws) =>
++    ws.messages.filter((m) => m.msgType === 'alert').map((m) => `${m.uiaId}/${m.alertId}`);
++const last = (ws, msgId) => ws.messages.findLast((m) => m.msgId === msgId)?.params.payload;
++const lastContext = (ws) => ws.messages.findLast((m) => m.msgType === 'ctxtChg');
++
++describe('favoritesApp', () => {
++    useCleanState();
++    beforeEach(() => {
++        const { fmFreq, amFreq, radioBand, radioFavorites: none } = settings.DEFAULT_SETTINGS;
++        Object.assign(settings.currentSettings, {
++            fmFreq,
++            amFreq,
++            radioBand,
++            radioFavorites: structuredClone(none)
++        });
++        tuner.reset();
++        fmradioApp.register();
++        amradioApp.register();
++    });
++
++    // FM plays 90.1 (no station of the fixture unless the test sets one); every message is checked.
++    function open(t, favorites = [], source = 'fmradio') {
++        useMockTimers(t);
++        const ws = createMockWs();
++        t.after(() => {
++            ws.close();
++            tuner.reset();
++        });
++        t.after(() => assertSendMatches(ws.messages));
++        settings.currentSettings.radioFavorites = favorites;
++        tuner.setFmFixture([{ frequency: 90.1, stationName: 'LAB A', piCode: 4097 }]);
++        audioSourceManager.activate(ws, source);
++        tuner.tuneTo(source === 'fmradio' ? 90.1 : 603);
++        return ws;
++    }
++
++    // ... and the Radio tab is on the screen.
++    function openTab(t, favorites) {
++        const ws = open(t, favorites);
++        send(ws, 'SelectFavorites', undefined, 'fmradio');
++        return ws;
++    }
++
++    describe('from a radio screen', () => {
++        it('the star opens the Radio tab, and Back returns to the radio', (t) => {
++            const ws = openTab(t, [FM(90100, 'LAB A', 4097)]);
++            assert.deepEqual(backStackPaths(), [
++                'fmradio/NowPlaying',
++                'favorites/FavoritesRadioTab'
++            ]);
++            assert.deepEqual(last(ws, 'AudioStatusRadioPlay'), {
++                radioPlay: 'FM',
++                displayName: 'LAB A',
++                stationName: 'LAB A'
++            });
++            assert.deepEqual(last(ws, 'ActiveFavId'), { favId: 1, favPlayStatus: true });
++            send(ws, 'Global.GoBack', undefined, 'common');
++            assert.deepEqual(contextPaths(ws).slice(-1), ['fmradio/NowPlaying']);
++        });
++
++        it('the held star stores the station that plays and leaves the screen', (t) => {
++            const ws = open(t);
++            const before = contextPaths(ws).length;
++            send(ws, 'Global.AddToFavorites', undefined, 'common');
++            assert.deepEqual(radioFavorites.list(), [
++                { id: 1, band: 'FM', frequency: 90.1, stationName: 'LAB A', displayName: 'LAB A' }
++            ]);
++            assert.equal(contextPaths(ws).length, before);
++            assert.deepEqual(alerts(ws), ['favorites/FavoriteAdded']);
++        });
++
++        it('stores an AM station by its frequency', (t) => {
++            const ws = open(t, [], 'amradio');
++            send(ws, 'Global.AddToFavorites', undefined, 'common');
++            assert.deepEqual(names(), ['603']);
++            assert.equal(last(ws, 'ResultFavoriteAdd').resultInfo.radioType, 'AM');
++        });
++
++        it('on a station list the GUI names the station', (t) => {
++            const ws = open(t);
++            send(ws, 'SelectStationList', undefined, 'fmradio');
++            send(ws, 'Global.AddToFavorites', undefined, 'common');
++            assert.deepEqual(names(), []);
++            assert.ok(last(ws, 'SelectFocusedStationAsFavorite'));
++            const radioData = { stationType: 'FM', frequency: 104.5, stationName: '', PICode: '' };
++            send(ws, 'SelectFavoritesStation', { radioData }, 'fmradio');
++            assert.deepEqual(names(), ['104.5']);
++            send(ws, 'NoFavoriteSelected', {}, 'fmradio');
++            assert.deepEqual(alerts(ws).slice(-1), ['fmradio/Global_NoFavoriteSelected_Alert']);
++        });
++
++        it('a station that is there already gets the new name', (t) => {
++            const ws = open(t, [AM(603), FM(90100, 'OLD', 4097)]);
++            send(ws, 'Global.AddToFavorites', undefined, 'common');
++            assert.deepEqual(names(), ['603', 'LAB A']);
++            assert.deepEqual(alerts(ws), ['favorites/FavoriteUpdated']);
++        });
++
++        it('ignores a frequency off the grid and other sources', (t) => {
++            const logs = captureLogs(t, 'info');
++            const ws = open(t);
++            const radioData = { stationType: 'FM', frequency: 90.12 };
++            send(ws, 'SelectFavoritesStation', { radioData }, 'fmradio');
++            send(ws, 'SelectFavoritesStation', undefined, 'fmradio');
++            assert.deepEqual(names(), []);
++            assert.equal(logs.count({ level: 'warn', scope: 'favorites' }), 2);
++        });
++    });
++
++    describe('the list', () => {
++        it('goes to the GUI over the APPSDK, page by page', (t) => {
++            open(t, [FM(90100, 'LAB A', 4097), AM(603), FM(104500)]);
++            const get = (startIndex, maxItems) =>
++                services.fav.GetFavoriteList({ requestId: 3, category: 0, startIndex, maxItems });
++            assert.deepEqual(get(0, 2), {
++                return_requestId: 3,
++                return_category: 0,
++                return_startIndex: 0,
++                return_numItems: 2,
++                return_totItems: 3,
++                favList: {
++                    arr_fav: [
++                        { id: 1, name: 'LAB A', type: 1, stationName: 'LAB A', relayName: '' },
++                        { id: 2, name: '603', type: 0, stationName: '', relayName: '' }
++                    ],
++                    arr_fav_sz: 2
++                }
++            });
++            assert.deepEqual(
++                get(2, 2).favList.arr_fav.map((fav) => [fav.id, fav.name]),
++                [[3, '104.5']]
++            );
++        });
++
++        it('plays a favorite of the other band', (t) => {
++            const ws = openTab(t, [FM(104500), AM(603)]);
++            send(ws, 'SelectFavoriteList', { favoritesTab: 'Radio', favId: 2, position: 1 });
++            assert.deepEqual(backStackPaths(), ['amradio/NowPlaying']);
++            assert.equal(audioSourceManager.slots().active, 'amradio');
++            assert.deepEqual([tuner.getState().band, tuner.getState().freq], ['AM', 603]);
++        });
++
++        it('follows the station while it is on the screen', (t) => {
++            const ws = openTab(t, [FM(104500)]);
++            assert.deepEqual(last(ws, 'ActiveFavId'), { favId: 0, favPlayStatus: false });
++            tuner.tuneTo(104.5);
++            assert.deepEqual(last(ws, 'ActiveFavId'), { favId: 1, favPlayStatus: true });
++            assert.equal(last(ws, 'AudioStatusRadioPlay').displayName, '104.5');
++        });
++
++        it('adds the station that plays and shows it in the list', (t) => {
++            const ws = openTab(t, [FM(104500)]);
++            send(ws, 'SelectAddEditFavorite');
++            send(ws, 'SelectAddRadioCurrent');
++            assert.deepEqual(names(), ['104.5', 'LAB A']);
++            assert.deepEqual(backStackPaths(), [
++                'fmradio/NowPlaying',
++                'favorites/FavoritesRadioTab'
++            ]);
++            assert.deepEqual(lastContext(ws).params, { payload: { updatedFavId: 2 } });
++        });
++
++        it('moves a favorite', (t) => {
++            const ws = openTab(t, [FM(88000), FM(89000), FM(91000)]);
++            send(ws, 'SelectAddEditFavorite');
++            send(ws, 'SelectMove');
++            send(ws, 'SelectFavoriteList', { favoritesTab: 'Radio', favId: 1, position: 0 });
++            assert.deepEqual(lastContext(ws).params.payload, {
++                favoritesTab: 'Radio',
++                favId: 1,
++                currentPosition: 0
++            });
++            send(ws, 'MoveFavorite', {
++                favoritesTab: 'Radio',
++                favId: 1,
++                oldPosition: 0,
++                newPosition: 2
++            });
++            assert.deepEqual(names(), ['89.0', '91.0', '88.0']);
++            assert.equal(last(ws, 'ResultFavoriteMove').newPosition, 2);
++            assert.equal(contextPaths(ws).at(-1), 'favorites/FavoritesRadioTab');
++        });
++
++        it('deletes after the confirmation only', (t) => {
++            const ws = openTab(t, [FM(88000), FM(89000)]);
++            send(ws, 'SelectAddEditFavorite');
++            send(ws, 'SelectDelete');
++            send(ws, 'SelectFavoriteList', { favoritesTab: 'Radio', favId: 1, position: 0 });
++            send(ws, 'Global.GoBack', undefined, 'common');
++            assert.equal(contextPaths(ws).at(-1), 'favorites/SelectFavoriteToDelete');
++            assert.equal(names().length, 2);
++            send(ws, 'SelectFavoriteList', { favoritesTab: 'Radio', favId: 1, position: 0 });
++            send(ws, 'SelectDelete');
++            assert.deepEqual(names(), ['89.0']);
++            assert.equal(contextPaths(ws).at(-1), 'favorites/FavoritesRadioTab');
++        });
++
++        it('edits the favorite that was held', (t) => {
++            const ws = openTab(t, [FM(88000), FM(89000)]);
++            const held = { favId: 2, position: 1 };
++            send(ws, 'SelectFavoriteListLong', { favoritesTab: 'Radio', ...held });
++            assert.deepEqual(lastContext(ws).params.payload, held);
++            send(ws, 'SelectEditReplace', held);
++            assert.deepEqual(names(), ['88.0', 'LAB A']);
++            assert.equal(last(ws, 'ResultFavoriteReplace').replaceFavId, 2);
++            send(ws, 'SelectEditMove', held);
++            assert.equal(contextPaths(ws).at(-1), 'favorites/SelectPosition');
++            send(ws, 'SelectEditDelete', held);
++            send(ws, 'SelectDelete');
++            assert.deepEqual(names(), ['88.0']);
++        });
++    });
++
++    describe('with 50 favorites', () => {
++        const full = () => Array.from({ length: 50 }, (_, i) => FM(91000 + i * 100));
++
++        it('asks which one to replace, and returns to the radio screen', (t) => {
++            const ws = open(t, full());
++            send(ws, 'Global.AddToFavorites', undefined, 'common');
++            assert.equal(contextPaths(ws).at(-1), 'favorites/MaxFavoritesNotification');
++            tuner.tuneTo(107.9);
++            send(ws, 'Global.Yes', undefined, 'common');
++            assert.equal(contextPaths(ws).at(-1), 'favorites/SelectFavoriteToReplace');
++            send(ws, 'SelectFavoriteList', { favoritesTab: 'Radio', favId: 50, position: 49 });
++            assert.equal(names().length, 50);
++            assert.equal(names()[49], 'LAB A');
++            assert.deepEqual(backStackPaths(), ['fmradio/NowPlaying']);
++        });
++
++        it('Back keeps the list', (t) => {
++            const ws = open(t, full());
++            send(ws, 'Global.AddToFavorites', undefined, 'common');
++            send(ws, 'Global.GoBack', undefined, 'common');
++            assert.deepEqual(backStackPaths(), ['fmradio/NowPlaying']);
++            assert.ok(!names().includes('LAB A'));
++        });
++    });
++
++    it('answers every event of the GUI, whatever the payload', (t) => {
++        const logs = captureLogs(t, 'warn');
++        const ws = openTab(t, [FM(88000)]);
++        for (const payload of [undefined, { favoritesTab: 'Radio', favId: 9 }, { favId: 1 }]) {
++            CONTRACT.apps.favorites.events.forEach((eventId) => send(ws, eventId, payload));
++        }
++        assert.equal(logs.count({ level: 'warn', scope: 'dispatcher' }), 0);
++    });
++
++    it('a damaged saved list is not taken', () => {
++        const { rowOf } = require('../../testing/settingValues');
++        const { check } = require('../services/settingsTable');
++        const row = rowOf('radioFavorites');
++        for (const bad of [{}, [null], [{ ...FM(90100), band: 'DAB' }], Array(51).fill(AM(603))]) {
++            assert.equal(check(row, bad), undefined);
++        }
++        assert.deepEqual(check(row, [AM(603)]), [AM(603)]);
++    });
++});
+diff --git a/server/mmui/uia/fmradioApp.js b/server/mmui/uia/fmradioApp.js
+index 8cc1263..042cfaf 100644
+--- a/server/mmui/uia/fmradioApp.js
++++ b/server/mmui/uia/fmradioApp.js
+@@ -16,4 +16,2 @@ const sendContextChange = protocol.sendContextChange;
+-// Not emulated, each with its reason in routing.js: the presets (favorites are a later phase), the
+-// Auto Memory list and the genre seek (the firmware has them for the other regions, not for EU), HD
+-// radio, iTunes tagging and the Japanese lists, and the traffic announcement dialogs (which only the
+-// native side opens).
++// The presets are favorites (favoritesApp.js). Not emulated, each with its reason in routing.js: genre
++// seek, HD radio, iTunes tagging and the Japanese lists.
+@@ -24,0 +23 @@ const clients = new Set();
++const lastFrequency = new WeakMap();
+@@ -56,0 +56,2 @@ tuner.onChange((change) => {
++        } else if (change.type === 'trafficAlert') {
++            showTrafficAlert(ws, state.trafficAlert);
+@@ -60,0 +62,12 @@ tuner.onChange((change) => {
++                const before = lastFrequency.get(ws);
++                lastFrequency.set(ws, state.freq);
++                const screen = protocol.currentScreen(ws);
++                if (before !== undefined && before !== state.freq && screen &&
++                    screen.uiaId !== UIA_ID && audioSourceManager.slots().active === UIA_ID) {
++                    send(ws, 'TimedSbn_StatusBarStationInfoAnalog', {
++                        Frequency: state.freq,
++                        StationName: state.stationName,
++                        picode: state.picode,
++                        relayName: state.relayName
++                    });
++                }
+@@ -61,0 +75,2 @@ tuner.onChange((change) => {
++        } else if (state.band === 'FM' && change.type === 'autoMemory') {
++            send(ws, 'AutoMStatusInfo', { AutoMStatus: tuner.getAutoMemory('FM').status });
+@@ -81 +96,2 @@ function sendState(ws) {
+-    send(ws, 'RegionInformation', radioCommon.buildRegionInformation());
++    lastFrequency.set(ws, state.freq);
++    radioCommon.sendRegionInformation(ws, UIA_ID);
+@@ -93,0 +110,5 @@ function open(ws) {
++function deactivate() {
++    tuner.stopScanAndSeek();
++    tuner.endTrafficAlert();
++}
++
+@@ -98 +119,42 @@ function register() {
+-    audioSourceManager.register('fmradio', { sendState, open });
++    audioSourceManager.register('fmradio', { sendState, open, deactivate });
++}
++
++// The traffic announcement dialogs (rows RecieveTrafficAlert and TAFinishedPlaying of the decision table):
++// TADialogAudio over an entertainment screen, TADialog over any other. Both close when the announcement
++// ends. TADialog also closes on SelectClose, which the GUI sends after ten seconds; the
++// announcement then goes on.
++const TA_DIALOGS = ['TADialog', 'TADialogAudio'];
++
++function trafficDialog() {
++    const top = topContext();
++    return top && top.uiaId === UIA_ID && TA_DIALOGS.includes(top.ctxtId) ? top.ctxtId : null;
++}
++
++function showTrafficAlert(ws, active) {
++    if (!active) {
++        if (trafficDialog()) protocol.popContext(ws);
++    } else if (!trafficDialog()) {
++        const audio = audioSourceManager.isEntertainmentScreen(topContext());
++        sendContextChange(ws, UIA_ID, audio ? 'TADialogAudio' : 'TADialog');
++    }
++}
++
++function handleSelectClose(ws) {
++    if (trafficDialog() === 'TADialog') protocol.popContext(ws);
++}
++
++// "TA Off" (SellectTurnOff is the firmware's spelling, in the GUI and in the library): the setting goes
++// off, which ends the announcement and closes the dialog.
++function handleTurnOffTraffic(ws) {
++    if (!trafficDialog()) return;
++    tuner.setSetting('TA_SETTING', 'OFF');
++    if (trafficDialog()) protocol.popContext(ws);
++}
++
++// Global.Cancel on a dialog (CancelTA): Cancel_Traffic_alert ends this announcement only.
++function handleCancel(ws) {
++    if (!trafficDialog()) return false;
++    // After a restart of the backend the dialog may be on the stack without an announcement.
++    if (tuner.getState().trafficAlert) tuner.endTrafficAlert();
++    else protocol.popContext(ws);
++    return true;
+@@ -186,0 +249,6 @@ const events = {
++    SelectAutoMemory: (ws) => {
++        if (tuner.usesFmAutoMemory()) sendContextChange(ws, UIA_ID, 'AutoMemory');
++    },
++    UpdateAutoMemory: () => {
++        if (tuner.usesFmAutoMemory()) tuner.updateAutoMemory('FM');
++    },
+@@ -209 +277,3 @@ const events = {
+-    SelectTrafficAlertOff: setting('TA_SETTING', 'OFF')
++    SelectTrafficAlertOff: setting('TA_SETTING', 'OFF'),
++    SelectClose: handleSelectClose,
++    SellectTurnOff: handleTurnOffTraffic
+@@ -214,0 +285 @@ module.exports = {
++    handleCancel: handleCancel,
+diff --git a/server/mmui/uia/fmradioApp.test.js b/server/mmui/uia/fmradioApp.test.js
+index 15d1216..ce8b3a0 100644
+--- a/server/mmui/uia/fmradioApp.test.js
++++ b/server/mmui/uia/fmradioApp.test.js
+@@ -5,0 +6 @@ const systemApp = require('./systemApp');
++const vehicleState = require('../services/vehicleState');
+@@ -67,0 +69,58 @@ describe('fmradioApp', () => {
++    describe('traffic announcements', () => {
++        const top = () => backStackPaths().at(-1);
++
++        function openEu(t, eu = true) {
++            const region = vehicleState.current().derived.region;
++            t.mock.property(region, 'name', eu ? 'EU' : '4A');
++            const ws = open(t);
++            tuner.setSetting('TA_SETTING', 'ON');
++            return ws;
++        }
++
++        it('opens the audio dialog over the radio, and the end of the announcement closes it', (t) => {
++            openEu(t);
++            assert.equal(tuner.startTrafficAlert(), true);
++            assert.equal(top(), 'fmradio/TADialogAudio');
++            assert.equal(tuner.startTrafficAlert(), false);
++            tuner.endTrafficAlert();
++            assert.equal(top(), 'fmradio/NowPlaying');
++        });
++
++        it('opens the other dialog over Settings; Close leaves the announcement on', (t) => {
++            const ws = openEu(t);
++            send(ws, 'SelectSettings');
++            tuner.startTrafficAlert();
++            assert.equal(top(), 'fmradio/TADialog');
++            send(ws, 'SelectClose');
++            assert.equal(top(), 'audiosettings/SoundTab');
++            assert.equal(tuner.getState().trafficAlert, true);
++            tuner.endTrafficAlert();
++            assert.equal(top(), 'audiosettings/SoundTab');
++        });
++
++        it('Cancel ends this announcement, TA Off also turns the setting off', (t) => {
++            const ws = openEu(t);
++            tuner.startTrafficAlert();
++            send(ws, 'Global.Cancel', undefined, 'common');
++            assert.equal(top(), 'fmradio/NowPlaying');
++            assert.equal(tuner.getState().trafficAlert, false);
++            assert.equal(tuner.getState().settings.TA_SETTING, 'ON');
++            tuner.startTrafficAlert();
++            send(ws, 'SellectTurnOff');
++            assert.equal(top(), 'fmradio/NowPlaying');
++            assert.equal(tuner.getState().settings.TA_SETTING, 'OFF');
++            assert.equal(tuner.startTrafficAlert(), false);
++        });
++
++        it('is dropped outside Europe and on AM, and ends with the source', (t) => {
++            const ws = openEu(t, false);
++            assert.equal(tuner.startTrafficAlert(), false);
++            vehicleState.current().derived.region.name = 'EU';
++            assert.equal(tuner.startTrafficAlert(), true);
++            tuner.setBand('AM');
++            assert.equal(tuner.getState().trafficAlert, false);
++            assert.equal(tuner.startTrafficAlert(), false);
++            ws.messages.length = 0;
++        });
++    });
++
+@@ -442,20 +500,0 @@ describe('fmradioApp', () => {
+-    describe('the buttons that are not emulated', () => {
+-        it('are logged by the routing table with their reason, and send nothing', (t) => {
+-            const logs = captureLogs(t, 'info');
+-            const ws = open(t);
+-            const before = ws.messages.length;
+-            for (const eventId of [
+-                'SelectFavorites',
+-                'SelectFavoritesStation',
+-                'NoFavoriteSelected',
+-                'SelectAutoMemory'
+-            ]) {
+-                send(ws, eventId);
+-            }
+-            send(ws, 'Global.AddToFavorites', undefined, 'common');
+-            assert.equal(ws.messages.length, before);
+-            assert.equal(logs.count({ scope: 'dispatcher', message: /is not emulated/ }), 5);
+-            assert.equal(logs.count({ level: 'warn', scope: 'dispatcher' }), 0);
+-        });
+-    });
+-
+diff --git a/server/mmui/uia/guiContract.apps.test.js b/server/mmui/uia/guiContract.apps.test.js
+index e6dddb0..b8ef767 100644
+--- a/server/mmui/uia/guiContract.apps.test.js
++++ b/server/mmui/uia/guiContract.apps.test.js
+@@ -60,0 +61,5 @@ describe('GUI contract of the system and vehsettings applications', () => {
++        favorites: [],
++        phone: [],
++        emnavi: [],
++        carplay: [],
++        androidauto: [],
+diff --git a/server/mmui/uia/projectionApp.js b/server/mmui/uia/projectionApp.js
+new file mode 100644
+index 0000000..be77de6
+--- /dev/null
++++ b/server/mmui/uia/projectionApp.js
+@@ -0,0 +1,159 @@
++const protocol = require('../protocol');
++const navigationState = require('../state/navigationState');
++const audioSourceManager = require('../services/audioSourceManager');
++const projection = require('../services/projection');
++const statusMenu = require('../services/statusMenu');
++const { sendMsg } = require('./radioCommon');
++
++const sendContextChange = protocol.sendContextChange;
++
++// What the CarPlay and the Android Auto application share (carplayApp.js, androidautoApp.js). `spec`:
++//   uiaId      also the audio source and the kind of the phone (services/projection.js)
++//   screen     the context that lets the phone's picture through
++//   ask        shows the first dialog
++//   connected, failed(ws, focused), statusBar(ws, shown), visible(ws, available)   their messages
++//   keepBelow  what the end of the picture does: true shows the screen below, false clears the stack
++
++const focused = (ws, uiaId) => protocol.currentScreen(ws)?.uiaId === uiaId;
++
++function goHome(ws) {
++    navigationState.goBackStack = [];
++    sendContextChange(ws, 'system', 'HomeScreen');
++}
++
++function create(spec) {
++    const { uiaId } = spec;
++    const send = (ws, msgId, payload) => sendMsg(ws, uiaId, msgId, payload);
++    const inFocus = () => statusMenu.connections().filter((ws) => focused(ws, uiaId));
++
++    function dropScreens() {
++        navigationState.goBackStack = navigationState.goBackStack.filter(
++            (entry) => entry.uiaId !== uiaId
++        );
++    }
++
++    // One entry on the back stack; its screens replace each other.
++    function show(ws, ctxtId, { clear = false } = {}) {
++        if (clear) {
++            navigationState.goBackStack = [];
++        }
++        dropScreens();
++        sendContextChange(ws, uiaId, ctxtId);
++    }
++
++    function showPicture(ws) {
++        if (!(focused(ws, uiaId) && protocol.currentScreen(ws).ctxtId === spec.screen)) {
++            show(ws, spec.screen);
++        }
++    }
++
++    // Back to the screen below, or Home when there is none.
++    function leave(ws) {
++        dropScreens();
++        const below = navigationState.goBackStack.at(-1);
++        if (below) {
++            sendContextChange(ws, below.uiaId, below.ctxtId, below.params, below.contextSeq, true);
++        } else {
++            goHome(ws);
++        }
++    }
++
++    function sendState(ws) {
++        const available = projection.hasSession(uiaId);
++        sendMsg(ws, 'system', 'StatusMenu', {
++            statusMenu: { appName: uiaId, appStatus: available ? 'Available' : 'Unavailable' }
++        });
++        spec.visible(ws, available);
++    }
++
++    // The session is over: another audio source takes over, and the screens of the application close.
++    function end() {
++        const shown = inFocus();
++        if (audioSourceManager.slots().active === uiaId) {
++            audioSourceManager.sourceLost(uiaId);
++        }
++        dropScreens();
++        shown.filter((ws) => focused(ws, uiaId)).forEach(goHome);
++        statusMenu.connections().forEach(sendState);
++        return shown;
++    }
++
++    projection.onChange((type, kind) => {
++        if (kind !== uiaId) {
++            return;
++        }
++        const everyone = statusMenu.connections();
++        switch (type) {
++            case 'ask':
++                everyone.forEach(spec.ask);
++                break;
++            case 'session':
++                everyone.forEach((ws) => {
++                    sendState(ws);
++                    spec.connected(ws);
++                });
++                break;
++            case 'show':
++                everyone.forEach(showPicture);
++                break;
++            case 'release':
++                inFocus().forEach(spec.keepBelow ? leave : goHome);
++                break;
++            case 'statusBar':
++                inFocus().forEach((ws) => spec.statusBar(ws, projection.getState().statusBar));
++                break;
++            case 'play':
++                everyone.forEach((ws) =>
++                    audioSourceManager.activate(ws, uiaId, { background: true })
++                );
++                break;
++            case 'ended':
++                end();
++                break;
++            case 'failed': {
++                const shown = end();
++                everyone.forEach((ws) => spec.failed(ws, shown.includes(ws)));
++                break;
++            }
++            default:
++                break;
++        }
++    });
++
++    // The item in the lists and the icon on Home. The firmware plays the phone too when it is chosen in the
++    // Entertainment list (ActivateCarPlayNowPlaying), and only shows it elsewhere (ActivateCarPlay).
++    function select(ws) {
++        if (!projection.hasSession(uiaId)) {
++            return;
++        }
++        if (protocol.currentScreen(ws)?.ctxtId === 'Entertainment') {
++            audioSourceManager.activate(ws, uiaId);
++        } else {
++            showPicture(ws);
++        }
++    }
++
++    return {
++        send,
++        show,
++        leave,
++        goHome,
++        select,
++        register() {
++            statusMenu.onNewConnection(sendState);
++            audioSourceManager.register(uiaId, { sendState: () => {}, open: showPicture });
++        }
++    };
++}
++
++// Back and Home belong to the phone while one of its applications has the screen (IntentCarPlayHome,
++// GoBack@IsForeground: SendHomeKeyState, SendBackKeyPress). True when the key was taken.
++function takeKey(ws, key) {
++    if (!projection.KINDS.some((kind) => focused(ws, kind))) {
++        return false;
++    }
++    projection.sendKey(key);
++    return true;
++}
++
++module.exports = { create, takeKey };
+diff --git a/server/mmui/uia/projectionApps.test.js b/server/mmui/uia/projectionApps.test.js
+new file mode 100644
+index 0000000..bd06470
+--- /dev/null
++++ b/server/mmui/uia/projectionApps.test.js
+@@ -0,0 +1,105 @@
++const { describe, it, beforeEach } = require('node:test');
++const assert = require('node:assert/strict');
++
++const dispatcher = require('../dispatcher');
++const projection = require('../services/projection');
++const audioSourceManager = require('../services/audioSourceManager');
++const statusMenu = require('../services/statusMenu');
++const protocol = require('../protocol');
++const { assertSendMatches } = require('../../testing/guiContract');
++const { createMockWs } = require('../../testing/mockWs');
++const { useCleanState, setBackStack, backStackPaths } = require('../../testing/state');
++const { useMockTimers } = require('../../testing/timers');
++const { withProfile } = require('../../testing/vehicle');
++
++const APPS = {
++    carplay: {
++        select: 'SelectCarPlay',
++        agree: 'SelectAgree',
++        screen: 'CarPlayUI',
++        error: 'ErrorCondition'
++    },
++    androidauto: {
++        select: 'SelectAndroidAuto',
++        agree: 'SelectAndroidAuto',
++        screen: 'AndroidAutoUI',
++        error: 'ErrorCondition_DNR'
++    }
++};
++
++for (const [kind, names] of Object.entries(APPS)) {
++    describe(kind, () => {
++        useCleanState();
++        let ws;
++        const send = (eventId, uiaId = kind) => dispatcher(ws, uiaId, eventId);
++        const shown = () => Object.values(protocol.currentScreen(ws)).join('/');
++        const last = (msgId) => ws.messages.filter((m) => m.msgId === msgId).at(-1)?.params.payload;
++        const item = () => last('StatusMenu').statusMenu;
++
++        beforeEach(() => {
++            withProfile({ headUnit: { carPlayAndroidAuto: true } });
++            require(`./${kind}App`).register();
++            require('./fmradioApp').register();
++            ws = createMockWs();
++            statusMenu.sendAll(ws);
++            setBackStack();
++            protocol.sendContextChange(ws, 'system', 'HomeScreen');
++        });
++
++        function startSession(t) {
++            const clock = useMockTimers(t);
++            assert.equal(projection.connect(kind, 'Phone'), true);
++            assert.equal(shown(), `${kind}/NoteOnUseData`);
++            send(names.agree);
++            assert.equal(shown(), 'system/HomeScreen');
++            clock.tick(projection.config.startMs);
++            assert.equal(projection.hasSession(kind), true);
++        }
++
++        it('the first dialog starts a session; the phone gets the keys of its screen', (t) => {
++            startSession(t);
++            assert.deepEqual(item(), { appName: kind, appStatus: 'Available' });
++            send(names.select, 'system');
++            assert.equal(shown(), `${kind}/${names.screen}`);
++            send('Global.IntentHome', 'common');
++            send('Global.GoBack', 'common');
++            assert.equal(shown(), `${kind}/${names.screen}`);
++            assert.deepEqual(projection.getState().keys, ['home', 'back']);
++            projection.setStatusBar(false);
++            projection.setDisplay(false);
++            assert.equal(shown(), 'system/HomeScreen');
++            assert.deepEqual(backStackPaths(), ['system/HomeScreen']);
++            assertSendMatches(ws.messages);
++        });
++
++        it('its sound is a source; the cable brings back the radio', (t) => {
++            startSession(t);
++            projection.play();
++            assert.equal(audioSourceManager.slots().active, kind);
++            assert.equal(shown(), 'system/HomeScreen');
++            projection.setDisplay(true);
++            projection.disconnect();
++            assert.equal(audioSourceManager.slots().active, 'fmradio');
++            assert.equal(shown(), 'fmradio/NowPlaying');
++            assert.equal(projection.connect(kind, 'Phone'), true);
++            assert.equal(shown(), 'fmradio/NowPlaying', 'a known phone asks nothing');
++            assertSendMatches(ws.messages);
++        });
++
++        it('a phone that stops answering', (t) => {
++            startSession(t);
++            projection.setDisplay(true);
++            projection.fail();
++            assert.equal(shown(), `${kind}/${names.error}`);
++            assert.equal(projection.setDisplay(true), false);
++            send('Global.Yes', 'common');
++            assert.equal(shown(), 'system/HomeScreen');
++            assertSendMatches(ws.messages);
++        });
++
++        it('needs a hub that carries it', () => {
++            withProfile({ headUnit: { carPlayAndroidAuto: false } });
++            assert.equal(projection.connect(kind, 'Phone'), false);
++        });
++    });
++}
+diff --git a/server/mmui/uia/radioCommon.js b/server/mmui/uia/radioCommon.js
+index 8d31b9f..a1ec6bb 100644
+--- a/server/mmui/uia/radioCommon.js
++++ b/server/mmui/uia/radioCommon.js
+@@ -45,0 +46,8 @@ function buildRegionInformation() {
++function sendRegionInformation(ws, uiaId) {
++    const info = buildRegionInformation();
++    sendMsg(ws, uiaId, 'RegionInformation', info);
++    if (info.region === 'REGION_4A') {
++        sendMsg(ws, uiaId, 'RADIO_4A_region_info', { subRegion4AInfo: 'REGION_AUSTRALIA' });
++    }
++}
++
+@@ -51 +59 @@ function buildSettingStatus(type, mode) {
+-module.exports = { sendMsg, buildTunerStatus, buildRegionInformation, buildSettingStatus };
++module.exports = { sendMsg, buildTunerStatus, buildRegionInformation, sendRegionInformation, buildSettingStatus };
+diff --git a/server/mmui/uia/syssettingsApp.js b/server/mmui/uia/syssettingsApp.js
+index de1d55c..eeb5d22 100644
+--- a/server/mmui/uia/syssettingsApp.js
++++ b/server/mmui/uia/syssettingsApp.js
+@@ -5,0 +6 @@ const vehicleState = require('../services/vehicleState');
++const projection = require('../services/projection');
+@@ -248,0 +250,5 @@ function sendClockState(ws) {
++function setProjection(ws, kind, params) {
++    projection.setEnabled(kind, params?.payload?.enable === 'On');
++    sendDevicesState(ws);
++}
++
+@@ -256 +262,2 @@ function sendDevicesState(ws) {
+-    const projection = onOff(headUnit.carPlayAndroidAutoAvailable);
++    const available = onOff(headUnit.carPlayAndroidAutoAvailable);
++    const { isConnected, isEnabled } = projection;
+@@ -258 +265 @@ function sendDevicesState(ws) {
+-        ['AppleCarPlayAvailable', { enable: projection }],
++        ['AppleCarPlayAvailable', { enable: available }],
+@@ -260,5 +267,5 @@ function sendDevicesState(ws) {
+-        ['AppleCarPlayConnection', { enable: onOff(phone.carPlayConnected) }],
+-        ['AppleCarPlaySettings', { enable: onOff(phone.carPlaySettings) }],
+-        ['AndroidAutoAvailable', { enable: projection }],
+-        ['AndroidAutoConnection', { enable: onOff(phone.androidAutoConnected) }],
+-        ['AndroidAutoSettings', { enable: onOff(phone.androidAutoSettings) }]
++        ['AppleCarPlayConnection', { enable: onOff(phone.carPlayConnected || isConnected('carplay')) }],
++        ['AppleCarPlaySettings', { enable: onOff(phone.carPlaySettings || isEnabled('carplay')) }],
++        ['AndroidAutoAvailable', { enable: available }],
++        ['AndroidAutoConnection', { enable: onOff(phone.androidAutoConnected || isConnected('androidauto')) }],
++        ['AndroidAutoSettings', { enable: onOff(phone.androidAutoSettings || isEnabled('androidauto')) }]
+@@ -454,3 +461,3 @@ const events = {
+-    // These rows are visible but disabled in the vehicle configuration.
+-    SetAppleCarPlay: (ws) => sendDevicesState(ws),
+-    SetAndroidAuto: (ws) => sendDevicesState(ws),
++    // The switches work for the phone that is connected (services/projection.js).
++    SetAppleCarPlay: (ws, params) => setProjection(ws, 'carplay', params),
++    SetAndroidAuto: (ws, params) => setProjection(ws, 'androidauto', params),
+diff --git a/server/mmui/uia/systemApp.js b/server/mmui/uia/systemApp.js
+index 21bfcd1..86f557f 100644
+--- a/server/mmui/uia/systemApp.js
++++ b/server/mmui/uia/systemApp.js
+@@ -16,0 +17,2 @@ const connectedApps = require('../services/connectedApps');
++const projection = require('../services/projection');
++const projectionApp = require('./projectionApp');
+@@ -186,2 +188 @@ function sendStatusMenu(ws, appName, available) {
+-// services send no event in some schemes). The availability in the StatusMenu message does not come
+-// from the configuration: the firmware answer is not known, so it stays Unavailable as before.
++// services send no event in some schemes). They are available while a phone has a session.
+@@ -194 +195 @@ function sendProjectionStatus(ws) {
+-        sendStatusMenu(ws, appName, false);
++        sendStatusMenu(ws, appName, projection.hasSession(appName));
+@@ -315,3 +315,0 @@ function handleSelectCommunication(ws) {
+-// Navigation belongs to the separate emnavi app, which is not emulated.
+-function handleSelectNavigation(_ws) {}
+-
+@@ -384 +382 @@ const events = {
+-    'Global.IntentHome': (ws) => handleIntentHome(ws),
++    'Global.IntentHome': (ws) => projectionApp.takeKey(ws, 'home') || handleIntentHome(ws),
+@@ -394 +391,0 @@ const events = {
+-    SelectNavigation: (ws) => handleSelectNavigation(ws),
+@@ -434 +430,0 @@ module.exports = {
+-    handleSelectNavigation: handleSelectNavigation,
+diff --git a/server/mmui/uia/systemApp.test.js b/server/mmui/uia/systemApp.test.js
+index 72a53d9..8381781 100644
+--- a/server/mmui/uia/systemApp.test.js
++++ b/server/mmui/uia/systemApp.test.js
+@@ -292,6 +291,0 @@ describe('systemApp', () => {
+-
+-        it('SelectNavigation sends nothing (navigation is a separate, unemulated app)', () => {
+-            const ws = createMockWs();
+-            events.SelectNavigation(ws);
+-            assert.deepEqual(ws.messages, []);
+-        });
+diff --git a/server/testing/guiContract.jci.test.js b/server/testing/guiContract.jci.test.js
+index d06279e..0895d11 100644
+--- a/server/testing/guiContract.jci.test.js
++++ b/server/testing/guiContract.jci.test.js
+@@ -123 +123,3 @@ describe('GUI contract table against the GUI source', { skip: hasGui ? false : S
+-                        new RegExp(`^\\s*["']${escape(msgId)}["']\\s*:\\s*this\\.(\\w+)\\.bind`)
++                        new RegExp(
++                            `^\\s*["']${escape(msgId)}["']\\s*:\\s*this\\.(\\w+)(?:\\.bind|,)`
++                        )
+@@ -200,0 +203,2 @@ describe('DBAPI contract table against the GUI source', { skip: hasGui ? false :
++            // A callback may leave the rows to another function (`itemsIn`).
++            const rowBody = row.itemsIn ? handlerBody(source, row.itemsIn) : body;
+@@ -203 +207 @@ describe('DBAPI contract table against the GUI source', { skip: hasGui ? false :
+-                    assert.ok(body.includes(`.${key}`), `${name[1]} never reads .${key}`);
++                    assert.ok(rowBody.includes(`.${key}`), `${row.cite} never reads .${key}`);
+diff --git a/server/testing/guiContract.js b/server/testing/guiContract.js
+index 64c9609..86b3463 100644
+--- a/server/testing/guiContract.js
++++ b/server/testing/guiContract.js
+@@ -37,0 +38,52 @@ const CONTRACT = {
++        'pb.OpenContactsDb': {
++            cite: 'phone/js/phoneApp.js:2599',
++            reads: ['eCode'],
++            items: {},
++            native: ['eStr']
++        },
++        'pb.OpenCallHistoryDb': {
++            cite: 'phone/js/phoneApp.js:2723',
++            reads: ['eCode'],
++            items: {},
++            native: ['eStr']
++        },
++        'pb.GetCallHistory': {
++            cite: 'phone/js/phoneApp.js:2786',
++            reads: ['eCode', 'count', 'callHistories', 'totalCount', 'offset'],
++            items: { callHistories: ['displayName', 'number', 'category', 'timestamp', 'id'] },
++            itemsIn: '_addItemsToListRecentCalls',
++            native: ['eStr']
++        },
++        'pb.GetContacts': {
++            cite: 'phone/js/phoneApp.js:3382',
++            reads: ['eCode', 'count', 'contacts', 'totalCount', 'offset'],
++            items: { contacts: ['displayName', 'contactId', 'ctoPath', 'dbSeqNo'] },
++            itemsIn: '_addItemsToList',
++            native: ['eStr']
++        },
++        'pb.GetContactsIndex': {
++            cite: 'phone/js/phoneApp.js:3477',
++            reads: ['eCode', 'indexList', 'count'],
++            items: { indexList: ['label', 'index'] },
++            native: ['eStr']
++        },
++        'pb.GetContactDetails': {
++            cite: 'phone/js/phoneApp.js:3244',
++            reads: [
++                'eCode',
++                'displayName',
++                'ctoPath',
++                'contactId',
++                'dbSeqNo',
++                'orderId',
++                'numbers'
++            ],
++            items: { numbers: ['category', 'number'] },
++            native: ['eStr']
++        },
++        'pb.GetContactByMatchedNumber': {
++            cite: 'phone/js/phoneApp.js:3019',
++            reads: ['eCode', 'contacts'],
++            items: {},
++            native: ['eStr', 'count']
++        },
+@@ -156,0 +209,9 @@ const CONTRACT = {
++                StatusMenuVisibleAndroidAuto: message('system/js/systemApp.js', 603, [
++                    'appName',
++                    'state'
++                ]),
++                StatusMenuVisibleCarPlay: message('system/js/systemApp.js', 597, [
++                    'appName',
++                    'state',
++                    'deviceName'
++                ]),
+@@ -161,0 +223,4 @@ const CONTRACT = {
++                StatusPhoneCall: message('system/js/systemApp.js', 550, ['phoneCallStatus']),
++                StatusUpdateMissedCallCount: message('system/js/systemApp.js', 559, [
++                    'missedCallCount'
++                ]),
+@@ -609,0 +675,10 @@ const CONTRACT = {
++                // Asks for the focused station of a list; the handler reads no payload
++                SelectFocusedStationAsFavorite: message('fmradio/js/fmradioApp.js', 972, []),
++                AutoMStatusInfo: message('fmradio/js/fmradioApp.js', 968, ['AutoMStatus']),
++                TimedSbn_StatusBarStationInfoAnalog: message('fmradio/js/fmradioApp.js', 973, [
++                    'Frequency',
++                    'StationName',
++                    'picode',
++                    'relayName'
++                ]),
++                RADIO_4A_region_info: message('fmradio/js/fmradioApp.js', 979, ['subRegion4AInfo']),
+@@ -641,0 +717,144 @@ const CONTRACT = {
++        // GUI _messageTable of favoritesApp.js (line 1026). The messages of the communication and the
++        // navigation tab and of the satellite radio are left out: the server never sends them.
++        favorites: {
++            events: [
++                'MoveFavorite',
++                'RenameFavorite',
++                'SelectAddContactAddress',
++                'SelectAddContactFull',
++                'SelectAddContactNumber',
++                'SelectAddDestination',
++                'SelectAddEditFavorite',
++                'SelectAddLocation',
++                'SelectAddRadioCurrent',
++                'SelectContactList',
++                'SelectDelete',
++                'SelectDeleteHome',
++                'SelectDetailsAddress',
++                'SelectDetailsNumber',
++                'SelectEditDelete',
++                'SelectEditHome',
++                'SelectEditMove',
++                'SelectEditRename',
++                'SelectEditReplace',
++                'SelectFavoriteList',
++                'SelectFavoriteListLong',
++                'SelectFavoritesTab',
++                'SelectHome',
++                'SelectMove',
++                'SelectRename',
++                'SelectReplaceContactAddress',
++                'SelectReplaceContactFull',
++                'SelectReplaceContactNumber',
++                'SelectReplaceDestination',
++                'SelectReplaceLocation',
++                'SelectTuneMixChannels'
++            ],
++            messages: {
++                AudioStatusRadioPlay: message(
++                    'favorites/js/favoritesApp.js',
++                    1030,
++                    ['radioPlay', 'displayName', 'stationName'],
++                    {
++                        alias: { '': '_cachedCurrentRadioStation' },
++                        enums: { radioPlay: ['FM', 'AM', 'None'] }
++                    }
++                ),
++                ResultFavoriteAdd: message(
++                    'favorites/js/favoritesApp.js',
++                    1031,
++                    [
++                        'resultInfo.result',
++                        'resultInfo.favoritesTab',
++                        'resultInfo.favId',
++                        'resultInfo.displayName',
++                        'resultInfo.radioType'
++                    ],
++                    {
++                        alias: { resultInfo: 'resultInfo' },
++                        enums: {
++                            'resultInfo.result': ['Success'],
++                            'resultInfo.favoritesTab': ['Radio'],
++                            'resultInfo.radioType': ['FM', 'AM']
++                        }
++                    }
++                ),
++                ResultFavoriteDelete: message(
++                    'favorites/js/favoritesApp.js',
++                    1032,
++                    ['resultInfo.result', 'resultInfo.favoritesTab', 'resultInfo.favId'],
++                    {
++                        alias: { resultInfo: 'resultInfo' },
++                        enums: {
++                            'resultInfo.result': ['Success'],
++                            'resultInfo.favoritesTab': ['Radio']
++                        }
++                    }
++                ),
++                ResultFavoriteMove: message(
++                    'favorites/js/favoritesApp.js',
++                    1034,
++                    [
++                        'resultInfo.result',
++                        'resultInfo.favoritesTab',
++                        'resultInfo.favId',
++                        'newPosition'
++                    ],
++                    {
++                        alias: { resultInfo: 'resultInfo' },
++                        enums: {
++                            'resultInfo.result': ['Success'],
++                            'resultInfo.favoritesTab': ['Radio']
++                        }
++                    }
++                ),
++                ResultFavoriteReplace: message(
++                    'favorites/js/favoritesApp.js',
++                    1035,
++                    [
++                        'resultInfo.result',
++                        'resultInfo.favoritesTab',
++                        'resultInfo.favId',
++                        'resultInfo.displayName',
++                        'resultInfo.radioType',
++                        'replaceFavId'
++                    ],
++                    {
++                        alias: { resultInfo: 'resultInfo' },
++                        enums: {
++                            'resultInfo.result': ['Success'],
++                            'resultInfo.favoritesTab': ['Radio'],
++                            'resultInfo.radioType': ['FM', 'AM']
++                        }
++                    }
++                ),
++                ActiveFavId: message('favorites/js/favoritesApp.js', 1039, [
++                    'favId',
++                    'favPlayStatus'
++                ])
++            },
++            contexts: [
++                'FavoritesRadioTab',
++                'FavoritesCommTab',
++                'FavoritesNaviTab',
++                'AddEditFavoritesRadio',
++                'EditFavoritesRadio',
++                'MaxFavoritesNotification',
++                'SelectFavoriteToReplace',
++                'SelectFavoriteToMove',
++                'SelectFavoriteToDelete',
++                'SelectFavoriteToRename',
++                'SelectPosition',
++                'DeleteConfirmation',
++                'FavoritesContactDetails',
++                'AddEditFavoritesComm',
++                'EditFavoritesComm',
++                'SelectContactComm',
++                'SelectContactCommDetails',
++                'SelectContactNavi',
++                'SelectContactNaviDetails',
++                'AddEditFavoritesNavi',
++                'EditFavoritesNavi',
++                'QwertyEntry'
++            ]
++        },
+@@ -713 +932,4 @@ const CONTRACT = {
+-                ScanStatus: message('amradio/js/amradioApp.js', 657, ['ScanOn'])
++                ScanStatus: message('amradio/js/amradioApp.js', 657, ['ScanOn']),
++                RADIO_4A_region_info: message('amradio/js/amradioApp.js', 658, ['subRegion4AInfo']),
++                // Asks for the focused station of a list; the handler reads no payload
++                SelectFocusedStationAsFavorite: message('amradio/js/amradioApp.js', 656, [])
+@@ -1019,0 +1242,222 @@ const CONTRACT = {
++        // CarPlay and Android Auto (services/projection.js).
++        carplay: {
++            events: [
++                'ResultStartUSBCP',
++                'SelectAgree',
++                'SelectDisagree',
++                'SelectRetry',
++                'TimeOut',
++                'WCPConnectFailed'
++            ],
++            // The items of the device screens and Cancel of their dialogs: `appData.name` and `appData`
++            eventsViaVariables: [
++                'AddNewDevice',
++                'CancelDialog',
++                'DeleteThisDevice',
++                'PrecheckSelectDevice',
++                'SelectActiveDevice',
++                'SelectCPDevice'
++            ],
++            // Without the six dialogs of the wireless settings, which a function of the GUI builds.
++            messages: {
++                SendDeviceNameFirstDialog: message('carplay/js/carplayApp.js', 839, [
++                    'friendlyname'
++                ]),
++                StatusBarRequested: message('carplay/js/carplayApp.js', 831, ['display']),
++                TimedSbn_CarplayConnected: message('carplay/js/carplayApp.js', 840, ['type']),
++                TimedSbn_CarplayNotResponding: message('carplay/js/carplayApp.js', 829, [])
++            },
++            contexts: [
++                'CarPlayUI',
++                'NoteOnUseData',
++                'NoteOnUseAudio',
++                'ErrorCondition',
++                'StopForSetup',
++                'NoteOnUseDataWCP',
++                'NoteOnUseAudioWCP',
++                'ConnectingDevice',
++                'StartUSBCP',
++                'DeviceList',
++                'Device',
++                'UnableToConnectDevice',
++                'DisconnectUSBCP',
++                'DisconnectUSBCPST',
++                'TerminateCarPlayAndLaunch',
++                'TerminateCarPlayAndLaunchST',
++                'TerminateAAAndLaunchCP',
++                'DisconnectUSBCPForNew',
++                'TerminateCarPlay',
++                'TerminateAndroidAuto',
++                'DisconnectUSBForMedia',
++                'DisconnectUSBCPForLaunch',
++                'TerminateAAForLaunchCPST',
++                'ConfirmRemove',
++                'DisconnectUSBToRemove',
++                'RemovingBTPairing',
++                'iOSDeviceRemoved',
++                'ConfirmBTRemoved',
++                'RemoveBTFailed',
++                'CarPlayRejected',
++                'AddNewRestricted',
++                'ReqSettingsChange'
++            ]
++        },
++        androidauto: {
++            events: ['AAUIEntered', 'SelectAndroidAuto', 'SelectMTP', 'SelectMTPNotSave'],
++            // Buttons of the dialogs: `appData`
++            eventsViaVariables: [
++                'CancelTerminateCPAndLaunchAA',
++                'CancelTerminateCPForLaunchAA',
++                'ChangeDialogNoteOnUseAudio',
++                'StopCarPlayAppMenu',
++                'StopCarPlaySetup'
++            ],
++            messages: {
++                DeviceName: message('androidauto/js/androidautoApp.js', 267, ['deviceName']),
++                SbnVisibleStatus: message('androidauto/js/androidautoApp.js', 268, [
++                    'sbnVisibleStatus'
++                ]),
++                TimedSbn_AndroidautoConnected: message('androidauto/js/androidautoApp.js', 265, [])
++            },
++            contexts: [
++                'AndroidAutoUI',
++                'NoteOnUseData',
++                'NoteOnUseAudio',
++                'ErrorCondition_DNR',
++                'ErrorCondition_DSU',
++                'ErrorCondition_NVSSU',
++                'TerminateCPAndLaunchAA',
++                'TerminateCPForLaunchAA'
++            ]
++        },
++        // The navigation application (services/naviUnit.js).
++        emnavi: {
++            events: ['IntentNowPlayingScreen', 'RemoveRoadShieldFiles', 'preparingStucked'],
++            messages: {
++                CurrentLocationInfo: message('emnavi/js/emnaviApp.js', 197, [
++                    'isValidInfo',
++                    'showNeedle',
++                    'heading',
++                    'latitude',
++                    'longitude',
++                    'altitude',
++                    'altitudeUnit'
++                ]),
++                EndStateSbn_NextTurn: message('emnavi/js/emnaviApp.js', 200, []),
++                StateSbn_NextTurn: message('emnavi/js/emnaviApp.js', 199, ['type'], {
++                    optional: ['distance', 'unit', 'streetName', 'diriconID'],
++                    alias: { '': 'msg.params.payload' },
++                    enums: { type: ['Far', 'Now'] }
++                }),
++                TimedSbn_SDCardStatus: message('emnavi/js/emnaviApp.js', 198, ['status'], {
++                    enums: { status: ['Inserted', 'Removed', 'Invalid'] }
++                })
++            },
++            contexts: ['AddressNotFound', 'Active', 'NaviPreparing', 'NaviLoading', 'Compass']
++        },
++        // The phone application (services/phoneCalls.js).
++        phone: {
++            events: [
++                'CallDialpadNumber',
++                'CallRecentByLine',
++                'DialpadUpdateNumericField',
++                'SelectAddCall',
++                'SelectAnswer',
++                'SelectByName',
++                'SelectByNumber',
++                'SelectCMUAudio',
++                'SelectComMenu',
++                'SelectContactName',
++                'SelectContacts',
++                'SelectDialPad',
++                'SelectDtmfHide',
++                'SelectDtmfShow',
++                'SelectEndAnswer',
++                'SelectEndCall',
++                'SelectFavoritesNumber',
++                'SelectHoldAnswer',
++                'SelectIgnore',
++                'SelectKeypadDigit',
++                'SelectMergeCall',
++                'SelectMuteCall',
++                'SelectPhoneNumber',
++                'SelectRecentCalls',
++                'SelectRecentCallsToggle',
++                'SelectSwitchCall',
++                'SystemRedial'
++            ],
++            eventsViaVariables: ['CallRecent'],
++            messages: {
++                ActiveCallInfo: message('phone/js/phoneApp.js', 1131, [
++                    'activeCallInfoMsg.type',
++                    'activeCallInfoMsg.callId',
++                    'activeCallInfoMsg.cmuorphone',
++                    'activeCallInfoMsg.mute',
++                    'activeCallInfoMsg.phoneNumber',
++                    'activeCallInfoMsg.isActive'
++                ]),
++                CallConfirmation: message('phone/js/phoneApp.js', 1134, [
++                    'phoneNumber',
++                    'contactId',
++                    'byVoice'
++                ]),
++                CallIdInfo: message('phone/js/phoneApp.js', 1130, [
++                    'callIdInfoMsg.callId',
++                    'callIdInfoMsg.cmuorphone',
++                    'callIdInfoMsg.phoneNumber',
++                    'callIdInfoMsg.deviceName'
++                ]),
++                ConferenceCallInfo: message('phone/js/phoneApp.js', 1132, [
++                    'conferenceCallInfoMsg.type',
++                    'conferenceCallInfoMsg.phoneNumber1',
++                    'conferenceCallInfoMsg.phoneNumber2',
++                    'conferenceCallInfoMsg.cmuorphone',
++                    'conferenceCallInfoMsg.mute',
++                    'conferenceCallInfoMsg.isActive1',
++                    'conferenceCallInfoMsg.isActive2'
++                ]),
++                DbGreyOut: message('phone/js/phoneApp.js', 1141, ['ContactsDb', 'CallHistoryDb']),
++                DialpadNumber: message('phone/js/phoneApp.js', 1135, ['phoneNumber']),
++                GetLastDialledNo: message('phone/js/phoneApp.js', 1136, []),
++                MuteStatus: message('phone/js/phoneApp.js', 1125, ['mute'], {
++                    enums: { mute: ['on', 'off'] }
++                }),
++                NoCallState: message('phone/js/phoneApp.js', 1144, []),
++                NumberDisambiguation: message('phone/js/phoneApp.js', 1128, [
++                    'contactId',
++                    'contactType'
++                ]),
++                PbConnectStatus: message('phone/js/phoneApp.js', 1126, ['connStatus', 'deviceId'], {
++                    enums: { connStatus: ['connected', 'noDevice'] }
++                }),
++                ResetTimer: message('phone/js/phoneApp.js', 1142, ['dummy']),
++                ShowCallEndSbn: message('phone/js/phoneApp.js', 1137, ['callId']),
++                ShowDialFailedSbn: message('phone/js/phoneApp.js', 1140, ['dummy']),
++                ShowDtmfDigit: message('phone/js/phoneApp.js', 1139, ['number'])
++            },
++            contexts: [
++                'DialPad',
++                'RecentCalls',
++                'ChoosePhoneContact',
++                'ContactsDisambiguation',
++                'NumberDisambiguation',
++                'TypeDisambiguation',
++                'CallConfirmation',
++                'IncomingCall',
++                'BTMultipleCall',
++                'MultipleCallWaiting',
++                'CallWaiting',
++                'NoCallHistoryData',
++                'NumberOrName',
++                'RedialNoData',
++                'AddCall',
++                'ActiveCall',
++                'ActiveCallDTMF',
++                'ActiveCall1',
++                'ActiveCall1DTMF',
++                'ActiveCall2',
++                'ActiveCall2DTMF',
++                'ActiveCallMerged',
++                'ActiveCallMergedDTMF'
++            ]
++        },
+diff --git a/server/testing/settingValues.js b/server/testing/settingValues.js
+index 85b464a..d2b0908 100644
+--- a/server/testing/settingValues.js
++++ b/server/testing/settingValues.js
+@@ -16,0 +17 @@ const STATE_VALUES = {
++    fmAutoMemory: [90100, 104500],
+@@ -17,0 +19 @@ const STATE_VALUES = {
++    radioFavorites: [{ band: 'FM', khz: 90100, stationName: 'FAKE ONE', piCode: 4097 }],
+diff --git a/server/testing/state.js b/server/testing/state.js
+index 901ae3d..239f878 100644
+--- a/server/testing/state.js
++++ b/server/testing/state.js
+@@ -14,0 +15,3 @@ const audioSourceManager = require('../mmui/services/audioSourceManager');
++const phoneCalls = require('../mmui/services/phoneCalls');
++const naviUnit = require('../mmui/services/naviUnit');
++const projection = require('../mmui/services/projection');
+@@ -33,0 +37,3 @@ function mutableObjects() {
++        phoneCalls.config,
++        naviUnit.config,
++        projection.config,
+@@ -59,0 +66,3 @@ function restoreSnapshot(snapshot) {
++    phoneCalls.reset();
++    naviUnit.reset();
++    projection.reset();

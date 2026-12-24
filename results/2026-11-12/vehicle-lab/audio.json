@@ -1,0 +1,171 @@
+{
+  "scope": "Virtual PCM only; no speech/ducking/physical output claim",
+  "clip_sha256": "f2240a0d1b9bf638d10f90014af773187c7de47f06ae325c646e23e2d38d4a9f",
+  "input_clip_frames": 7680,
+  "input_clip_rate": 22050,
+  "trigger": "Installed original /say?test CGI and speedmap-say.sh, explicit supported aplay backend",
+  "observations": [
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 5109,
+          "start_frame": 0,
+          "end_frame": 5109,
+          "measured_frames": 5109,
+          "measurement_capped": false,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 0.11585034013605443,
+          "nonzero_samples": 0,
+          "peak_pcm16": 0,
+          "rms_pcm16": 0.0,
+          "pcm_sha256": "22ddd9028ebc01369711c27bc59cb0393a24280aecd406e51fcea49dee7938a1",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 5109,
+          "start_frame": 0,
+          "end_frame": 5109,
+          "measured_frames": 5109,
+          "measurement_capped": false,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 0.11585034013605443,
+          "nonzero_samples": 0,
+          "peak_pcm16": 0,
+          "rms_pcm16": 0.0,
+          "pcm_sha256": "22ddd9028ebc01369711c27bc59cb0393a24280aecd406e51fcea49dee7938a1",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 19445,
+          "start_frame": 5109,
+          "end_frame": 19445,
+          "measured_frames": 14336,
+          "measurement_capped": false,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 0.3250793650793651,
+          "nonzero_samples": 27774,
+          "peak_pcm16": 15572,
+          "rms_pcm16": 7893.927515809889,
+          "pcm_sha256": "3a6857e19f610de187e91a83b6b13992f10acce26eaa594b963f4ac78e4e13f2",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 19445,
+          "start_frame": 19445,
+          "end_frame": 19445,
+          "measured_frames": 0,
+          "measurement_capped": false,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 0.0,
+          "nonzero_samples": 0,
+          "peak_pcm16": 0,
+          "rms_pcm16": 0,
+          "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 33781,
+          "start_frame": 19445,
+          "end_frame": 33781,
+          "measured_frames": 14336,
+          "measurement_capped": false,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 0.3250793650793651,
+          "nonzero_samples": 28666,
+          "peak_pcm16": 15572,
+          "rms_pcm16": 8040.418988884275,
+          "pcm_sha256": "aa891ecebf16ca5d7d215e1d8947011aec81e39f73bdc494f7569be8832b418c",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    }
+  ],
+  "stopped_capture": {
+    "file": "audio0.wav",
+    "frames": 34432,
+    "start_frame": 0,
+    "end_frame": 34432,
+    "measured_frames": 34432,
+    "measurement_capped": false,
+    "rate": 44100,
+    "channels": 2,
+    "duration_seconds": 0.7807709750566894,
+    "nonzero_samples": 57742,
+    "peak_pcm16": 15572,
+    "rms_pcm16": 7366.902060429869,
+    "pcm_sha256": "6e44a8266e8c6dfecd1e3ceb27ff48687fea63486c486cdd8761c8cf9155389d",
+    "header_finalized": true,
+    "physical_audio_verified": false
+  }
+}

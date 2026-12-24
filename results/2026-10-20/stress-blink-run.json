@@ -1,0 +1,90 @@
+{
+  "run": "stress-blink-run",
+  "samples": [
+    {
+      "seconds": 0.5,
+      "requests": 0,
+      "cpu_seconds": 0.0,
+      "VmRSS": "68 kB",
+      "VmSize": "14576 kB",
+      "Threads": "1",
+      "fds": 3
+    },
+    {
+      "seconds": 5.5,
+      "requests": 1,
+      "cpu_seconds": 4.99,
+      "VmRSS": "194900 kB",
+      "VmSize": "4560648 kB",
+      "Threads": "4",
+      "fds": 9
+    },
+    {
+      "seconds": 10.5,
+      "requests": 1,
+      "cpu_seconds": 9.99,
+      "VmRSS": "199404 kB",
+      "VmSize": "4560912 kB",
+      "Threads": "4",
+      "fds": 9
+    },
+    {
+      "seconds": 15.5,
+      "requests": 6,
+      "cpu_seconds": 10.78,
+      "VmRSS": "202020 kB",
+      "VmSize": "4561176 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 20.5,
+      "requests": 7,
+      "cpu_seconds": 15.52,
+      "VmRSS": "203860 kB",
+      "VmSize": "4561308 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 25.5,
+      "requests": 7,
+      "cpu_seconds": 20.52,
+      "VmRSS": "204872 kB",
+      "VmSize": "4561308 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 30.5,
+      "requests": 7,
+      "cpu_seconds": 25.54,
+      "VmRSS": "205196 kB",
+      "VmSize": "4561440 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 35.5,
+      "requests": 12,
+      "cpu_seconds": 29.46,
+      "VmRSS": "207472 kB",
+      "VmSize": "4561440 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 40.5,
+      "requests": 17,
+      "cpu_seconds": 33.06,
+      "VmRSS": "207700 kB",
+      "VmSize": "4561440 kB",
+      "Threads": "4",
+      "fds": 8
+    }
+  ],
+  "telemetry_samples": 8,
+  "max_telemetry_gap_seconds": 16.3,
+  "javascript_errors": 0,
+  "user_agent": "Opera/9.80 (Linux armv7l) Presto/2.12.362 Version/12.10"
+}

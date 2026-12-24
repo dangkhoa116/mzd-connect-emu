@@ -1,0 +1,50 @@
+[
+  {
+    "path": "/manifest.json",
+    "status": 200
+  },
+  {
+    "path": "/speedmap.bin.gz",
+    "status": 200
+  },
+  {
+    "path": "/manifest.json",
+    "status": 200
+  },
+  {
+    "path": "/manifest.json",
+    "status": 200
+  },
+  {
+    "path": "/speedmap.bin.gz",
+    "status": 200
+  },
+  {
+    "path": "/manifest.json",
+    "status": 401
+  },
+  {
+    "path": "/manifest.json",
+    "status": 403
+  },
+  {
+    "path": "/manifest.json",
+    "status": 429
+  },
+  {
+    "path": "/manifest.json",
+    "status": 200
+  },
+  {
+    "path": "/speedmap.bin.gz",
+    "status": 200
+  },
+  {
+    "path": "/manifest.json",
+    "status": 200
+  },
+  {
+    "path": "/manifest.json",
+    "status": 200
+  }
+]

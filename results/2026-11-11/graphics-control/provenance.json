@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-11",
+  "qemu_upstream_commit": "98f88efe8f07067667b8d9b1a5ce9551d34036c1",
+  "source_hashes": {
+    "src/gpu-2d.h": "3bdd2652200742d83f6a72625b7ecfcaa25267d904ff30ba0e884f1d55f9ceb4",
+    "src/gpu-fe.h": "db7d0b82194da5d60e4b3b53d5e8e251ed4bdf0eabb510b9eccb9142cd2be26e",
+    "src/gpu-mmu.h": "fe21e21ccea2aea509bd07e3374f094453cc79dd162f432e9076904a910a2d5c",
+    "src/gpu-vg.h": "4d25d14f16b82ab7d67295ff0743d6be051ea45f847a6d5ae9a6f463dd84980f",
+    "src/ipu-scanout.h": "4d427415e17b479cda09dfe5c05837935694eb288dcdc08a4a6846fc97858d65",
+    "patches/0001-imx6-tempm-synthetic-conversion.patch": "6bb3a700a80e1d11c66a315a9276ae9d97d7c332e5a9be9460253c4b8f3a44bf",
+    "patches/0002-imx6-caam-reset-control.patch": "68c037d4fa81c6e6b6fca422b94bef14e3994039c34ef9d93632e7dba0861b05",
+    "patches/0003-imx6-usdhc-stable-device-ids.patch": "3728a6c489e504eb5a1e2ca260ee7989c4634046de1c2fdc7a7ab361c3eae680",
+    "patches/0004-imx6-optional-vip-protocol-probe.patch": "a1a9b8b750b9c6202cd8576fe921a9e20cadf5534a242072cf45526301aacec0",
+    "patches/0005-imx6-optional-gpu-reset-probe.patch": "f387d5bddc9ed0ceee066ca63ceebd7f560aebc1310efdca322aca3495b1ff6e",
+    "patches/0006-imx-gpt-bounded-clock-diagnostics.patch": "895a28cf4b946d0cf490d4e64eba86250b1254d98565295c5fe766eaa038c036",
+    "patches/0007-imx6-bounded-gpu-front-end.patch": "c983114ab910452b614347b3828b7a6e53c5f048f2b532277fe7c51e7fc330c5",
+    "patches/0008-imx6-optional-2d-identity-probe.patch": "c1c5d39d117443921eee0ef3c2dd92dc8c8e73d78723cdf5d75059dcac4976f1",
+    "patches/0009-imx6-vg-control-and-legacy-mmu.patch": "7dd57085995c9676e166ec29ff78534651837606b2cd26506eb74db485aabb34",
+    "patches/0010-imx6-diagnostic-ipu-scanout.patch": "63041fc6366f98334c9c1b7ec1e0661a24982ef20451e9289b0c7212f28cc67c",
+    "patches/0011-imx6-bounded-2d-draw.patch": "5866863d58e6c66f6f9957117c3468fe528805933704ba487e2b776d9a7c964a",
+    "patches/0012-imx6-vg-power-stall-event.patch": "7eb54bfc390f7637b86990f80453e0b047db9b2f309207b7832045d4547ee961",
+    "config/galcore-4.6.9.9754.json": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28",
+    "scripts/trace-galcore.py": "2c01122c1d524a2a5ab6a86d6c4e36125428701dee2b9b52c15141870955e684",
+    "scripts/analyze-galcore-trace.py": "94db844753db5d03985717b0a75a3f7c78b5865a76ee3016f2fce57ff7b77e89",
+    "scripts/check-graphics.py": "bcdbbf85d854a0e7b56d71887c6b0ffc11ed72dfb96f6b0c82bb95c12d9f7a1e",
+    "scripts/check-vg-control.py": "a7d74370d7d5ea059b246d26a7edab4e83850bd7768bb3f613da4d7d7bbcd7fd",
+    "scripts/check-ipu-scanout.py": "176d0d6591795feb31c160bea30f2b595e0c8885252c48ecf08c935b2310702b",
+    "scripts/apply-qemu-patches.py": "6a1c413434ec19fe997224c76b591ddade330a5d0fbbde5267ebcd85679e36b2",
+    "scripts/build-qemu.sh": "e3ea55698d25d976956e45358390157708248f2ed1b7dfa875a802701554b981"
+  },
+  "scope": "Original driver probe and independently synthetic GPU/MMU/scanout checks; no full CMU boot, original GUI on Vivante or physical timing claim"
+}

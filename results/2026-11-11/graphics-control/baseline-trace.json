@@ -1,0 +1,195 @@
+{
+  "status": "trace-complete",
+  "events": [
+    {
+      "site": "hardware-construct-entry",
+      "pc": "0x7f040548",
+      "r0": 3121702016,
+      "r0_signed": -1173265280,
+      "r1": 0,
+      "r3": 20000,
+      "lr": "0x7f032dc0"
+    },
+    {
+      "site": "identify-return",
+      "pc": "0x7f0405f0",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 0,
+      "lr": "0x7f02d9b8",
+      "hardware": {
+        "pointer": "0xba113100",
+        "core": 0,
+        "model": "0x0",
+        "revision": "0x0",
+        "features": "0x0"
+      }
+    },
+    {
+      "site": "hardware-type-ready",
+      "pc": "0x7f0406f4",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 0,
+      "lr": "0x7f02d9b8",
+      "hardware": {
+        "pointer": "0xba113100",
+        "core": 0,
+        "model": "0x0",
+        "revision": "0x0",
+        "features": "0x0",
+        "type": 1
+      }
+    },
+    {
+      "site": "initialize-hardware-return",
+      "pc": "0x7f032dd8",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 8704,
+      "lr": "0x7f02dac0"
+    },
+    {
+      "site": "hardware-construct-entry",
+      "pc": "0x7f040548",
+      "r0": 3121702016,
+      "r0_signed": -1173265280,
+      "r1": 1,
+      "r3": 20000,
+      "lr": "0x7f032dc0"
+    },
+    {
+      "site": "identify-return",
+      "pc": "0x7f0405f0",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 0,
+      "lr": "0x7f02d9b8",
+      "hardware": {
+        "pointer": "0xba113300",
+        "core": 1,
+        "model": "0x0",
+        "revision": "0x0",
+        "features": "0x0"
+      }
+    },
+    {
+      "site": "hardware-type-ready",
+      "pc": "0x7f0406f4",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 0,
+      "lr": "0x7f02d9b8",
+      "hardware": {
+        "pointer": "0xba113300",
+        "core": 1,
+        "model": "0x0",
+        "revision": "0x0",
+        "features": "0x0",
+        "type": 1
+      }
+    },
+    {
+      "site": "initialize-hardware-return",
+      "pc": "0x7f032dd8",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 8704,
+      "lr": "0x7f02dac0"
+    },
+    {
+      "site": "2d-kernel-construct-return",
+      "pc": "0x7f02ba90",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 3121689280,
+      "r3": 3122043912,
+      "lr": "0x7f032e3c"
+    },
+    {
+      "site": "2d-type-check",
+      "pc": "0x7f02babc",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 3121822980,
+      "r3": 1,
+      "lr": "0x7f02bab0",
+      "type": 1,
+      "type_matches_2": false
+    },
+    {
+      "site": "device-construct-return",
+      "pc": "0x7f04967c",
+      "r0": 4294967295,
+      "r0_signed": -1,
+      "r1": 2151934072,
+      "r3": 1,
+      "lr": "0x80106f64"
+    },
+    {
+      "site": "probe-flattened-error",
+      "pc": "0x7f0497fc",
+      "r0": 4294967294,
+      "r0_signed": -2,
+      "r1": 2151934072,
+      "r3": 1,
+      "lr": "0x8006f3dc"
+    },
+    {
+      "site": "probe-return",
+      "pc": "0x7f0497ec",
+      "r0": 4294967274,
+      "r0_signed": -22,
+      "r1": 2151934072,
+      "r3": 1,
+      "lr": "0x8006f3dc"
+    }
+  ],
+  "full_cmu_boot": false,
+  "vivante_emulated": false,
+  "firmware_status_overrides": false,
+  "synthetic_2d_model": null,
+  "vg_control_probe": false,
+  "tracer_sha256": "2c01122c1d524a2a5ab6a86d6c4e36125428701dee2b9b52c15141870955e684",
+  "embedded_driver_sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822",
+  "scope": "Original kernel, minimal initramfs, synthetic reset/FE, one CPU, icount shift 3; no GUI or physical timing claim",
+  "inputs": {
+    "qemu": {
+      "path": "local/qemu-build/qemu-system-arm",
+      "sha256": "34a087ee3762899de3a21bfd453f3754e1099af41cb2044698f4bd0048e2e586"
+    },
+    "kernel": {
+      "path": "local/galcore-trace-20261110/boot/zImage",
+      "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+    },
+    "initrd": {
+      "path": "local/galcore-trace-20261110/generic-prepared/initramfs.gz",
+      "sha256": "1a70f138429f9aa2081889c42a968c9105e2f4320c6cfe90bcaeacf628baa322"
+    },
+    "driver": {
+      "path": "firmware/rootfs/lib/modules/3.0.35/kernel/drivers/mxc/gpu-viv/galcore.ko",
+      "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+    },
+    "profile": {
+      "path": "/mnt/c/work/mazda/work/repos/mzd-connect-emu/config/galcore-4.6.9.9754.json",
+      "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+    }
+  },
+  "do_one_initcall": "0x80040600",
+  "runtime_sections": {
+    ".init.text": "0x7f053000",
+    ".devinit.text": "0x7f0492e4",
+    ".text": "0x7f02b000"
+  },
+  "flattened_status": -22,
+  "driver_probe_status": -22,
+  "insmod_exit_code": 0,
+  "exit_code": 0,
+  "host_wall_seconds": 6.9459547869628295
+}

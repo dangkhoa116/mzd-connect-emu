@@ -1,0 +1,16 @@
+[
+  {
+    "source_sha256": "600f732bee6e852bf106313c6c63a0c1d7a0fefc092bdf6df386bc7870edb5c7",
+    "seq": 115,
+    "gps_ok": true,
+    "gps_kmh": 60,
+    "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26"
+  },
+  {
+    "source_sha256": "e27be2b342bae3a2453faf392d61f5c7c7f702a14a1406d193e2277726d227c6",
+    "seq": 272,
+    "gps_ok": true,
+    "gps_kmh": 60,
+    "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26"
+  }
+]

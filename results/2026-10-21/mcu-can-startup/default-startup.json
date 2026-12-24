@@ -1,0 +1,21 @@
+{
+  "startup_event_guest_seconds": {
+    "boot_finished": [
+      20.544469264
+    ],
+    "tau_disconnected": [
+      20.596982271999998,
+      21.56427344
+    ],
+    "tau_timeout": [
+      20.811152928
+    ],
+    "audio_manager_started": [
+      21.554768976
+    ]
+  },
+  "normal_state_observed": false,
+  "home_screen_verified": false,
+  "publish_raw_logs": false,
+  "scope": "Log timestamps only; image inspection is required to identify the final UI"
+}

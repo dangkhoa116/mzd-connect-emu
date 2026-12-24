@@ -1,0 +1,67 @@
+{
+  "experiments": [
+    {
+      "experiment": "memory-baseline",
+      "last_sample_seconds": 40.5,
+      "max_telemetry_gap_seconds": 11.3,
+      "last_sample_feed_count": 20,
+      "javascript_errors": 0,
+      "outcome": null
+    },
+    {
+      "experiment": "memory-no-glow",
+      "last_sample_seconds": 40.5,
+      "max_telemetry_gap_seconds": 5.600000000000001,
+      "last_sample_feed_count": 26,
+      "javascript_errors": 0,
+      "outcome": null
+    },
+    {
+      "experiment": "memory-no-glow-control",
+      "last_sample_seconds": 40.5,
+      "max_telemetry_gap_seconds": 5.199999999999999,
+      "last_sample_feed_count": 26,
+      "javascript_errors": 0,
+      "outcome": null
+    },
+    {
+      "experiment": "memory-complete-fonts",
+      "last_sample_seconds": 180.8,
+      "max_telemetry_gap_seconds": 10.900000000000006,
+      "last_sample_feed_count": 78,
+      "javascript_errors": 0,
+      "outcome": null
+    },
+    {
+      "experiment": "memory-no-hw",
+      "last_sample_seconds": 180.7,
+      "max_telemetry_gap_seconds": 24.400000000000006,
+      "last_sample_feed_count": 56,
+      "javascript_errors": 0,
+      "outcome": {
+        "completed": false,
+        "failure": "AssertionError: Telemetry stalled for at least 10 seconds",
+        "duration_seconds": 185.7656322249968,
+        "feed_updates": 57,
+        "required_feed_updates": 136,
+        "browser_exit_code_before_cleanup": null
+      }
+    },
+    {
+      "experiment": "memory-llvmpipe",
+      "last_sample_seconds": 180.7,
+      "max_telemetry_gap_seconds": 5.399999999999999,
+      "last_sample_feed_count": 142,
+      "javascript_errors": 0,
+      "outcome": {
+        "completed": true,
+        "failure": null,
+        "duration_seconds": 185.75594010099303,
+        "feed_updates": 147,
+        "required_feed_updates": 136,
+        "browser_exit_code_before_cleanup": null
+      }
+    }
+  ],
+  "limits": "Fresh profiles; some diagnostic variants changed instrumentation or context cadence. These are isolation checks, not controlled CPU-improvement estimates. Earlier libc malloc_info samples were empty and are not Opera allocator measurements."
+}

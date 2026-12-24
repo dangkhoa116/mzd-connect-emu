@@ -1,0 +1,409 @@
+{
+  "firmware": "ADR 74.00.333A",
+  "cpu": "M16C/60, R5F35MCE reference",
+  "image": {
+    "sha256": "05cbbe9788b91df4eb6293795175ee7a10a925b714d686f7b42191de268d73aa",
+    "srec_bytes": 618646,
+    "loaded_bytes": 253943,
+    "records": {
+      "0": 1,
+      "1": 256,
+      "2": 7685,
+      "5": 1,
+      "9": 1
+    },
+    "ranges": [
+      [
+        57344,
+        79853
+      ],
+      [
+        80896,
+        81023
+      ],
+      [
+        81664,
+        81675
+      ],
+      [
+        81904,
+        86015
+      ],
+      [
+        786432,
+        811132
+      ],
+      [
+        811134,
+        1012967
+      ],
+      [
+        1047296,
+        1047355
+      ],
+      [
+        1047472,
+        1047508
+      ],
+      [
+        1047552,
+        1048063
+      ],
+      [
+        1048539,
+        1048575
+      ]
+    ],
+    "reset_pc": 65536
+  },
+  "build": {
+    "source_url": "https://ftp.gnu.org/gnu/gdb/gdb-13.2.tar.xz",
+    "source_sha256": "fd5bebb7be1833abdb6e023c2f498a354498281df9d05523d8915babeb893f0a",
+    "patch_sha256": "4d988fb1339725287a623b54dee6b9746f9ec53390d2c3e7be7969e4b583c4af",
+    "board_sha256": "dccd0c9ce802357d34a2339403c0df046189b33c9b589953520b2e24ba854353",
+    "license": "GPL-3.0-or-later",
+    "core_test_passed": true
+  },
+  "simulator_sha256": "79740c34d3636eb6e730d12266f1981a6e7d4c9cf50f317a8a590f5893aa246e",
+  "firmware_modified": false,
+  "full_mcu_boot": false,
+  "spi_connected_to_linux_cmu": false,
+  "physical_timing_validated": false,
+  "conformance_checks": "INT/REIT flags, high PC nibble, stack selection, JMPI 20-bit operand, LDCTX/STCTX sparse slots and instruction decoding, ordinary RAM without semihosting",
+  "cases": [
+    {
+      "reason": "unconnected-gpio-input",
+      "unique_pcs": 375,
+      "initial_pc": 65536,
+      "final_pc": 65916,
+      "hottest_pc": 65886,
+      "hottest_count": 2400,
+      "can_mode_model": true,
+      "gpio_input_level": -1,
+      "timer0_instruction_ticks": false,
+      "timer0_overflows": 0,
+      "complete_mcu": false,
+      "spi_connected": false,
+      "application_entry_pc": 0,
+      "application_entry_step": 0,
+      "context_loads": 0,
+      "context_stores": 0,
+      "flags": 129,
+      "isp": 5584,
+      "usp": 4804,
+      "r0": 16128,
+      "r1": 1055,
+      "a0": 4046,
+      "a1": 0,
+      "instruction_attempts": 9017,
+      "case": "unconnected",
+      "exit_code": 2,
+      "wall_timeout": false,
+      "unique_sfr_addresses": 17,
+      "fault": null,
+      "key_registers": [
+        {
+          "address": "0x0320",
+          "reads": 0,
+          "writes": 2,
+          "value": 3
+        },
+        {
+          "address": "0x0326",
+          "reads": 0,
+          "writes": 1,
+          "value": 255
+        },
+        {
+          "address": "0x0327",
+          "reads": 0,
+          "writes": 1,
+          "value": 124
+        }
+      ]
+    },
+    {
+      "reason": "instruction-limit",
+      "unique_pcs": 451,
+      "initial_pc": 65536,
+      "final_pc": 75624,
+      "hottest_pc": 75618,
+      "hottest_count": 122635,
+      "can_mode_model": false,
+      "gpio_input_level": 255,
+      "timer0_instruction_ticks": false,
+      "timer0_overflows": 0,
+      "complete_mcu": false,
+      "spi_connected": false,
+      "application_entry_pc": 0,
+      "application_entry_step": 0,
+      "context_loads": 0,
+      "context_stores": 0,
+      "flags": 129,
+      "isp": 5584,
+      "usp": 4801,
+      "r0": 7941,
+      "r1": 0,
+      "a0": 5,
+      "a1": 0,
+      "instruction_attempts": 500000,
+      "case": "can-off",
+      "exit_code": 2,
+      "wall_timeout": false,
+      "unique_sfr_addresses": 113,
+      "fault": null,
+      "key_registers": [
+        {
+          "address": "0x0320",
+          "reads": 0,
+          "writes": 2,
+          "value": 3
+        },
+        {
+          "address": "0x0326",
+          "reads": 0,
+          "writes": 1,
+          "value": 255
+        },
+        {
+          "address": "0x0327",
+          "reads": 0,
+          "writes": 1,
+          "value": 124
+        },
+        {
+          "address": "0xd4c0",
+          "reads": 0,
+          "writes": 2,
+          "value": 128
+        },
+        {
+          "address": "0xd4c2",
+          "reads": 122636,
+          "writes": 0,
+          "value": 5
+        }
+      ]
+    },
+    {
+      "reason": "instruction-limit",
+      "unique_pcs": 648,
+      "initial_pc": 65536,
+      "final_pc": 76043,
+      "hottest_pc": 75770,
+      "hottest_count": 20208,
+      "can_mode_model": true,
+      "gpio_input_level": 255,
+      "timer0_instruction_ticks": false,
+      "timer0_overflows": 0,
+      "complete_mcu": false,
+      "spi_connected": false,
+      "application_entry_pc": 0,
+      "application_entry_step": 0,
+      "context_loads": 0,
+      "context_stores": 0,
+      "flags": 132,
+      "isp": 5584,
+      "usp": 4807,
+      "r0": 0,
+      "r1": 8193,
+      "a0": 0,
+      "a1": 1,
+      "instruction_attempts": 500000,
+      "case": "no-timer",
+      "exit_code": 2,
+      "wall_timeout": false,
+      "unique_sfr_addresses": 114,
+      "fault": null,
+      "key_registers": [
+        {
+          "address": "0x0055",
+          "reads": 10104,
+          "writes": 0,
+          "value": 0
+        },
+        {
+          "address": "0x0320",
+          "reads": 0,
+          "writes": 2,
+          "value": 3
+        },
+        {
+          "address": "0x0326",
+          "reads": 0,
+          "writes": 1,
+          "value": 255
+        },
+        {
+          "address": "0x0327",
+          "reads": 0,
+          "writes": 1,
+          "value": 124
+        },
+        {
+          "address": "0xd4c0",
+          "reads": 0,
+          "writes": 2,
+          "value": 128
+        },
+        {
+          "address": "0xd4c2",
+          "reads": 10107,
+          "writes": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "reason": "unsupported-sfr-read",
+      "unique_pcs": 953,
+      "initial_pc": 65536,
+      "final_pc": 812602,
+      "hottest_pc": 75770,
+      "hottest_count": 27746,
+      "can_mode_model": true,
+      "gpio_input_level": 255,
+      "timer0_instruction_ticks": true,
+      "timer0_overflows": 21,
+      "complete_mcu": false,
+      "spi_connected": false,
+      "application_entry_pc": 811134,
+      "application_entry_step": 681036,
+      "context_loads": 0,
+      "context_stores": 0,
+      "flags": 28800,
+      "isp": 13930,
+      "usp": 135,
+      "r0": 0,
+      "r1": 32,
+      "a0": 1,
+      "a1": 2,
+      "instruction_attempts": 682019,
+      "case": "timer-high",
+      "exit_code": 2,
+      "wall_timeout": false,
+      "unique_sfr_addresses": 119,
+      "fault": {
+        "register": "0x008d",
+        "instruction_pc": "0xc6633"
+      },
+      "key_registers": [
+        {
+          "address": "0x0055",
+          "reads": 13874,
+          "writes": 22,
+          "value": 6
+        },
+        {
+          "address": "0x0320",
+          "reads": 1,
+          "writes": 4,
+          "value": 1
+        },
+        {
+          "address": "0x0326",
+          "reads": 0,
+          "writes": 2,
+          "value": 255
+        },
+        {
+          "address": "0x0327",
+          "reads": 0,
+          "writes": 2,
+          "value": 124
+        },
+        {
+          "address": "0xd4c0",
+          "reads": 0,
+          "writes": 2,
+          "value": 128
+        },
+        {
+          "address": "0xd4c2",
+          "reads": 13876,
+          "writes": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "reason": "unsupported-sfr-read",
+      "unique_pcs": 953,
+      "initial_pc": 65536,
+      "final_pc": 812602,
+      "hottest_pc": 75770,
+      "hottest_count": 27746,
+      "can_mode_model": true,
+      "gpio_input_level": 0,
+      "timer0_instruction_ticks": true,
+      "timer0_overflows": 21,
+      "complete_mcu": false,
+      "spi_connected": false,
+      "application_entry_pc": 811134,
+      "application_entry_step": 681036,
+      "context_loads": 0,
+      "context_stores": 0,
+      "flags": 28800,
+      "isp": 13930,
+      "usp": 135,
+      "r0": 0,
+      "r1": 32,
+      "a0": 1,
+      "a1": 2,
+      "instruction_attempts": 682019,
+      "case": "timer-low",
+      "exit_code": 2,
+      "wall_timeout": false,
+      "unique_sfr_addresses": 119,
+      "fault": {
+        "register": "0x008d",
+        "instruction_pc": "0xc6633"
+      },
+      "key_registers": [
+        {
+          "address": "0x0055",
+          "reads": 13874,
+          "writes": 22,
+          "value": 6
+        },
+        {
+          "address": "0x0320",
+          "reads": 1,
+          "writes": 4,
+          "value": 1
+        },
+        {
+          "address": "0x0326",
+          "reads": 0,
+          "writes": 2,
+          "value": 255
+        },
+        {
+          "address": "0x0327",
+          "reads": 0,
+          "writes": 2,
+          "value": 124
+        },
+        {
+          "address": "0xd4c0",
+          "reads": 0,
+          "writes": 2,
+          "value": 128
+        },
+        {
+          "address": "0xd4c2",
+          "reads": 13876,
+          "writes": 0,
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Diagnostic SFR latches, not complete peripheral implementations",
+    "Undefined reset bits choose zero; input scenario explicitly synthetic",
+    "TA0 one timer-source tick per instruction, no CPU cycle model",
+    "Application context restore attempts a reserved SFR read; task/stack initialization unresolved",
+    "No real watchdog, power sequence, CAN/LIN frames, SPI transport or Linux guest connection"
+  ]
+}

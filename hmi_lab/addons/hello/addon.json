@@ -1,0 +1,5 @@
+{
+    "name": "Dev Hello",
+    "js": ["main.js"],
+    "css": ["style.css"]
+}

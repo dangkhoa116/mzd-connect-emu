@@ -1,0 +1,81 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -281,6 +281,29 @@
+     }
+     memory_region_set_dirty(target->mr,
+         target->pointer - memory_region_get_ram_ptr(target->mr), write->bytes);
++}
++
++/* Decode recognized VR geometry, but never execute unresolved filtering.
++ * All kicks stop before later EVENT/END; no source/target RAM is accessed.
++ */
++static CmuFeResult cmu_gpu_filter_stop(CmuGpuResetProbe *s, unsigned axis)
++{
++    CmuFilterPlan plan = {0};
++    Cmu2dResult result = CMU_2D_UNSUPPORTED;
++    if (s->draw_enabled && !((cmu_2d_reg(&s->draw, 0x1200) |
++                             cmu_2d_reg(&s->draw, 0x1228)) & 0x80000000)) {
++        result = cmu_filter_plan(&s->filter, &s->draw, axis, &plan);
++    }
++    if (s->filter_logs++ < 32) {
++        fprintf(stderr, "CMU GPU%u filter: decoded=%u execute=unsupported pixels=0"
++                " pc=0x%08x axis=%u src=0x%08x dst=0x%08x"
++                " source=%ux%u target=%ux%u plan_result=%u\n",
++                s->core, result == CMU_2D_OK, s->fe.pc, axis,
++                cmu_2d_reg(&s->draw, 0x1200), cmu_2d_reg(&s->draw, 0x1228),
++                plan.source_width, plan.source_height,
++                plan.target_width, plan.target_height, result);
++    }
++    return s->fe.result = CMU_FE_UNSUPPORTED;
+ }
+ 
+ static CmuFeResult cmu_gpu_2d_step(CmuGpuResetProbe *s)
+@@ -340,9 +363,18 @@
+             } else if (reg == 0x3808 && values[i] == 0x701) {
+                 s->semaphore_token = values[i];
+                 s->semaphore_valid = true;
+-            } else if (s->pipe_2d && reg >= 0x1800 && reg < 0x1a00) {
+-                /* Preserve PE10 filter coefficients; actual filtered draw
+-                 * commands remain unsupported, never silently rasterized. */
++            } else if (s->pipe_2d && reg == 0x1294) {
++                if (values[i] & ~0xbu) {
++                    return fe->result = CMU_FE_UNSUPPORTED;
++                }
++                if (values[i] & 8) {
++                    continue; /* Active-low START_MASK: no kick. */
++                }
++                return cmu_gpu_filter_stop(s, values[i] & 3);
++            } else if (s->pipe_2d && cmu_filter_state(&s->filter, reg, values[i])) {
++                /* State decoding never implies executable pixel support. */
++            } else if (s->pipe_2d && reg >= 0x1934 && reg < 0x1a00) {
++                /* Preserve unused tail of the128-word coefficient table. */
+                 s->filter_kernel[(reg - 0x1800) / 4] = values[i];
+             } else if (reg == 0x3804 && !(values[i] & ~0x7fu) &&
+                        (values[i] & 31) < 30) {
+@@ -1190,6 +1222,7 @@
+                 i == 1 ? s->cmu_gpu_2d_model_probe : 0;
+             s->cmu_gpu[i].draw_enabled = i == 1 && s->cmu_gpu_2d_draw_probe;
+             cmu_2d_init(&s->cmu_gpu[i].draw, s->cmu_gpu_2d_pe20_probe);
++            cmu_filter_init(&s->cmu_gpu[i].filter);
+             s->cmu_gpu[i].features_probe = i == 1 ? s->cmu_gpu_2d_features_probe : 0;
+             s->cmu_gpu[i].event_control_enabled = i < 2 && s->cmu_gpu_event_control_probe;
+             s->cmu_gpu[i].fe_enabled = s->cmu_gpu_fe_probe || s->cmu_gpu[i].draw_enabled ||
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -56,6 +56,7 @@
+ #include "hw/misc/cmu-gpu-vg.h"
+ #include "hw/misc/cmu-gpu-mmu.h"
+ #include "hw/misc/cmu-gpu-2d.h"
++#include "hw/misc/cmu-gpu-filter.h"
+ #include "hw/misc/cmu-ipu-scanout.h"
+ #include "ui/console.h"
+ 
+@@ -80,6 +81,8 @@
+     bool event_control_enabled;
+     uint32_t semaphore_token, filter_kernel[128];
+     Cmu2d draw;
++    CmuFilter filter;
++    unsigned filter_logs;
+     CmuDrawTarget *draw_targets;
+     unsigned draw_count, draw_index, draw_logs;
+     CmuFe fe;

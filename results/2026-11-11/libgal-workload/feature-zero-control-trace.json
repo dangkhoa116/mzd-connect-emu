@@ -1,0 +1,655 @@
+{
+  "status": "trace-complete",
+  "events": [
+    {
+      "site": "hardware-construct-entry",
+      "pc": "0x7f040548",
+      "r0": 3124143232,
+      "r0_signed": -1170824064,
+      "r1": 0,
+      "r3": 20000,
+      "lr": "0x7f032dc0"
+    },
+    {
+      "site": "identify-return",
+      "pc": "0x7f0405f0",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 0,
+      "lr": "0x7f02d9b8",
+      "hardware": {
+        "pointer": "0xba359100",
+        "core": 0,
+        "model": "0x0",
+        "revision": "0x0",
+        "features": "0x0"
+      }
+    },
+    {
+      "site": "hardware-type-ready",
+      "pc": "0x7f0406f4",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 0,
+      "lr": "0x7f02d9b8",
+      "hardware": {
+        "pointer": "0xba359100",
+        "core": 0,
+        "model": "0x0",
+        "revision": "0x0",
+        "features": "0x0",
+        "type": 1
+      }
+    },
+    {
+      "site": "initialize-hardware-return",
+      "pc": "0x7f032dd8",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 8704,
+      "lr": "0x7f02dac0"
+    },
+    {
+      "site": "hardware-construct-entry",
+      "pc": "0x7f040548",
+      "r0": 3124143232,
+      "r0_signed": -1170824064,
+      "r1": 1,
+      "r3": 20000,
+      "lr": "0x7f032dc0"
+    },
+    {
+      "site": "identify-return",
+      "pc": "0x7f0405f0",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 20487,
+      "r3": 20487,
+      "lr": "0x7f02d9b8",
+      "hardware": {
+        "pointer": "0xba359300",
+        "core": 1,
+        "model": "0x320",
+        "revision": "0x0",
+        "features": "0x0"
+      }
+    },
+    {
+      "site": "hardware-type-ready",
+      "pc": "0x7f0406f4",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 16,
+      "lr": "0x7f02dac0",
+      "hardware": {
+        "pointer": "0xba359300",
+        "core": 1,
+        "model": "0x320",
+        "revision": "0x0",
+        "features": "0x0",
+        "type": 2
+      }
+    },
+    {
+      "site": "initialize-hardware-return",
+      "pc": "0x7f032dd8",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 8704,
+      "lr": "0x7f02dac0"
+    },
+    {
+      "site": "2d-kernel-construct-return",
+      "pc": "0x7f02ba90",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 3124073152,
+      "r3": 3124460552,
+      "lr": "0x7f032e3c"
+    },
+    {
+      "site": "2d-type-check",
+      "pc": "0x7f02babc",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 3124256004,
+      "r3": 2,
+      "lr": "0x7f02bab0",
+      "type": 2,
+      "type_matches_2": true
+    },
+    {
+      "site": "vg-hardware-construct-return",
+      "pc": "0x7f044910",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 2131010413,
+      "r3": 3124715648,
+      "lr": "0x7f02db70"
+    },
+    {
+      "site": "vg-interrupt-construct-return",
+      "pc": "0x7f04492c",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 2151934072,
+      "r3": 3123728384,
+      "lr": "0x8006f3dc"
+    },
+    {
+      "site": "vg-restart-feature-check",
+      "pc": "0x7f047b20",
+      "r0": 1,
+      "r0_signed": 1,
+      "r1": 0,
+      "r3": 0,
+      "lr": "0x7f047edc"
+    },
+    {
+      "site": "vg-restart-command-return",
+      "pc": "0x7f047edc",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 8,
+      "lr": "0x7f047edc"
+    },
+    {
+      "site": "vg-initialize-info-return",
+      "pc": "0x7f046484",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 80,
+      "lr": "0x7f047f7c"
+    },
+    {
+      "site": "vg-command-construct-return",
+      "pc": "0x7f044948",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 2151934072,
+      "r3": 3123730432,
+      "lr": "0x8006f3dc"
+    },
+    {
+      "site": "vg-mmu-construct-return",
+      "pc": "0x7f044960",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 3124699776,
+      "lr": "0x7f02dac0"
+    },
+    {
+      "site": "vg-kernel-inner-return",
+      "pc": "0x7f032dac",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 3124720960,
+      "lr": "0x7f02dac0"
+    },
+    {
+      "site": "vg-kernel-construct-return",
+      "pc": "0x7f02bb70",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 3124073664,
+      "r3": 3124460556,
+      "lr": "0x7f032e3c"
+    },
+    {
+      "site": "device-construct-return",
+      "pc": "0x7f04967c",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 2151934072,
+      "r3": 3124256156,
+      "lr": "0x8006f3dc"
+    },
+    {
+      "site": "device-threads-return",
+      "pc": "0x7f02c2ec",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 2151934072,
+      "r3": 1,
+      "lr": "0x8006f3dc"
+    },
+    {
+      "site": "3d-isr-setup-return",
+      "pc": "0x7f02c308",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 2151934072,
+      "r3": 1,
+      "lr": "0x8006f3dc"
+    },
+    {
+      "site": "3d-power-on-return",
+      "pc": "0x7f02c320",
+      "r0": 11,
+      "r0_signed": 11,
+      "r1": 0,
+      "r3": 0,
+      "lr": "0x7f02dbd8"
+    },
+    {
+      "site": "2d-isr-setup-return",
+      "pc": "0x7f02c33c",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 2151934072,
+      "r3": 1,
+      "lr": "0x8006f3dc"
+    },
+    {
+      "site": "2d-power-on-return",
+      "pc": "0x7f02c354",
+      "r0": 11,
+      "r0_signed": 11,
+      "r1": 0,
+      "r3": 0,
+      "lr": "0x7f02dbd8"
+    },
+    {
+      "site": "vg-isr-setup-return",
+      "pc": "0x7f02c370",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 2151934072,
+      "r3": 1,
+      "lr": "0x8006f3dc"
+    },
+    {
+      "site": "vg-power-command-ready",
+      "pc": "0x7f048f00",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 3231080512,
+      "r3": 94,
+      "lr": "0x7f048ef4",
+      "command_pointer": "0xc0966040",
+      "command_words": [
+        "0x30010e01",
+        "0x5e",
+        "0xd",
+        "0x0"
+      ]
+    },
+    {
+      "site": "vg-power-on-return",
+      "pc": "0x7f02c38c",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 19294600,
+      "lr": "0x7f02dbd8"
+    },
+    {
+      "site": "device-start-return",
+      "pc": "0x7f04968c",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 0,
+      "r3": 3124256156,
+      "lr": "0x7f02dbd8"
+    },
+    {
+      "site": "probe-return",
+      "pc": "0x7f0497ec",
+      "r0": 0,
+      "r0_signed": 0,
+      "r1": 2151934072,
+      "r3": 3124460544,
+      "lr": "0x8006f3dc"
+    }
+  ],
+  "full_cmu_boot": false,
+  "vivante_emulated": false,
+  "firmware_status_overrides": false,
+  "synthetic_2d_model": 800,
+  "vg_control_probe": true,
+  "gpu_2d_draw_probe": true,
+  "synthetic_2d_features": 0,
+  "legacy_2d_probe": true,
+  "libgal_stage": "clear",
+  "libgal_direct": true,
+  "captured_2d_setup_probe": true,
+  "generic_event_control_probe": true,
+  "tracer_sha256": "0f16e7671caf718412052dfd0241fb2994be973621e6301d6d1acc3771563d6c",
+  "embedded_driver_sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822",
+  "scope": "Original kernel, minimal initramfs, synthetic reset/FE, one CPU, icount shift 3; no GUI or physical timing claim",
+  "inputs": {
+    "qemu": {
+      "sha256": "df6fa820cdf647e7476e25cc9854b711ff8e8ca7fa0d3a6030a9c15471110d5a"
+    },
+    "kernel": {
+      "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+    },
+    "initrd": {
+      "sha256": "d06ab47642a52a447b134428d503c5aaa84e4a09d7bfeb866841f5cef5c6dd71"
+    },
+    "driver": {
+      "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+    },
+    "profile": {
+      "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+    }
+  },
+  "workload_manifest": {
+    "scope": "Original firmware libraries plus custom ARM workload/observational preload; no status overrides or native init",
+    "original_initrd_sha256": "1a70f138429f9aa2081889c42a968c9105e2f4320c6cfe90bcaeacf628baa322",
+    "initrd_sha256": "d06ab47642a52a447b134428d503c5aaa84e4a09d7bfeb866841f5cef5c6dd71",
+    "original_entries_byte_preserved": true,
+    "inputs": {
+      "emu-libgal-probe": {
+        "sha256": "995812ffe64f9695e2f959412726dc16e43fbfdb7b34c6058a89fd7d6332af7d",
+        "bytes": 15712
+      },
+      "emu-libgal-trace.so": {
+        "sha256": "cf6a3cd82acbc50f26e5aba00aaec070e03a3b33756b4590409ae5cb8cc07a9f",
+        "bytes": 10500
+      },
+      "libGAL.so": {
+        "sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3",
+        "bytes": 825964
+      },
+      "ld-linux.so.3": {
+        "sha256": "8b8924f5e7cb7f148b317eb389a58e27f3653300523ab4a3cc22480e7ab56632",
+        "bytes": 118196
+      },
+      "libdl.so.2": {
+        "sha256": "3053140c4efca21fa8b5a6113fcd5baf1d7583e235b2df1ff108dba132777cf2",
+        "bytes": 9704
+      },
+      "libc.so.6": {
+        "sha256": "398c50696f97d95d98917bb5be0f9ffcd4d77f2bad78a8f68933e025438cae41",
+        "bytes": 1152208
+      },
+      "libm.so.6": {
+        "sha256": "bb6fdfb49dd9942514de2a73c7baff9c696cfd8f9b427d8439cec7a0595f808b",
+        "bytes": 431624
+      },
+      "libpthread.so.0": {
+        "sha256": "fc4b5aba8cdfe17322543ea639cc4a1dee82d99543e9c03b33f662f6b3b723f1",
+        "bytes": 84376
+      },
+      "libgc_wayland_protocol.so.0": {
+        "sha256": "ed2724cc2e7f42289a7d9850fc10a90292168be6f0bafe36777ba8730edff20d",
+        "bytes": 5236
+      },
+      "libwayland-server.so.0": {
+        "sha256": "592a287c159bd0792ddd1f8dbdb532d61ab6bfb9072892adf69087cb9d63477b",
+        "bytes": 45128
+      },
+      "libwayland-client.so.0": {
+        "sha256": "fcf8575f94a354dd5c048473c3a926d45f52e85a4abd1fe84237f8cf766f8c69",
+        "bytes": 32656
+      },
+      "librt.so.1": {
+        "sha256": "852f8b6282787b8634f60f72af3624f2b85f86c6d5558313224558196365d997",
+        "bytes": 26524
+      },
+      "libffi.so.6": {
+        "sha256": "f1f29e302bfeaa255664c7c6fc401e371084cf082a06807d9e6a57a95408b6eb",
+        "bytes": 24096
+      },
+      "libgcc_s.so.1": {
+        "sha256": "e8e04c2ba37f94c209f4d85bc27b8d18e58d8da00e7915c4424bf83ea35d91ea",
+        "bytes": 38124
+      }
+    },
+    "interpreter": {
+      "path": "/ld-linux.so.3",
+      "resolved_guest_name": "ld-linux.so.3",
+      "sha256": "8b8924f5e7cb7f148b317eb389a58e27f3653300523ab4a3cc22480e7ab56632"
+    },
+    "appended": [
+      "emu-libgal-probe",
+      "emu-libgal-trace.so",
+      "libGAL.so",
+      "ld-linux.so.3",
+      "libdl.so.2",
+      "libc.so.6",
+      "libpthread.so.0",
+      "libgc_wayland_protocol.so.0",
+      "libwayland-server.so.0",
+      "libwayland-client.so.0",
+      "librt.so.1",
+      "libffi.so.6",
+      "libgcc_s.so.1",
+      "emu-libgal-run"
+    ],
+    "command": "/busybox sh /emu-libgal-run clear"
+  },
+  "do_one_initcall": "0x80040600",
+  "runtime_sections": {
+    ".init.text": "0x7f053000",
+    ".devinit.text": "0x7f0492e4",
+    ".text": "0x7f02b000"
+  },
+  "driver_probe_status": 0,
+  "insmod_exit_code": 0,
+  "workload_exit_code": 20,
+  "workload_status": "failed",
+  "gpu_draws": [],
+  "hardware_draw_observed": false,
+  "captured_setup_used": false,
+  "pixels_validated": false,
+  "exit_code": 0,
+  "host_wall_seconds": 9.48378780495841,
+  "workload_observations": [
+    "CMUEMU_LIBGAL_RUN_BEGIN",
+    "PROBE BEGIN stage=clear library=/libGAL.so pointer_bytes=4",
+    "CALL dlopen original libGAL",
+    "RETURN dlopen handle=0x15018",
+    "CALL api.gcoOS_Construct(NULL, &os)",
+    "RETURN api.gcoOS_Construct(NULL, &os) status=0",
+    "CALL api.gcoHAL_Construct(NULL, os, &hal)",
+    "RETURN api.gcoHAL_Construct(NULL, os, &hal) status=0",
+    "CALL api.gcoHAL_SetHardwareType(hal, GAL_HARDWARE_2D)",
+    "RETURN api.gcoHAL_SetHardwareType(hal, GAL_HARDWARE_2D) status=0",
+    "ENGINE_ENTRY gco2D_Construct",
+    "CALL api.gco2D_Construct(hal, &engine)",
+    "RETURN api.gco2D_Construct(hal, &engine) status=0",
+    "HANDLES os=0x16ea0 hal=0x26d18 engine2d=0x3af2b208",
+    "CALL a->gcoSURF_Construct(hal, WIDTH, HEIGHT, 1, GAL_BITMAP, GAL_ARGB8888, GAL_POOL_DEFAULT, &s.object)",
+    "RETURN a->gcoSURF_Construct(hal, WIDTH, HEIGHT, 1, GAL_BITMAP, GAL_ARGB8888, GAL_POOL_DEFAULT, &s.object) status=0",
+    "CALL a->gcoSURF_GetAlignedSize(s.object, &s.width, &s.height, &s.stride)",
+    "RETURN a->gcoSURF_GetAlignedSize(s.object, &s.width, &s.height, &s.stride) status=0",
+    "CALL a->gcoSURF_Lock(s.object, s.address, s.memory)",
+    "RETURN a->gcoSURF_Lock(s.object, s.address, s.memory) status=0",
+    "SURFACE destination handle=0x3af2afd0 gpu=0x30000000 cpu=0x2aef3000 aligned=16x8 stride=64",
+    "CALL api.gcoSURF_CPUCacheOperation(dst.object, GAL_CACHE_FLUSH)",
+    "RETURN api.gcoSURF_CPUCacheOperation(dst.object, GAL_CACHE_FLUSH) status=0",
+    "CALL api.gco2D_SetTarget(engine, dst.address[0], (uint32_t)dst.stride, 0, dst.width)",
+    "RETURN api.gco2D_SetTarget(engine, dst.address[0], (uint32_t)dst.stride, 0, dst.width) status=0",
+    "CALL api.gco2D_SetClipping(engine, &clip)",
+    "RETURN api.gco2D_SetClipping(engine, &clip) status=0",
+    "CALL api.gco2D_DisableAlphaBlend(engine)",
+    "RETURN api.gco2D_DisableAlphaBlend(engine) status=0",
+    "CALL api.gco2D_Clear(engine, 1, &destination, clear_color, 0, 0, GAL_ARGB8888)",
+    "RETURN api.gco2D_Clear(engine, 1, &destination, clear_color, 0, 0, GAL_ARGB8888) status=-13",
+    "PROBE FAIL step=api.gco2D_Clear(engine, 1, &destination, clear_color, 0, 0, GAL_ARGB8888) exit=20",
+    "CMUEMU_LIBGAL_RUN_DONE rc=20"
+  ],
+  "ioctl_summary": [
+    {
+      "sequence": "0x00000001",
+      "command": 29,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000002",
+      "command": 38,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000003",
+      "command": 39,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000004",
+      "command": 38,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000005",
+      "command": 39,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000006",
+      "command": 0,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000007",
+      "command": 1,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000008",
+      "command": 40,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000009",
+      "command": 4,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x0000000a",
+      "command": 16,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x0000000b",
+      "command": 16,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x0000000c",
+      "command": 4,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x0000000d",
+      "command": 16,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x0000000e",
+      "command": 16,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x0000000f",
+      "command": 16,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000010",
+      "command": 16,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000011",
+      "command": 1,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000012",
+      "command": 40,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000013",
+      "command": 4,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000014",
+      "command": 16,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000015",
+      "command": 16,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000016",
+      "command": 4,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000017",
+      "command": 16,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000018",
+      "command": 16,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x00000019",
+      "command": 16,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x0000001a",
+      "command": 16,
+      "hardware_type": 1,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x0000001b",
+      "command": 7,
+      "hardware_type": 2,
+      "hal_status": 0
+    },
+    {
+      "sequence": "0x0000001c",
+      "command": 13,
+      "hardware_type": 2,
+      "hal_status": 0
+    }
+  ],
+  "ioctl_interleaved_packets_omitted": 0,
+  "raw_ioctl_union_retained": false
+}

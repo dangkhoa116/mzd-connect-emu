@@ -1,0 +1,39 @@
+{
+  "pass": true,
+  "checks": {
+    "probe_preserves_transcript": true,
+    "no_short_backsteps_in_qtest": true,
+    "no_false_probe_alarm_in_qtest": true,
+    "intentional_past_compare_logged": true,
+    "intentional_long_gap_logged": true,
+    "matches_baseline": true
+  },
+  "plain": {
+    "clock_probe": false,
+    "reads": 8005,
+    "transcript_sha256": "bfb7eb08d271aba79634e5a03e3c14b30787e55722e502e704eb01e668638897",
+    "unexpected_short_backsteps": [],
+    "diagnostic_marker_seen": false,
+    "late_compare_marker_seen": false,
+    "long_gap_marker_seen": false
+  },
+  "probe": {
+    "clock_probe": true,
+    "reads": 8005,
+    "transcript_sha256": "bfb7eb08d271aba79634e5a03e3c14b30787e55722e502e704eb01e668638897",
+    "unexpected_short_backsteps": [],
+    "diagnostic_marker_seen": false,
+    "late_compare_marker_seen": true,
+    "long_gap_marker_seen": true
+  },
+  "baseline": {
+    "clock_probe": false,
+    "reads": 8005,
+    "transcript_sha256": "bfb7eb08d271aba79634e5a03e3c14b30787e55722e502e704eb01e668638897",
+    "unexpected_short_backsteps": [],
+    "diagnostic_marker_seen": false,
+    "late_compare_marker_seen": false,
+    "long_gap_marker_seen": false
+  },
+  "scope": "Paused deterministic qtest, no firmware. Does not validate live icount/SMP monotonicity."
+}

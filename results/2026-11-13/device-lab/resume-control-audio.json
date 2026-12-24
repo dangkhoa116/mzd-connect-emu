@@ -1,0 +1,38 @@
+{
+  "focus_callbacks": [
+    {
+      "sessionId": 1,
+      "newFocus": "gained"
+    },
+    {
+      "sessionId": 2,
+      "newFocus": "gained"
+    },
+    {
+      "sessionId": 2,
+      "newFocus": "lost"
+    },
+    {
+      "sessionId": 1,
+      "newFocus": "temporarilyLost"
+    },
+    {
+      "sessionId": 3,
+      "newFocus": "gained"
+    },
+    {
+      "sessionId": 3,
+      "newFocus": "lost"
+    },
+    {
+      "sessionId": 1,
+      "newFocus": "gained"
+    },
+    {
+      "sessionId": 1,
+      "newFocus": "lost"
+    }
+  ],
+  "three_sessions_closed": true,
+  "scope": "Same original focus/virtual PCM control on final embedded helper build; not physical/fractional ducking"
+}

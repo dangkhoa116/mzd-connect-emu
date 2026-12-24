@@ -1,0 +1,184 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -34,6 +34,7 @@
+ #include "qemu/timer.h"
+ #include "hw/irq.h"
+ #include "hw/ssi/ssi.h"
++#include "ui/console.h"
+ #include "exec/address-spaces.h"
+ #include "target/arm/cpu-qom.h"
+ 
+@@ -82,7 +83,110 @@
+     .valid = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
+-/* Opt-in control-flow execution only: no identity, MMU, draw or IRQ model. */
++
++/* Diagnostic IPU1 CPMEM->pixels path only. Register offsets are from Linux
++ * v4.19 IPUv3H, not yet matched against the CMU kernel. Channel23 only;
++ * no DI/DC/DMFC timing, EOF IRQ, automatic buffer toggling or full IPU claim.
++ * A ready bit is consumed only after every source row was read successfully.
++ */
++#define CMU_IPU_CHANNEL 23
++#define CMU_IPU_BIT (1u << CMU_IPU_CHANNEL)
++#define CMU_IPU_PIXELS (1024u * 768u)
++
++static bool cmu_ipu_phys_read(void *opaque, uint32_t address, void *data,
++                              size_t size)
++{
++    (void)opaque;
++    if (address < 0x10000000 || (uint64_t)address + size > 0x50000000) {
++        return false;
++    }
++    return address_space_read(&address_space_memory, address,
++                             MEMTXATTRS_UNSPECIFIED, data, size) == MEMTX_OK;
++}
++
++static void cmu_ipu_update(void *opaque)
++{
++    CmuIpuProbe *s = opaque;
++    CmuIpuLayout layout;
++    DisplaySurface *surface;
++    unsigned buffer;
++    CmuIpuResult result;
++    if (!(s->enabled & CMU_IPU_BIT) || !(s->ready[0] | s->ready[1])) {
++        return;
++    }
++    buffer = s->ready[0] ? 0 : 1;
++    result = cmu_ipu_scanout(s->cpmem, buffer, s->pixels, CMU_IPU_PIXELS,
++                             s->scratch, CMU_IPU_PIXELS * 4,
++                             cmu_ipu_phys_read, NULL, &layout);
++    if (result != CMU_IPU_OK) {
++        if (s->logs++ < 16) {
++            fprintf(stderr, "CMU IPU scanout rejected: result=%u buffer=%u\n",
++                    result, buffer);
++        }
++        return;
++    }
++    qemu_console_resize(s->con, layout.width, layout.height);
++    surface = qemu_console_surface(s->con);
++    if (surface_bits_per_pixel(surface) != 32) {
++        return;
++    }
++    for (unsigned y = 0; y < layout.height; y++) {
++        memcpy(surface_data(surface) + y * surface_stride(surface),
++               s->pixels + (size_t)y * layout.width, layout.width * 4);
++    }
++    s->ready[buffer] = 0;
++    dpy_gfx_update(s->con, 0, 0, layout.width, layout.height);
++}
++
++static const GraphicHwOps cmu_ipu_gfx_ops = { .gfx_update = cmu_ipu_update };
++
++static uint64_t cmu_ipu_read(void *opaque, hwaddr offset, unsigned size)
++{
++    CmuIpuProbe *s = opaque;
++    hwaddr channel = 0x300000 + CMU_IPU_CHANNEL * 64;
++    if (offset >= channel && offset < channel + 64) {
++        return s->cpmem[(offset - channel) / 4];
++    }
++    switch (offset) {
++    case 0x208004: return s->enabled;
++    case 0x200268: return s->ready[0];
++    case 0x200270: return s->ready[1];
++    default: return 0;
++    }
++}
++
++static void cmu_ipu_write(void *opaque, hwaddr offset, uint64_t value,
++                          unsigned size)
++{
++    CmuIpuProbe *s = opaque;
++    hwaddr channel = 0x300000 + CMU_IPU_CHANNEL * 64;
++    if (offset >= channel && offset < channel + 64) {
++        s->cpmem[(offset - channel) / 4] = value;
++        return;
++    }
++    switch (offset) {
++    case 0x208004:
++        s->enabled = value & CMU_IPU_BIT;
++        break;
++    case 0x200268:
++    case 0x200270:
++        s->ready[offset == 0x200270] |= value & CMU_IPU_BIT;
++        break;
++    default:
++        qemu_log_mask(LOG_UNIMP, "CMU IPU scanout: unsupported register 0x%" HWADDR_PRIx "\n", offset);
++        return;
++    }
++    cmu_ipu_update(s);
++}
++
++static const MemoryRegionOps cmu_ipu_ops = {
++    .read = cmu_ipu_read,
++    .write = cmu_ipu_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++};
++
++/* Opt-in GPU control interpreter; drawing remains unsupported here. */
+ static bool cmu_gpu_phys_read(void *opaque, uint32_t address, void *data,
+                               size_t size)
+ {
+@@ -824,6 +928,16 @@
+     memory_region_add_subregion(get_system_memory(), FSL_IMX6_CAAM_ADDR,
+                                 &s->caam_mmio);
+ 
++    if (s->cmu_ipu_scanout_probe) {
++        s->cmu_ipu.pixels = g_new0(uint32_t, CMU_IPU_PIXELS);
++        s->cmu_ipu.scratch = g_malloc0(CMU_IPU_PIXELS * 4);
++        s->cmu_ipu.con = graphic_console_init(dev, 0, &cmu_ipu_gfx_ops, &s->cmu_ipu);
++        memory_region_init_io(&s->cmu_ipu.mmio, OBJECT(dev), &cmu_ipu_ops,
++                              &s->cmu_ipu, "cmu.ipu1-scanout-probe", FSL_IMX6_IPU_1_SIZE);
++        memory_region_add_subregion(get_system_memory(), FSL_IMX6_IPU_1_ADDR,
++                                    &s->cmu_ipu.mmio);
++    }
++
+     if (s->cmu_gpu_reset_probe || s->cmu_gpu_fe_probe || s->cmu_gpu_vg_control_probe) {
+         const hwaddr bases[] = { FSL_IMX6_GPU_3D_ADDR, FSL_IMX6_GPU_2D_ADDR, FSL_IMX6_OPENVG_ADDR };
+         for (unsigned i = 0; i < ARRAY_SIZE(bases); i++) {
+@@ -876,6 +990,8 @@
+ }
+ 
+ static const Property fsl_imx6_properties[] = {
++    DEFINE_PROP_BOOL("cmu-ipu-scanout-probe", FslIMX6State,
++                     cmu_ipu_scanout_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-vg-control-probe", FslIMX6State,
+                      cmu_gpu_vg_control_probe, false),
+     /* Diagnostic classification input; does not implement the named chip. */
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -55,6 +55,8 @@
+ #include "hw/misc/cmu-gpu-fe.h"
+ #include "hw/misc/cmu-gpu-vg.h"
+ #include "hw/misc/cmu-gpu-mmu.h"
++#include "hw/misc/cmu-ipu-scanout.h"
++#include "ui/console.h"
+ 
+ typedef struct CmuGpuResetProbe {
+     MemoryRegion mmio;
+@@ -70,6 +72,15 @@
+     CmuFe fe;
+     QEMUTimer *fe_timer;
+ } CmuGpuResetProbe;
++
++typedef struct CmuIpuProbe {
++    MemoryRegion mmio;
++    uint32_t cpmem[16], enabled, ready[2];
++    uint32_t *pixels;
++    void *scratch;
++    QemuConsole *con;
++    unsigned logs;
++} CmuIpuProbe;
+ 
+ struct FslIMX6State {
+     /*< private >*/
+@@ -100,6 +111,8 @@
+     uint32_t           cmu_gpu_2d_model_probe;
+     bool               cmu_gpu_vg_control_probe;
+     CmuGpuResetProbe   cmu_gpu[3];
++    bool               cmu_ipu_scanout_probe;
++    CmuIpuProbe        cmu_ipu;
+     MemoryRegion       caam_mmio;
+     uint32_t           cmu_caam_regs[0x10000 / 4];
+     MemoryRegion       ocram;

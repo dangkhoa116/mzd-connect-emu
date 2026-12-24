@@ -1,0 +1,641 @@
+{
+  "status": "PASS",
+  "scope": "Windshield color HUD navigation and signs; no vehicle speed/cruise/ADAS",
+  "firmware": "CMU150 ADR 74.00.333A",
+  "original_arm_services": {
+    "audio_config": "SM_SVC_CMD_STARTED",
+    "jciAppsdk": "SM_SVC_CMD_STARTED",
+    "jciDbapi": "SM_SVC_CMD_STARTED",
+    "settings": "SM_SVC_CMD_STARTED",
+    "system_mazda_my14": "SM_SVC_CMD_STARTED",
+    "audio_start": "SM_SVC_CMD_STARTED",
+    "jciBLMSettings": "SM_SVC_CMD_STARTED",
+    "jciVBS": "SM_SVC_CMD_STARTED",
+    "usb_drivers": "SM_SVC_CMD_STARTED",
+    "jciUSBMGR": "SM_SVC_CMD_STARTED",
+    "jciLDS": "SM_SVC_CMD_STARTED",
+    "jciUpdateS": "SM_SVC_CMD_STARTED",
+    "jciUpdatea": "SM_SVC_CMD_STARTED",
+    "jciMMUI": "SM_SVC_CMD_STARTED",
+    "stage_2": "SM_SVC_CMD_STARTED",
+    "jciTime": "SM_SVC_CMD_STARTED",
+    "jciBLMTIME": "SM_SVC_CMD_STARTED",
+    "xsesvc2dbus_service": "SM_SVC_CMD_STARTED",
+    "xsesvc2dbus_tau": "SM_SVC_CMD_STARTED",
+    "audio_amplifier": "SM_SVC_CMD_STARTED",
+    "audio_control": "SM_SVC_CMD_STARTED",
+    "audio_manager": "SM_SVC_CMD_STARTED",
+    "stage_3": "SM_SVC_CMD_STARTED",
+    "stage_navi": "SM_SVC_CMD_STARTED",
+    "stage_wifi": "SM_SVC_CMD_STARTED",
+    "jcinavi": "SM_SVC_CMD_STARTED",
+    "tranlogo": "SM_SVC_CMD_STARTED"
+  },
+  "traffic_alert_tested": false,
+  "vietmap_input_tested": false,
+  "physical_hud_verified": false,
+  "kernel_sha256": "a04b808b7bc2e8ce32b35a8605a7b6544343e8388055cea6b5dc05ff49842d91",
+  "original_kernel": false,
+  "original_init": false,
+  "vivante_emulated": false,
+  "external_backend_commit": "a7e5a7f3994ccd68bf75bde4d482b1785fec4148",
+  "selected_variant": {
+    "setting": "variant",
+    "requested_enabled": null,
+    "requested_value": 2,
+    "readback": {
+      "display": 0,
+      "navigation": 2
+    },
+    "enabled": {
+      "display": true,
+      "navigation": false
+    },
+    "raw_settings": {
+      "0": 0,
+      "1": 14,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 0,
+      "6": 0
+    },
+    "controls": {
+      "height": 0,
+      "brightness_mode": 0,
+      "calibration": -2,
+      "brightness": -20,
+      "rotation": -3
+    },
+    "variant": 2,
+    "variant_name": "whud-color",
+    "installed": false,
+    "control_allowed": 0
+  },
+  "transitions": [
+    {
+      "setting": "display",
+      "requested_enabled": false,
+      "requested_value": null,
+      "readback": {
+        "display": 1,
+        "navigation": 2
+      },
+      "enabled": {
+        "display": false,
+        "navigation": false
+      },
+      "raw_settings": {
+        "0": 1,
+        "1": 14,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 0,
+        "6": 0
+      },
+      "controls": {
+        "height": 0,
+        "brightness_mode": 0,
+        "calibration": -2,
+        "brightness": -20,
+        "rotation": -3
+      },
+      "variant": 2,
+      "variant_name": "whud-color",
+      "installed": true,
+      "control_allowed": 0
+    },
+    {
+      "setting": "navigation",
+      "requested_enabled": false,
+      "requested_value": null,
+      "readback": {
+        "display": 1,
+        "navigation": 2
+      },
+      "enabled": {
+        "display": false,
+        "navigation": false
+      },
+      "raw_settings": {
+        "0": 1,
+        "1": 14,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 0,
+        "6": 0
+      },
+      "controls": {
+        "height": 0,
+        "brightness_mode": 0,
+        "calibration": -2,
+        "brightness": -20,
+        "rotation": -3
+      },
+      "variant": 2,
+      "variant_name": "whud-color",
+      "installed": true,
+      "control_allowed": 0
+    },
+    {
+      "setting": "display",
+      "requested_enabled": true,
+      "requested_value": null,
+      "readback": {
+        "display": 0,
+        "navigation": 2
+      },
+      "enabled": {
+        "display": true,
+        "navigation": false
+      },
+      "raw_settings": {
+        "0": 0,
+        "1": 14,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 0,
+        "6": 0
+      },
+      "controls": {
+        "height": 0,
+        "brightness_mode": 0,
+        "calibration": -2,
+        "brightness": -20,
+        "rotation": -3
+      },
+      "variant": 2,
+      "variant_name": "whud-color",
+      "installed": true,
+      "control_allowed": 0
+    },
+    {
+      "setting": "navigation",
+      "requested_enabled": true,
+      "requested_value": null,
+      "readback": {
+        "display": 0,
+        "navigation": 1
+      },
+      "enabled": {
+        "display": true,
+        "navigation": true
+      },
+      "raw_settings": {
+        "0": 0,
+        "1": 14,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 0,
+        "6": 0
+      },
+      "controls": {
+        "height": 0,
+        "brightness_mode": 0,
+        "calibration": -2,
+        "brightness": -20,
+        "rotation": -3
+      },
+      "variant": 2,
+      "variant_name": "whud-color",
+      "installed": true,
+      "control_allowed": 0
+    }
+  ],
+  "matrix": [
+    {
+      "case": "A",
+      "installed": true,
+      "readback": {
+        "display": 0,
+        "navigation": 1
+      },
+      "reason": "visible",
+      "visible": true,
+      "screenshot_sha256": "c0f229e86aa5b647f422a6c183408cd62ac848482e5e938db8c9d1579a5b481a"
+    },
+    {
+      "case": "B",
+      "installed": true,
+      "readback": {
+        "display": 1,
+        "navigation": 1
+      },
+      "reason": "hud_off",
+      "visible": false,
+      "screenshot_sha256": "f9edc6a883b63a8959c3adabadb29fbed928f1904d279af9429e9a796a388c45"
+    },
+    {
+      "case": "C",
+      "installed": true,
+      "readback": {
+        "display": 0,
+        "navigation": 2
+      },
+      "reason": "navigation_off",
+      "visible": false,
+      "screenshot_sha256": "f9edc6a883b63a8959c3adabadb29fbed928f1904d279af9429e9a796a388c45"
+    },
+    {
+      "case": "D",
+      "installed": false,
+      "readback": {
+        "display": 0,
+        "navigation": 1
+      },
+      "reason": "hud_absent",
+      "visible": false,
+      "screenshot_sha256": "f9edc6a883b63a8959c3adabadb29fbed928f1904d279af9429e9a796a388c45"
+    },
+    {
+      "case": "E",
+      "installed": false,
+      "readback": {
+        "display": 1,
+        "navigation": 1
+      },
+      "reason": "hud_absent",
+      "visible": false,
+      "screenshot_sha256": "f9edc6a883b63a8959c3adabadb29fbed928f1904d279af9429e9a796a388c45"
+    },
+    {
+      "case": "F",
+      "installed": false,
+      "readback": {
+        "display": 0,
+        "navigation": 2
+      },
+      "reason": "hud_absent",
+      "visible": false,
+      "screenshot_sha256": "f9edc6a883b63a8959c3adabadb29fbed928f1904d279af9429e9a796a388c45"
+    }
+  ],
+  "sign": {
+    "type": "guidance",
+    "schema": 2,
+    "distance_encoding": "display",
+    "icon": 0,
+    "distance": 0.0,
+    "unit": 1,
+    "speed_limit": 60,
+    "speed_unit": 1,
+    "sync": 5,
+    "road": "EMU SIGN ONLY",
+    "clear": false,
+    "wire": {
+      "icon": 0,
+      "distance_raw": 0,
+      "unit": 1,
+      "speed_limit": 60,
+      "speed_unit": 1,
+      "sync": 5
+    },
+    "profile": "cmu150-vn-sender-tenths",
+    "physical_scaling_verified": false
+  },
+  "independent_updates": {
+    "distance": {
+      "type": "guidance",
+      "schema": 2,
+      "distance_encoding": "display",
+      "icon": 3,
+      "distance": 250.0,
+      "unit": 1,
+      "speed_limit": 80,
+      "speed_unit": 1,
+      "sync": 1,
+      "road": "EMU HUD TEST",
+      "clear": false,
+      "wire": {
+        "icon": 3,
+        "distance_raw": 2500,
+        "unit": 1,
+        "speed_limit": 80,
+        "speed_unit": 1,
+        "sync": 1
+      },
+      "profile": "cmu150-vn-sender-tenths",
+      "physical_scaling_verified": false
+    },
+    "text": {
+      "type": "guidance",
+      "schema": 2,
+      "distance_encoding": "display",
+      "icon": 3,
+      "distance": 250.0,
+      "unit": 1,
+      "speed_limit": 80,
+      "speed_unit": 1,
+      "sync": 1,
+      "road": "EMU ROAD UPDATE",
+      "clear": false,
+      "wire": {
+        "icon": 3,
+        "distance_raw": 2500,
+        "unit": 1,
+        "speed_limit": 80,
+        "speed_unit": 1,
+        "sync": 1
+      },
+      "profile": "cmu150-vn-sender-tenths",
+      "physical_scaling_verified": false
+    }
+  },
+  "partial_expiry": {
+    "pair_pending": false,
+    "expired": 1,
+    "preserved_guidance": {
+      "type": "guidance",
+      "schema": 2,
+      "distance_encoding": "display",
+      "icon": 3,
+      "distance": 250.0,
+      "unit": 1,
+      "speed_limit": 80,
+      "speed_unit": 1,
+      "sync": 1,
+      "road": "EMU ROAD UPDATE",
+      "clear": false,
+      "wire": {
+        "icon": 3,
+        "distance_raw": 2500,
+        "unit": 1,
+        "speed_limit": 80,
+        "speed_unit": 1,
+        "sync": 1
+      },
+      "profile": "cmu150-vn-sender-tenths",
+      "physical_scaling_verified": false
+    }
+  },
+  "reconnect": {
+    "visible": true,
+    "reason": "visible",
+    "guidance": {
+      "type": "guidance",
+      "schema": 2,
+      "distance_encoding": "display",
+      "icon": 0,
+      "distance": 0.0,
+      "unit": 1,
+      "speed_limit": 60,
+      "speed_unit": 1,
+      "sync": 5,
+      "road": "EMU SIGN ONLY",
+      "clear": false,
+      "wire": {
+        "icon": 0,
+        "distance_raw": 0,
+        "unit": 1,
+        "speed_limit": 60,
+        "speed_unit": 1,
+        "sync": 5
+      },
+      "profile": "cmu150-vn-sender-tenths",
+      "physical_scaling_verified": false
+    }
+  },
+  "glyphs": [
+    {
+      "case": "uturn_left",
+      "icon": 13,
+      "wire": {
+        "icon": 13,
+        "distance_raw": 1500,
+        "unit": 1,
+        "speed_limit": 60,
+        "speed_unit": 1,
+        "sync": 2
+      }
+    },
+    {
+      "case": "uturn_right",
+      "icon": 10,
+      "wire": {
+        "icon": 10,
+        "distance_raw": 1500,
+        "unit": 1,
+        "speed_limit": 60,
+        "speed_unit": 1,
+        "sync": 7
+      }
+    },
+    {
+      "case": "destination",
+      "icon": 8,
+      "wire": {
+        "icon": 8,
+        "distance_raw": 0,
+        "unit": 1,
+        "speed_limit": 0,
+        "speed_unit": 0,
+        "sync": 4
+      }
+    },
+    {
+      "case": "straight",
+      "icon": 1,
+      "wire": {
+        "icon": 1,
+        "distance_raw": 1500,
+        "unit": 1,
+        "speed_limit": 60,
+        "speed_unit": 1,
+        "sync": 6
+      }
+    },
+    {
+      "case": "roundabout",
+      "icon": 40,
+      "wire": {
+        "icon": 40,
+        "distance_raw": 1500,
+        "unit": 1,
+        "speed_limit": 60,
+        "speed_unit": 1,
+        "sync": 7
+      }
+    }
+  ],
+  "controls": [
+    {
+      "setting": "brightness_mode",
+      "status": "OEM_SERVICE_READBACK",
+      "controls": {
+        "height": 0,
+        "brightness_mode": 1,
+        "calibration": -2,
+        "brightness": -20,
+        "rotation": -3
+      },
+      "physical_control_verified": false
+    },
+    {
+      "setting": "brightness",
+      "status": "OEM_SERVICE_READBACK",
+      "controls": {
+        "height": 0,
+        "brightness_mode": 1,
+        "calibration": -2,
+        "brightness": 5,
+        "rotation": -3
+      },
+      "physical_control_verified": false
+    },
+    {
+      "setting": "calibration",
+      "status": "OEM_SERVICE_READBACK",
+      "controls": {
+        "height": 0,
+        "brightness_mode": 1,
+        "calibration": -1,
+        "brightness": 5,
+        "rotation": -3
+      },
+      "physical_control_verified": false
+    },
+    {
+      "setting": "rotation",
+      "status": "UNCONFIRMED_OEM_READBACK",
+      "controls": {
+        "height": 0,
+        "brightness_mode": 1,
+        "calibration": -1,
+        "brightness": 5,
+        "rotation": -3
+      },
+      "physical_control_verified": false
+    },
+    {
+      "setting": "height",
+      "status": "UNCONFIRMED_OEM_READBACK",
+      "controls": {
+        "height": 0,
+        "brightness_mode": 1,
+        "calibration": -1,
+        "brightness": 5,
+        "rotation": -3
+      },
+      "physical_control_verified": false
+    }
+  ],
+  "clear_black_pixels_verified": true,
+  "reboot": {
+    "boot_count": 2,
+    "qemu_reset_count": 1,
+    "guidance": null,
+    "cursor": 0,
+    "generation_changed": true
+  },
+  "host_tests": {
+    "hud": 50,
+    "native_hud_api": 9,
+    "mcp_tools": 40,
+    "skips": 0
+  },
+  "source_sha256": {
+    "src/lab-hud-navigation.c": "45659c477d5bfe3afdcfef1f2fba2412c142b26f482999669b8f43fdfbd17741",
+    "src/lab-hud-client.c": "b0569ef21fc519793701d71c611d5519fe9968db1a790850f57c562710744c8b",
+    "src/lab-hud-wire.h": "146bd9e5ea7c477aceea4f609f5982e1b3f0b4a556f0992464fc2077f88ad697",
+    "examples/lab-hud-settings.sh": "cdd96c810c72fc3a8b006fea743cc01297933ed2c05fd60c73ef77eb7a8aa827",
+    "examples/native-agent.sh": "49a95f2ad326008175858ed4dacc48a8af48ddce99af18f42c4a9b46fa355657",
+    "native_mcp/hud.py": "db8ac1b13a036c06b388d391085079570078f12e5ce75ed02f7d455363d14e20",
+    "native_mcp/hud_display.py": "449e01ea1355c071d1f5a6a7a8291bc016ed185c1b6b1ea265749e6135b211fd",
+    "native_mcp/hud_settings.py": "fc47145bb60a840eee986ea33ed2cb8c686c7fa19b325145c2026a063bc423b7",
+    "native_mcp/runtime.py": "b164a17d98bf31be2a360e15a693ab5db5af4e8454c996955982f32c7bc3d51e",
+    "scripts/hud-render.py": "ad153c27432986744b4bab495b41ba2806361e73462f9173f0d90ba2a196f7a8",
+    "scripts/check-native-hud-settings.py": "160cc169a7fed31675e1d12bf93423f2b64f6efd46bc6ffc972c759662a574b4"
+  },
+  "pinned_firmware_sha256": {
+    "usr/bin/winston": "43d86d994ae178569bef0324f9f9f25fe238b5d06f19a6114e80ab5b7d7ed2e5",
+    "jci/opera/opera": "0807ab186b322f6b1c3f745ca0d438e838d40fa0fc068dfc0f5aa5cc2202b724",
+    "jci/vim/vim_app": "1d3657cfe451dcdc02920b682bee3196fefaa431c3516f774d0ba603cf118605",
+    "jci/vim/JCI_KEY_CONFIG.xml": "f0a6f1795858345c2baf4207de79eb0654982622b16129d1bfb5a736f04107ea",
+    "jci/settings/svcjciblmsettings.so": "84e9a9f4952b14ff9560bc1f6bcd63659ab92d8491f02b0c3a0bf0d82e93b838",
+    "usr/bin/audioMgr.lua": "4fae2ffc6972373a35e99f256a13012b72c1a27c87ee7b7489ec5bf68aee92a1",
+    "usr/share/audio_management/audioMgr_SourceMatrix_JCI.lua": "270026201dbded2ea326ad25e6cee30e926dd361cc23b18c750fab9ef67e2fd2",
+    "usr/share/audio_management/audioMgr_ControlLogic_JCI.lua": "736b7e497d9829538679aca0f2f2f1ead980b28fa08138af9cfecfcc3dd1598f",
+    "jci/vbs/modules/libjcimod_can.so": "bc478f2409e473ef3da8084ebce3b699643b5ee355485122521099d47c78ef22",
+    "jci/vbs/modules/libjcimod_bcm.so": "3214600aa39d7848c3bc15cefd2ece77b5f7440b078c16c04145bc8e19abee6e",
+    "jci/vbs/modules/libjcimod_settings.so": "db651722404468e1293171105ad5fd7bd270289850707f71688ceafe58343251",
+    "jci/lib/libjciblmsettings_common.so": "f202eacc808e3f9884acf13ba84cf104e6ad6c6466e7633cf0014ff3357768f8",
+    "jci/lib/libjcinvram.so": "9fad867b6df4f4aefe00df02e09f5a0b8e8538be052161ca006f85dd22a8c12b",
+    "jci/lib/libjcituireader.so": "56b84009b552c8f1be0721711f25f35a1aabf141946fe98811cfc99ff725e1bd",
+    "jci/lib/libjciuiamgr.so": "1d2c6c1d583493a5b1128a52a75937c6bed720117b1344168bc9b27df6893e29",
+    "jci/mmui/svcjcimmui.so": "034d5339116aa2f2da81ec6caaf3426081c452544f3b527af3a2121b7a7e0bca",
+    "jci/mmui/uia/libjciuiasystem.so": "32431c6b74c8ba531fcc10c50748075416e0f7dc1a3f903f182d816a0f3f5fc2",
+    "jci/vbs/modules/libjcimod_navigation.so": "52d3810360851593618b1c94b33e3804b2442d38e5f8f4ab898b760e69876d70",
+    "jci/lib/libjcivbsnaviclient.so": "afe9088b35581b12a649a1d2e3dc3b7ad73a0f4d143a422a0eaf5c53793f34ae",
+    "jci/lib/libjcidbus.so": "b44b2f462c09376747a380ee3010501e952f557759898fad01a0fdcd573d375f",
+    "jci/navi/svcjcinavi.so": "1e03cc02e78f5b70186857d85d8b8f2d8d4fb740626d089bb27a32bcea8028e8",
+    "jci/lib/libjcisettings_client.so": "cd86e501475a619d3b15a382dc10666e09d6be448e7a92f56e7f5c20886a1099",
+    "jci/settings/svc-com-jci-cpp-settings.so": "be34983c359089f75106fa0a5d8902ffbc8bdc54170c70ee6bb9c2d07fd975c3",
+    "jci/lds/svcjcilds.so": "0009af4c01d7628a0be491212ca6d73cfd3210b564b97446111435e3bac6a7ea",
+    "jci/time/svcjcitime.so": "3c828e27fac59a2b2e686908c62afad380726757c00bb7a65db670554696eca9",
+    "jci/time/svcjciblmtime.so": "f06789afd378aa164aa9f6322be2c0ddff3fd893768e858088f9676c7e9e8a2f",
+    "jci/lib/libjcinavi_ihu_client.so": "6fa9b27bb846a31f71b0dbe2d726692ce7d144cef4ce4e40a1333408b90ac9b9",
+    "jci/mmui/uia/libjciuiavehsettings.so": "91d79664f19f7a078b8101955779745c6ee30e6eafe18f1035759044f4727c00",
+    "jci/settings/configurations/blm_settings-system.xml": "a8aaa9a519f25342fa8a147ea6c9920ea6b587dec7210aa538bcc7ec8445e758",
+    "jci/sm/sm.conf": "fa3484d7c644393ab6cb083990e483201129a207e7755459296dde8ec82a4d84",
+    "jci/scripts/stage_2.sh": "2ec71fc955d0107a6e90d1ab4e6f00c9438b56d3e621ef018d57c8ef07bfae7f",
+    "jci/scripts/stage_3.sh": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf",
+    "jci/scripts/stage_navi.sh": "2ec71fc955d0107a6e90d1ab4e6f00c9438b56d3e621ef018d57c8ef07bfae7f"
+  },
+  "generated_guest_sha256": {
+    "emu-mod-spidev.ko": "1ae2e5a6e141ed83a0cdb2b9a204af29d894bc61216ca9ca0693eb49ded998b6",
+    "emu-mod-snd_timer.ko": "fc614f4595cdf49cb2a592b2a3c1e9b706d96c4eb9ca5d664508766391ca0925",
+    "emu-mod-snd_pcm.ko": "7a3ac2c42b3ae5bb9234f719df9556e05ac08e42b0c63915251e8dad0ab1a004",
+    "emu-mod-snd_hda_core.ko": "d36cd667c9bb22d98c02afea05af66c1ada81e5330284860d1c39477bb8b8c3d",
+    "emu-mod-snd_hda_codec.ko": "daa6d20db86947e81bd12b35ef27748049f27410b6ce84a256c0f3aeae5ab9cd",
+    "emu-mod-snd_hda_codec_generic.ko": "89e050a258423661a454a774922269841ac13f00dc3f978fd9f1c4107c030ae4",
+    "emu-mod-snd_intel_dspcfg.ko": "e5baabfa7b2771a648d1b510fb9587f69a239975d469fd3a2336d3d49999b03b",
+    "emu-mod-snd_hda_intel.ko": "b2e8fca03888e05f02f421c603cec96b0fb0f9450e9570d6e6eb60dffd191985",
+    "emu-mod-snd_aloop.ko": "918776ebca2a8da3faca50e38397c20c4c5f452bfa0d483f5e2fc1f482425d4f",
+    "emu-modules": "ede02d8038855026e3afa54a02145270d25c675b7b0da8da4bc9d7dbdefa92b9",
+    "emu-virt-init": "1cb0c8f5df8eccf3c75bbe7564ed76a44e045051fe6557be33bd5db0806501a8",
+    "emu-virt-services": "6a574a7b9fccbe31fec1a7c1aab01dd7d39b11adf0b9b9733c195fc58ace6075",
+    "emu-mazda-gpio.ko": "ac7af9335ffde1c485c8bc5913d2e57ee9a21e16fd898a9a914149ce564c19da",
+    "emu-libwlxs-software.so": "d1144b3b65319ef17abdd057b92c33c64048daa5b4568eed901fb4b1929bfa98",
+    "emu-component-fault.so": "773b38eed939a6a32d8013fdd3d2e8955a801a10c4a2f83dbd96455f587601d8",
+    "emu-shm-pattern": "25aeb8c8960ad7e560fff84b5194af78cddaef7880fe8a26d4dc303623e2530e",
+    "emu-input-devices": "00ac2c67c6d460f7ad5a1b9adbe41a04106821fe83df41b829e8212b38164ff0",
+    "emu-display-service": "2fdfca48ddfcd8b33a5fb6969e5db1f5e06264dcea463ba20779e2ee9377b584",
+    "emu-splashplayer": "1daa2f966c3f8f78d2bed766cb5321c7384fc6b21a5be912883141379e11ba52",
+    "emu-sm-minimal.conf": "44716d87f7c2fa021da3bdabb20e2829006e28d20624a0f4d4a14ab262f60253",
+    "emu-seconds": "c267474c93af2067e40091d895da371640e61d19fb8712be9550366c79854a16",
+    "emu-agent-input": "92556eb27c2912897466e0d6fdb0012e1a6e6babb797df0b2f4cffbd62039388",
+    "emu-agent-control": "49a95f2ad326008175858ed4dacc48a8af48ddce99af18f42c4a9b46fa355657",
+    "emu-lab-vehicle": "77279a48e1ed387ab0445a91ee539b6c29de7468d2ace10732bc8608b606699e",
+    "emu-lab-display": "662c4ae7e7ed1d646bc3df71de9a129051a5ce28298ad349509c7fa070bc7eba",
+    "emu-lab-vbs-query": "bd3f92a67c6670b4e2d9712da5bd28e55bb914b107b6d8c25e5bf9b2f252beb9",
+    "emu-lab-audio-focus.lua": "a5d8604dcbeea0d4b30735af99ef222757389bf0058ed886955416cb047ad161",
+    "emu-lab-lighting-readback": "933c6050aa877b1a3010a69e1f94daebfc3b2d5766cfb8381bc6ac83846180d1",
+    "emu-lab-nvram.ko": "330d1a1ae8eaa1a731f33d67510144d3c33826ac1ce5023a1972edaa9bb9ee5a",
+    "emu-lab-nvram-persist": "0889fde2b57235bf55b283792bc39e6c9f8f3636ba7c2f5212cb53ebe3b95d0f",
+    "emu-lab-hud-client": "2aca52138358df4006fb8aa2ebe33c8a1254433bfc236da18a8b61bbba5e2d70",
+    "emu-lab-hud-settings": "cdd96c810c72fc3a8b006fea743cc01297933ed2c05fd60c73ef77eb7a8aa827",
+    "emu-lab-hud-navigation": "a1394449ea8aed4be2a0e5745e55a29320ef24712f104e918cbacde07c47558b",
+    "emu-usb-ready": "043432a94f31fe5efb0fecb0de63bbce2be75bda8f63173a36c9e8bd954e2f82",
+    "emu-reflash-virt.ini": "0317dca73a66ac986ffc5125e3a891b6069947a41edac14da572cae7ea215f57",
+    "emu-libjciuiasystem-intro-fix.so": "bc8e213013e9090e17acb287f1727b72d7873f0b357712fb335b2fb72e48b91c",
+    "emu-startup-diagnostics": "ef2b077b616cc7f8efee883d5489284a7225f7d0269302f03213427ec57f54af",
+    "emu-mazda-vip.ko": "fedf8f6f7b86240d0edc56aa10ca4874941034441d94bf5d7c0d47d3b1193216",
+    "emu-mazda-hda-mic.ko": "4f2506bd2fda18c1170da00e0b309d4cb3eed048544269104469512c02a43bd5",
+    "emu-vip-service": "5ccddea7c9ac0fc7228d73f32d98e9c4e41b8588913c15aae1f4e7a4d9289090",
+    "emu-audio-adapter.conf": "1d3106ea57918d50185e7ca421e104f66192337dd671c949f3b888f5a3888954"
+  },
+  "private_report_sha256": "d8d5bef4aefc0213688fd62d51e1d97ca6ec17f9d0fbd6d80acefe5ddfb6f4ed",
+  "limits": [
+    "Modeled navigation/sign receiver and vector renderer; no recovered physical ECU glyph/optics firmware",
+    "Display/navigation gating is declared navigation-layer policy, not proof of independent physical TSR gating",
+    "Height/rotation writes without HEC feedback remain unconfirmed errors; no fabricated ACK",
+    "Distance sender profile is explicit; physical scaling and car photographs remain unverified",
+    "Hud_Type 2 is explicitly selected for this disposable boot; state persistence is separate",
+    "Original navigation service may replay fresh guidance on reconnect and clear it asynchronously when Navigation changes",
+    "VietMap/radio, vehicle speed, cruise/ADAS and installed Traffic A-F are outside this run"
+  ]
+}

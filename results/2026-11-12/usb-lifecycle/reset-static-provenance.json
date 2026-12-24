@@ -1,0 +1,142 @@
+{
+  "scope": "Read-only static ARM ELF investigation. No guest execution, source changes, board GPIO actions or REA configuration changes.",
+  "date": "2026-11-12",
+  "artifacts": [
+    {
+      "path": "/jci/system/svcjciblmsystem.so",
+      "sha256": "3c89ca853adbb8ecfa3fe539fb3a72c478c3ca8ba02f4db010aaf040bda9c40e",
+      "address_kind": "ELF virtual address; ET_DYN addresses require runtime load bias"
+    },
+    {
+      "path": "/sbin/init_cmu",
+      "sha256": "2597a696f7ffae48c53a2252036309f2ea3125f7c5fb2f22a588964c8cea2ecc",
+      "address_kind": "ELF virtual address; Windows init_cmu and WSL init_target hashes match"
+    }
+  ],
+  "method": {
+    "tools": [
+      "Existing arm-linux-gnueabi-objdump/nm/readelf in WSL Ubuntu-24.04",
+      "Python pyelftools and capstone for literal/GOT verification"
+    ],
+    "rea": "reverse-engineer-anything SKILL.md applied. Existing binary_session reported no open target; Windows Ghidra route does not admit ARM ELF. No provider installation or duplicate open attempted. Static evidence below is independent objdump/ELF evidence, not REA decompilation or runtime evidence."
+  },
+  "system_call_chain": [
+    {
+      "at": "0x106734",
+      "caller": "BLMSYSTEM_INTERFACE_SafeReboot_svc at0x10670c",
+      "operation": "Direct BL to DbusServerClientModule::safeReboot at0x9da68"
+    },
+    {
+      "at": [
+        "0x9da8c",
+        "0x9da94",
+        "0x9dca8",
+        "0x9dcac",
+        "0x9dcb0",
+        "0x9dcc0"
+      ],
+      "operation": "safeReboot initializes first StartBoardReset argument0 and second1; calls SetEmergency, SetDisplayOff, SetAudioOff; then StartBoardReset(0,1,0). Already-powering-down state checks can decline request."
+    },
+    {
+      "at": "0xfe51c",
+      "operation": "SYSTEM_HSRM_StartBoardReset builds thread flags: bit0 when arg0!=0; bit1 when arg1==0; bit3 when arg2!=0. SafeReboot arguments produce flags0."
+    },
+    {
+      "at": "0xfe918",
+      "operation": "pthread_create callback read from GOT0x15f3e4. GOT base0x15c9c8 plus literal0x2a1c; file value0x1288f4 with R_ARM_RELATIVE relocation. This verifies actual callback SYSTEM_SMCM_ResetBoardThread, not just a symbol-name inference."
+    },
+    {
+      "at": [
+        "0x128920",
+        "0x12896c",
+        "0x12897c"
+      ],
+      "operation": "ResetBoardThread initializes BoardReset VIP argument1; only flags bit1 clears it to0. SafeReboot flags0 retain1."
+    },
+    {
+      "at": [
+        "0x128e08",
+        "0x129478",
+        "0x129ce8",
+        "0x129ec8",
+        "0x12a598",
+        "0x12a690",
+        "0x12a700",
+        "0x12a76c"
+      ],
+      "operation": "Normal path calls SM_Save, SYSTEM_SMCM_SaveSettings, shutdown-ack wait, SM_Stop, NVRAM_Block_get/commit/release, sync. NVRAM clear is conditional on factory-reset flag. Error, timeout and shutdown flags have separate branches; this is the successful reboot path."
+    },
+    {
+      "at": "0x12a9c4..0x12a9c8",
+      "operation": "Load VIP argument from thread local and direct BL SYSTEM_HSRM_BoardReset(1) at0xffc28."
+    },
+    {
+      "at": "0xffd04",
+      "operation": "system(\"killall -s SIGKILL vim_app\"). Nonzero system result follows exception handling and can prevent later reset operations."
+    },
+    {
+      "at": [
+        "0xffe90..0xffe98",
+        "0xfff1c",
+        "0xfff58",
+        "0xfff70",
+        "0x100104",
+        "0x100140",
+        "0x100158"
+      ],
+      "operation": "If BoardReset argument!=0, construct File for /sys/class/gpio/Reset VIP/value, write text1 via File::put<char*>, destroy/close; construct a second File for same path, write text0, destroy/close. No explicit sleep/timer call between these writes. Both return statuses must equal100; failure follows exception handling. Texts1/0 contain no newline. This establishes requested logical output sequence, not physical polarity or pulse duration."
+    },
+    {
+      "at": [
+        "0x1002d0",
+        "0x100334",
+        "0x100338",
+        "0x10033c"
+      ],
+      "operation": "Both VIP-enabled and VIP-disabled successful branches converge, set r0=1,r1=15, call kill(1,SIGTERM). No direct reboot syscall or ioctl occurs in this BoardReset body."
+    }
+  ],
+  "original_init_convention": [
+    {
+      "at": "main0xb098;0xb134..0xb164",
+      "operation": "SA_SIGINFO handler address0xae3c (literal0xb1f0) is installed for SIGTERM15, unless prior sigaction reports SIG_IGN. The same handler is also conditionally installed for SIGINT/SIGHUP; handler itself maps specific10/12/15 cases."
+    },
+    {
+      "at": "shutdown_handler0xae3c;0xaed0..0xaefc",
+      "operation": "SIGTERM15 selects userspace reboot command0x01234567 (Linux restart), labelreboot. SIGUSR1=10 selects0xcdef0123 (halt); SIGUSR2=12 selects0x4321fedc (power off)."
+    },
+    {
+      "at": [
+        "0xaf80..0xaf84",
+        "0xaf88",
+        "0xaf8c"
+      ],
+      "operation": "Attempts shell command echo0 to /sys/class/gpio/Watchdog Disable/value, then kill_all_processes and unmount_file_systems. kill_all_processes0xaaa4 calls sync,kill(-1,SIGKILL),sync."
+    },
+    {
+      "at": [
+        "0xaf98..0xafa0",
+        "0xafac..0xafb0",
+        "0xafbc..0xb008"
+      ],
+      "operation": "Attempts rmmod(\"ffxblk\",0xa00). Only if module removal returns0, opens /sys/class/gpio/Reset/value O_RDWR=2 and writes single ASCII1, then closes; open failure logs and proceeds. This hard Reset output is distinct from Reset VIP."
+    },
+    {
+      "at": "0xb028..0xb03c",
+      "operation": "After hard-reset attempt or failure, call libc reboot(selected_command); SIGTERM command is0x01234567. If it returns, loop sleep1000 rather than exiting."
+    }
+  ],
+  "emulator_boundary": {
+    "read_source": "Pinned upstream src/software/gpio/mazda_gpio.c",
+    "observed_source_behavior": "Its set callback updates values and emits sysfs notifications; it has Power Hold and Reset VIP logical lines, no hard Reset line in its listed GPIO bank. It does not request Linux reboot on Reset VIP output.",
+    "inference": "An adapted boot whose actual PID1 is BusyBox shell must explicitly implement SIGTERM15 restart semantics; original init running as a chroot child is not the kill(1,15) recipient. Reset VIP alone is not the final Linux restart contract in the original SYSTEM code.",
+    "runtime_status": "See separate runtime-validation.json for original SafeReboot request, actual QMP reset count and distinct kernel boot IDs. Static analysis does not establish UI behavior."
+  },
+  "unknowns": [
+    "Physical Reset VIP pin polarity, board reset wiring, electrical pulse timing and VIP firmware behavior are not established by these userspace ELFs.",
+    "No GPIO ioctl is used in the verified SYSTEM BoardReset path; this does not establish absence elsewhere in the firmware.",
+    "Original GpioChip.ko virtual gpioSet0xe4c caches state and notifies; its extracted gpioDevices names do not contain Reset VIP or Reset. The built-in board driver providing those physical lines has not been identified here.",
+    "Successful save logs do not prove BoardReset reached kill(1,15); system killall or GPIO failures can interrupt it. Runtime syscall tracing is required for that claim.",
+    "Reboot adaptation is a documented software environment contract, not a complete model of VIP, board power, watchdog or physical vehicle reset."
+  ]
+}

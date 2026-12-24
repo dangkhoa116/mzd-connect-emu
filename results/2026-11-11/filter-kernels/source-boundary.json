@@ -1,0 +1,27 @@
+{
+  "manual": {
+    "title": "Vivante GC320 Technical Reference Manual Rev1.0 July2012",
+    "url": "https://web.archive.org/web/20121030091115id_/http://www.vivantecorp.com:80/Vivante_GC320_Technical_Reference_Manual_V1.0_A.pdf",
+    "sha256": "2c947ced60d4135e9805c220d8aa1e0dc6b3bef4f3a46733c1216db05fa6e45f",
+    "bytes": 2609391,
+    "archive_cdx_sha1_base32": "B5Z757BDY6AHTJCIARCZQPBI54SM5GEQ",
+    "relevant_section": "2.6, pages11-12",
+    "pdf_included": false
+  },
+  "sample": {
+    "url": "https://github.com/etnaviv/etna_viv/blob/1af88601c9acb8fb3e064f23d24c78c4d8d4603c/attic/test2d/filterblt2d.c",
+    "boundary": "Programs hardware and dumps /tmp/fb.bmp; no expected filter pixels in inspected pinned tree"
+  },
+  "gpu_tests": {
+    "commit": "783efbfc4824581d7f5b73ff21e800f506bb5e11",
+    "boundary": "README and27 non-generated C/header files,247985bytes; no VR/filter identifiers found"
+  },
+  "remaining": [
+    "phase/mirror mapping",
+    "boundary extension",
+    "MAC precision",
+    "intermediate quantization",
+    "pixel rounding/saturation including alpha"
+  ],
+  "rendering_validated": false
+}

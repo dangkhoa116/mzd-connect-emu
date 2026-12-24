@@ -1,0 +1,5 @@
+{
+  "repository": "https://github.com/ScorpAL/mzd-emu",
+  "commit": "5e952fbfb8d0a774fd83ebe454398258a7cf2c21",
+  "local_change": "Bind backend servers to loopback only"
+}

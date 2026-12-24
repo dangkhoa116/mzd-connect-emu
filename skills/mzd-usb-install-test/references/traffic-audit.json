@@ -1,0 +1,12 @@
+[
+  {"disk":"data","path":"/data_persist/speedmap/cfg"},
+  {"disk":"data","path":"/data_persist/speedmap/disabled"},
+  {"disk":"data","path":"/data_persist/speedmap/installing"},
+  {"disk":"data","path":"/data_persist/speedmap/speedmap.bin"},
+  {"disk":"data","path":"/data_persist/speedmap/voice"},
+  {"disk":"data","path":"/data_persist/speedmap/hmi/speedmap.js","kit_member":"speedmap-kit/hmi/speedmap.js"},
+  {"disk":"data","path":"/data_persist/speedmap/speedmapd.lua","kit_member":"speedmap-kit/daemon/speedmapd.lua"},
+  {"disk":"data","path":"/data_persist/speedmap/speedmap-boot.sh","kit_member":"speedmap-kit/install/speedmap-boot.sh"},
+  {"disk":"data","path":"/data/integration/developer_mode_GuiConfig.js","marker":"/* speedmap-loader begin"},
+  {"disk":"root","path":"/jci/scripts/stage_wifi.sh","marker":"# speedmap-boot:"}
+]

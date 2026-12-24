@@ -1,0 +1,992 @@
+{
+  "control": [
+    {
+      "source": "1794534780291852258-vehicle_status-private.log",
+      "sha256": "f6cbaa2f16ebe0bf0d30cc9f755e276a63986d129ffb3ea6c6f482e5df714f97",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 22,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 22,
+          "c": 0
+        },
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 215,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 215,
+          "c": 0
+        },
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 318,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 318,
+          "c": 0
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "vim_event_node": null,
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794534824516642367-vehicle_status-private.log",
+      "sha256": "1c57367bbca4edd47ecb51c3675f356380bbb78338b21724f614b40018a18920",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 22,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 22,
+          "c": 0
+        },
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 215,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 215,
+          "c": 0
+        },
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 318,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 318,
+          "c": 0
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "vim_event_node": null,
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794534893384184363-vehicle_status-private.log",
+      "sha256": "36705059923fe998e0a5cb494d92640d54b76677dce30e39669edc8203a09a8d",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 22,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 22,
+          "c": 0
+        },
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 215,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 215,
+          "c": 0
+        },
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 318,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 318,
+          "c": 0
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "vim_event_node": null,
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794534907048723182-vehicle_status-private.log",
+      "sha256": "7f8d8d3c0d6b48201fba2077e5ebc92941c2c45e3cbd2a94c69d7758d85e97df",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 22,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 22,
+          "c": 0
+        },
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 215,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 215,
+          "c": 0
+        },
+        {
+          "kind": "OPEN",
+          "pid": null,
+          "a": 100,
+          "b": 318,
+          "c": 0
+        },
+        {
+          "kind": "START",
+          "pid": null,
+          "a": 100,
+          "b": 318,
+          "c": 0
+        },
+        {
+          "kind": "KEY",
+          "pid": null,
+          "a": 102,
+          "b": 1,
+          "c": 0
+        },
+        {
+          "kind": "KEY",
+          "pid": null,
+          "a": 102,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "vim_event_node": null,
+      "kernel_s2idle_entry_exit": false
+    }
+  ],
+  "routed": [
+    {
+      "source": "1794535188712241600-vehicle_status-private.log",
+      "sha256": "348be8be37ac6f7c4aa5ae56f070e83d1ccfe00554d5f5eed6c39e5da79dbd56",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "vim_event_node": "event3",
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794535223331138578-vehicle_status-private.log",
+      "sha256": "2243a512f604abb33af9c60065bf06f7639cb0a5dc18983a69dc1080e8edc774",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "vim_event_node": "event3",
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794535270139922806-vehicle_status-private.log",
+      "sha256": "5850924e8162f745b94afdb3f26b78bf9f0dc603756088f091fbe2a6204fe6d4",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 0,
+          "c": 1
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "vim_event_node": "event3",
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794535422743553525-vehicle_status-private.log",
+      "sha256": "634be444d3223d503202961acac4dfeb4c1ff47ee41922d573c27e0446c68d71",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        }
+      ],
+      "suspend_success": 1,
+      "suspend_fail": 0,
+      "vim_event_node": "event3",
+      "kernel_s2idle_entry_exit": true
+    },
+    {
+      "source": "1794535435684694172-vehicle_status-private.log",
+      "sha256": "d82d83546f9c1064c3fffe60e81fce36d5674ef877376d65cccfbfe8b8d59640",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 0,
+          "c": 1
+        }
+      ],
+      "suspend_success": 1,
+      "suspend_fail": 0,
+      "vim_event_node": "event3",
+      "kernel_s2idle_entry_exit": true
+    },
+    {
+      "source": "1794535719359866238-vehicle_status-private.log",
+      "sha256": "70a30d16798ae9e4322480945b50d4aa7121cfef8460c98497bff97eed48a7e1",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "OPEN",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 486,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 102,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 14,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 486,
+          "a": 14,
+          "b": 0,
+          "c": 1
+        }
+      ],
+      "suspend_success": 1,
+      "suspend_fail": 0,
+      "vim_event_node": "event3",
+      "kernel_s2idle_entry_exit": true
+    },
+    {
+      "source": "1794535802326585119-vehicle_status-private.log",
+      "sha256": "067689561e8409b9bbe9706f3c7ff38622ca0cb12fc7f54555f726fdc2f4be57",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": 508,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "START",
+          "pid": 508,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "OPEN",
+          "pid": 508,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 508,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "OPEN",
+          "pid": 508,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 508,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "vim_event_node": "event3",
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794536114685058628-vehicle_status-private.log",
+      "sha256": "6029e1c9162e6cd1c70140527e84373547881b9c48accfff55e793e8d982a4f8",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": 508,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "START",
+          "pid": 508,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "OPEN",
+          "pid": 508,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 508,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "OPEN",
+          "pid": 508,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 508,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "KEY",
+          "pid": 508,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 508,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "vim_event_node": "event3",
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794536149739419074-vehicle_status-private.log",
+      "sha256": "d3c91c6fc9754bf90594d4346ae23a83459be67ede14fd3dfd478edba3824338",
+      "tui_records": [
+        {
+          "kind": "OPEN",
+          "pid": 508,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "START",
+          "pid": 508,
+          "a": 100,
+          "b": 22,
+          "c": 1
+        },
+        {
+          "kind": "OPEN",
+          "pid": 508,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 508,
+          "a": 100,
+          "b": 215,
+          "c": 2
+        },
+        {
+          "kind": "OPEN",
+          "pid": 508,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "START",
+          "pid": 508,
+          "a": 100,
+          "b": 318,
+          "c": 2
+        },
+        {
+          "kind": "KEY",
+          "pid": 508,
+          "a": 28,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 508,
+          "a": 28,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 508,
+          "a": 102,
+          "b": 1,
+          "c": 1
+        },
+        {
+          "kind": "KEY",
+          "pid": 508,
+          "a": 102,
+          "b": 0,
+          "c": 1
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "vim_event_node": "event3",
+      "kernel_s2idle_entry_exit": false
+    }
+  ],
+  "suspend_reply": "DISPLAY_APPLIED blank\nKERNEL_SUSPEND_RETURNED mode=freeze boot_elapsed=5.337849 monotonic_elapsed=5.337226 suspended_seconds=0.000623\nDISPLAY_APPLIED normal\n",
+  "firmware_reboot_reply": {
+    "method_call_completed": true,
+    "firmware_reply": "method return sender=:1.6 -> dest=:1.688 reply_serial=2\n   int32 100\n",
+    "previous_boot_id": "c68f06d8-c7c6-4c79-852b-2fc93c14f159",
+    "reset_verified": false,
+    "next": "Observe QMP RESET, a new boot_id and fresh guest UI; a method reply alone is not a reboot"
+  },
+  "final_boot_id": "32e32fc4-54a9-40ca-b82c-685bf1d3574b",
+  "final_boot_count": 2,
+  "qmp_reset_count": 1,
+  "home_from_dialog_reviewed": true,
+  "home_after_s2idle_reviewed": true,
+  "back_one_level_reviewed": true,
+  "home_after_reboot_reviewed": true,
+  "read_select_errors_observed": 0
+}

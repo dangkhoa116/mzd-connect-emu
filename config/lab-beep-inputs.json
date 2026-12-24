@@ -1,0 +1,7 @@
+{
+  "jci/lib/libjciaudiosettings_client.so": "575ca7ff588c26e3eb63f4b9109a6a81eb3c557300ba3d3f3de914f1f9ff14d9",
+  "jci/mmui/uia/libjciuiaaudiosettings.so": "4423a400a363ed6f9746e9df8f50368ddb720619908cdb87db2aa66a2c6e78a4",
+  "jci/gui/common/js/Common.js": "376b30a46366a543122956d7feb1b44f147425015837a4d83fedf12a67943351",
+  "jci/audiosettings/svcjciaudiosettings.so": "cae0925e4da786184072493023cd159b1c7e85933b29f78612a50486ed49860a",
+  "jci/audiosettings/BeepPlay.xml": "945109ca81a1a018877946b788c3e247161c0c25645aae939b913666425ec564"
+}

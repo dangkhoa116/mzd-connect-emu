@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mazda Connect – giả lập</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+       gap: 16px; padding: 16px; background: #1b1c1e; color: #d9dadc; font: 15px/1.4 "Segoe UI", system-ui, sans-serif; }
+#screen { display: block; width: min(100%, calc((100vh - 250px) * 5 / 3)); min-width: 320px; aspect-ratio: 5 / 3;
+          background: #000; border-radius: 4px; }
+#screen.ready { cursor: pointer; }
+#bar { width: min(100%, 800px); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+#controls { display: flex; align-items: center; gap: 28px; }
+#knob { display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 44px); gap: 4px; }
+button { min-height: 44px; padding: 0 14px; border: 1px solid #4a4c50; border-radius: 6px; background: #2a2c2f;
+         color: inherit; font: inherit; cursor: pointer; }
+#knob button { padding: 0; }
+button:hover:enabled { background: #383b3f; }
+button:active:enabled { background: #7d1822; }
+button:focus-visible { outline: 2px solid #e0a0a6; }
+button:disabled { opacity: .4; cursor: default; }
+.side { display: flex; flex-direction: column; gap: 8px; }
+</style>
+</head>
+<body>
+<canvas id="screen" width="800" height="480" aria-label="Màn hình xe"></canvas>
+<div id="controls">
+  <div class="side"><button data-key="home">Home</button><button data-key="back">Quay lại</button></div>
+  <div id="knob">
+    <button data-key="ccw" title="Xoay trái (N)" aria-label="Xoay trái">⟲</button>
+    <button data-key="up" aria-label="Lên">▲</button>
+    <button data-key="cw" title="Xoay phải (M)" aria-label="Xoay phải">⟳</button>
+    <button data-key="left" aria-label="Trái">◀</button>
+    <button data-key="enter">Chọn</button>
+    <button data-key="right" aria-label="Phải">▶</button>
+    <span></span><button data-key="down" aria-label="Xuống">▼</button><span></span>
+  </div>
+  <div class="side"><button id="stop">Tắt giả lập</button></div>
+</div>
+<div id="bar"><span id="state" role="status">Đang khởi động, Home hiện sau 2–3 phút</span>
+<span>Phím: mũi tên, Enter, Backspace, H, lăn chuột để xoay</span></div>
+<script>
+'use strict';
+const screen = document.getElementById('screen'), draw = screen.getContext('2d');
+const state = document.getElementById('state'), stop = document.getElementById('stop');
+const buttons = [...document.querySelectorAll('[data-key]')];
+const names = { starting: 'Đang khởi động, Home hiện sau 2–3 phút', ready: 'Đang chạy, đổi màn hình mất 4–14 giây', stopped: 'Đã tắt' };
+let now = '', waiting = 0;
+function show(next) {
+  if (next === now) return;
+  now = next;
+  clearTimeout(waiting);
+  state.textContent = names[now] || now;
+  buttons.forEach(b => { b.disabled = now !== 'ready'; });
+  stop.disabled = now === 'stopped';
+  screen.classList.toggle('ready', now === 'ready');
+}
+function post(path, body) {
+  return fetch(path, { method: 'POST', headers: { 'X-CMU': '1' }, body: JSON.stringify(body) }).catch(() => {});
+}
+function send(body) {
+  if (now !== 'ready') return;
+  state.textContent = 'Đã gửi, chờ màn hình xe';
+  clearTimeout(waiting);
+  waiting = setTimeout(() => { state.textContent = names[now]; }, 8000);
+  post('/input', body);
+}
+async function follow() {
+  let seen = 0, failed = 0;
+  while (now !== 'stopped') {
+    try {
+      const answer = await fetch('/frame?after=' + seen);
+      if (answer.status === 200) {
+        const picture = await createImageBitmap(await answer.blob());
+        draw.drawImage(picture, 0, 0);
+        picture.close();
+        if (now) state.textContent = names[now];
+      }
+      seen = +answer.headers.get('X-Frame');
+      show(answer.headers.get('X-State'));
+      failed = 0;
+    } catch (error) {
+      if (++failed > 3) { names.stopped = 'Mất kết nối: giả lập đã tắt'; show('stopped'); }
+      await new Promise(done => setTimeout(done, 500));
+    }
+  }
+}
+buttons.forEach(b => b.addEventListener('click', () => { send({ key: b.dataset.key }); b.blur(); }));
+stop.addEventListener('click', () => post('/stop', {}));
+screen.addEventListener('click', event => {
+  const box = screen.getBoundingClientRect();
+  send({ x: Math.min(799, Math.floor((event.clientX - box.left) * 800 / box.width)),
+         y: Math.min(479, Math.floor((event.clientY - box.top) * 480 / box.height)) });
+});
+let turned = 0;
+screen.addEventListener('wheel', event => {
+  event.preventDefault();
+  if (event.timeStamp - turned < 120) return;
+  turned = event.timeStamp;
+  send({ key: event.deltaY > 0 ? 'cw' : 'ccw' });
+}, { passive: false });
+const keys = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'enter',
+               Backspace: 'back', Home: 'home', h: 'home', m: 'cw', n: 'ccw' };
+addEventListener('keydown', event => {
+  const key = keys[event.key.length === 1 ? event.key.toLowerCase() : event.key];
+  if (!key || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (event.key === 'Enter' && event.target.tagName === 'BUTTON') return;
+  event.preventDefault();
+  if (!event.repeat) send({ key });
+});
+show('starting');
+follow();
+</script>
+</body>
+</html>

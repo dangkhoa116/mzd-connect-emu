@@ -1,0 +1,113 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -1317,6 +1317,47 @@
+                             TYPE_OR_IRQ);
+ }
+ 
++/* Video decoder. Pictures are decoded at once and end after a fixed time. */
++enum { CMU_VPU_PICTURE_NS = 4 * SCALE_MS };
++
++static uint64_t cmu_vpu_mmio_read(void *opaque, hwaddr offset, unsigned size)
++{
++    CmuVpuProbe *s = opaque;
++    return cmu_vpu_read(s->vpu, offset);
++}
++
++static void cmu_vpu_mmio_write(void *opaque, hwaddr offset, uint64_t value, unsigned size)
++{
++    CmuVpuProbe *s = opaque;
++    CmuVpu *v = s->vpu;
++
++    cmu_vpu_write(v, offset, value);
++    if (offset == CMU_BIT_COMMAND && v->refused != s->refused) {
++        s->refused = v->refused;
++        if (s->logs++ < 16) {
++            fprintf(stderr, "CMU VPU refused: command=%u %s\n", (unsigned)value, v->reason);
++        }
++    }
++    if (offset == CMU_BIT_COMMAND && v->pending && !timer_pending(s->timer)) {
++        timer_mod(s->timer, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + CMU_VPU_PICTURE_NS);
++    }
++    qemu_set_irq(s->irq, v->irq);
++}
++
++static void cmu_vpu_done(void *opaque)
++{
++    CmuVpuProbe *s = opaque;
++    cmu_vpu_finish(s->vpu);
++    qemu_set_irq(s->irq, s->vpu->irq);
++}
++
++static const MemoryRegionOps cmu_vpu_ops = {
++    .read = cmu_vpu_mmio_read,
++    .write = cmu_vpu_mmio_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ static void fsl_imx6_realize(DeviceState *dev, Error **errp)
+ {
+     MachineState *ms = MACHINE(qdev_get_machine());
+@@ -1713,6 +1754,17 @@
+                                     &s->cmu_ipu.mmio);
+     }
+ 
++    if (s->cmu_vpu_probe) {
++        CmuVpuProbe *vpu = &s->cmu_vpu;
++        vpu->vpu = g_new0(CmuVpu, 1);
++        vpu->vpu->read = cmu_ipu_phys_read;
++        vpu->vpu->write = cmu_ipu_phys_write;
++        vpu->timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, cmu_vpu_done, vpu);
++        vpu->irq = qdev_get_gpio_in(gic, FSL_IMX6_VPU_IRQ);
++        memory_region_init_io(&vpu->mmio, OBJECT(dev), &cmu_vpu_ops, vpu, "cmu.vpu-probe", FSL_IMX6_VPU_SIZE);
++        memory_region_add_subregion(get_system_memory(), FSL_IMX6_VPU_ADDR, &vpu->mmio);
++    }
++
+     if (s->cmu_gpu_reset_probe || s->cmu_gpu_fe_probe || s->cmu_gpu_vg_control_probe || s->cmu_gpu_2d_draw_probe || s->cmu_gpu_event_control_probe ||
+         s->cmu_gpu_3d_probe || s->cmu_gpu_2d_raster_probe) {
+         const hwaddr bases[] = { FSL_IMX6_GPU_3D_ADDR, FSL_IMX6_GPU_2D_ADDR, FSL_IMX6_OPENVG_ADDR };
+@@ -1781,6 +1833,7 @@
+ }
+ 
+ static const Property fsl_imx6_properties[] = {
++    DEFINE_PROP_BOOL("cmu-vpu-probe", FslIMX6State, cmu_vpu_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-event-control-probe", FslIMX6State,
+                      cmu_gpu_event_control_probe, false),
+     /* Deprecated compatibility property: documented fields are now decoded
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -61,6 +61,9 @@
+ #include "hw/misc/cmu-gpu-2d-raster.h"
+ #include "hw/misc/cmu-ipu-scanout.h"
+ #include "hw/misc/cmu-ipu-overlay.h"
++#include "hw/misc/cmu-h264-tables.h"
++#include "hw/misc/cmu-h264-decoder.h"
++#include "hw/misc/cmu-vpu-bit.h"
+ #include "ui/console.h"
+ 
+ typedef struct CmuDrawTarget {
+@@ -99,6 +102,15 @@
+     QEMUTimer *fe_timer;
+ } CmuGpuResetProbe;
+ 
++typedef struct CmuVpuProbe {
++    MemoryRegion mmio;
++    QEMUTimer *timer;
++    qemu_irq irq;
++    CmuVpu *vpu;
++    uint64_t refused;
++    unsigned logs;
++} CmuVpuProbe;
++
+ typedef struct CmuIpuProbe {
+     /* cmu-ipu-refresh-probe only: register store, refresh timer, IRQ. */
+     uint32_t *store, restarted;
+@@ -156,6 +168,8 @@
+     bool               cmu_ipu_scanout_probe;
+     bool               cmu_ipu_refresh_probe;
+     bool               cmu_ipu_overlay_probe;
++    bool               cmu_vpu_probe;
++    CmuVpuProbe        cmu_vpu;
+     CmuIpuProbe        cmu_ipu, cmu_ipu2;
+     MemoryRegion       caam_mmio;
+     uint32_t           cmu_caam_regs[0x10000 / 4];

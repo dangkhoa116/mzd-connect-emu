@@ -1,0 +1,48 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -129,6 +129,8 @@
+         value = s->fe_enabled &&
+                 (s->fe.result == CMU_FE_RUN || s->fe.result == CMU_FE_WAIT) ? 0 : 1;
+         /* Front-end idle only; no other GPU execution is advertised. */
++    } else if (offset == 0x20) {
++        value = s->chip_model_probe; /* Explicit lab identity only. */
+     }
+     if (s->log_count++ < 160) {
+         fprintf(stderr, "CMU GPU%u reset probe: read 0x%03x -> 0x%08x\n",
+@@ -736,6 +738,8 @@
+         const hwaddr bases[] = { FSL_IMX6_GPU_3D_ADDR, FSL_IMX6_GPU_2D_ADDR, FSL_IMX6_OPENVG_ADDR };
+         for (unsigned i = 0; i < ARRAY_SIZE(bases); i++) {
+             s->cmu_gpu[i].core = i;
++            s->cmu_gpu[i].chip_model_probe =
++                i == 1 ? s->cmu_gpu_2d_model_probe : 0;
+             s->cmu_gpu[i].fe_enabled = s->cmu_gpu_fe_probe;
+             s->cmu_gpu[i].fe.result = CMU_FE_END;
+             s->cmu_gpu[i].fe_timer = timer_new_ms(QEMU_CLOCK_VIRTUAL,
+@@ -774,6 +778,9 @@
+ }
+ 
+ static const Property fsl_imx6_properties[] = {
++    /* Diagnostic classification input; does not implement the named chip. */
++    DEFINE_PROP_UINT32("cmu-gpu-2d-model-probe", FslIMX6State,
++                       cmu_gpu_2d_model_probe, 0),
+     DEFINE_PROP_BOOL("cmu-gpu-fe-probe", FslIMX6State, cmu_gpu_fe_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-reset-probe", FslIMX6State, cmu_gpu_reset_probe, false),
+     DEFINE_PROP_UINT32("fec-phy-num", FslIMX6State, phy_num, 0),
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -57,6 +57,7 @@
+ typedef struct CmuGpuResetProbe {
+     MemoryRegion mmio;
+     uint32_t regs[0x4000 / 4];
++    uint32_t chip_model_probe;
+     unsigned log_count, command_logs, core, fe_logs;
+     bool fe_enabled;
+     CmuFe fe;
+@@ -89,6 +90,7 @@
+     MemoryRegion       rom;
+     MemoryRegion       caam;
+     bool               cmu_gpu_reset_probe, cmu_gpu_fe_probe;
++    uint32_t           cmu_gpu_2d_model_probe;
+     CmuGpuResetProbe   cmu_gpu[3];
+     MemoryRegion       caam_mmio;
+     uint32_t           cmu_caam_regs[0x10000 / 4];

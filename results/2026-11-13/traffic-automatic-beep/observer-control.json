@@ -1,0 +1,14 @@
+{
+  "session_id": "7f97516040164508bc847a05742198f6",
+  "scope": "Manual widget touch validates original-client observation only, not automatic warning audio",
+  "event": {
+    "pid": 495,
+    "monotonic_ms": 651688,
+    "type": 1,
+    "original_result": 0
+  },
+  "source": "1794543178704210780-vehicle_status-private.log",
+  "source_sha256": "f882db630b13d26b10c3293c0e8bf30dd67432660e3bf1150959ca0d3d618162",
+  "pcm_cursor_before_and_after_taps": 487413,
+  "original_result_means": "Client request queued; no service-side or acoustic success established"
+}

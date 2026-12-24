@@ -1,0 +1,416 @@
+{
+  "probes": [
+    {
+      "mode": "generic",
+      "callbacks": [
+        {
+          "sessionId": 1,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 2,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 2,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 1,
+          "newFocus": "temporarilyLost"
+        },
+        {
+          "sessionId": 3,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 3,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 1,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 1,
+          "newFocus": "lost"
+        }
+      ],
+      "sessions": [
+        1,
+        2,
+        3
+      ],
+      "three_sessions_closed": true,
+      "mixer_readbacks": [],
+      "raw_reply_sha256": "2a21f310247157f68176b137420043308305a4a1b4747a0dedfb7a66fed9efd8",
+      "automatic_pcm_verification": false
+    },
+    {
+      "mode": "stock",
+      "callbacks": [
+        {
+          "sessionId": 4,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 5,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 5,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 5,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 5,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 4,
+          "newFocus": "temporarilyLost"
+        },
+        {
+          "sessionId": 6,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 6,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 4,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 4,
+          "newFocus": "lost"
+        }
+      ],
+      "sessions": [
+        4,
+        5,
+        6
+      ],
+      "three_sessions_closed": true,
+      "mixer_readbacks": [
+        {
+          "phase": "before",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "gained_USB",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "gained_Navi",
+          "left": 0,
+          "right": 99
+        },
+        {
+          "phase": "alert_released",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "alert_repeated",
+          "left": 0,
+          "right": 99
+        },
+        {
+          "phase": "gained_BTHF",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "released_BTHF",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "released_Navi",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "released_USB",
+          "left": 99,
+          "right": 99
+        }
+      ],
+      "raw_reply_sha256": "00022fc1b23b1f0d988e1832dbf37cdef53c164d9e3e3cb2070ec831f4050df3",
+      "automatic_pcm_verification": false
+    },
+    {
+      "mode": "stock",
+      "callbacks": [
+        {
+          "sessionId": 7,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 8,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 8,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 8,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 8,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 7,
+          "newFocus": "temporarilyLost"
+        },
+        {
+          "sessionId": 9,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 9,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 7,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 7,
+          "newFocus": "lost"
+        }
+      ],
+      "sessions": [
+        7,
+        8,
+        9
+      ],
+      "three_sessions_closed": true,
+      "mixer_readbacks": [
+        {
+          "phase": "before",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "gained_USB",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "gained_Navi",
+          "left": 0,
+          "right": 99
+        },
+        {
+          "phase": "alert_released",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "alert_repeated",
+          "left": 0,
+          "right": 99
+        },
+        {
+          "phase": "gained_BTHF",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "released_BTHF",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "released_Navi",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "released_USB",
+          "left": 99,
+          "right": 99
+        }
+      ],
+      "raw_reply_sha256": "a84ad1d06006c969022cb4c9ca16bfef0357cc8eb2690d512e68a52573f3212f",
+      "automatic_pcm_verification": false
+    },
+    {
+      "mode": "stock",
+      "callbacks": [
+        {
+          "sessionId": 1,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 2,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 2,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 2,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 2,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 1,
+          "newFocus": "temporarilyLost"
+        },
+        {
+          "sessionId": 3,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 3,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 1,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 1,
+          "newFocus": "lost"
+        }
+      ],
+      "sessions": [
+        1,
+        2,
+        3
+      ],
+      "three_sessions_closed": true,
+      "mixer_readbacks": [
+        {
+          "phase": "before",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "gained_USB",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "gained_Navi",
+          "left": 0,
+          "right": 99
+        },
+        {
+          "phase": "alert_released",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "alert_repeated",
+          "left": 0,
+          "right": 99
+        },
+        {
+          "phase": "gained_BTHF",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "released_BTHF",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "released_Navi",
+          "left": 99,
+          "right": 99
+        },
+        {
+          "phase": "released_USB",
+          "left": 99,
+          "right": 99
+        }
+      ],
+      "raw_reply_sha256": "9ef4cc441065273d14fc416ee89381c93269a33ba1a48468f34b9d1efa3ef94e",
+      "automatic_pcm_verification": false
+    }
+  ],
+  "snapshots": [
+    {
+      "source": "1794538636600531207-vehicle_status-private.log",
+      "sha256": "3bb1ea0d9db3d605efdd6addcf2a0032efb0e06b088556b4dfb717f4e336f3da",
+      "left": 99,
+      "right": 99,
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794538687058644135-vehicle_status-private.log",
+      "sha256": "b60c535592d3cdd0ebaa671e04d595480acaef1d93a9df2bd1d173ee16e859ff",
+      "left": 99,
+      "right": 99,
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794538812536435393-vehicle_status-private.log",
+      "sha256": "d21c7442d87265630d819ea78c3caa736919b07d9d51fed774774794398e723b",
+      "left": 99,
+      "right": 99,
+      "suspend_success": 1,
+      "suspend_fail": 0,
+      "kernel_s2idle_entry_exit": true
+    },
+    {
+      "source": "1794538978921926040-vehicle_status-private.log",
+      "sha256": "71e12daf2dde4699a3ec4a37c413ad7cfb71523cb80f297a0f7b437f9bb9fae0",
+      "left": 99,
+      "right": 99,
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "kernel_s2idle_entry_exit": false
+    },
+    {
+      "source": "1794539113206409646-vehicle_status-private.log",
+      "sha256": "8618c61d58a3fb7b7eedd7608d1bc43cb1e0b93a18776088fc2342c8c4063222",
+      "left": 99,
+      "right": 99,
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "kernel_s2idle_entry_exit": false
+    }
+  ],
+  "observed_boot_ids": [
+    "5756f801-d734-4254-acef-a790cc6ea7bb",
+    "d9ee5501-3512-4fe7-af86-2ea28a4b2279"
+  ],
+  "final_boot_count": 2,
+  "qmp_reset_count": 1,
+  "observation_errors": [
+    "Native guest rebooted during operation"
+  ],
+  "firmware_reboot_reply": {
+    "method_call_completed": true,
+    "firmware_reply": "method return sender=:1.6 -> dest=:1.315 reply_serial=2\n   int32 100\n",
+    "previous_boot_id": "5756f801-d734-4254-acef-a790cc6ea7bb",
+    "reset_verified": false,
+    "next": "Observe QMP RESET, a new boot_id and fresh guest UI; a method reply alone is not a reboot"
+  },
+  "suspend_reply": "DISPLAY_APPLIED blank\nKERNEL_SUSPEND_RETURNED mode=freeze boot_elapsed=5.304571 monotonic_elapsed=5.303877 suspended_seconds=0.000694\nDISPLAY_APPLIED normal\n",
+  "fresh_alive_statuses": 3,
+  "reviewed_home_initial_after_wake_and_reboot": true
+}

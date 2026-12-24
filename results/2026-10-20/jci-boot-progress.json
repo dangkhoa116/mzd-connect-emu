@@ -1,0 +1,75 @@
+{
+  "jci-id-probe": {
+    "qemu_version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "status": "kernel-console-observed",
+    "timeout": true,
+    "exit_code": 0,
+    "seconds": 12,
+    "machine_id_override": 3837,
+    "initcall_debug": false,
+    "full_cmu_boot": false,
+    "vivante_emulated": false
+  },
+  "jci-init-trace": {
+    "qemu_version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "status": "kernel-console-observed",
+    "timeout": true,
+    "exit_code": 0,
+    "seconds": 50,
+    "machine_id_override": 3837,
+    "initcall_debug": true,
+    "diagnostic_preload": "/emu-inittrace.so",
+    "lvds_log_observed": true,
+    "apbh_dma_probe_failed": true,
+    "full_cmu_boot": false,
+    "vivante_emulated": false
+  },
+  "jci-console-trace": {
+    "qemu_version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "status": "kernel-console-observed",
+    "timeout": true,
+    "exit_code": 0,
+    "seconds": 50,
+    "machine_id_override": 3837,
+    "initcall_debug": true,
+    "diagnostic_preload": "/emu-inittrace.so",
+    "lvds_log_observed": false,
+    "apbh_dma_probe_failed": true,
+    "full_cmu_boot": false,
+    "vivante_emulated": false
+  },
+  "jci-icount-trace": {
+    "qemu_version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "status": "kernel-console-observed",
+    "timeout": true,
+    "exit_code": 0,
+    "seconds": 40,
+    "machine_id_override": 3837,
+    "initcall_debug": true,
+    "diagnostic_preload": "/emu-inittrace.so",
+    "icount_shift": 3,
+    "lvds_log_observed": true,
+    "apbh_dma_probe_failed": true,
+    "full_cmu_boot": false,
+    "vivante_emulated": false
+  },
+  "observations": {
+    "machine_descriptor_id": "0xefd",
+    "unsupported_machine_stop_symbol": "dump_machine_table+0x40",
+    "recovered_kernel_symbols": 28104,
+    "successful_original_modules": [
+      "com_jci.ko",
+      "com_jci_cpp_nvram.ko",
+      "com.jci.cpp.drivers.lvds_drv.ko"
+    ],
+    "execve_attempts": [
+      "/usr/bin/v4lcapture",
+      "/jci/lvds/lvds_service"
+    ],
+    "pid1_wait_observed": "write to /proc/deferred_init",
+    "last_unreturned_deferred_initcall_in_icount_trial": "anatop_thermal_init",
+    "main_root_mounted": false,
+    "full_cmu_boot": false,
+    "vivante_emulated": false
+  }
+}

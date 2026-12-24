@@ -1,0 +1,14 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -216,8 +216,9 @@
+ static bool cmu_gpu_vg_event(void *opaque, unsigned id)
+ {
+     CmuGpuResetProbe *s = opaque;
+-    /* Slot0 is tessellation overflow; slots30/31 have special handlers. */
+-    if (id == 0 || id > 29) {
++    /* Original VGCOMMAND uses slot30 for an explicit PowerStall EVENT.
++     * Slot0 tessellation overflow and slot31 bus faults are not synthesized. */
++    if (id == 0 || id > 30) {
+         return false;
+     }
+     s->irq_status |= 1u << id;

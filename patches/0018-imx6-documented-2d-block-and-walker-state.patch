@@ -1,0 +1,94 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -327,10 +327,6 @@
+             } else if ((reg == 0x130c || reg == 0x1720) && values[i] == 0) {
+                 /* Explicit YUV conversion / sampler0 tile-status OFF.
+                  * Conversion and compressed/tiled sampling stay unsupported. */
+-            } else if (reg == 0x1324 && values[i] == 0x30003 && s->captured_setup_probe) {
+-                /* Captured original setup literal, NOT a proven block/walk
+-                 * register implementation. Keep raw state and label its use. */
+-                s->regs[reg / 4] = values[i];
+             } else if (reg == 4 && values[i] == 0) {
+                 /* Original emitter issues3 dummy writes to the read-only
+                  * IDLE_STATE register. Do not change reported idle bits. */
+@@ -367,9 +363,6 @@
+         bytes = 8;
+     } else if (header >> 27 == 4) {
+         Cmu2dResult result;
+-        Cmu2d effective = s->draw;
+-        bool captured_setup = false;
+-        uint32_t config = cmu_2d_reg(&effective, 0x1234);
+         count = (header >> 8) & 255;
+         bytes = 8 + (uint64_t)count * 8;
+         if (!s->pipe_2d || !count || (header & ~0x0000ff00u) != 0x20000000 ||
+@@ -386,36 +379,23 @@
+                 return fe->result = CMU_FE_BAD_FETCH;
+             }
+         }
+-        if ((config & 0x80000000) || s->regs[0x1324 / 4]) {
+-            /* Explicit compatibility preset inferred from an original API
+-             * capture. Unknown bit31/0x1324 hardware semantics stay unproven.
+-             * Only linear native ARGB CLEAR/BIT_BLT with that exact pair is
+-             * admitted; the strict renderer rejects other modes/overlap. */
+-            unsigned operation = (config >> 12) & 15;
+-            if (!s->captured_setup_probe || !(config & 0x80000000) ||
+-                s->regs[0x1324 / 4] != 0x30003 || (config & 31) != 6 ||
+-                (operation != 0 && operation != 2) ||
+-                (config != (0x80000006u | (operation << 12)))) {
+-                return fe->result = CMU_FE_UNSUPPORTED;
+-            }
+-            effective.reg[(0x1234 - 0x1200) / 4] &= ~0x80000000u;
+-            captured_setup = true;
+-        }
+         s->draw_count = s->draw_index = 0;
+         s->draw_targets = g_new(CmuDrawTarget, CMU_2D_MAX_PIXELS);
+-        result = cmu_2d_draw(&effective, header, values, count * 2,
++        result = cmu_2d_draw(&s->draw, header, values, count * 2,
+                               cmu_gpu_phys_read, cmu_gpu_draw_prepare,
+                               cmu_gpu_draw_commit, s);
+         if (s->draw_logs++ < 32) {
+             fprintf(stderr, "CMU GPU%u draw: result=%u pixels=%u pc=0x%08x"
+-                    " dst=0x%08x command=%u count=%u rect=0x%08x,0x%08x compat=%u\n",
++                    " dst=0x%08x command=%u count=%u rect=0x%08x,0x%08x compat=0"
++                    " block=0x%08x walker_v2=%u\n",
+                     s->core, result, s->draw_index, fe->pc,
+                     cmu_2d_reg(&s->draw, 0x1228),
+                     (cmu_2d_reg(&s->draw, 0x1234) >> 12) & 15,
+-                    count, values[0], values[1], captured_setup);
++                    count, values[0], values[1], cmu_2d_reg(&s->draw, 0x1324),
++                    cmu_2d_reg(&s->draw, 0x1234) >> 31);
+             if (result != CMU_2D_OK) {
+                 fprintf(stderr, "CMU GPU%u draw state:", s->core);
+-                for (unsigned i = 0; i < 65; i++) {
++                for (unsigned i = 0; i < ARRAY_SIZE(s->draw.reg); i++) {
+                     fprintf(stderr, " %04x=%08x", 0x1200 + i * 4, s->draw.reg[i]);
+                 }
+                 fprintf(stderr, "\n");
+@@ -1209,7 +1189,6 @@
+             s->cmu_gpu[i].chip_model_probe =
+                 i == 1 ? s->cmu_gpu_2d_model_probe : 0;
+             s->cmu_gpu[i].draw_enabled = i == 1 && s->cmu_gpu_2d_draw_probe;
+-            s->cmu_gpu[i].captured_setup_probe = i == 1 && s->cmu_gpu_2d_captured_setup_probe;
+             cmu_2d_init(&s->cmu_gpu[i].draw, s->cmu_gpu_2d_pe20_probe);
+             s->cmu_gpu[i].features_probe = i == 1 ? s->cmu_gpu_2d_features_probe : 0;
+             s->cmu_gpu[i].event_control_enabled = i < 2 && s->cmu_gpu_event_control_probe;
+@@ -1254,6 +1233,8 @@
+ static const Property fsl_imx6_properties[] = {
+     DEFINE_PROP_BOOL("cmu-gpu-event-control-probe", FslIMX6State,
+                      cmu_gpu_event_control_probe, false),
++    /* Deprecated compatibility property: documented fields are now decoded
++     * unconditionally by the opt-in2D model. Kept for old diagnostic CLIs. */
+     DEFINE_PROP_BOOL("cmu-gpu-2d-captured-setup-probe", FslIMX6State,
+                      cmu_gpu_2d_captured_setup_probe, false),
+     DEFINE_PROP_UINT32("cmu-gpu-2d-features-probe", FslIMX6State,
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -76,7 +76,7 @@
+     qemu_irq irq;
+     uint32_t irq_status, irq_mask;
+     unsigned vg_logs;
+-    bool draw_enabled, pipe_2d, semaphore_valid, captured_setup_probe;
++    bool draw_enabled, pipe_2d, semaphore_valid;
+     bool event_control_enabled;
+     uint32_t semaphore_token, filter_kernel[128];
+     Cmu2d draw;

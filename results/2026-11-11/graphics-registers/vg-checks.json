@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "checks": {
+    "feature_isolated_to_explicit_vg_mode": true,
+    "masked_event_and_read_to_clear_gic_delivery": true,
+    "state_event_fetch_end": true,
+    "original_power_stall_slot30_and_end13": true,
+    "bus_error_is_not_a_success_event": true,
+    "call_return_end": true,
+    "unsupported_state_cannot_complete_later_end": true,
+    "restart_is_not_a_fake_fetch_or_completion": true,
+    "legacy_vg_page_walk": true,
+    "invalid_page_cannot_complete": true,
+    "guest_page_table_edits_visible": true,
+    "end_zero_not_normal_completion": true,
+    "generic_event_zero_mask_ack_and_gic": true,
+    "generic_unsupported_3d_cannot_complete": true,
+    "generic_load_state_mmu_and_virtual_command_fetch": true
+  },
+  "qemu_sha256": "1ffa427efee6c2278fc2b011390190de9ae83f48834dbe89fbeb042d0a4b2da7",
+  "scope": "Synthetic ARM loop + qtest; real VG/MMU/GIC model, no firmware, draw or physical timing claim"
+}

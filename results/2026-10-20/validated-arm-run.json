@@ -1,0 +1,342 @@
+{
+  "run": "validated-arm-run",
+  "samples": [
+    {
+      "seconds": 0.5,
+      "requests": 0,
+      "cpu_seconds": 0.0,
+      "VmRSS": "64 kB",
+      "VmSize": "14576 kB",
+      "Threads": "1",
+      "fds": 3
+    },
+    {
+      "seconds": 5.5,
+      "requests": 1,
+      "cpu_seconds": 4.99,
+      "VmRSS": "194964 kB",
+      "VmSize": "4560656 kB",
+      "Threads": "4",
+      "fds": 9
+    },
+    {
+      "seconds": 10.5,
+      "requests": 1,
+      "cpu_seconds": 10.0,
+      "VmRSS": "199064 kB",
+      "VmSize": "4561052 kB",
+      "Threads": "4",
+      "fds": 9
+    },
+    {
+      "seconds": 15.5,
+      "requests": 5,
+      "cpu_seconds": 11.86,
+      "VmRSS": "201888 kB",
+      "VmSize": "4561316 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 20.5,
+      "requests": 10,
+      "cpu_seconds": 12.59,
+      "VmRSS": "202036 kB",
+      "VmSize": "4561316 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 25.5,
+      "requests": 15,
+      "cpu_seconds": 14.17,
+      "VmRSS": "204496 kB",
+      "VmSize": "4561448 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 30.5,
+      "requests": 20,
+      "cpu_seconds": 15.88,
+      "VmRSS": "204532 kB",
+      "VmSize": "4561448 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 35.5,
+      "requests": 25,
+      "cpu_seconds": 17.94,
+      "VmRSS": "204808 kB",
+      "VmSize": "4561580 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 40.5,
+      "requests": 30,
+      "cpu_seconds": 18.68,
+      "VmRSS": "206980 kB",
+      "VmSize": "4561712 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 45.5,
+      "requests": 35,
+      "cpu_seconds": 18.9,
+      "VmRSS": "206996 kB",
+      "VmSize": "4561712 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 50.5,
+      "requests": 40,
+      "cpu_seconds": 19.15,
+      "VmRSS": "207008 kB",
+      "VmSize": "4561712 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 55.5,
+      "requests": 45,
+      "cpu_seconds": 19.35,
+      "VmRSS": "207008 kB",
+      "VmSize": "4561712 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 60.5,
+      "requests": 50,
+      "cpu_seconds": 19.6,
+      "VmRSS": "207076 kB",
+      "VmSize": "4561712 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 65.5,
+      "requests": 55,
+      "cpu_seconds": 20.24,
+      "VmRSS": "207452 kB",
+      "VmSize": "4561844 kB",
+      "Threads": "4",
+      "fds": 9
+    },
+    {
+      "seconds": 70.5,
+      "requests": 58,
+      "cpu_seconds": 22.61,
+      "VmRSS": "208984 kB",
+      "VmSize": "4561844 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 75.5,
+      "requests": 63,
+      "cpu_seconds": 22.82,
+      "VmRSS": "208932 kB",
+      "VmSize": "4561844 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 80.6,
+      "requests": 65,
+      "cpu_seconds": 27.6,
+      "VmRSS": "209368 kB",
+      "VmSize": "4561844 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 85.6,
+      "requests": 70,
+      "cpu_seconds": 28.14,
+      "VmRSS": "209412 kB",
+      "VmSize": "4561844 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 90.6,
+      "requests": 75,
+      "cpu_seconds": 28.72,
+      "VmRSS": "209544 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 9
+    },
+    {
+      "seconds": 95.6,
+      "requests": 80,
+      "cpu_seconds": 29.27,
+      "VmRSS": "209596 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 100.6,
+      "requests": 82,
+      "cpu_seconds": 32.48,
+      "VmRSS": "209720 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 105.6,
+      "requests": 86,
+      "cpu_seconds": 35.4,
+      "VmRSS": "211920 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 110.6,
+      "requests": 91,
+      "cpu_seconds": 38.13,
+      "VmRSS": "211912 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 115.6,
+      "requests": 95,
+      "cpu_seconds": 39.68,
+      "VmRSS": "211864 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 120.6,
+      "requests": 100,
+      "cpu_seconds": 40.94,
+      "VmRSS": "211852 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 125.6,
+      "requests": 105,
+      "cpu_seconds": 41.57,
+      "VmRSS": "211888 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 130.6,
+      "requests": 108,
+      "cpu_seconds": 44.95,
+      "VmRSS": "213600 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 135.6,
+      "requests": 113,
+      "cpu_seconds": 45.18,
+      "VmRSS": "213604 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 140.6,
+      "requests": 118,
+      "cpu_seconds": 45.39,
+      "VmRSS": "213624 kB",
+      "VmSize": "4561976 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 145.6,
+      "requests": 123,
+      "cpu_seconds": 45.62,
+      "VmRSS": "213672 kB",
+      "VmSize": "4562108 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 150.6,
+      "requests": 128,
+      "cpu_seconds": 45.83,
+      "VmRSS": "213676 kB",
+      "VmSize": "4562108 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 155.6,
+      "requests": 129,
+      "cpu_seconds": 50.53,
+      "VmRSS": "213268 kB",
+      "VmSize": "4562108 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 160.6,
+      "requests": 129,
+      "cpu_seconds": 55.53,
+      "VmRSS": "213916 kB",
+      "VmSize": "4562108 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 165.6,
+      "requests": 129,
+      "cpu_seconds": 60.53,
+      "VmRSS": "214108 kB",
+      "VmSize": "4562108 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 170.6,
+      "requests": 129,
+      "cpu_seconds": 65.53,
+      "VmRSS": "214500 kB",
+      "VmSize": "4562108 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    {
+      "seconds": 175.6,
+      "requests": 129,
+      "cpu_seconds": 70.53,
+      "VmRSS": "214500 kB",
+      "VmSize": "4562108 kB",
+      "Threads": "4",
+      "fds": 8
+    },
+    {
+      "seconds": 180.6,
+      "requests": 129,
+      "cpu_seconds": 75.54,
+      "VmRSS": "214500 kB",
+      "VmSize": "4562108 kB",
+      "Threads": "4",
+      "fds": 9
+    }
+  ],
+  "telemetry_samples": 66,
+  "max_telemetry_gap_seconds": 23.7,
+  "javascript_errors": 0,
+  "user_agent": "Opera/9.80 (Linux armv7l) Presto/2.12.362 Version/12.10"
+}

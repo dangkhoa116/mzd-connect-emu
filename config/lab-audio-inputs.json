@@ -1,0 +1,7 @@
+{
+  "usr/bin/audioCtrl.lua": "99b16913d917bfa0dce5c8ca7a8585668c1774ea28708d4de2fb6f997eebdb65",
+  "usr/share/audio_management/audioCtrl_Config_JCI.lua": "f933e7385dd450b8b0413ba23018dfabaa749043b1db16dd705b67b61816047b",
+  "usr/share/lua/5.1/pluginCmds_AudioCtrl.lua": "ba4720306448e519725ccbe001740a46543d15142a73923bad689d82766df16a",
+  "usr/lib/lua/5.1/amixer.so": "e9eb9afe9b2aa5f63af6130349b45f6246b06da18c957d3350c7cd3122b26eae",
+  "usr/lib/libasound.so.2.0.0": "46b2efb6efa5a8b6aeacd95fcbe85b845f989e4494440380449123b870cc18a4"
+}

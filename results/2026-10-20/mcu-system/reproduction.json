@@ -1,0 +1,49 @@
+{
+  "firmware_release": "ADR 74.00.333A",
+  "mcu_image_sha256": "05cbbe9788b91df4eb6293795175ee7a10a925b714d686f7b42191de268d73aa",
+  "mcu_loaded_bytes": 253943,
+  "original_mcu_image_modified": false,
+  "mcu_build": {
+    "source_url": "https://ftp.gnu.org/gnu/gdb/gdb-13.2.tar.xz",
+    "source_sha256": "fd5bebb7be1833abdb6e023c2f498a354498281df9d05523d8915babeb893f0a",
+    "patch_sha256": "ef6beb1787cd8f74b946520437a8f8ca1c05a104dbc1e4651ff18b36fff3a818",
+    "board_sha256": "5e831351e8c68317a7ecb4314af8f3ac3efc6740c01a791d0b11c603353e901a",
+    "license": "GPL-3.0-or-later",
+    "core_test_passed": true,
+    "peripheral_test_passed": true
+  },
+  "test_source_sha256": {
+    "core": "6eeb144c4e42cd2bb6c998d85ad6c8901431c5677a6611f9819d52f4175a1e1c",
+    "peripherals": "4de4d9533fd217c1a9c74cc8c218674fb2e5481bf79ab2a3e5283fdfeed16b99"
+  },
+  "peripheral_test_recheck_passed": true,
+  "simulator_sha256": "bbe3cf9abdf85e9e3ebe8704722c2780d66724898af88086b9ce2cdfeb56a05c",
+  "kernel": {
+    "release": "6.1.176-cmu-soft",
+    "source_archive_sha256": "78cb82f50374e337d973c32ebf60d16e162589e45032db30f7a0d5295272de5e",
+    "source_tree_reused": true,
+    "build_tree_reused": true,
+    "config_sha256": "0df38d30fb801fa204fc2e289d7bdd4ba45d46a91b93986a7ca9dd756ca2da6d",
+    "kernel_sha256": "82e2368205ee52468cda3c2eebd6472daba2716c855941b4aca5d46da6e4aeac",
+    "scope": "ARM virt software graphics and device compatibility; not original CMU kernel"
+  },
+  "guest_seconds": 60,
+  "host_wall_seconds": 74.93982378099463,
+  "runner_exit_code": 0,
+  "qemu_exit_code": 0,
+  "mcu_exit_code": 2,
+  "host_timeout": false,
+  "guest_completed": true,
+  "memory_mib": 1024,
+  "cpus": 2,
+  "graphics": "ARM Mesa llvmpipe, CPU Winston output",
+  "transport": "Local Unix socket / QEMU virtio serial / lab Linux SPI backend; original VIM and MCU packet bytes",
+  "timing": "Instruction-time peripheral model; CPU pauses awaiting master packets only after SPI/DMA is armed; 8 ticks/byte, at least 65536 between frames; synthetic 100ms guest slots; no physical timing claim",
+  "gpio_inputs": 255,
+  "original_kernel": false,
+  "full_mcu_validated": false,
+  "full_cmu_boot": false,
+  "home_screen_verified": false,
+  "vivante_rendering": false,
+  "physical_performance_validated": false
+}

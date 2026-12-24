@@ -1,0 +1,463 @@
+{
+  "firmware": "ADR 74.00.333A",
+  "kit_sha256": "84b6b53af6311fea6e7d571190d9c2894961bd133c22d89065e2479d2b1a7edd",
+  "qemu_sha256": "e072338b6349d84433572d18360887736a5a211531a997eb127c289158d64a1e",
+  "kernel_sha256": "deb3c034724e6af978b5405f9810e1cf39dbcca298311ddf8288a4b24c03f23c",
+  "initrd_sha256": "cede4306a93547e639cc651f4147f1551a005c0c77e48e4c4f6a267190fe297c",
+  "sessions": {
+    "save_and_reinstall": "1ced90e95e3d43c39845daf5739a63c7",
+    "normal_remove": "7b1b75ab489f4399b71545f99fe5bbf5"
+  },
+  "reset_observations": {
+    "save_and_reinstall": {
+      "boot_ids": [
+        "3dd25226-375e-4243-b9f5-b487c4f95b58",
+        "4c297ddc-6c42-4293-9561-73656fcfc1e5",
+        "06bf50c1-a09b-4db1-98b7-77eebec320a5"
+      ],
+      "qmp_resets": 2
+    },
+    "remove": {
+      "boot_ids": [
+        "a4ed21c6-1e38-4f94-b90d-6d77760004d9",
+        "bcc9f48d-0c56-448f-8a63-0c56f647449c"
+      ],
+      "qmp_resets": 1
+    },
+    "host_stop_start_counted_as_firmware_reset": false
+  },
+  "settings": {
+    "before_reset": {
+      "log_sha256": "ff8d6b9c4fdbf777624201f7c58693db65dc7d46d36ece21fc18157b53f38a2f",
+      "cfg_sha256": "c0b546ff0bb05d0d98edb66943107caf82c9bd12051f479b3a373c25ede5e222",
+      "layout_full_on_disk": true,
+      "data": {
+        "seq": 265,
+        "nodb": true,
+        "ver": "1.5.2",
+        "cfg": {
+          "beat": false,
+          "cp": true,
+          "cpsize": 100,
+          "lang": "vi",
+          "layout": "full",
+          "notices": [
+            0,
+            4,
+            10,
+            11
+          ],
+          "notify": false,
+          "over": 3,
+          "reach": 1,
+          "show": [
+            1,
+            2,
+            4,
+            10,
+            11
+          ],
+          "size": 100,
+          "theme": "auto",
+          "voice": "off"
+        }
+      }
+    },
+    "after_reset": {
+      "log_sha256": "756e5a2fa4d7e6911f2a893262eb6f740103c38dffadc4d12203b83a068815af",
+      "cfg_sha256": "c0b546ff0bb05d0d98edb66943107caf82c9bd12051f479b3a373c25ede5e222",
+      "layout_full_on_disk": true,
+      "data": {
+        "seq": 65,
+        "nodb": true,
+        "ver": "1.5.2",
+        "cfg": {
+          "beat": false,
+          "cp": true,
+          "cpsize": 100,
+          "lang": "vi",
+          "layout": "full",
+          "notices": [
+            0,
+            4,
+            10,
+            11
+          ],
+          "notify": false,
+          "over": 3,
+          "reach": 1,
+          "show": [
+            1,
+            2,
+            4,
+            10,
+            11
+          ],
+          "size": 100,
+          "theme": "auto",
+          "voice": "off"
+        }
+      }
+    },
+    "after_reinstall": {
+      "log_sha256": "cd137c0317b32e767541c87543abeefc3b3c276bd01bfad98ca7931e9b7a7aad",
+      "cfg_sha256": "c0b546ff0bb05d0d98edb66943107caf82c9bd12051f479b3a373c25ede5e222",
+      "layout_full_on_disk": true,
+      "data": {
+        "seq": 160,
+        "nodb": true,
+        "ver": "1.5.2",
+        "cfg": {
+          "beat": false,
+          "cp": true,
+          "cpsize": 100,
+          "lang": "vi",
+          "layout": "full",
+          "notices": [
+            0,
+            4,
+            10,
+            11
+          ],
+          "notify": false,
+          "over": 3,
+          "reach": 1,
+          "show": [
+            1,
+            2,
+            4,
+            10,
+            11
+          ],
+          "size": 100,
+          "theme": "auto",
+          "voice": "off"
+        }
+      }
+    },
+    "canonical_sha256_after_remove": "c0b546ff0bb05d0d98edb66943107caf82c9bd12051f479b3a373c25ede5e222",
+    "ui_full_visually_reviewed": true
+  },
+  "usb": [
+    {
+      "session": "1ced90e95e3d43c39845daf5739a63c7",
+      "matching_device_deleted": true,
+      "source_unchanged": true,
+      "installer_log_sha256": "e92430ba9284d0bf8cd25c289677195c072e24dfbd097036c68d2a309208de21",
+      "installer_result": "rc=0 ok=1 reboot=1",
+      "plain_reboot_fallback_seen": false,
+      "usb_removal_order": "after automatic reset; reopened shared launcher canceled"
+    },
+    {
+      "session": "7b1b75ab489f4399b71545f99fe5bbf5",
+      "matching_device_deleted": true,
+      "source_unchanged": true,
+      "installer_log_sha256": "0398f25e5a7c3710cdf478db421888637c0067c22b514bcd1d60bb8bbccdaf00",
+      "installer_result": "rc=0 ok=1 reboot=1",
+      "plain_reboot_fallback_seen": false,
+      "usb_removal_order": "after automatic reset; reopened shared launcher canceled"
+    }
+  ],
+  "original_usbmgr_mount_row": "/dev/sda1 /tmp/mnt/sda1 vfat ro,noatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0",
+  "reinstall_audit": {
+    "base_binding_verified": true,
+    "exclusive_state_lock": true,
+    "scope": "Stopped-disk file inventory, not UI or reboot proof",
+    "files": [
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/cfg",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 132,
+        "sha256": "c0b546ff0bb05d0d98edb66943107caf82c9bd12051f479b3a373c25ede5e222"
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/disabled",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/installing",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/speedmap.bin",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/voice",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/hmi/speedmap.js",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 120965,
+        "sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9",
+        "kit_sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/speedmapd.lua",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 62502,
+        "sha256": "7b960b1d6c8880758bd60b8423fec077731cab719905c581977e89630d040ae5",
+        "kit_sha256": "7b960b1d6c8880758bd60b8423fec077731cab719905c581977e89630d040ae5",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/speedmap-boot.sh",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 6680,
+        "sha256": "f1ce1394882637637b2ed0d937e787a3bd201ef71af001e345dcf3583ae1f671",
+        "kit_sha256": "f1ce1394882637637b2ed0d937e787a3bd201ef71af001e345dcf3583ae1f671",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data/integration/developer_mode_GuiConfig.js",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 764,
+        "sha256": "a440dbad9b11e4a53fe01e633aac5993a4fba497f81b4cf9a41cad33f2d52469",
+        "marker_count": 1
+      },
+      {
+        "disk": "root",
+        "path": "/jci/scripts/stage_wifi.sh",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 187,
+        "sha256": "a8aa5f2cc3b17be622fbf7d4ef3989a09f20993a5fc251d3355e15f719427e8b",
+        "marker_count": 1
+      }
+    ]
+  },
+  "normal_remove_audit": {
+    "base_binding_verified": true,
+    "exclusive_state_lock": true,
+    "scope": "Stopped-disk file inventory, not UI or reboot proof",
+    "files": [
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/cfg",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 132,
+        "sha256": "c0b546ff0bb05d0d98edb66943107caf82c9bd12051f479b3a373c25ede5e222"
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/disabled",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/installing",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/speedmap.bin",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/voice",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/hmi/speedmap.js",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 120965,
+        "sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9",
+        "kit_sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/speedmapd.lua",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 62502,
+        "sha256": "7b960b1d6c8880758bd60b8423fec077731cab719905c581977e89630d040ae5",
+        "kit_sha256": "7b960b1d6c8880758bd60b8423fec077731cab719905c581977e89630d040ae5",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/speedmap-boot.sh",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 6680,
+        "sha256": "f1ce1394882637637b2ed0d937e787a3bd201ef71af001e345dcf3583ae1f671",
+        "kit_sha256": "f1ce1394882637637b2ed0d937e787a3bd201ef71af001e345dcf3583ae1f671",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data/integration/developer_mode_GuiConfig.js",
+        "exists": false
+      },
+      {
+        "disk": "root",
+        "path": "/jci/scripts/stage_wifi.sh",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 11,
+        "sha256": "2ec71fc955d0107a6e90d1ab4e6f00c9438b56d3e621ef018d57c8ef07bfae7f",
+        "marker_count": 0
+      }
+    ]
+  },
+  "original_install_retained": {
+    "base_binding_verified": true,
+    "exclusive_state_lock": true,
+    "scope": "Stopped-disk file inventory, not UI or reboot proof",
+    "files": [
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/cfg",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/disabled",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/installing",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/speedmap.bin",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/voice",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/hmi/speedmap.js",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 120965,
+        "sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9",
+        "kit_sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/speedmapd.lua",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 62502,
+        "sha256": "7b960b1d6c8880758bd60b8423fec077731cab719905c581977e89630d040ae5",
+        "kit_sha256": "7b960b1d6c8880758bd60b8423fec077731cab719905c581977e89630d040ae5",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/speedmap-boot.sh",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 6680,
+        "sha256": "f1ce1394882637637b2ed0d937e787a3bd201ef71af001e345dcf3583ae1f671",
+        "kit_sha256": "f1ce1394882637637b2ed0d937e787a3bd201ef71af001e345dcf3583ae1f671",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data/integration/developer_mode_GuiConfig.js",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 764,
+        "sha256": "a440dbad9b11e4a53fe01e633aac5993a4fba497f81b4cf9a41cad33f2d52469",
+        "marker_count": 1
+      },
+      {
+        "disk": "root",
+        "path": "/jci/scripts/stage_wifi.sh",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 187,
+        "sha256": "a8aa5f2cc3b17be622fbf7d4ef3989a09f20993a5fc251d3355e15f719427e8b",
+        "marker_count": 1
+      }
+    ]
+  },
+  "normal_remove": {
+    "applications_entry_absent_visually": true,
+    "app_processes_in_fresh_snapshot": 0,
+    "code_and_settings_intentionally_retained": true,
+    "preexisting_map_deletion_tested": false
+  },
+  "adaptations": {
+    "original_kernel": false,
+    "vivante_emulated": false,
+    "firmware_reboot": true,
+    "agent_transport": "virtio-serial",
+    "tau_timeout_override_ms": 10000,
+    "mmui_start_timeout_override_ms": 120000,
+    "wifi_stage_dependency_override": "jciMMUI",
+    "update_state_size_override": 524288,
+    "startup_diagnostics": false
+  },
+  "tests": {
+    "native_python_tests": 18,
+    "mcp_tools": 16,
+    "protocol_and_lifecycle_fixture": "passed",
+    "actual_qmp_empty_arm_smoke": "passed; separate scope",
+    "skill_validation": "passed",
+    "independent_skill_forward_review": "performed; concrete findings incorporated"
+  },
+  "not_verified": [
+    "physical vehicle/MCU Commander delivery",
+    "GPS/road matching/live warnings",
+    "WiFi/OTA downloads",
+    "coexistence with a real second add-on"
+  ],
+  "screenshots": {
+    "saved-full-before-reset.png": "aa9d30a8260b16bea6f78041f68dcf538df9530e3bdc91eee2529f712908233d",
+    "saved-full-after-reset.png": "355e56a24ff82a06068fdcae41b07e2e8da35fc40fbd7b213bae845935d787d6",
+    "reinstall-status.png": "d999247ce5f63f7cb8661df9720f1efbf17c49e5cd8869ca5616330c6f7fdf12",
+    "full-after-reinstall.png": "aa9d30a8260b16bea6f78041f68dcf538df9530e3bdc91eee2529f712908233d",
+    "remove-menu.png": "4a0dc9f9ca5499cc0c9dbed38bc6fadf020a69d19e584f0afe61e1a351175d80",
+    "apps-after-remove.png": "ec7ef25fccc416e3b2eebeabbd97f93e02aeb4f92d9e8940d6fdf32079f23ce5"
+  }
+}

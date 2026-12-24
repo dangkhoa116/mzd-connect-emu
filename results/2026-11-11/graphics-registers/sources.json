@@ -1,0 +1,24 @@
+{
+  "register_definitions": {
+    "url": "https://github.com/linux4sam/nano2d/blob/1aee6694e574adccd625e87ebb37314da7f170b9/drv/inc/shared/nano2D_engine.h",
+    "sha256": "868e110d8c8c6b50c7d776298388fb953a6c71ee0be91ecca19446c9f1d61020",
+    "license": "Vivante MIT-style notice in upstream source",
+    "facts": [
+      "DEBlockSize byte1324: WIDTH_BIT_CNT low16 / HEIGHT_BIT_CNT high16",
+      "DEST_CONFIG bit31: MONO_LINE_V2_DISABLED",
+      "VR_CONFIG byte1294: START bits1:0 / MASK_START bit3"
+    ]
+  },
+  "original_library": {
+    "sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3",
+    "public_wrapper": "gcoHAL_Get2DEngine at0x11950..0x11b74",
+    "filter_emitter": "gcoSURF_FilterBlit emitter at0x5aec8..0x5bb74",
+    "binary_included": false
+  },
+  "pixel_arithmetic": "Not verified; no VR pixel execution shipped.",
+  "power_of_two_emitter": {
+    "url": "https://github.com/linux4sam/nano2d/blob/1aee6694e574adccd625e87ebb37314da7f170b9/drv/nano2D/nano2D_user_hardware.c",
+    "sha256": "f9fd739038a7ce7fd02136fd32408a8aab1a9e834198c495292045a78bb4ae31",
+    "license": "Vivante MIT-style notice in upstream source"
+  }
+}

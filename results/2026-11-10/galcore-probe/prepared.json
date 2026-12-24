@@ -1,0 +1,45 @@
+{
+  "original_initramfs_sha256": "f47115f267aef0a91d8025a5815e11e752d1288d671ae7fce375fb5019a963ff",
+  "initrd_sha256": "1a70f138429f9aa2081889c42a968c9105e2f4320c6cfe90bcaeacf628baa322",
+  "original_entry_count": 55,
+  "original_entries_byte_preserved": true,
+  "auto_load_galcore": false,
+  "appended_entries": [
+    {
+      "name": "busybox",
+      "bytes": 703636,
+      "mode": "0o755",
+      "sha256": "401b642a6eb113a84c04da8323407a24e1de83e5a716ed5eca74a2230e49cdc3"
+    },
+    {
+      "name": "libm.so.6",
+      "bytes": 431624,
+      "mode": "0o644",
+      "sha256": "bb6fdfb49dd9942514de2a73c7baff9c696cfd8f9b427d8439cec7a0595f808b"
+    },
+    {
+      "name": "emu-galcore.ko",
+      "bytes": 204204,
+      "mode": "0o644",
+      "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+    },
+    {
+      "name": "emu-gpu-init",
+      "bytes": 640,
+      "mode": "0o755",
+      "sha256": "b12749246a2eda1f371aa384a8f9d63486e346c23a918917ba745ef6679c4403"
+    },
+    {
+      "name": "emu-gpu-deferred",
+      "bytes": 238,
+      "mode": "0o755",
+      "sha256": "6e8d4fae5cd18698c6b191462e7cb754e282848a1fe8d923cb72f577b15d7e57"
+    },
+    {
+      "name": "emu-gpu-load",
+      "bytes": 188,
+      "mode": "0o755",
+      "sha256": "9f716d99f1c2b1c46b4eee38474a13a76a7ff6ac9a7f4b0e333bfa0bec9b9b05"
+    }
+  ]
+}

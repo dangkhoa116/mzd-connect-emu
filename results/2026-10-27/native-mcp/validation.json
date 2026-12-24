@@ -1,0 +1,33 @@
+{
+  "scope": "Native MCP implementation and control-plane validation; no original firmware boot claim",
+  "mcp_stdio": {"tools": 12, "protocol_resources_prompt_schema": "pass"},
+  "unit_tests": {"native_cases": 8, "status": "pass"},
+  "guest_input_helper": {
+    "host_event_record_sequence": "pass with I/O interception",
+    "arm_eabi5_object_cross_compile": "pass",
+    "original_firmware_libc_link_and_ui_input": "not tested: full firmware runtime missing"
+  },
+  "guest_shell_status": "pass with real BusyBox shell and framed reply parser, on host",
+  "mcp_session_fixture": {
+    "status": "pass",
+    "type": "explicit labelled QEMU/socket test double",
+    "checks": ["owned runner", "two-session isolation", "QMP/serial protocol", "input ACK", "PNG content", "bounded logs", "reset", "stop", "client disconnect cleanup"],
+    "native_firmware_validation": false
+  },
+  "actual_qemu": {
+    "version": "10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "machine": "virt / cortex-a15 / TCG",
+    "qmp_and_serial_unix_sockets": "pass",
+    "cpu_resume_pause_and_cleanup": "pass",
+    "kernel_loaded": false,
+    "firmware_loaded": false,
+    "home_screen_verified": false
+  },
+  "provided_archive": {
+    "filename": "mazda-extras.tar",
+    "expanded_jci_files": 5834,
+    "prepared_kernel_initrd_disk_images": false,
+    "full_native_rootfs_lib_usr_etc": false
+  },
+  "remaining_validation": "Supply a prepared native guest.json and images (agent_control enabled), or full firmware/build inputs, then run scripts/check-native-mcp.py --native and inspect captured UI"
+}

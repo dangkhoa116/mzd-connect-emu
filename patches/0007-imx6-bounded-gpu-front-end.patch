@@ -1,0 +1,130 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -82,6 +82,42 @@
+     .valid = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++/* Opt-in control-flow execution only: no identity, MMU, draw or IRQ model. */
++static bool cmu_gpu_fe_read(void *opaque, uint32_t address, uint32_t *word)
++{
++    uint8_t data[4];
++    if ((address & 3) || address < 0x10000000 || address > 0x4ffffffc ||
++        address_space_read(&address_space_memory, address, MEMTXATTRS_UNSPECIFIED,
++                           data, sizeof(data)) != MEMTX_OK) {
++        return false;
++    }
++    *word = ldl_le_p(data);
++    return true;
++}
++
++static void cmu_gpu_fe_tick(void *opaque)
++{
++    CmuGpuResetProbe *s = opaque;
++    CmuFeResult result = CMU_FE_RUN;
++    /* Hard per-tick bound, including malicious LINK-only cycles. */
++    for (unsigned i = 0; i < 64 && result == CMU_FE_RUN; i++) {
++        result = cmu_fe_step(&s->fe, cmu_gpu_fe_read, NULL);
++        if (s->fe_logs++ < 12) {
++            fprintf(stderr, "CMU GPU%u FE: result=%u pc=0x%08x instructions=%" PRIu64
++                    " waits=%" PRIu64 " links=%" PRIu64 "\n", s->core, result,
++                    s->fe.pc, s->fe.instructions, s->fe.waits, s->fe.links);
++        }
++    }
++    if (result == CMU_FE_RUN || result == CMU_FE_WAIT) {
++        /* Diagnostic polling period; not a GPU cycle timing model. */
++        timer_mod(s->fe_timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 1);
++    } else {
++        fprintf(stderr, "CMU GPU%u FE stopped: result=%u pc=0x%08x header=0x%08x"
++                " instructions=%" PRIu64 " (no completion IRQ)\n", s->core, result,
++                s->fe.pc, s->fe.header, s->fe.instructions);
++    }
++}
++
+ /* Diagnostic reset/idle probe only. Identity and execution are unsupported. */
+ static uint64_t cmu_gpu_read(void *opaque, hwaddr offset, unsigned size)
+ {
+@@ -90,7 +126,9 @@
+     if (offset == 0) {
+         value |= 0x30000; /* Clock stable status for an otherwise inert core. */
+     } else if (offset == 4) {
+-        value = 1; /* No front-end work exists in this diagnostic model. */
++        value = s->fe_enabled &&
++                (s->fe.result == CMU_FE_RUN || s->fe.result == CMU_FE_WAIT) ? 0 : 1;
++        /* Front-end idle only; no other GPU execution is advertised. */
+     }
+     if (s->log_count++ < 160) {
+         fprintf(stderr, "CMU GPU%u reset probe: read 0x%03x -> 0x%08x\n",
+@@ -107,7 +145,20 @@
+         fprintf(stderr, "CMU GPU%u reset probe: write 0x%03x = 0x%08x\n",
+                 s->core, (unsigned)offset, (unsigned)value);
+     }
+-    /* Identity, execution and completion registers remain unavailable. */
++    if (s->fe_enabled && offset == 0x658) {
++        timer_del(s->fe_timer);
++        if (value & 0x10000) {
++            if (cmu_fe_start(&s->fe, s->regs[0x654 / 4], value & 0xffff)) {
++                timer_mod(s->fe_timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 1);
++            } else {
++                fprintf(stderr, "CMU GPU%u FE: rejected command range\n", s->core);
++            }
++        } else {
++            s->fe.result = CMU_FE_END;
++        }
++        return;
++    }
++    /* Identity, rendering and completion registers remain unavailable. */
+     if (offset == 0 || offset == 0x104 || offset == 0x10c || offset == 0x654) {
+         s->regs[offset / 4] = value;
+     }
+@@ -681,10 +732,14 @@
+     memory_region_add_subregion(get_system_memory(), FSL_IMX6_CAAM_ADDR,
+                                 &s->caam_mmio);
+ 
+-    if (s->cmu_gpu_reset_probe) {
++    if (s->cmu_gpu_reset_probe || s->cmu_gpu_fe_probe) {
+         const hwaddr bases[] = { FSL_IMX6_GPU_3D_ADDR, FSL_IMX6_GPU_2D_ADDR, FSL_IMX6_OPENVG_ADDR };
+         for (unsigned i = 0; i < ARRAY_SIZE(bases); i++) {
+             s->cmu_gpu[i].core = i;
++            s->cmu_gpu[i].fe_enabled = s->cmu_gpu_fe_probe;
++            s->cmu_gpu[i].fe.result = CMU_FE_END;
++            s->cmu_gpu[i].fe_timer = timer_new_ms(QEMU_CLOCK_VIRTUAL,
++                                                 cmu_gpu_fe_tick, &s->cmu_gpu[i]);
+             memory_region_init_io(&s->cmu_gpu[i].mmio, OBJECT(dev),
+                                   &cmu_gpu_ops, &s->cmu_gpu[i],
+                                   i == 2 ? "cmu.gpuvg-reset-probe" :
+@@ -719,6 +774,7 @@
+ }
+ 
+ static const Property fsl_imx6_properties[] = {
++    DEFINE_PROP_BOOL("cmu-gpu-fe-probe", FslIMX6State, cmu_gpu_fe_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-reset-probe", FslIMX6State, cmu_gpu_reset_probe, false),
+     DEFINE_PROP_UINT32("fec-phy-num", FslIMX6State, phy_num, 0),
+ };
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -52,10 +52,15 @@
+ #define FSL_IMX6_NUM_USB_PHYS 2
+ #define FSL_IMX6_NUM_USBS 4
+ 
++#include "hw/misc/cmu-gpu-fe.h"
++
+ typedef struct CmuGpuResetProbe {
+     MemoryRegion mmio;
+     uint32_t regs[0x4000 / 4];
+-    unsigned log_count, command_logs, core;
++    unsigned log_count, command_logs, core, fe_logs;
++    bool fe_enabled;
++    CmuFe fe;
++    QEMUTimer *fe_timer;
+ } CmuGpuResetProbe;
+ 
+ struct FslIMX6State {
+@@ -83,7 +88,7 @@
+     OrIRQState         pcie4_msi_irq;
+     MemoryRegion       rom;
+     MemoryRegion       caam;
+-    bool               cmu_gpu_reset_probe;
++    bool               cmu_gpu_reset_probe, cmu_gpu_fe_probe;
+     CmuGpuResetProbe   cmu_gpu[3];
+     MemoryRegion       caam_mmio;
+     uint32_t           cmu_caam_regs[0x10000 / 4];

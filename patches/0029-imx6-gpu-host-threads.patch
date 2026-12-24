@@ -1,0 +1,38 @@
+diff --git a/hw/arm/fsl-imx6.c b/hw/arm/fsl-imx6.c
+index 84845e3..99beb86 100644
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -1792,6 +1792,12 @@ static void fsl_imx6_realize(DeviceState *dev, Error **errp)
+                 s->cmu_gpu[i].gl = g_new0(Cmu3d, 1);
+                 (i ? cmu_2r_init : cmu_3d_init)(s->cmu_gpu[i].gl, cmu_gpu_3d_page,
+                     cmu_gpu_3d_dirty, cmu_gpu_3d_device, &s->cmu_gpu[i]);
++                if (i) {
++                    s->cmu_gpu[i].gl->pool = s->cmu_gpu[0].gl ? s->cmu_gpu[0].gl->pool : NULL;
++                } else {
++                    cmu_3d_threads(s->cmu_gpu[i].gl, s->cmu_gpu_threads ? s->cmu_gpu_threads :
++                                   MIN(MAX(g_get_num_processors(), 2) - 1, 8));
++                }
+                 s->cmu_gpu[i].event_control_enabled = true;
+             }
+             s->cmu_gpu[i].fe_enabled = s->cmu_gpu_fe_probe || s->cmu_gpu[i].draw_enabled ||
+@@ -1852,6 +1858,8 @@ static const Property fsl_imx6_properties[] = {
+                      cmu_gpu_2d_raster_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-3d-probe", FslIMX6State,
+                      cmu_gpu_3d_probe, false),
++    /* Host threads for large triangles: 0 chooses, 1 draws without them. */
++    DEFINE_PROP_UINT32("cmu-gpu-threads", FslIMX6State, cmu_gpu_threads, 0),
+     DEFINE_PROP_BOOL("cmu-gpu-vr-filter-approx", FslIMX6State,
+                      cmu_gpu_vr_filter_approx, false),
+     DEFINE_PROP_BOOL("cmu-ipu-refresh-probe", FslIMX6State,
+diff --git a/include/hw/arm/fsl-imx6.h b/include/hw/arm/fsl-imx6.h
+index 43ca52c..8513924 100644
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -163,6 +163,7 @@ struct FslIMX6State {
+     bool               cmu_gpu_vr_unit_copy_probe;
+     bool               cmu_gpu_vr_filter_approx;
+     bool               cmu_gpu_3d_probe;
++    uint32_t           cmu_gpu_threads;
+     bool               cmu_gpu_2d_raster_probe;
+     CmuGpuResetProbe   cmu_gpu[3];
+     bool               cmu_ipu_scanout_probe;

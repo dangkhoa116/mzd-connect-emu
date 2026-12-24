@@ -1,0 +1,9 @@
+{
+  "source_release": "1.3.9",
+  "source_commit": "f0c50be",
+  "source_js_sha256": "77a34ea1961847413f82ec1df82dd41c778fe8c3da1fdb3c12068deba73128b5",
+  "method": "Run unchanged viaScript() function with a controlled delayed response after its 800ms timeout",
+  "callback_after_timeout": null,
+  "error": "TypeError: SPEEDMAP_FEED is not a function",
+  "scope": "Reproduces late-callback cleanup error independently; does not explain every file-load syntax error or vehicle crash"
+}

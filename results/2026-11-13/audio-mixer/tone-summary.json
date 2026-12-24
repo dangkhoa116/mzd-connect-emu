@@ -1,0 +1,364 @@
+{
+  "scope": "Owned virtual tones; named-source policy original, -51 dB software gain curve explicitly modeled",
+  "rate": 44100,
+  "channels": 2,
+  "segments": [
+    {
+      "name": "generic_control",
+      "start_frame": 0,
+      "end_frame": 196597,
+      "measured_left_right_media_ratio_db": null,
+      "steady_windows": {
+        "transition_or_other": {
+          "windows": 8,
+          "first_frame": 0,
+          "last_frame": 132300,
+          "median_amplitude_pcm16": [
+            {
+              "media": 0.0,
+              "alert": 0.0,
+              "call": 0.0
+            },
+            {
+              "media": 0.0,
+              "alert": 0.0,
+              "call": 0.0
+            }
+          ]
+        },
+        "media_both": {
+          "windows": 23,
+          "first_frame": 26460,
+          "last_frame": 194040,
+          "median_amplitude_pcm16": [
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            },
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            }
+          ]
+        },
+        "both_mix": {
+          "windows": 8,
+          "first_frame": 66150,
+          "last_frame": 101430,
+          "median_amplitude_pcm16": [
+            {
+              "media": 4999.9,
+              "alert": 5000.12,
+              "call": 0.0
+            },
+            {
+              "media": 4999.9,
+              "alert": 5000.12,
+              "call": 0.0
+            }
+          ]
+        },
+        "call_only": {
+          "windows": 5,
+          "first_frame": 105840,
+          "last_frame": 127890,
+          "median_amplitude_pcm16": [
+            {
+              "media": 0.0,
+              "alert": 0.02,
+              "call": 4999.98
+            },
+            {
+              "media": 0.0,
+              "alert": 0.02,
+              "call": 4999.98
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "stock_initial",
+      "start_frame": 196597,
+      "end_frame": 666613,
+      "measured_left_right_media_ratio_db": -50.99,
+      "steady_windows": {
+        "transition_or_other": {
+          "windows": 22,
+          "first_frame": 198450,
+          "last_frame": 612990,
+          "median_amplitude_pcm16": [
+            {
+              "media": 14.08,
+              "alert": 0.0,
+              "call": 0.0
+            },
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            }
+          ]
+        },
+        "media_both": {
+          "windows": 32,
+          "first_frame": 202860,
+          "last_frame": 665910,
+          "median_amplitude_pcm16": [
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            },
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            }
+          ]
+        },
+        "left_media_attenuated": {
+          "windows": 42,
+          "first_frame": 313110,
+          "last_frame": 560070,
+          "median_amplitude_pcm16": [
+            {
+              "media": 14.1,
+              "alert": 5000.11,
+              "call": 0.0
+            },
+            {
+              "media": 4999.9,
+              "alert": 5000.11,
+              "call": 0.0
+            }
+          ]
+        },
+        "call_only": {
+          "windows": 10,
+          "first_frame": 564480,
+          "last_frame": 608580,
+          "median_amplitude_pcm16": [
+            {
+              "media": 0.0,
+              "alert": 0.02,
+              "call": 4999.98
+            },
+            {
+              "media": 0.0,
+              "alert": 0.02,
+              "call": 4999.98
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "stock_after_rtc_wake",
+      "start_frame": 666613,
+      "end_frame": 1111029,
+      "measured_left_right_media_ratio_db": -51.0,
+      "steady_windows": {
+        "media_both": {
+          "windows": 27,
+          "first_frame": 670320,
+          "last_frame": 1106910,
+          "median_amplitude_pcm16": [
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            },
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            }
+          ]
+        },
+        "transition_or_other": {
+          "windows": 21,
+          "first_frame": 727650,
+          "last_frame": 1058400,
+          "median_amplitude_pcm16": [
+            {
+              "media": 14.08,
+              "alert": 0.0,
+              "call": 0.0
+            },
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            }
+          ]
+        },
+        "left_media_attenuated": {
+          "windows": 42,
+          "first_frame": 767340,
+          "last_frame": 1009890,
+          "median_amplitude_pcm16": [
+            {
+              "media": 14.09,
+              "alert": 5000.11,
+              "call": 0.0
+            },
+            {
+              "media": 4999.89,
+              "alert": 5000.11,
+              "call": 0.0
+            }
+          ]
+        },
+        "call_only": {
+          "windows": 9,
+          "first_frame": 1014300,
+          "last_frame": 1053990,
+          "median_amplitude_pcm16": [
+            {
+              "media": 0.0,
+              "alert": 0.02,
+              "call": 4999.98
+            },
+            {
+              "media": 0.0,
+              "alert": 0.02,
+              "call": 4999.98
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "stock_after_firmware_reboot",
+      "start_frame": 1111029,
+      "end_frame": 1563637,
+      "measured_left_right_media_ratio_db": -50.99,
+      "steady_windows": {
+        "transition_or_other": {
+          "windows": 30,
+          "first_frame": 1111320,
+          "last_frame": 1512630,
+          "median_amplitude_pcm16": [
+            {
+              "media": 14.08,
+              "alert": 0.0,
+              "call": 0.0
+            },
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            }
+          ]
+        },
+        "media_both": {
+          "windows": 30,
+          "first_frame": 1146600,
+          "last_frame": 1561140,
+          "median_amplitude_pcm16": [
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            },
+            {
+              "media": 4999.9,
+              "alert": 0.01,
+              "call": 0.0
+            }
+          ]
+        },
+        "left_media_attenuated": {
+          "windows": 33,
+          "first_frame": 1256850,
+          "last_frame": 1464120,
+          "median_amplitude_pcm16": [
+            {
+              "media": 14.1,
+              "alert": 5000.11,
+              "call": 0.0
+            },
+            {
+              "media": 4999.91,
+              "alert": 5000.1,
+              "call": 0.0
+            }
+          ]
+        },
+        "call_only": {
+          "windows": 9,
+          "first_frame": 1468530,
+          "last_frame": 1508220,
+          "median_amplitude_pcm16": [
+            {
+              "media": 0.0,
+              "alert": 0.02,
+              "call": 4999.98
+            },
+            {
+              "media": 0.0,
+              "alert": 0.02,
+              "call": 4999.98
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "final_capture": {
+    "file": "audio0.wav",
+    "frames": 1578893,
+    "start_frame": 0,
+    "end_frame": 1578893,
+    "measured_frames": 1578893,
+    "measurement_capped": false,
+    "rate": 44100,
+    "channels": 2,
+    "duration_seconds": 35.802562358276646,
+    "nonzero_samples": 3007237,
+    "peak_pcm16": 15572,
+    "rms_pcm16": 3727.0111448617413,
+    "pcm_sha256": "c3e75c82440ecd9aae31603e1fb1b8fb92eac9eaac3d310e8f588d255af4a0d9",
+    "header_finalized": true,
+    "physical_audio_verified": false
+  },
+  "traffic_sound_test_acknowledged": true,
+  "traffic_app_slice": {
+    "file": "audio0.wav",
+    "frames": 1578893,
+    "start_frame": 1563637,
+    "end_frame": 1578893,
+    "measured_frames": 15256,
+    "measurement_capped": false,
+    "rate": 44100,
+    "channels": 2,
+    "duration_seconds": 0.3459410430839002,
+    "nonzero_samples": 30504,
+    "peak_pcm16": 15572,
+    "rms_pcm16": 7765.381869151155,
+    "pcm_sha256": "1b227f33c4785ff815715254552b464500470f78111164b7ed4e6d230a39d580",
+    "header_finalized": true,
+    "physical_audio_verified": false
+  },
+  "traffic_app_live_observation": {
+    "file": "audio0.wav",
+    "frames": 1577973,
+    "start_frame": 1563637,
+    "end_frame": 1577973,
+    "measured_frames": 14336,
+    "measurement_capped": false,
+    "rate": 44100,
+    "channels": 2,
+    "duration_seconds": 0.3250793650793651,
+    "nonzero_samples": 28664,
+    "peak_pcm16": 15572,
+    "rms_pcm16": 7705.129122710553,
+    "pcm_sha256": "fb9ea3e77bd3fcd8da47cfe9ad4123efe8a2859a8008bb3b6deaddbdf1474be1",
+    "header_finalized": false,
+    "physical_audio_verified": false,
+    "audio_header_ready": true
+  }
+}

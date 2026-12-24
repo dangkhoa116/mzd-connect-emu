@@ -1,0 +1,1101 @@
+[
+  {
+    "snapshot": "1794490243880359213-vehicle_status-private.log",
+    "sha256": "d942dd49d930a39d530ecc7efcebd54021401208124c41e101b8ddc87d0f0e84",
+    "getters": {
+      "VBS_QUERY:GetCarSpeed": [
+        0
+      ],
+      "VBS_QUERY:GetPrkBrkActv": [
+        1
+      ],
+      "VBS_QUERY:GetGearPos": [
+        0
+      ],
+      "VBS_QUERY:GetBrkPedalDepressedStatus": [
+        0
+      ],
+      "VBS_QUERY:GetIgnitionStatus": [
+        0
+      ],
+      "HEC_QUERY:1": [
+        0,
+        3,
+        1
+      ],
+      "SETTINGS_QUERY:GetRevLampResp": [
+        255
+      ]
+    },
+    "settings_signals": [],
+    "vip_events": []
+  },
+  {
+    "snapshot": "1794490267089123212-vehicle_status-private.log",
+    "sha256": "ad3d3ee496283be585f90570ceb3f0773700daa0a79504d721e1127675673e7d",
+    "getters": {
+      "VBS_QUERY:GetCarSpeed": [
+        60
+      ],
+      "VBS_QUERY:GetPrkBrkActv": [
+        0
+      ],
+      "VBS_QUERY:GetGearPos": [
+        2
+      ],
+      "VBS_QUERY:GetBrkPedalDepressedStatus": [
+        1
+      ],
+      "VBS_QUERY:GetIgnitionStatus": [
+        1
+      ],
+      "HEC_QUERY:1": [
+        0,
+        0,
+        1
+      ],
+      "SETTINGS_QUERY:GetRevLampResp": [
+        1
+      ]
+    },
+    "settings_signals": [
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "member": "HECIlluminationStatus",
+        "bytes": [
+          1,
+          0
+        ]
+      },
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          1
+        ]
+      }
+    ],
+    "vip_events": [
+      {
+        "state": "SENT",
+        "sequence": 1,
+        "feature": "speed_raw",
+        "value": 60
+      },
+      {
+        "state": "ACK",
+        "sequence": 1,
+        "feature": "speed_raw",
+        "value": 60
+      },
+      {
+        "state": "SENT",
+        "sequence": 2,
+        "feature": "parking_brake",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 2,
+        "feature": "parking_brake",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 3,
+        "feature": "brake_pedal",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 3,
+        "feature": "brake_pedal",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 4,
+        "feature": "gear_raw",
+        "value": 2
+      },
+      {
+        "state": "ACK",
+        "sequence": 4,
+        "feature": "gear_raw",
+        "value": 2
+      },
+      {
+        "state": "SENT",
+        "sequence": 5,
+        "feature": "illumination",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 5,
+        "feature": "illumination",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 6,
+        "feature": "reverse",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 6,
+        "feature": "reverse",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "snapshot": "1794490271531920036-vehicle_status-private.log",
+    "sha256": "2f7d01af542f52eb570a6fa8ad38e7ab93b05a89ddc30e7bb3142f4349e449a2",
+    "getters": {
+      "VBS_QUERY:GetCarSpeed": [
+        0
+      ],
+      "VBS_QUERY:GetPrkBrkActv": [
+        1
+      ],
+      "VBS_QUERY:GetGearPos": [
+        0
+      ],
+      "VBS_QUERY:GetBrkPedalDepressedStatus": [
+        0
+      ],
+      "VBS_QUERY:GetIgnitionStatus": [
+        1
+      ],
+      "HEC_QUERY:1": [
+        0,
+        1,
+        1
+      ],
+      "SETTINGS_QUERY:GetRevLampResp": [
+        0
+      ]
+    },
+    "settings_signals": [
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "member": "HECIlluminationStatus",
+        "bytes": [
+          1,
+          0
+        ]
+      },
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          1
+        ]
+      },
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "member": "HECIlluminationStatus",
+        "bytes": [
+          1,
+          1
+        ]
+      }
+    ],
+    "vip_events": [
+      {
+        "state": "SENT",
+        "sequence": 1,
+        "feature": "speed_raw",
+        "value": 60
+      },
+      {
+        "state": "ACK",
+        "sequence": 1,
+        "feature": "speed_raw",
+        "value": 60
+      },
+      {
+        "state": "SENT",
+        "sequence": 2,
+        "feature": "parking_brake",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 2,
+        "feature": "parking_brake",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 3,
+        "feature": "brake_pedal",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 3,
+        "feature": "brake_pedal",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 4,
+        "feature": "gear_raw",
+        "value": 2
+      },
+      {
+        "state": "ACK",
+        "sequence": 4,
+        "feature": "gear_raw",
+        "value": 2
+      },
+      {
+        "state": "SENT",
+        "sequence": 5,
+        "feature": "illumination",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 5,
+        "feature": "illumination",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 6,
+        "feature": "reverse",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 6,
+        "feature": "reverse",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 7,
+        "feature": "reverse",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 7,
+        "feature": "reverse",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 8,
+        "feature": "illumination",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 8,
+        "feature": "illumination",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 9,
+        "feature": "parking_brake",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 9,
+        "feature": "parking_brake",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 10,
+        "feature": "brake_pedal",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 10,
+        "feature": "brake_pedal",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 11,
+        "feature": "gear_raw",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 11,
+        "feature": "gear_raw",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 12,
+        "feature": "speed_raw",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 12,
+        "feature": "speed_raw",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "snapshot": "1794490351076801888-vehicle_status-private.log",
+    "sha256": "360682b77b37fb83c0844de76d312f8d01fad93eadf8fc02f6e8689424d7d334",
+    "getters": {
+      "VBS_QUERY:GetCarSpeed": [
+        0
+      ],
+      "VBS_QUERY:GetPrkBrkActv": [
+        1
+      ],
+      "VBS_QUERY:GetGearPos": [
+        0
+      ],
+      "VBS_QUERY:GetBrkPedalDepressedStatus": [
+        0
+      ],
+      "VBS_QUERY:GetIgnitionStatus": [
+        1
+      ],
+      "HEC_QUERY:1": [
+        0,
+        1,
+        1
+      ],
+      "SETTINGS_QUERY:GetRevLampResp": [
+        0
+      ]
+    },
+    "settings_signals": [
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "member": "HECIlluminationStatus",
+        "bytes": [
+          1,
+          0
+        ]
+      },
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          1
+        ]
+      },
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "member": "HECIlluminationStatus",
+        "bytes": [
+          1,
+          1
+        ]
+      }
+    ],
+    "vip_events": [
+      {
+        "state": "SENT",
+        "sequence": 1,
+        "feature": "speed_raw",
+        "value": 60
+      },
+      {
+        "state": "ACK",
+        "sequence": 1,
+        "feature": "speed_raw",
+        "value": 60
+      },
+      {
+        "state": "SENT",
+        "sequence": 2,
+        "feature": "parking_brake",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 2,
+        "feature": "parking_brake",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 3,
+        "feature": "brake_pedal",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 3,
+        "feature": "brake_pedal",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 4,
+        "feature": "gear_raw",
+        "value": 2
+      },
+      {
+        "state": "ACK",
+        "sequence": 4,
+        "feature": "gear_raw",
+        "value": 2
+      },
+      {
+        "state": "SENT",
+        "sequence": 5,
+        "feature": "illumination",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 5,
+        "feature": "illumination",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 6,
+        "feature": "reverse",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 6,
+        "feature": "reverse",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 7,
+        "feature": "reverse",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 7,
+        "feature": "reverse",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 8,
+        "feature": "illumination",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 8,
+        "feature": "illumination",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 9,
+        "feature": "parking_brake",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 9,
+        "feature": "parking_brake",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 10,
+        "feature": "brake_pedal",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 10,
+        "feature": "brake_pedal",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 11,
+        "feature": "gear_raw",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 11,
+        "feature": "gear_raw",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 12,
+        "feature": "speed_raw",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 12,
+        "feature": "speed_raw",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 13,
+        "feature": "encoder2_cw",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 13,
+        "feature": "encoder2_cw",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 14,
+        "feature": "encoder2_ccw",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 14,
+        "feature": "encoder2_ccw",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "snapshot": "1794490404542140464-vehicle_status-private.log",
+    "sha256": "f4fee51669d6c301a4ebaae5eb57ad4de0b987364d9757a61633f57bb05ad6ad",
+    "getters": {
+      "VBS_QUERY:GetCarSpeed": [
+        0
+      ],
+      "VBS_QUERY:GetPrkBrkActv": [
+        1
+      ],
+      "VBS_QUERY:GetGearPos": [
+        0
+      ],
+      "VBS_QUERY:GetBrkPedalDepressedStatus": [
+        0
+      ],
+      "VBS_QUERY:GetIgnitionStatus": [
+        0
+      ],
+      "HEC_QUERY:1": [
+        0,
+        1,
+        1
+      ],
+      "SETTINGS_QUERY:GetRevLampResp": [
+        0
+      ]
+    },
+    "settings_signals": [
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "member": "HECIlluminationStatus",
+        "bytes": [
+          1,
+          0
+        ]
+      },
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          1
+        ]
+      },
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "member": "HECIlluminationStatus",
+        "bytes": [
+          1,
+          1
+        ]
+      }
+    ],
+    "vip_events": [
+      {
+        "state": "SENT",
+        "sequence": 1,
+        "feature": "speed_raw",
+        "value": 60
+      },
+      {
+        "state": "ACK",
+        "sequence": 1,
+        "feature": "speed_raw",
+        "value": 60
+      },
+      {
+        "state": "SENT",
+        "sequence": 2,
+        "feature": "parking_brake",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 2,
+        "feature": "parking_brake",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 3,
+        "feature": "brake_pedal",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 3,
+        "feature": "brake_pedal",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 4,
+        "feature": "gear_raw",
+        "value": 2
+      },
+      {
+        "state": "ACK",
+        "sequence": 4,
+        "feature": "gear_raw",
+        "value": 2
+      },
+      {
+        "state": "SENT",
+        "sequence": 5,
+        "feature": "illumination",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 5,
+        "feature": "illumination",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 6,
+        "feature": "reverse",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 6,
+        "feature": "reverse",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 7,
+        "feature": "reverse",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 7,
+        "feature": "reverse",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 8,
+        "feature": "illumination",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 8,
+        "feature": "illumination",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 9,
+        "feature": "parking_brake",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 9,
+        "feature": "parking_brake",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 10,
+        "feature": "brake_pedal",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 10,
+        "feature": "brake_pedal",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 11,
+        "feature": "gear_raw",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 11,
+        "feature": "gear_raw",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 12,
+        "feature": "speed_raw",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 12,
+        "feature": "speed_raw",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 13,
+        "feature": "encoder2_cw",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 13,
+        "feature": "encoder2_cw",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 14,
+        "feature": "encoder2_ccw",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 14,
+        "feature": "encoder2_ccw",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 15,
+        "feature": "ignition_raw",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 15,
+        "feature": "ignition_raw",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "snapshot": "1794490407804928187-vehicle_status-private.log",
+    "sha256": "e0518cfd8fe211855562defd0de0178a79950779bfe292bde7d12d50cd8f0437",
+    "getters": {
+      "VBS_QUERY:GetCarSpeed": [
+        0
+      ],
+      "VBS_QUERY:GetPrkBrkActv": [
+        1
+      ],
+      "VBS_QUERY:GetGearPos": [
+        0
+      ],
+      "VBS_QUERY:GetBrkPedalDepressedStatus": [
+        0
+      ],
+      "VBS_QUERY:GetIgnitionStatus": [
+        1
+      ],
+      "HEC_QUERY:1": [
+        0,
+        1,
+        1
+      ],
+      "SETTINGS_QUERY:GetRevLampResp": [
+        0
+      ]
+    },
+    "settings_signals": [
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "member": "HECIlluminationStatus",
+        "bytes": [
+          1,
+          0
+        ]
+      },
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          1
+        ]
+      },
+      {
+        "member": "RevLampResp",
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "member": "HECIlluminationStatus",
+        "bytes": [
+          1,
+          1
+        ]
+      }
+    ],
+    "vip_events": [
+      {
+        "state": "SENT",
+        "sequence": 1,
+        "feature": "speed_raw",
+        "value": 60
+      },
+      {
+        "state": "ACK",
+        "sequence": 1,
+        "feature": "speed_raw",
+        "value": 60
+      },
+      {
+        "state": "SENT",
+        "sequence": 2,
+        "feature": "parking_brake",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 2,
+        "feature": "parking_brake",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 3,
+        "feature": "brake_pedal",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 3,
+        "feature": "brake_pedal",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 4,
+        "feature": "gear_raw",
+        "value": 2
+      },
+      {
+        "state": "ACK",
+        "sequence": 4,
+        "feature": "gear_raw",
+        "value": 2
+      },
+      {
+        "state": "SENT",
+        "sequence": 5,
+        "feature": "illumination",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 5,
+        "feature": "illumination",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 6,
+        "feature": "reverse",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 6,
+        "feature": "reverse",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 7,
+        "feature": "reverse",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 7,
+        "feature": "reverse",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 8,
+        "feature": "illumination",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 8,
+        "feature": "illumination",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 9,
+        "feature": "parking_brake",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 9,
+        "feature": "parking_brake",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 10,
+        "feature": "brake_pedal",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 10,
+        "feature": "brake_pedal",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 11,
+        "feature": "gear_raw",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 11,
+        "feature": "gear_raw",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 12,
+        "feature": "speed_raw",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 12,
+        "feature": "speed_raw",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 13,
+        "feature": "encoder2_cw",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 13,
+        "feature": "encoder2_cw",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 14,
+        "feature": "encoder2_ccw",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 14,
+        "feature": "encoder2_ccw",
+        "value": 1
+      },
+      {
+        "state": "SENT",
+        "sequence": 15,
+        "feature": "ignition_raw",
+        "value": 0
+      },
+      {
+        "state": "ACK",
+        "sequence": 15,
+        "feature": "ignition_raw",
+        "value": 0
+      },
+      {
+        "state": "SENT",
+        "sequence": 16,
+        "feature": "ignition_raw",
+        "value": 1
+      },
+      {
+        "state": "ACK",
+        "sequence": 16,
+        "feature": "ignition_raw",
+        "value": 1
+      }
+    ]
+  }
+]

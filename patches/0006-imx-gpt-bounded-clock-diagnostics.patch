@@ -1,0 +1,130 @@
+--- a/hw/timer/imx_gpt.c
++++ b/hw/timer/imx_gpt.c
+@@ -18,6 +18,8 @@
+ #include "migration/vmstate.h"
+ #include "qemu/module.h"
+ #include "qemu/log.h"
++#include "qemu/timer.h"
++#include "hw/qdev-properties.h"
+ #include "trace.h"
+ 
+ static const char *imx_gpt_reg_name(uint32_t reg)
+@@ -260,6 +262,58 @@
+     }
+ }
+ 
++/* A target behind CNT may defer its compare until the next full wrap.
++ * Log the guest programming decision only; do not manufacture an interrupt.
++ */
++static void imx_gpt_cmu_compare_probe(IMXGPTState *s)
++{
++    uint32_t count;
++
++    if (!s->cmu_clock_probe || s->cmu_compare_logs >= 8 ||
++        !(s->cr & GPT_CR_EN) || !(s->cr & GPT_CR_FRR)) {
++        return;
++    }
++    count = imx_gpt_update_count(s);
++    if (count > s->ocr1 && count - s->ocr1 < s->freq) {
++        s->cmu_compare_logs++;
++        fprintf(stderr, "CMUEMU_GPT_LATE_COMPARE count=%u target=%u "
++                "frequency=%u interrupt_enable=%u virtual_ns=%" PRId64 "\n",
++                count, s->ocr1, s->freq, s->ir,
++                qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL));
++        fprintf(stderr, "CMUEMU_GPT_LATE_COMPARE_OBSERVED\n");
++    }
++}
++
++/* Observe counter/virtual-clock backsteps without changing timer semantics. */
++static void imx_gpt_cmu_clock_probe(IMXGPTState *s)
++{
++    int64_t now;
++    int64_t delta;
++
++    if (!s->cmu_clock_probe) {
++        return;
++    }
++    now = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
++    delta = now - s->cmu_clock_last_ns;
++    if (s->cmu_clock_seen && s->cmu_clock_logs < 8 &&
++        (delta >= 10 * NANOSECONDS_PER_SECOND || delta < 0 ||
++         (delta < NANOSECONDS_PER_SECOND &&
++          s->cnt < s->cmu_clock_last_counter &&
++          s->cmu_clock_last_counter - s->cnt < s->freq))) {
++        s->cmu_clock_logs++;
++        const char *kind = delta >= 10 * NANOSECONDS_PER_SECOND ?
++                           "LONG_GAP" : "BACKSTEP";
++        fprintf(stderr, "CMUEMU_GPT_CLOCK_%s old_count=%u new_count=%u "
++                "old_ns=%" PRId64 " new_ns=%" PRId64 " frequency=%u\n",
++                kind, s->cmu_clock_last_counter, s->cnt,
++                s->cmu_clock_last_ns, now, s->freq);
++        fprintf(stderr, "CMUEMU_GPT_CLOCK_%s_OBSERVED\n", kind);
++    }
++    s->cmu_clock_seen = true;
++    s->cmu_clock_last_counter = s->cnt;
++    s->cmu_clock_last_ns = now;
++}
++
+ static uint64_t imx_gpt_read(void *opaque, hwaddr offset, unsigned size)
+ {
+     IMXGPTState *s = IMX_GPT(opaque);
+@@ -308,6 +362,7 @@
+ 
+     case 9: /* cnt */
+         imx_gpt_update_count(s);
++        imx_gpt_cmu_clock_probe(s);
+         reg_value = s->cnt;
+         break;
+ 
+@@ -352,6 +407,9 @@
+ 
+     s->next_timeout = GPT_TIMER_MAX;
+     s->next_int = 0;
++    s->cmu_clock_seen = false;
++    s->cmu_clock_logs = 0;
++    s->cmu_compare_logs = 0;
+ 
+     /* compute new freq */
+     imx_gpt_set_freq(s);
+@@ -439,6 +497,7 @@
+ 
+     case 4: /* OCR1 -- output compare register */
+         s->ocr1 = value;
++        imx_gpt_cmu_compare_probe(s);
+ 
+         ptimer_transaction_begin(s->timer);
+         /* In non-freerun mode, reset count when this register is written */
+@@ -518,11 +577,16 @@
+     s->timer = ptimer_init(imx_gpt_timeout, s, PTIMER_POLICY_LEGACY);
+ }
+ 
++static const Property imx_gpt_properties[] = {
++    DEFINE_PROP_BOOL("cmu-clock-probe", IMXGPTState, cmu_clock_probe, false),
++};
++
+ static void imx_gpt_class_init(ObjectClass *klass, void *data)
+ {
+     DeviceClass *dc = DEVICE_CLASS(klass);
+ 
+     dc->realize = imx_gpt_realize;
++    device_class_set_props(dc, imx_gpt_properties);
+     device_class_set_legacy_reset(dc, imx_gpt_reset);
+     dc->vmsd = &vmstate_imx_timer_gpt;
+     dc->desc = "i.MX general timer";
+--- a/include/hw/timer/imx_gpt.h
++++ b/include/hw/timer/imx_gpt.h
+@@ -116,6 +116,14 @@
+     qemu_irq irq;
+ 
+     const IMXClk *clocks;
++
++    /* Optional, bounded diagnostics only; not guest-visible timer state. */
++    bool cmu_clock_probe;
++    bool cmu_clock_seen;
++    unsigned cmu_clock_logs;
++    unsigned cmu_compare_logs;
++    uint32_t cmu_clock_last_counter;
++    int64_t cmu_clock_last_ns;
+ };
+ 
+ #endif /* IMX_GPT_H */

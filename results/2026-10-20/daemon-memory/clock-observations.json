@@ -1,0 +1,106 @@
+{
+  "status": "Quad-core live cadence unresolved; no counter-backstep diagnosis established",
+  "natural_wrap": {
+    "old_count": 229655976,
+    "new_count": 228844554,
+    "frequency_hz": 22000000,
+    "old_virtual_ns": 9189115398631,
+    "new_virtual_ns": 9384304301940,
+    "elapsed_virtual_seconds": 195.188903309,
+    "counter_modulo_elapsed_seconds": 195.18890336363637,
+    "source": "Separate temporary read-only counter/virtual-clock instrumentation; not a memory timing baseline"
+  },
+  "late_compare_observations": [
+    {
+      "count": 16874,
+      "target": 16870,
+      "frequency": 22000000,
+      "interrupt_enable": 0,
+      "virtual_ns": 3067486432
+    },
+    {
+      "count": 17210,
+      "target": 17206,
+      "frequency": 22000000,
+      "interrupt_enable": 0,
+      "virtual_ns": 3067501536
+    },
+    {
+      "count": 5847770,
+      "target": 5847766,
+      "frequency": 22000000,
+      "interrupt_enable": 0,
+      "virtual_ns": 3332525792
+    },
+    {
+      "count": 5849015,
+      "target": 5849011,
+      "frequency": 22000000,
+      "interrupt_enable": 0,
+      "virtual_ns": 3332582240
+    },
+    {
+      "count": 604365040,
+      "target": 604365035,
+      "frequency": 22000000,
+      "interrupt_enable": 0,
+      "virtual_ns": 30537855968
+    },
+    {
+      "count": 604731125,
+      "target": 604731119,
+      "frequency": 22000000,
+      "interrupt_enable": 1,
+      "virtual_ns": 30554496032
+    },
+    {
+      "count": 714650249,
+      "target": 714650244,
+      "frequency": 22000000,
+      "interrupt_enable": 1,
+      "virtual_ns": 35550817924
+    },
+    {
+      "count": 715707626,
+      "target": 715707621,
+      "frequency": 22000000,
+      "interrupt_enable": 1,
+      "virtual_ns": 35598880356
+    }
+  ],
+  "quad_core_sampling_gaps": {
+    "1.3.5": [
+      {
+        "from_seconds": 1260.03,
+        "to_seconds": 1470.37,
+        "gap_seconds": 210.33999999999992,
+        "sequence_before": 1043,
+        "sequence_after": 1055
+      },
+      {
+        "from_seconds": 2730.82,
+        "to_seconds": 2941.36,
+        "gap_seconds": 210.53999999999996,
+        "sequence_before": 2100,
+        "sequence_after": 2113
+      }
+    ],
+    "1.3.9": [
+      {
+        "from_seconds": 604.09,
+        "to_seconds": 808.16,
+        "gap_seconds": 204.06999999999994,
+        "sequence_before": 498,
+        "sequence_after": 506
+      },
+      {
+        "from_seconds": 2825.81,
+        "to_seconds": 3021.62,
+        "gap_seconds": 195.80999999999995,
+        "sequence_before": 2172,
+        "sequence_after": 2174
+      }
+    ]
+  },
+  "interpretation": "Past OCR1 writes were observed, including with IRQ enabled; causality of long waits is not established. No successful IRQ, readiness or timer correction is synthesized."
+}

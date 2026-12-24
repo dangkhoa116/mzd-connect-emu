@@ -1,0 +1,62 @@
+[
+  {
+    "file": "hud-right.png",
+    "sha256": "89e02dd1045a4487a7055f1271ee2001d5fdc5f3cf7c76231ec78b699860f8da",
+    "kind": "Host preview of original OEM wire from explicit synthetic probe; not ECU pixels"
+  },
+  {
+    "file": "hud-left.png",
+    "sha256": "e42c8963b39bd38068e00fd3e47013e26dd32f2ded4bad15a10ee6a105876a1d",
+    "kind": "Host preview of original OEM wire from explicit synthetic probe; not ECU pixels"
+  },
+  {
+    "file": "hud-long.png",
+    "sha256": "a085d55d53a0877b491acc662d591a3aa40dad5b6cc87fa087a87cc354866bbe",
+    "kind": "Host preview of original OEM wire from explicit synthetic probe; not ECU pixels"
+  },
+  {
+    "file": "hud-unicode.png",
+    "sha256": "f8f5e193600e654605730e803ea61caa7ccc14baa74b95a3a325a2af66775c7a",
+    "kind": "Host preview of original OEM wire from explicit synthetic probe; not ECU pixels"
+  },
+  {
+    "file": "hud-roundabout.png",
+    "sha256": "a2c6120e4493e66998d2fc4969d19bf89cee76f072d5b434d68134f7cd1d7a96",
+    "kind": "Host preview of original OEM wire from explicit synthetic probe; not ECU pixels"
+  },
+  {
+    "file": "hud-clear.png",
+    "sha256": "f67f5374c53c5fd65283396bd6fc386d8164e2a78c019afab4df4cfa8325ce64",
+    "kind": "Host preview of original OEM wire from explicit synthetic probe; not ECU pixels"
+  },
+  {
+    "file": "usb-inserted.png",
+    "sha256": "7cbb5d13d8fa3e498c4bf512a28695e968d165d01cdaa5d8674467ca8c3af6d9",
+    "kind": "Reviewed original ARM Opera guest screenshot; no phone/HUD-runtime proof"
+  },
+  {
+    "file": "usb-installed.png",
+    "sha256": "7aac7362a5d5dc3f970b266294b19627d148a41695e115c8790f075ad053369e",
+    "kind": "Reviewed original ARM Opera guest screenshot; no phone/HUD-runtime proof"
+  },
+  {
+    "file": "usb-after-install-reboot.png",
+    "sha256": "c73a1484283e5340ac236b6609fc7524dc8754bba2182ff9bd8a44df26008e17",
+    "kind": "Reviewed original ARM Opera guest screenshot; no phone/HUD-runtime proof"
+  },
+  {
+    "file": "usb-recognized-installed.png",
+    "sha256": "a6beefea0aa147ebac7754616563cbb1f34f0b11cc4ff16ffb503124c8af889a",
+    "kind": "Reviewed original ARM Opera guest screenshot; no phone/HUD-runtime proof"
+  },
+  {
+    "file": "usb-removed.png",
+    "sha256": "5303208a79d35d65a03aab0d01625baf0137ee2cf22f418aae2ddc8f059be39d",
+    "kind": "Reviewed original ARM Opera guest screenshot; no phone/HUD-runtime proof"
+  },
+  {
+    "file": "usb-after-remove-reboot.png",
+    "sha256": "b5b85da4738076298c775c477544fb8bcd1fdbcd3991bf7d34018d6b2668123a",
+    "kind": "Reviewed original ARM Opera guest screenshot; no phone/HUD-runtime proof"
+  }
+]

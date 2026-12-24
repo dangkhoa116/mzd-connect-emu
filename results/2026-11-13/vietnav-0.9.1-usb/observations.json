@@ -1,0 +1,91 @@
+{
+  "sessions": {
+    "initial_install": {
+      "session_id": "fd8aba3390364c719c64c89b84116798",
+      "boot_ids": [
+        "88a630d3-5cc7-4fb5-afe8-006ce738ca24",
+        "260c8316-1f3d-43a3-bc4d-5e404c0d5865"
+      ],
+      "boot_count": 2,
+      "qemu_reset_count": 1,
+      "stopped": true,
+      "firmware_safe_reboot_reply": 100,
+      "usb_device_deleted": [
+        true
+      ],
+      "mmui_started_boot_ids": [
+        "88a630d3-5cc7-4fb5-afe8-006ce738ca24"
+      ],
+      "transient_driver_errors": 1,
+      "post_reset_ui_check_completed": false,
+      "limitation": "Driver waited against old ready state, captured black during new startup, and stopped early; not counted as post-reset GUI success. Later installed/reboot and removal sessions wait on the new boot before services and reviewed frames."
+    },
+    "installed_reboot": {
+      "session_id": "705fd565c9e642018bd9169e74a9970d",
+      "boot_ids": [
+        "1c2dfab5-f3cc-48b2-b417-fe68cd0a2898",
+        "0c72e87e-8b3b-4e04-9c3a-af05995a65c6"
+      ],
+      "boot_count": 2,
+      "qemu_reset_count": 1,
+      "stopped": true,
+      "firmware_safe_reboot_reply": 100,
+      "usb_device_deleted": [
+        true
+      ],
+      "mmui_started_boot_ids": [
+        "0c72e87e-8b3b-4e04-9c3a-af05995a65c6",
+        "1c2dfab5-f3cc-48b2-b417-fe68cd0a2898"
+      ],
+      "transient_driver_errors": 0
+    },
+    "removal": {
+      "session_id": "2c72206dd34549eb8e1a3fbac2246db7",
+      "boot_ids": [
+        "4f9f8daa-96f6-46d4-b9f5-f00b481178b5",
+        "2abb6307-4c04-47e2-b6ac-5b34c7acdfce"
+      ],
+      "boot_count": 2,
+      "qemu_reset_count": 1,
+      "stopped": true,
+      "firmware_safe_reboot_reply": 100,
+      "usb_device_deleted": [
+        true
+      ],
+      "mmui_started_boot_ids": [
+        "2abb6307-4c04-47e2-b6ac-5b34c7acdfce",
+        "4f9f8daa-96f6-46d4-b9f5-f00b481178b5"
+      ],
+      "transient_driver_errors": 0
+    }
+  },
+  "install_log": {
+    "log_sha256": "7d02a4a2a776bedc38c75a46ca1627ebd9955b9aa1a2898b7217a79dc7da5617",
+    "installer_done_cp": true,
+    "restart_warning": true,
+    "navi_supported_enabled": true,
+    "scope": "Known installer log outcomes only; no raw process/configuration log exported"
+  },
+  "checked_shared_files_unchanged": [
+    "/jci/scripts/stage_wifi.sh",
+    "/data_persist/speedmap/hmi/speedmap.js",
+    "/data/integration/developer_mode_GuiConfig.js"
+  ],
+  "rollback": {
+    "cp_payload_retained": true,
+    "preload_disabled": true,
+    "navi_supported_restored": true,
+    "wcp_only_reset_board_changed": true,
+    "wcp_reset_board_before": "yes",
+    "wcp_reset_board_after": "no"
+  },
+  "runtime_limit": {
+    "original_carplay_service_selected": false,
+    "installed_bridge_loaded_verified": false,
+    "phone_guidance_verified": false,
+    "physical_hud_verified": false,
+    "original_kernel": false,
+    "vivante_emulated": false
+  },
+  "scope": "Actual ARM Opera/update/installer USB lifecycle on isolated state, source-rebuilt CP-only 0.9.1; no original customer ZIP or phone guidance claim"
+}

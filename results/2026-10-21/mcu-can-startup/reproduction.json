@@ -1,0 +1,69 @@
+{
+  "firmware_release": "ADR 74.00.333A",
+  "original_mcu_image_modified": false,
+  "mcu_image_sha256": "05cbbe9788b91df4eb6293795175ee7a10a925b714d686f7b42191de268d73aa",
+  "mcu_simulator_sha256": "44ab68c315741b357f822d6197d379e373662112298a56547139b06dea14d6f4",
+  "kernel_sha256": "82e2368205ee52468cda3c2eebd6472daba2716c855941b4aca5d46da6e4aeac",
+  "initramfs_sha256": "b9474bc3df10876a7554f0b5f6b034ee2ef2838088d554217e2cfdb4ba8f5b99",
+  "generated_sha256": {
+    "emu-mod-spidev.ko": "1ae2e5a6e141ed83a0cdb2b9a204af29d894bc61216ca9ca0693eb49ded998b6",
+    "emu-mod-snd_pcm.ko": "b08702c45dea13db75f656ef46f6bd3b9f3e4060cec7f54ec6333ae3c9cf1c21",
+    "emu-mod-snd_hda_core.ko": "d36cd667c9bb22d98c02afea05af66c1ada81e5330284860d1c39477bb8b8c3d",
+    "emu-mod-snd_hda_codec.ko": "daa6d20db86947e81bd12b35ef27748049f27410b6ce84a256c0f3aeae5ab9cd",
+    "emu-mod-snd_hda_codec_generic.ko": "89e050a258423661a454a774922269841ac13f00dc3f978fd9f1c4107c030ae4",
+    "emu-mod-snd_intel_dspcfg.ko": "e5baabfa7b2771a648d1b510fb9587f69a239975d469fd3a2336d3d49999b03b",
+    "emu-mod-snd_hda_intel.ko": "b2e8fca03888e05f02f421c603cec96b0fb0f9450e9570d6e6eb60dffd191985",
+    "emu-mod-snd_timer.ko": "fc614f4595cdf49cb2a592b2a3c1e9b706d96c4eb9ca5d664508766391ca0925",
+    "emu-mod-snd_aloop.ko": "918776ebca2a8da3faca50e38397c20c4c5f452bfa0d483f5e2fc1f482425d4f",
+    "emu-modules": "d6cdc73ec9ed30dfe018a69efee711a624fcd4195f673e9de3418e3068523c3e",
+    "emu-virt-init": "098fbc24fb9eadb05868bd1b67e2f6cc688d65e1b94e1cda4091fcce8701e1ab",
+    "emu-virt-services": "b856cbae17a3569ffc74ce46bc116e581d1534da39fdcb1b12f08fbabeba5db8",
+    "emu-mazda-gpio.ko": "ac7af9335ffde1c485c8bc5913d2e57ee9a21e16fd898a9a914149ce564c19da",
+    "emu-libwlxs-software.so": "d1144b3b65319ef17abdd057b92c33c64048daa5b4568eed901fb4b1929bfa98",
+    "emu-component-fault.so": "773b38eed939a6a32d8013fdd3d2e8955a801a10c4a2f83dbd96455f587601d8",
+    "emu-shm-pattern": "25aeb8c8960ad7e560fff84b5194af78cddaef7880fe8a26d4dc303623e2530e",
+    "emu-input-devices": "dd97d82fee1aa3dfed77f645ab1cb7e44e64c314b41955fba0cea9a2a911de0f",
+    "emu-display-service": "2fdfca48ddfcd8b33a5fb6969e5db1f5e06264dcea463ba20779e2ee9377b584",
+    "emu-splashplayer": "1daa2f966c3f8f78d2bed766cb5321c7384fc6b21a5be912883141379e11ba52",
+    "emu-sm-minimal.conf": "23660a7ec98c59b943dd75d3485a985a5e44664bd55529b636a71802bb24651f",
+    "emu-seconds": "4393447bd3c1d55ea7f97417ecb1b36a691ccaacaaf2ebd21c59a5acf825fb7b",
+    "emu-libjciuiasystem-intro-fix.so": "bc8e213013e9090e17acb287f1727b72d7873f0b357712fb335b2fb72e48b91c",
+    "emu-startup-diagnostics": "ef2b077b616cc7f8efee883d5489284a7225f7d0269302f03213427ec57f54af",
+    "emu-mazda-vip.ko": "fedf8f6f7b86240d0edc56aa10ca4874941034441d94bf5d7c0d47d3b1193216",
+    "emu-mazda-hda-mic.ko": "4f2506bd2fda18c1170da00e0b309d4cb3eed048544269104469512c02a43bd5",
+    "emu-vip-service": "8f2aafa0d4e348e899abd2bf0f5d316b7f180e8b4153d9d0a7333721868f3b67",
+    "emu-audio-adapter.conf": "1d3106ea57918d50185e7ca421e104f66192337dd671c949f3b888f5a3888954"
+  },
+  "upstream": {
+    "url": "https://github.com/PatrikTheDev/MazdaConnect-QEMU.git",
+    "commit": "a7e5a7f3994ccd68bf75bde4d482b1785fec4148",
+    "license": "GPL-2.0-only"
+  },
+  "firmware_executable_hashes": {
+    "usr/bin/winston": "43d86d994ae178569bef0324f9f9f25fe238b5d06f19a6114e80ab5b7d7ed2e5",
+    "jci/opera/opera": "0807ab186b322f6b1c3f745ca0d438e838d40fa0fc068dfc0f5aa5cc2202b724"
+  },
+  "firmware_patches": [
+    {
+      "source_sha256": "32431c6b74c8ba531fcc10c50748075416e0f7dc1a3f903f182d816a0f3f5fc2",
+      "patched_sha256": "bc8e213013e9090e17acb287f1727b72d7873f0b357712fb335b2fb72e48b91c",
+      "code_address": "0x6f79c",
+      "state_address": "0x8ee54",
+      "purpose": "Resume original Disclaimer after completed intro when system is already Normal"
+    }
+  ],
+  "tau_timeout_override_ms": 10000,
+  "default_tau_timeout_ms": 5000,
+  "guest_observation_seconds": 90,
+  "mcu_instruction_limit": 200000000,
+  "graphics": "ARM Mesa llvmpipe / CPU Winston output",
+  "transport": "Original VIM + original M16C firmware, local SPI/DMA byte forwarding",
+  "physical_timing_validated": false,
+  "full_cmu_boot": false,
+  "full_mcu_validated": false,
+  "vivante_rendering": false,
+  "audio_validated": false,
+  "synthetic_can_input_sha256": "c4a4bea4f619fb176c3f4d02037668ef086bbe09ce204a922b86a30ab61713ca",
+  "synthetic_can_input": "examples/mcu-can-id-scan.txt",
+  "can_repeat_ack_peer_mask": 1
+}

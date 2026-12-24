@@ -1,0 +1,284 @@
+{
+  "baseline": {
+    "base_binding_verified": true,
+    "exclusive_state_lock": true,
+    "scope": "Stopped-disk file inventory, not UI or reboot proof",
+    "files": [
+      {
+        "disk": "data",
+        "path": "/data_persist/cp-hud-mod/libpatch-blmjcicarplay.so",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/vietnav",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/vietnav/version",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/vietnav/navisupported",
+        "exists": false
+      },
+      {
+        "disk": "root",
+        "path": "/etc/devmgr_config_master.xml",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 14587,
+        "sha256": "54edd9874f89fd7fa497f9a07f1bdb4af4e0ce1f0805f030f827568ff10c99d2",
+        "marker_count": 0
+      },
+      {
+        "disk": "root",
+        "path": "/jci/sm/sm.conf",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 46290,
+        "sha256": "fa3484d7c644393ab6cb083990e483201129a207e7755459296dde8ec82a4d84",
+        "marker_count": 0
+      },
+      {
+        "disk": "root",
+        "path": "/jci/sm/sm_WCP.conf",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 46544,
+        "sha256": "92034449e76689b995fcd369d584f441829a0ee6e8d74c858cd92f4049f7b27d",
+        "marker_count": 0
+      },
+      {
+        "disk": "root",
+        "path": "/jci/scripts/stage_wifi.sh",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 187,
+        "sha256": "a8aa5f2cc3b17be622fbf7d4ef3989a09f20993a5fc251d3355e15f719427e8b",
+        "marker_count": 1
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/hmi/speedmap.js",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 120965,
+        "sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9"
+      },
+      {
+        "disk": "data",
+        "path": "/data/integration/developer_mode_GuiConfig.js",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 764,
+        "sha256": "a440dbad9b11e4a53fe01e633aac5993a4fba497f81b4cf9a41cad33f2d52469",
+        "marker_count": 1
+      }
+    ]
+  },
+  "installed_after_reboot": {
+    "base_binding_verified": true,
+    "exclusive_state_lock": true,
+    "scope": "Stopped-disk file inventory, not UI or reboot proof",
+    "files": [
+      {
+        "disk": "data",
+        "path": "/data_persist/cp-hud-mod/libpatch-blmjcicarplay.so",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 30699,
+        "sha256": "130b4ed975f42b865a718a7fce3fdff40a64a9577fa0c6f3fa9fdc30e135a756",
+        "kit_sha256": "130b4ed975f42b865a718a7fce3fdff40a64a9577fa0c6f3fa9fdc30e135a756",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/vietnav",
+        "exists": true,
+        "mode": "0755",
+        "type": "directory"
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/vietnav/version",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 6,
+        "sha256": "179a5390966e85c2071a87c1b31de13df67460665196f6529f8c4986842f81e5"
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/vietnav/navisupported",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 6,
+        "sha256": "48fedf67ec4e048ba539a11e8f6ff8ee0b2584c92998fa3f1b8d041c517d329a"
+      },
+      {
+        "disk": "root",
+        "path": "/etc/devmgr_config_master.xml",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 14586,
+        "sha256": "96087f713750e5abd329571e2375d573cc912a07692d6fd9a658617d07b7a925",
+        "marker_count": 1
+      },
+      {
+        "disk": "root",
+        "path": "/jci/sm/sm.conf",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 46485,
+        "sha256": "c864d79d055ebf7ef6a0095c0b774ccf177a6e606c4b57105ded5fb5ea280dfe",
+        "marker_count": 1
+      },
+      {
+        "disk": "root",
+        "path": "/jci/sm/sm_WCP.conf",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 46739,
+        "sha256": "89de706201e12d6fefc7b0b9d312d645ad0fa05b0629955359cbaeb45d2bcfa2",
+        "marker_count": 1
+      },
+      {
+        "disk": "root",
+        "path": "/jci/scripts/stage_wifi.sh",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 187,
+        "sha256": "a8aa5f2cc3b17be622fbf7d4ef3989a09f20993a5fc251d3355e15f719427e8b",
+        "marker_count": 1
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/hmi/speedmap.js",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 120965,
+        "sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9"
+      },
+      {
+        "disk": "data",
+        "path": "/data/integration/developer_mode_GuiConfig.js",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 764,
+        "sha256": "a440dbad9b11e4a53fe01e633aac5993a4fba497f81b4cf9a41cad33f2d52469",
+        "marker_count": 1
+      }
+    ]
+  },
+  "removed_after_reboot": {
+    "base_binding_verified": true,
+    "exclusive_state_lock": true,
+    "scope": "Stopped-disk file inventory, not UI or reboot proof",
+    "files": [
+      {
+        "disk": "data",
+        "path": "/data_persist/cp-hud-mod/libpatch-blmjcicarplay.so",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 30699,
+        "sha256": "130b4ed975f42b865a718a7fce3fdff40a64a9577fa0c6f3fa9fdc30e135a756",
+        "kit_sha256": "130b4ed975f42b865a718a7fce3fdff40a64a9577fa0c6f3fa9fdc30e135a756",
+        "matches_kit": true
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/vietnav",
+        "exists": true,
+        "mode": "0755",
+        "type": "directory"
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/vietnav/version",
+        "exists": false
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/vietnav/navisupported",
+        "exists": false
+      },
+      {
+        "disk": "root",
+        "path": "/etc/devmgr_config_master.xml",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 14587,
+        "sha256": "54edd9874f89fd7fa497f9a07f1bdb4af4e0ce1f0805f030f827568ff10c99d2",
+        "marker_count": 0
+      },
+      {
+        "disk": "root",
+        "path": "/jci/sm/sm.conf",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 46290,
+        "sha256": "fa3484d7c644393ab6cb083990e483201129a207e7755459296dde8ec82a4d84",
+        "marker_count": 0
+      },
+      {
+        "disk": "root",
+        "path": "/jci/sm/sm_WCP.conf",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 46543,
+        "sha256": "a832e4e25502ca2a57c0de00a30a4e45e6ce83ac732cb0491f4645f84d4ff516",
+        "marker_count": 0
+      },
+      {
+        "disk": "root",
+        "path": "/jci/scripts/stage_wifi.sh",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 187,
+        "sha256": "a8aa5f2cc3b17be622fbf7d4ef3989a09f20993a5fc251d3355e15f719427e8b",
+        "marker_count": 1
+      },
+      {
+        "disk": "data",
+        "path": "/data_persist/speedmap/hmi/speedmap.js",
+        "exists": true,
+        "mode": "0755",
+        "type": "regular",
+        "bytes": 120965,
+        "sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9"
+      },
+      {
+        "disk": "data",
+        "path": "/data/integration/developer_mode_GuiConfig.js",
+        "exists": true,
+        "mode": "0644",
+        "type": "regular",
+        "bytes": 764,
+        "sha256": "a440dbad9b11e4a53fe01e633aac5993a4fba497f81b4cf9a41cad33f2d52469",
+        "marker_count": 1
+      }
+    ]
+  }
+}

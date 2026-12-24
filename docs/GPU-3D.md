@@ -1,0 +1,123 @@
+# GC2000 3D and GC320 2D models
+
+The original EGL, GLESv2, GLSLC, GLESv1, OpenVG, libGAL and galcore 4.6.9.9754
+draw test scenes on software models of the 3D and 2D cores. The guest reads the
+pixels back; the host compares them with colours computed from the scene. All
+evidence here is [pc] or, where marked, [fw]; none is from a car or a real GPU.
+
+Default off: `cmu-gpu-3d-probe` (patch `0023`, header `src/gpu-3d.h`) and
+`cmu-gpu-2d-raster-probe` (patch `0024`, header `src/gpu-2d-raster.h`).
+
+## Run
+
+```sh
+python3 scripts/prepare-gles-probe.py --firmware-root ROOTFS --initrd GALCORE_INITRAMFS --out IMAGE
+python3 scripts/check-gles-3d.py --qemu QEMU --kernel ZIMAGE --initrd IMAGE/initramfs.gz --out RESULT
+```
+
+`GALCORE_INITRAMFS` is the image from [the libGAL workload](LIBGAL-WORKLOAD.md).
+It holds firmware files: keep the images and results out of Git.
+
+## Result, 23 December 2026
+
+75 of 75 stages pass; `STAGES` in `scripts/check-gles-3d.py` lists them.
+
+- **72 are compared pixel by pixel:** 54 OpenGL ES 2.0 scenes, 3 OpenVG 1.1 and
+  2 OpenGL ES 1.1 scenes on the 3D core, 13 scenes on the 2D core.
+- **3 must be refused**, with the right reason: `gl_FragDepthEXT`, an
+  overlapping 2D copy and a 2D target colour key.
+
+With the 3D option off, the libraries report "Vivante GC0", nothing is drawn and
+the front end stops. Each 64x48 picture is also compared with every other
+stage's expectation and must fail, except for scenes meant to look the same.
+
+`tests/gpu-3d.c` and `tests/gpu-2d-raster.c` check the models alone, including
+their refusals.
+
+## Speed
+
+Large triangles, resolves and 2D rectangles (4096 pixels or more) are split into
+blocks for host threads (patch `0029`). `cmu-gpu-threads` sets their number: 0
+(default) takes one less than the processors, at most 8; 1 uses none. More than 8
+did not help. Host threads change only the speed: the tests compare all memory of
+random scenes with and without them. If blocks could share a byte of tile status,
+the work stays on one thread.
+
+From key press to the last new frame on a 16-thread PC, 24 December 2026 [pc]
+(one run each; times vary between runs, so read this as two to four times faster):
+
+| Screen change | Before | Now |
+| --- | --- | --- |
+| Home, next icon | 5.5 s | 1.3 s |
+| Home to Applications | 28.7 s | 7.3 s |
+| Applications to Home | 24.5 s | 7.0 s |
+| Applications to Fuel Economy | 10.3 s | 3.9 s |
+| Fuel Economy to Applications | 15.0 s | 3.7 s |
+| Applications to Home with the Home button | 25.1 s | 13.6 s |
+
+Six settled screens were the same byte for byte in the old and the new build.
+
+Start-up to Home gains less (about 155 to 130 seconds): it is mostly guest code on
+one emulated processor. `-icount` cannot be removed; without it Home did not
+appear within 300 seconds.
+
+## Implemented
+
+- Front end: LOAD_STATE (also fixed point), DRAW, indexed DRAW, STALL, events.
+- Vertex fetch, vertex and pixel shaders (float operations, branches, calls,
+  derivatives on 2x2 quads, texture reads), triangles, strips and fans.
+- Points, lines, strips and loops; clipping, culling, scissor, 16/24-bit depth,
+  stencil, alpha test, polygon offset, blending, colour mask; two pixel pipes
+  with split supertiled surfaces; 2x and 4x multisampling.
+- Tile status (fast clear) and the resolve engine: copy, fill, tiling, format,
+  red/blue swap, vertical flip, 2x downsample, YV12/NV12 to tiled YUY2.
+- 2D and cube textures: 8, 16 and 32-bit formats, 2-10-10-10, ETC1, YUY2/UYVY,
+  depth; mipmaps, anisotropic filtering, four wrap modes; vertex textures.
+- 2D core: clear, copy, stretch, filter blit (one pass per direction), YUV
+  sources, clipping, blending, ROP3/ROP4 with a solid brush, source colour key,
+  rotation by quarter turns and mirroring.
+
+Anything else stops the front end and logs `CMU GPU0 3D stopped: REASON` or
+`CMU GPU1 2D raster stopped: REASON`; no later event completes.
+
+## Left out on purpose
+
+- **Never sent by the original libraries here** [fw]: DXT, occlusion queries,
+  hardware dithering in 3D, W depth, integer shaders. They do not announce or
+  use these on this chip identity. Compressed tiles never arise, because the
+  model never compresses.
+- **The VG core** draws nothing; only its control path runs
+  ([GRAPHICS-CONTROL.md](GRAPHICS-CONTROL.md)). No firmware program uses it
+  [fw]: `libOpenVG.so` draws with the 3D core. Only libGAL and a combined
+  library that nothing loads contain the VG functions.
+- **2D:** walk order of overlapping copies, target colour keys, patterns, mono
+  sources, lines, dithering, RGB to YUV, combined-pass filters and multi-source
+  blits. The only
+  firmware user of the 2D functions, the compositor's output library, calls none.
+
+## Not proven
+
+- **Chip identity.** Model, revision and features come from a public GC2000
+  r5108 table, not from a CMU. The exact i.MX6 variant in the car is unknown.
+- **Precision.** Host floats, 1/256-pixel snapping and the top-left rule are
+  assumptions. So is depth conversion from -w..w by the hardware itself: the
+  test sees depth order, not stored depth values.
+- **Assumed rules:** which pixels a line or point covers, sample positions
+  inside a pixel, the anisotropic method, transparent black borders, BT.601
+  video range, chroma replication, the 2D key range per channel and what a
+  raster operation does to alpha.
+- **Polygon offset:** the original libGAL sends 0 on this chip revision [fw], so
+  only the unit test covers its arithmetic.
+- **Time.** Commands finish at once, so races and speed cannot be studied.
+- **Original screens.** This probe draws off-screen surfaces only. Opera and the
+  compositor on this model: [GPU-COMPOSITOR.md](GPU-COMPOSITOR.md).
+- `eglTerminate` is not called. With the default display and no window system,
+  the original `gcoOS_DeinitLocalDisplayInfo` reads address 0 and crashes.
+
+## Sources
+
+Registers, commands and shader encoding: etnaviv
+[rnndb](https://github.com/etnaviv/etna_viv/tree/master/rnndb) and
+[notes](https://github.com/etnaviv/etna_viv/tree/master/doc). Where these left a
+choice (two-sided stencil fields, culling direction, stencil-only clear), the
+command stream written by the original driver decided it.

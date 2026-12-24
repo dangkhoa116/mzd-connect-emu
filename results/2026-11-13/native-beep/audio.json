@@ -1,0 +1,407 @@
+{
+  "scope": "Original service and MCU-command trigger, explicitly modeled short-beep waveform at virtual output",
+  "final_capture_first_bounded_slice": {
+    "file": "audio0.wav",
+    "frames": 6624800,
+    "start_frame": 0,
+    "end_frame": 5292000,
+    "measured_frames": 5292000,
+    "measurement_capped": true,
+    "rate": 44100,
+    "channels": 2,
+    "duration_seconds": 120.0,
+    "nonzero_samples": 10401380,
+    "peak_pcm16": 8997,
+    "rms_pcm16": 3505.1315674946045,
+    "pcm_sha256": "6bc051291aea0feb65fac518777b81745bd4cf8cd5997459254b2f777c51d49b",
+    "header_finalized": true,
+    "physical_audio_verified": false
+  },
+  "final_capture_remaining_bounded_slice": {
+    "file": "audio0.wav",
+    "frames": 6624800,
+    "start_frame": 5292000,
+    "end_frame": 6624800,
+    "measured_frames": 1332800,
+    "measurement_capped": false,
+    "rate": 44100,
+    "channels": 2,
+    "duration_seconds": 30.22222222222222,
+    "nonzero_samples": 2648650,
+    "peak_pcm16": 8994,
+    "rms_pcm16": 3524.894350364241,
+    "pcm_sha256": "b1a1cd21cd6dd1002013237e0db3e4d3674646bf89799c6dbe4dcb98153f205a",
+    "header_finalized": true,
+    "physical_audio_verified": false
+  },
+  "beep_window_ms": 10,
+  "beep_threshold_pcm16": 1500,
+  "beep_bursts": [
+    {
+      "first_frame": 14520,
+      "last_frame": 15621,
+      "peak_beep_amplitude": [
+        3999.35,
+        3999.35
+      ],
+      "media_present": false,
+      "call_present": false
+    },
+    {
+      "first_frame": 625240,
+      "last_frame": 626341,
+      "peak_beep_amplitude": [
+        4023.84,
+        4023.84
+      ],
+      "media_present": true,
+      "call_present": false
+    },
+    {
+      "first_frame": 1292940,
+      "last_frame": 1294261,
+      "peak_beep_amplitude": [
+        4011.15,
+        4011.15
+      ],
+      "media_present": false,
+      "call_present": true
+    },
+    {
+      "first_frame": 1929400,
+      "last_frame": 1930501,
+      "peak_beep_amplitude": [
+        4067.52,
+        4067.52
+      ],
+      "media_present": true,
+      "call_present": false
+    },
+    {
+      "first_frame": 1959760,
+      "last_frame": 1961081,
+      "peak_beep_amplitude": [
+        3999.35,
+        3999.35
+      ],
+      "media_present": false,
+      "call_present": false
+    },
+    {
+      "first_frame": 2477200,
+      "last_frame": 2478521,
+      "peak_beep_amplitude": [
+        4071.32,
+        4071.32
+      ],
+      "media_present": true,
+      "call_present": false
+    },
+    {
+      "first_frame": 3041940,
+      "last_frame": 3043041,
+      "peak_beep_amplitude": [
+        4115.15,
+        4115.15
+      ],
+      "media_present": false,
+      "call_present": true
+    },
+    {
+      "first_frame": 3628460,
+      "last_frame": 3629561,
+      "peak_beep_amplitude": [
+        4022.9,
+        4022.9
+      ],
+      "media_present": true,
+      "call_present": false
+    },
+    {
+      "first_frame": 3711180,
+      "last_frame": 3712281,
+      "peak_beep_amplitude": [
+        3999.35,
+        3999.35
+      ],
+      "media_present": false,
+      "call_present": false
+    },
+    {
+      "first_frame": 4317500,
+      "last_frame": 4318821,
+      "peak_beep_amplitude": [
+        4047.07,
+        4047.07
+      ],
+      "media_present": true,
+      "call_present": false
+    },
+    {
+      "first_frame": 4988720,
+      "last_frame": 4989821,
+      "peak_beep_amplitude": [
+        4081.36,
+        4081.36
+      ],
+      "media_present": false,
+      "call_present": true
+    },
+    {
+      "first_frame": 5628700,
+      "last_frame": 5629801,
+      "peak_beep_amplitude": [
+        4020.46,
+        4020.46
+      ],
+      "media_present": true,
+      "call_present": false
+    },
+    {
+      "first_frame": 5655760,
+      "last_frame": 5657081,
+      "peak_beep_amplitude": [
+        3999.35,
+        3999.35
+      ],
+      "media_present": false,
+      "call_present": false
+    }
+  ],
+  "call_windows": 9372,
+  "media_windows": 20253,
+  "live_audio_summaries": [
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 13301,
+          "start_frame": 0,
+          "end_frame": 13301,
+          "measured_frames": 13301,
+          "measurement_capped": false,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 0.30160997732426303,
+          "nonzero_samples": 0,
+          "peak_pcm16": 0,
+          "rms_pcm16": 0.0,
+          "pcm_sha256": "440dc695e27c3d225c9c09b634f9d206c55990f66ae749c4d860fa54eef10785",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 1958901,
+          "start_frame": 0,
+          "end_frame": 1958901,
+          "measured_frames": 1958901,
+          "measurement_capped": false,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 44.41952380952381,
+          "nonzero_samples": 3860524,
+          "peak_pcm16": 8993,
+          "rms_pcm16": 3510.0513467494857,
+          "pcm_sha256": "c59bfd003296ee033602998c89812b3a7fbca85e0cd38dc7035e2cb857bee344",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 3674101,
+          "start_frame": 0,
+          "end_frame": 3674101,
+          "measured_frames": 3674101,
+          "measurement_capped": false,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 83.31294784580498,
+          "nonzero_samples": 7266664,
+          "peak_pcm16": 8997,
+          "rms_pcm16": 3516.2602268702663,
+          "pcm_sha256": "53bee5c1c8bd1f3699cf966781741bb5ac6835f076ff2823d9f5643993fbd015",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 5654517,
+          "start_frame": 0,
+          "end_frame": 5292000,
+          "measured_frames": 5292000,
+          "measurement_capped": true,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 120.0,
+          "nonzero_samples": 10401380,
+          "peak_pcm16": 8997,
+          "rms_pcm16": 3505.1315674946045,
+          "pcm_sha256": "6bc051291aea0feb65fac518777b81745bd4cf8cd5997459254b2f777c51d49b",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 5654517,
+          "start_frame": 0,
+          "end_frame": 5292000,
+          "measured_frames": 5292000,
+          "measurement_capped": true,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 120.0,
+          "nonzero_samples": 10401380,
+          "peak_pcm16": 8997,
+          "rms_pcm16": 3505.1315674946045,
+          "pcm_sha256": "6bc051291aea0feb65fac518777b81745bd4cf8cd5997459254b2f777c51d49b",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 5654517,
+          "start_frame": 0,
+          "end_frame": 5292000,
+          "measured_frames": 5292000,
+          "measurement_capped": true,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 120.0,
+          "nonzero_samples": 10401380,
+          "peak_pcm16": 8997,
+          "rms_pcm16": 3505.1315674946045,
+          "pcm_sha256": "6bc051291aea0feb65fac518777b81745bd4cf8cd5997459254b2f777c51d49b",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 5662709,
+          "start_frame": 5292000,
+          "end_frame": 5662709,
+          "measured_frames": 370709,
+          "measurement_capped": false,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 8.40609977324263,
+          "nonzero_samples": 729228,
+          "peak_pcm16": 8994,
+          "rms_pcm16": 3507.91375233058,
+          "pcm_sha256": "f173d63a4868258a1508c0467943b7b58e6b4c994c4f734a167599ce30ae6b14",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    },
+    {
+      "running": true,
+      "cards": [
+        {
+          "file": "audio0.wav",
+          "frames": 6624245,
+          "start_frame": 5292000,
+          "end_frame": 6624245,
+          "measured_frames": 1332245,
+          "measurement_capped": false,
+          "rate": 44100,
+          "channels": 2,
+          "duration_seconds": 30.209637188208617,
+          "nonzero_samples": 2647540,
+          "peak_pcm16": 8994,
+          "rms_pcm16": 3524.891838596788,
+          "pcm_sha256": "2b50aed21a208d1ed173e2322aaaf8086d9974c336e93df71a71dc886b57d2bf",
+          "header_finalized": false,
+          "physical_audio_verified": false,
+          "audio_header_ready": true
+        },
+        {
+          "file": "audio1.wav",
+          "audio_header_ready": false,
+          "scope": "No virtual output stream opened"
+        }
+      ],
+      "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+    }
+  ]
+}

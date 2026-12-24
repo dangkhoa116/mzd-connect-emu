@@ -1,0 +1,12 @@
+[
+  {"disk":"data","path":"/data_persist/cp-hud-mod/libpatch-blmjcicarplay.so","kit_member":"vietnav-payload/libpatch-blmjcicarplay.so"},
+  {"disk":"data","path":"/data_persist/vietnav"},
+  {"disk":"data","path":"/data_persist/vietnav/version"},
+  {"disk":"data","path":"/data_persist/vietnav/navisupported"},
+  {"disk":"root","path":"/etc/devmgr_config_master.xml","marker":"<name>NaviSupported</name><value>TRUE</value>"},
+  {"disk":"root","path":"/jci/sm/sm.conf","marker":"/data_persist/cp-hud-mod/libpatch-blmjcicarplay.so"},
+  {"disk":"root","path":"/jci/sm/sm_WCP.conf","marker":"/data_persist/cp-hud-mod/libpatch-blmjcicarplay.so"},
+  {"disk":"root","path":"/jci/scripts/stage_wifi.sh","marker":"# speedmap-boot:"},
+  {"disk":"data","path":"/data_persist/speedmap/hmi/speedmap.js"},
+  {"disk":"data","path":"/data/integration/developer_mode_GuiConfig.js","marker":"/* speedmap-loader begin"}
+]

@@ -1,0 +1,148 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -395,7 +395,7 @@
+             if (!s->captured_setup_probe || !(config & 0x80000000) ||
+                 s->regs[0x1324 / 4] != 0x30003 || (config & 31) != 6 ||
+                 (operation != 0 && operation != 2) ||
+-                (config & ~0x8200f01fu)) {
++                (config != (0x80000006u | (operation << 12)))) {
+                 return fe->result = CMU_FE_UNSUPPORTED;
+             }
+             effective.reg[(0x1234 - 0x1200) / 4] &= ~0x80000000u;
+@@ -438,6 +438,58 @@
+     return fe->result = CMU_FE_RUN;
+ }
+ 
++
++/* Control-only generic FE events, used by original process teardown. No3D
++ * state/draw opcode is implemented. Unknown work stops before later events.
++ */
++static CmuFeResult cmu_gpu_event_step(CmuGpuResetProbe *s)
++{
++    CmuFe *fe = &s->fe;
++    uint32_t header, values[1024];
++    unsigned count, address;
++    uint64_t bytes;
++    if (fe->result != CMU_FE_RUN && fe->result != CMU_FE_WAIT) {
++        return fe->result;
++    }
++    if ((fe->pc & 7) || (uint64_t)fe->pc + 8 > fe->limit ||
++        !cmu_gpu_fe_read(s, fe->pc, &header)) {
++        return fe->result = CMU_FE_BAD_FETCH;
++    }
++    if (header >> 27 != 1) {
++        return cmu_fe_step(fe, cmu_gpu_fe_read, s);
++    }
++    fe->header = header;
++    count = (header >> 16) & 0x3ff;
++    address = header & 0xffff;
++    bytes = ((uint64_t)count + 2) / 2 * 8;
++    if ((header & 0x04000000) || !count || address + count > 0x10000 ||
++        (uint64_t)fe->pc + bytes > fe->limit) {
++        return fe->result = CMU_FE_UNSUPPORTED;
++    }
++    for (unsigned i = 0; i < count; i++) {
++        if (!cmu_gpu_fe_read(s, fe->pc + 4 + i * 4, &values[i])) {
++            return fe->result = CMU_FE_BAD_FETCH;
++        }
++    }
++    for (unsigned i = 0; i < count; i++) {
++        unsigned reg = (address + i) * 4;
++        if (reg >= 0x400 && reg <= 0x410) {
++            s->regs[reg / 4] = values[i];
++            if (reg == 0x400) {
++                s->mmu.table_base = values[i];
++            }
++        } else if (reg == 0x3804 && !(values[i] & ~0x7fu) && (values[i] & 31) < 30) {
++            s->irq_status |= 1u << (values[i] & 31);
++            cmu_gpu_vg_irq(s);
++        } else {
++            return fe->result = CMU_FE_UNSUPPORTED;
++        }
++    }
++    fe->pc += bytes;
++    fe->instructions++;
++    return fe->result = CMU_FE_RUN;
++}
++
+ static void cmu_gpu_fe_tick(void *opaque)
+ {
+     CmuGpuResetProbe *s = opaque;
+@@ -461,6 +513,7 @@
+     /* Hard per-tick bound, including malicious LINK-only cycles. */
+     for (unsigned i = 0; i < 64 && result == CMU_FE_RUN; i++) {
+         result = s->draw_enabled ? cmu_gpu_2d_step(s) :
++                 s->event_control_enabled ? cmu_gpu_event_step(s) :
+                  cmu_fe_step(&s->fe, cmu_gpu_fe_read, s);
+         if (s->fe_logs++ < 12) {
+             fprintf(stderr, "CMU GPU%u FE: result=%u pc=0x%08x instructions=%" PRIu64
+@@ -483,11 +536,11 @@
+ {
+     CmuGpuResetProbe *s = opaque;
+     uint32_t value = s->regs[offset / 4];
+-    if ((s->vg_enabled || s->draw_enabled) && offset == 0x10) {
++    if ((s->vg_enabled || s->draw_enabled || s->event_control_enabled) && offset == 0x10) {
+         value = s->irq_status;
+         s->irq_status = 0; /* Read-to-clear, not write-one-to-clear. */
+         cmu_gpu_vg_irq(s);
+-    } else if ((s->vg_enabled || s->draw_enabled) && offset == 0x14) {
++    } else if ((s->vg_enabled || s->draw_enabled || s->event_control_enabled) && offset == 0x14) {
+         value = s->irq_mask;
+     } else if (s->core == 1 && offset == 0x1c) {
+         value = s->features_probe; /* Explicit synthetic lab capability only. */
+@@ -526,7 +579,7 @@
+         }
+         return;
+     }
+-    if ((s->vg_enabled || s->draw_enabled) && offset == 0x14) {
++    if ((s->vg_enabled || s->draw_enabled || s->event_control_enabled) && offset == 0x14) {
+         s->irq_mask = value;
+         cmu_gpu_vg_irq(s);
+         return;
+@@ -1141,7 +1194,7 @@
+                                     &s->cmu_ipu.mmio);
+     }
+ 
+-    if (s->cmu_gpu_reset_probe || s->cmu_gpu_fe_probe || s->cmu_gpu_vg_control_probe || s->cmu_gpu_2d_draw_probe) {
++    if (s->cmu_gpu_reset_probe || s->cmu_gpu_fe_probe || s->cmu_gpu_vg_control_probe || s->cmu_gpu_2d_draw_probe || s->cmu_gpu_event_control_probe) {
+         const hwaddr bases[] = { FSL_IMX6_GPU_3D_ADDR, FSL_IMX6_GPU_2D_ADDR, FSL_IMX6_OPENVG_ADDR };
+         for (unsigned i = 0; i < ARRAY_SIZE(bases); i++) {
+             s->cmu_gpu[i].core = i;
+@@ -1159,7 +1212,9 @@
+             s->cmu_gpu[i].captured_setup_probe = i == 1 && s->cmu_gpu_2d_captured_setup_probe;
+             cmu_2d_init(&s->cmu_gpu[i].draw, s->cmu_gpu_2d_pe20_probe);
+             s->cmu_gpu[i].features_probe = i == 1 ? s->cmu_gpu_2d_features_probe : 0;
+-            s->cmu_gpu[i].fe_enabled = s->cmu_gpu_fe_probe || s->cmu_gpu[i].draw_enabled;
++            s->cmu_gpu[i].event_control_enabled = i < 2 && s->cmu_gpu_event_control_probe;
++            s->cmu_gpu[i].fe_enabled = s->cmu_gpu_fe_probe || s->cmu_gpu[i].draw_enabled ||
++                                      s->cmu_gpu[i].event_control_enabled;
+             s->cmu_gpu[i].fe.result = CMU_FE_END;
+             s->cmu_gpu[i].fe_timer = timer_new_ms(QEMU_CLOCK_VIRTUAL,
+                                                  cmu_gpu_fe_tick, &s->cmu_gpu[i]);
+@@ -1197,6 +1252,8 @@
+ }
+ 
+ static const Property fsl_imx6_properties[] = {
++    DEFINE_PROP_BOOL("cmu-gpu-event-control-probe", FslIMX6State,
++                     cmu_gpu_event_control_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-2d-captured-setup-probe", FslIMX6State,
+                      cmu_gpu_2d_captured_setup_probe, false),
+     DEFINE_PROP_UINT32("cmu-gpu-2d-features-probe", FslIMX6State,
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -77,6 +77,7 @@
+     uint32_t irq_status, irq_mask;
+     unsigned vg_logs;
+     bool draw_enabled, pipe_2d, semaphore_valid, captured_setup_probe;
++    bool event_control_enabled;
+     uint32_t semaphore_token, filter_kernel[128];
+     Cmu2d draw;
+     CmuDrawTarget *draw_targets;
+@@ -123,6 +124,7 @@
+     uint32_t           cmu_gpu_2d_model_probe, cmu_gpu_2d_features_probe;
+     bool               cmu_gpu_2d_pe20_probe, cmu_gpu_2d_captured_setup_probe;
+     bool               cmu_gpu_vg_control_probe, cmu_gpu_2d_draw_probe;
++    bool               cmu_gpu_event_control_probe;
+     CmuGpuResetProbe   cmu_gpu[3];
+     bool               cmu_ipu_scanout_probe;
+     CmuIpuProbe        cmu_ipu;

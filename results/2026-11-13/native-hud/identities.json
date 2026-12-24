@@ -1,0 +1,61 @@
+{
+  "firmware_inputs": {
+    "jci/vbs/modules/libjcimod_navigation.so": "52d3810360851593618b1c94b33e3804b2442d38e5f8f4ab898b760e69876d70",
+    "jci/lib/libjcivbsnaviclient.so": "afe9088b35581b12a649a1d2e3dc3b7ad73a0f4d143a422a0eaf5c53793f34ae",
+    "jci/lib/libjcidbus.so": "b44b2f462c09376747a380ee3010501e952f557759898fad01a0fdcd573d375f",
+    "jci/vim/vim_app": "1d3657cfe451dcdc02920b682bee3196fefaa431c3516f774d0ba603cf118605"
+  },
+  "software_backend_commit": "a7e5a7f3994ccd68bf75bde4d482b1785fec4148",
+  "qemu_sha256": "33c19588451e282105bc11679757b13996da7a4c3d3b71f1fc379de9538937f6",
+  "source_sets": {
+    "soak_profile68": {
+      "native_mcp/runtime.py": "2157afc08e4bbfc42c877cc1af987015fff0991f411ccf24814d14817916b898",
+      "native_mcp/server.py": "3098d6bb1462f14aa70f244e3845f84fdecdfa70795cceccbea8ab811099dc03",
+      "native_mcp/hud.py": "611625c8c45558237f2efc14e5e38ab933afeb5804381bd9c161ca4fd50348e4",
+      "native_mcp/hud_tap.py": "1aecaf49cb527a9e651b3822633585b6b9cc2175b0151110f19f477764f3be75",
+      "scripts/check-native-hud.py": "1abb89a1c40063c7d45c8320a100aaa779ccde126ac27a8f10060b04da84e42c",
+      "scripts/hud-render.py": "07376db37cc336de432529b9910036e3d7858bbfb9b242d07d1b7e012c933def",
+      "src/lab-hud-wire.h": "7963b139e0cef805f50b597cd88a46db588ea3f7ab310af13a3c34c14db9da02",
+      "src/lab-hud-client.c": "ce2f8d7cdb540e9256e9e7d205961c1fe387219f2f345a3b4fdbb1671c679219",
+      "src/lab-vip-events.h": "121c59aa60905e6bbfed7b9283c0ef7b38d6ae8fe3cb473ba1bf80b9a5dd8159"
+    },
+    "final_profile69": {
+      "native_mcp/runtime.py": "16abb2619e738d68c4ac0878a28182e858c3874ab6f5838c5a5ab1d0e24a5c9b",
+      "native_mcp/server.py": "d6beff59db64036755993002697a9689cda344ebf389b954e01aed4cbf8fec46",
+      "native_mcp/hud.py": "611625c8c45558237f2efc14e5e38ab933afeb5804381bd9c161ca4fd50348e4",
+      "native_mcp/hud_tap.py": "1aecaf49cb527a9e651b3822633585b6b9cc2175b0151110f19f477764f3be75",
+      "scripts/check-native-hud.py": "31b1b31ba3deecf3db580fed7b5ea5773f871ae3d93576baa1362f618febbb56",
+      "scripts/hud-render.py": "1db07dc44ec1103b252564b57de7e0cda8dd6cc5856353405059ec7df78084cb",
+      "src/lab-hud-wire.h": "7963b139e0cef805f50b597cd88a46db588ea3f7ab310af13a3c34c14db9da02",
+      "src/lab-hud-client.c": "cd6621125a059f1fb26347d72df4d8c50f488a09ea70e952e26652175816d398",
+      "src/lab-vip-events.h": "121c59aa60905e6bbfed7b9283c0ef7b38d6ae8fe3cb473ba1bf80b9a5dd8159"
+    }
+  },
+  "prepared": {
+    "guest68-hud": {
+      "kernel_sha256": "8d2bb04fd2b32b92642d59123223c40eb36f8c74b269566536f17a7629de699b",
+      "initrd_sha256": "a2decfe73f5aee03ca7956d2205db3940cd6898aeea98764d843e89084948ba2",
+      "root_image_sha256": "a485de71bfef9f5bd45504dd3583d3bae197f3baedc6de405b465066fa7dea45",
+      "mesa_image_sha256": "d5b6c7f666d9dc3d14a62a98d73706dd4076b5bfb7e4832995d9bd1fe9e9d513",
+      "options": {
+        "lab_hud_prepared": true,
+        "lab_vehicle_prepared": true,
+        "agent_control": true,
+        "lab_network_prepared": true
+      }
+    },
+    "guest69-hud": {
+      "kernel_sha256": "8d2bb04fd2b32b92642d59123223c40eb36f8c74b269566536f17a7629de699b",
+      "initrd_sha256": "7c1cbf8ea9869556bae0025d28bb47b101dc86c5ecb44dc32f3f3aa0206d3083",
+      "root_image_sha256": "a485de71bfef9f5bd45504dd3583d3bae197f3baedc6de405b465066fa7dea45",
+      "mesa_image_sha256": "d5b6c7f666d9dc3d14a62a98d73706dd4076b5bfb7e4832995d9bd1fe9e9d513",
+      "options": {
+        "lab_hud_prepared": true,
+        "lab_vehicle_prepared": true,
+        "agent_control": true,
+        "lab_network_prepared": true
+      }
+    }
+  },
+  "scope": "Hashes of supplied private firmware/runtime and tested working source bytes; no firmware or payload redistributed"
+}

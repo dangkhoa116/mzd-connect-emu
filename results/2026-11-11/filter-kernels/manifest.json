@@ -1,0 +1,131 @@
+{
+  "scope": "Coefficient oracle only: original instructions versus independent binary32 reconstruction; no GPU pixel, traversal or timing oracle; original.jsonl is generated numeric output, not original library/code",
+  "pass": true,
+  "compiler": "arm-linux-gnueabi-gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "qemu": "qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+  "function_vaddr": "0x5aec8",
+  "function_fingerprint": "40c39fe5f04f2de90380a0e10c8b2ded0070a0e30cc08fe034d04de20c30a0e1",
+  "independent_process_rows_match": true,
+  "coefficient_comparisons": 13005,
+  "outputs": {
+    "original.stderr": {
+      "sha256": "c8c35e94b02463bd27df17871ba62661c469e17573147950a415d23f27ca302b",
+      "size": 286
+    },
+    "reconstruct.jsonl": {
+      "sha256": "be83028584b5309405e61976e175f6cc93f3b7ac93ab07dfb5fc4fe17892234c",
+      "size": 58732
+    },
+    "original.jsonl": {
+      "sha256": "2e94c90466161c180954f0974ed67c3396bc667eb7fdb0c247f7323064f8270e",
+      "size": 58847
+    },
+    "reconstruct.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "oracle-arm": {
+      "sha256": "7253e6dbd3e4a2e4a0ddd1720fea4ea4636efec5df9d5a26d86c860c4c813b8b",
+      "size": 11548
+    },
+    "compare.jsonl": {
+      "sha256": "e47d3a097d7bccb2f35a295df659726dcd066fababe03ca80a82987ac0959ca6",
+      "size": 58762
+    },
+    "compare.stderr": {
+      "sha256": "c8c35e94b02463bd27df17871ba62661c469e17573147950a415d23f27ca302b",
+      "size": 286
+    }
+  },
+  "inputs": {
+    "libm-2.11.1.so": {
+      "sha256": "bb6fdfb49dd9942514de2a73c7baff9c696cfd8f9b427d8439cec7a0595f808b",
+      "size": 431624
+    },
+    "libc-2.11.1.so": {
+      "sha256": "398c50696f97d95d98917bb5be0f9ffcd4d77f2bad78a8f68933e025438cae41",
+      "size": 1152208
+    },
+    "ld-2.11.1.so": {
+      "sha256": "8b8924f5e7cb7f148b317eb389a58e27f3653300523ab4a3cc22480e7ab56632",
+      "size": 118196
+    },
+    "libdl-2.11.1.so": {
+      "sha256": "3053140c4efca21fa8b5a6113fcd5baf1d7583e235b2df1ff108dba132777cf2",
+      "size": 9704
+    },
+    "libgal-kernel-oracle.c": {
+      "sha256": "7c7ee6cbc0589d4619b9c2d1e35ca091db765c95de7f67857384635c126d63f5",
+      "size": 6526
+    },
+    "libGAL-wl.so": {
+      "sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3",
+      "size": 825964
+    },
+    "librt-2.11.1.so": {
+      "sha256": "852f8b6282787b8634f60f72af3624f2b85f86c6d5558313224558196365d997",
+      "size": 26524
+    },
+    "libpthread-2.11.1.so": {
+      "sha256": "fc4b5aba8cdfe17322543ea639cc4a1dee82d99543e9c03b33f662f6b3b723f1",
+      "size": 84376
+    },
+    "libwayland-client.so.0.2.0": {
+      "sha256": "fcf8575f94a354dd5c048473c3a926d45f52e85a4abd1fe84237f8cf766f8c69",
+      "size": 32656
+    },
+    "libffi.so.6.0.1": {
+      "sha256": "f1f29e302bfeaa255664c7c6fc401e371084cf082a06807d9e6a57a95408b6eb",
+      "size": 24096
+    },
+    "libgcc_s.so.1": {
+      "sha256": "e8e04c2ba37f94c209f4d85bc27b8d18e58d8da00e7915c4424bf83ea35d91ea",
+      "size": 38124
+    },
+    "libwayland-server.so.0.1.0": {
+      "sha256": "592a287c159bd0792ddd1f8dbdb532d61ab6bfb9072892adf69087cb9d63477b",
+      "size": 45128
+    },
+    "libgc_wayland_protocol.so.0.0.0": {
+      "sha256": "ed2724cc2e7f42289a7d9850fc10a90292168be6f0bafe36777ba8730edff20d",
+      "size": 5236
+    },
+    "check-libgal-kernels.py": {
+      "sha256": "5a071980124f15fb9036166e987fb8006edc3786c827a3b36cfee1d08ca9a1be",
+      "size": 7150
+    },
+    "crt1.o": {
+      "sha256": "db1bbd13b343af32f5e0bd7964d4b17805cc02d61333ac375bae6ea69de62493",
+      "size": 1352
+    },
+    "crti.o": {
+      "sha256": "a175c3555e93d3b883e3e1dc84d6ebdde2aa4b7b282d8c1289033e5455aa7835",
+      "size": 1012
+    },
+    "crtn.o": {
+      "sha256": "1544a399b8ba201c700680fbc4de9d0f7c661affe71bae49fc9da3148bc8c0fc",
+      "size": 672
+    },
+    "libgcc.a": {
+      "sha256": "f50b671b6daf5ca7292403abfb223d279ac841f2dceca7c03c3537c6fe88a419",
+      "size": 1203188
+    }
+  },
+  "modes": {
+    "original": {
+      "exit": 0,
+      "cases": 85,
+      "stderr": "cache-collision 3->2 then 5->3 first-status=0 second-status=0 fresh-status=0 key=131072 fresh-key=131072 dirty=0 reused=1 fresh-differences=153\ncache-collision 4->3 then 7->5 first-status=0 second-status=0 fresh-status=0 key=98304 fresh-key=98304 dirty=0 reused=1 fresh-differences=153\n"
+    },
+    "reconstruct": {
+      "exit": 0,
+      "cases": 85,
+      "stderr": ""
+    },
+    "compare": {
+      "exit": 0,
+      "cases": 85,
+      "stderr": "cache-collision 3->2 then 5->3 first-status=0 second-status=0 fresh-status=0 key=131072 fresh-key=131072 dirty=0 reused=1 fresh-differences=153\ncache-collision 4->3 then 7->5 first-status=0 second-status=0 fresh-status=0 key=98304 fresh-key=98304 dirty=0 reused=1 fresh-differences=153\n"
+    }
+  }
+}

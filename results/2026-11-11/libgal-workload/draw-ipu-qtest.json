@@ -1,0 +1,1670 @@
+{
+  "pass": true,
+  "checks": {
+    "disabled_idmac_preserves_ready": true,
+    "rgb32_stride_alpha_and_literal_pixels": true,
+    "explicit_second_buffer": true,
+    "unsupported_format_preserves_ready_and_frame": true,
+    "invalid_dma_preserves_ready_and_frame": true,
+    "rgb565_exact_expansion_and_stride": true,
+    "other_channels_do_not_report_completion": true,
+    "fe2d_clear_ram_gic_and_ipu_pixels": true,
+    "mmu_command_fetch_blit_and_ipu_pixels": true,
+    "unsupported_draw_has_no_event_or_pixel_change": true,
+    "late_draw_fault_is_transactional": true,
+    "virtual_pixel_buffer_is_explicitly_unsupported": true,
+    "captured_preset_exact_pair_only_functional_check": true,
+    "captured_reject_other_block_literal": true,
+    "captured_reject_extra_destination_flag": true,
+    "captured_reject_missing_destination_flag": true
+  },
+  "captured_setup_probe": true,
+  "qemu_sha256": "df6fa820cdf647e7476e25cc9854b711ff8e8ca7fa0d3a6030a9c15471110d5a",
+  "scope": "Synthetic CPMEM/MMIO and exact PPM pixels; Linux v4.19-derived IPUv3H diagnostic only; no original CMU scanout, DI timing or EOF IRQ claim",
+  "transcript": [
+    [
+      "readl 0x2608004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x27005c0 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005c4 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005c8 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005cc 0x20000000",
+      "OK"
+    ],
+    [
+      "writel 0x27005d0 0x400",
+      "OK"
+    ],
+    [
+      "writel 0x27005d4 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005d8 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005dc 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005e0 0x2004000",
+      "OK"
+    ],
+    [
+      "writel 0x27005e4 0x400840",
+      "OK"
+    ],
+    [
+      "writel 0x27005e8 0xe00000",
+      "OK"
+    ],
+    [
+      "writel 0x27005ec 0xfff002c0",
+      "OK"
+    ],
+    [
+      "writel 0x27005f0 0x6208",
+      "OK"
+    ],
+    [
+      "writel 0x27005f4 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005f8 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005fc 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10020000 0x1ff0000",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0x200ff00",
+      "OK"
+    ],
+    [
+      "writel 0x10020008 0xa5a5a5a5",
+      "OK"
+    ],
+    [
+      "writel 0x1002000c 0x30000ff",
+      "OK"
+    ],
+    [
+      "writel 0x10020010 0x4ffffff",
+      "OK"
+    ],
+    [
+      "writel 0x10021000 0x11010203",
+      "OK"
+    ],
+    [
+      "writel 0x10021004 0x22040506",
+      "OK"
+    ],
+    [
+      "writel 0x10021008 0xb6b6b6b6",
+      "OK"
+    ],
+    [
+      "writel 0x1002100c 0x33070809",
+      "OK"
+    ],
+    [
+      "writel 0x10021010 0x440a0b0c",
+      "OK"
+    ],
+    [
+      "writel 0x2600268 0x800000",
+      "OK"
+    ],
+    [
+      "readl 0x2600268",
+      "OK 0x0000000000800000"
+    ],
+    [
+      "writel 0x2608004 0x800000",
+      "OK"
+    ],
+    [
+      "readl 0x2600268",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x2600270 0x800000",
+      "OK"
+    ],
+    [
+      "readl 0x2600270",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x27005cc 0x20000800",
+      "OK"
+    ],
+    [
+      "writel 0x2600268 0x800000",
+      "OK"
+    ],
+    [
+      "readl 0x2600268",
+      "OK 0x0000000000800000"
+    ],
+    [
+      "writel 0x27005cc 0x20000000",
+      "OK"
+    ],
+    [
+      "writel 0x27005e0 0x2000000",
+      "OK"
+    ],
+    [
+      "writel 0x27005e0 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x2608004 0x800000",
+      "OK"
+    ],
+    [
+      "readl 0x2600268",
+      "OK 0x0000000000800000"
+    ],
+    [
+      "writel 0x27005c0 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005c4 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005c8 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005cc 0x20001800",
+      "OK"
+    ],
+    [
+      "writel 0x27005d0 0x400",
+      "OK"
+    ],
+    [
+      "writel 0x27005d4 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005d8 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005dc 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005e0 0x2004000",
+      "OK"
+    ],
+    [
+      "writel 0x27005e4 0x400840",
+      "OK"
+    ],
+    [
+      "writel 0x27005e8 0xe00000",
+      "OK"
+    ],
+    [
+      "writel 0x27005ec 0xf2c00140",
+      "OK"
+    ],
+    [
+      "writel 0x27005f0 0x82ca0",
+      "OK"
+    ],
+    [
+      "writel 0x27005f4 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005f8 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005fc 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10020000 0x7e0f800",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0x1fa5a5",
+      "OK"
+    ],
+    [
+      "writel 0x10020008 0xffff",
+      "OK"
+    ],
+    [
+      "writel 0x2608004 0x800000",
+      "OK"
+    ],
+    [
+      "readl 0x2600268",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x2600268 0x400000",
+      "OK"
+    ],
+    [
+      "readl 0x2600268",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "irq_intercept_in /machine/soc/a9mpcore",
+      "OK"
+    ],
+    [
+      "writel 0x134014 0x3fffffff",
+      "OK"
+    ],
+    [
+      "writel 0x10040000 0x8010e00",
+      "OK"
+    ],
+    [
+      "writel 0x10040004 0x1",
+      "OK"
+    ],
+    [
+      "writel 0x10040008 0x801048a",
+      "OK"
+    ],
+    [
+      "writel 0x1004000c 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x10040010 0x801048b",
+      "OK"
+    ],
+    [
+      "writel 0x10040014 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040018 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004001c 0x6",
+      "OK"
+    ],
+    [
+      "writel 0x10040020 0x8010497",
+      "OK"
+    ],
+    [
+      "writel 0x10040024 0x200000",
+      "OK"
+    ],
+    [
+      "writel 0x10040028 0x8010498",
+      "OK"
+    ],
+    [
+      "writel 0x1004002c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040030 0x8010499",
+      "OK"
+    ],
+    [
+      "writel 0x10040034 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040038 0x80104b0",
+      "OK"
+    ],
+    [
+      "writel 0x1004003c 0x7f123456",
+      "OK"
+    ],
+    [
+      "writel 0x10040040 0x20000100",
+      "OK"
+    ],
+    [
+      "writel 0x10040044 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040048 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x1004004c 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040050 0x8010e01",
+      "OK"
+    ],
+    [
+      "writel 0x10040054 0x45",
+      "OK"
+    ],
+    [
+      "writel 0x10040058 0x10000000",
+      "OK"
+    ],
+    [
+      "writel 0x1004005c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x134654 0x10040000",
+      "OK"
+    ],
+    [
+      "writel 0x134658 0x1000c",
+      "OK"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "async",
+      "IRQ raise 10"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "async",
+      "IRQ lower 10"
+    ],
+    [
+      "readl 0x134010",
+      "OK 0x0000000000000020"
+    ],
+    [
+      "readl 0x10020000",
+      "OK 0x000000007f123456"
+    ],
+    [
+      "readl 0x10020004",
+      "OK 0x000000007f123456"
+    ],
+    [
+      "readl 0x10020020",
+      "OK 0x000000007f123456"
+    ],
+    [
+      "readl 0x10020024",
+      "OK 0x000000007f123456"
+    ],
+    [
+      "writel 0x27005c0 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005c4 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005c8 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005cc 0x20000000",
+      "OK"
+    ],
+    [
+      "writel 0x27005d0 0x400",
+      "OK"
+    ],
+    [
+      "writel 0x27005d4 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005d8 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005dc 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005e0 0x2004000",
+      "OK"
+    ],
+    [
+      "writel 0x27005e4 0x400840",
+      "OK"
+    ],
+    [
+      "writel 0x27005e8 0xe00000",
+      "OK"
+    ],
+    [
+      "writel 0x27005ec 0xfff007c0",
+      "OK"
+    ],
+    [
+      "writel 0x27005f0 0x6208",
+      "OK"
+    ],
+    [
+      "writel 0x27005f4 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005f8 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x27005fc 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x2600268 0x800000",
+      "OK"
+    ],
+    [
+      "writel 0x10021000 0x1ff0000",
+      "OK"
+    ],
+    [
+      "writel 0x10021004 0x200ff00",
+      "OK"
+    ],
+    [
+      "writel 0x10021020 0x30000ff",
+      "OK"
+    ],
+    [
+      "writel 0x10021024 0x4ffffff",
+      "OK"
+    ],
+    [
+      "writel 0x10050000 0x10040000",
+      "OK"
+    ],
+    [
+      "writel 0x134400 0x10050000",
+      "OK"
+    ],
+    [
+      "writel 0x10040000 0x8010e00",
+      "OK"
+    ],
+    [
+      "writel 0x10040004 0x1",
+      "OK"
+    ],
+    [
+      "writel 0x10040008 0x801048a",
+      "OK"
+    ],
+    [
+      "writel 0x1004000c 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x10040010 0x801048b",
+      "OK"
+    ],
+    [
+      "writel 0x10040014 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040018 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004001c 0x2006",
+      "OK"
+    ],
+    [
+      "writel 0x10040020 0x8010497",
+      "OK"
+    ],
+    [
+      "writel 0x10040024 0x20cccc",
+      "OK"
+    ],
+    [
+      "writel 0x10040028 0x8010498",
+      "OK"
+    ],
+    [
+      "writel 0x1004002c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040030 0x8010499",
+      "OK"
+    ],
+    [
+      "writel 0x10040034 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040038 0x80104b0",
+      "OK"
+    ],
+    [
+      "writel 0x1004003c 0x7f123456",
+      "OK"
+    ],
+    [
+      "writel 0x10040040 0x8010480",
+      "OK"
+    ],
+    [
+      "writel 0x10040044 0x10021000",
+      "OK"
+    ],
+    [
+      "writel 0x10040048 0x8010481",
+      "OK"
+    ],
+    [
+      "writel 0x1004004c 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040050 0x8010483",
+      "OK"
+    ],
+    [
+      "writel 0x10040054 0x6000000",
+      "OK"
+    ],
+    [
+      "writel 0x10040058 0x8010484",
+      "OK"
+    ],
+    [
+      "writel 0x1004005c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040060 0x20000100",
+      "OK"
+    ],
+    [
+      "writel 0x10040064 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040068 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x1004006c 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040070 0x8010e01",
+      "OK"
+    ],
+    [
+      "writel 0x10040074 0x45",
+      "OK"
+    ],
+    [
+      "writel 0x10040078 0x10000000",
+      "OK"
+    ],
+    [
+      "writel 0x1004007c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x134654 0x80000000",
+      "OK"
+    ],
+    [
+      "writel 0x134658 0x10010",
+      "OK"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "async",
+      "IRQ raise 10"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "async",
+      "IRQ lower 10"
+    ],
+    [
+      "readl 0x134010",
+      "OK 0x0000000000000020"
+    ],
+    [
+      "writel 0x2600268 0x800000",
+      "OK"
+    ],
+    [
+      "writel 0x10040000 0x8010e00",
+      "OK"
+    ],
+    [
+      "writel 0x10040004 0x1",
+      "OK"
+    ],
+    [
+      "writel 0x10040008 0x801048a",
+      "OK"
+    ],
+    [
+      "writel 0x1004000c 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x10040010 0x801048b",
+      "OK"
+    ],
+    [
+      "writel 0x10040014 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040018 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004001c 0x2006",
+      "OK"
+    ],
+    [
+      "writel 0x10040020 0x8010497",
+      "OK"
+    ],
+    [
+      "writel 0x10040024 0x20cccc",
+      "OK"
+    ],
+    [
+      "writel 0x10040028 0x8010498",
+      "OK"
+    ],
+    [
+      "writel 0x1004002c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040030 0x8010499",
+      "OK"
+    ],
+    [
+      "writel 0x10040034 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040038 0x80104b0",
+      "OK"
+    ],
+    [
+      "writel 0x1004003c 0x7f123456",
+      "OK"
+    ],
+    [
+      "writel 0x10040040 0x8010480",
+      "OK"
+    ],
+    [
+      "writel 0x10040044 0x10021000",
+      "OK"
+    ],
+    [
+      "writel 0x10040048 0x8010481",
+      "OK"
+    ],
+    [
+      "writel 0x1004004c 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040050 0x8010483",
+      "OK"
+    ],
+    [
+      "writel 0x10040054 0x6000000",
+      "OK"
+    ],
+    [
+      "writel 0x10040058 0x8010484",
+      "OK"
+    ],
+    [
+      "writel 0x1004005c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040060 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x10040064 0x2106",
+      "OK"
+    ],
+    [
+      "writel 0x10040068 0x20000100",
+      "OK"
+    ],
+    [
+      "writel 0x1004006c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040070 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040074 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040078 0x8010e01",
+      "OK"
+    ],
+    [
+      "writel 0x1004007c 0x45",
+      "OK"
+    ],
+    [
+      "writel 0x10040080 0x10000000",
+      "OK"
+    ],
+    [
+      "writel 0x10040084 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x134654 0x10040000",
+      "OK"
+    ],
+    [
+      "writel 0x134658 0x10011",
+      "OK"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x2600268 0x800000",
+      "OK"
+    ],
+    [
+      "writel 0x4fffffe0 0xaabbccdd",
+      "OK"
+    ],
+    [
+      "writel 0x10040000 0x8010e00",
+      "OK"
+    ],
+    [
+      "writel 0x10040004 0x1",
+      "OK"
+    ],
+    [
+      "writel 0x10040008 0x801048a",
+      "OK"
+    ],
+    [
+      "writel 0x1004000c 0x4fffffe0",
+      "OK"
+    ],
+    [
+      "writel 0x10040010 0x801048b",
+      "OK"
+    ],
+    [
+      "writel 0x10040014 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040018 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004001c 0x6",
+      "OK"
+    ],
+    [
+      "writel 0x10040020 0x8010497",
+      "OK"
+    ],
+    [
+      "writel 0x10040024 0x200000",
+      "OK"
+    ],
+    [
+      "writel 0x10040028 0x8010498",
+      "OK"
+    ],
+    [
+      "writel 0x1004002c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040030 0x8010499",
+      "OK"
+    ],
+    [
+      "writel 0x10040034 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040038 0x80104b0",
+      "OK"
+    ],
+    [
+      "writel 0x1004003c 0x7f123456",
+      "OK"
+    ],
+    [
+      "writel 0x10040040 0x20000100",
+      "OK"
+    ],
+    [
+      "writel 0x10040044 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040048 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x1004004c 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040050 0x8010e01",
+      "OK"
+    ],
+    [
+      "writel 0x10040054 0x45",
+      "OK"
+    ],
+    [
+      "writel 0x10040058 0x10000000",
+      "OK"
+    ],
+    [
+      "writel 0x1004005c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x134654 0x10040000",
+      "OK"
+    ],
+    [
+      "writel 0x134658 0x1000c",
+      "OK"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x4fffffe0",
+      "OK 0x00000000aabbccdd"
+    ],
+    [
+      "writel 0x10040000 0x8010e00",
+      "OK"
+    ],
+    [
+      "writel 0x10040004 0x1",
+      "OK"
+    ],
+    [
+      "writel 0x10040008 0x801048a",
+      "OK"
+    ],
+    [
+      "writel 0x1004000c 0x80000000",
+      "OK"
+    ],
+    [
+      "writel 0x10040010 0x801048b",
+      "OK"
+    ],
+    [
+      "writel 0x10040014 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040018 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004001c 0x6",
+      "OK"
+    ],
+    [
+      "writel 0x10040020 0x8010497",
+      "OK"
+    ],
+    [
+      "writel 0x10040024 0x200000",
+      "OK"
+    ],
+    [
+      "writel 0x10040028 0x8010498",
+      "OK"
+    ],
+    [
+      "writel 0x1004002c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040030 0x8010499",
+      "OK"
+    ],
+    [
+      "writel 0x10040034 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040038 0x80104b0",
+      "OK"
+    ],
+    [
+      "writel 0x1004003c 0x7f123456",
+      "OK"
+    ],
+    [
+      "writel 0x10040040 0x20000100",
+      "OK"
+    ],
+    [
+      "writel 0x10040044 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040048 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x1004004c 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040050 0x8010e01",
+      "OK"
+    ],
+    [
+      "writel 0x10040054 0x45",
+      "OK"
+    ],
+    [
+      "writel 0x10040058 0x10000000",
+      "OK"
+    ],
+    [
+      "writel 0x1004005c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x134654 0x10040000",
+      "OK"
+    ],
+    [
+      "writel 0x134658 0x1000c",
+      "OK"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x10040000 0x8010e00",
+      "OK"
+    ],
+    [
+      "writel 0x10040004 0x1",
+      "OK"
+    ],
+    [
+      "writel 0x10040008 0x801048a",
+      "OK"
+    ],
+    [
+      "writel 0x1004000c 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x10040010 0x801048b",
+      "OK"
+    ],
+    [
+      "writel 0x10040014 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040018 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004001c 0x6",
+      "OK"
+    ],
+    [
+      "writel 0x10040020 0x8010497",
+      "OK"
+    ],
+    [
+      "writel 0x10040024 0x200000",
+      "OK"
+    ],
+    [
+      "writel 0x10040028 0x8010498",
+      "OK"
+    ],
+    [
+      "writel 0x1004002c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040030 0x8010499",
+      "OK"
+    ],
+    [
+      "writel 0x10040034 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040038 0x80104b0",
+      "OK"
+    ],
+    [
+      "writel 0x1004003c 0x7f123456",
+      "OK"
+    ],
+    [
+      "writel 0x10040040 0x80104c9",
+      "OK"
+    ],
+    [
+      "writel 0x10040044 0x30003",
+      "OK"
+    ],
+    [
+      "writel 0x10040048 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004004c 0x80000006",
+      "OK"
+    ],
+    [
+      "writel 0x10040050 0x20000100",
+      "OK"
+    ],
+    [
+      "writel 0x10040054 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040058 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x1004005c 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040060 0x8010e01",
+      "OK"
+    ],
+    [
+      "writel 0x10040064 0x45",
+      "OK"
+    ],
+    [
+      "writel 0x10040068 0x10000000",
+      "OK"
+    ],
+    [
+      "writel 0x1004006c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x134654 0x10040000",
+      "OK"
+    ],
+    [
+      "writel 0x134658 0x1000e",
+      "OK"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "async",
+      "IRQ raise 10"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "async",
+      "IRQ lower 10"
+    ],
+    [
+      "readl 0x134010",
+      "OK 0x0000000000000020"
+    ],
+    [
+      "writel 0x2600268 0x800000",
+      "OK"
+    ],
+    [
+      "writel 0x10040000 0x8010e00",
+      "OK"
+    ],
+    [
+      "writel 0x10040004 0x1",
+      "OK"
+    ],
+    [
+      "writel 0x10040008 0x801048a",
+      "OK"
+    ],
+    [
+      "writel 0x1004000c 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x10040010 0x801048b",
+      "OK"
+    ],
+    [
+      "writel 0x10040014 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040018 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004001c 0x6",
+      "OK"
+    ],
+    [
+      "writel 0x10040020 0x8010497",
+      "OK"
+    ],
+    [
+      "writel 0x10040024 0x200000",
+      "OK"
+    ],
+    [
+      "writel 0x10040028 0x8010498",
+      "OK"
+    ],
+    [
+      "writel 0x1004002c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040030 0x8010499",
+      "OK"
+    ],
+    [
+      "writel 0x10040034 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040038 0x80104b0",
+      "OK"
+    ],
+    [
+      "writel 0x1004003c 0x7f123456",
+      "OK"
+    ],
+    [
+      "writel 0x10040040 0x80104c9",
+      "OK"
+    ],
+    [
+      "writel 0x10040044 0x40003",
+      "OK"
+    ],
+    [
+      "writel 0x10040048 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004004c 0x80000006",
+      "OK"
+    ],
+    [
+      "writel 0x10040050 0x20000100",
+      "OK"
+    ],
+    [
+      "writel 0x10040054 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040058 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x1004005c 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040060 0x8010e01",
+      "OK"
+    ],
+    [
+      "writel 0x10040064 0x45",
+      "OK"
+    ],
+    [
+      "writel 0x10040068 0x10000000",
+      "OK"
+    ],
+    [
+      "writel 0x1004006c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x134654 0x10040000",
+      "OK"
+    ],
+    [
+      "writel 0x134658 0x1000e",
+      "OK"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x2600268 0x800000",
+      "OK"
+    ],
+    [
+      "writel 0x10040000 0x8010e00",
+      "OK"
+    ],
+    [
+      "writel 0x10040004 0x1",
+      "OK"
+    ],
+    [
+      "writel 0x10040008 0x801048a",
+      "OK"
+    ],
+    [
+      "writel 0x1004000c 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x10040010 0x801048b",
+      "OK"
+    ],
+    [
+      "writel 0x10040014 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040018 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004001c 0x6",
+      "OK"
+    ],
+    [
+      "writel 0x10040020 0x8010497",
+      "OK"
+    ],
+    [
+      "writel 0x10040024 0x200000",
+      "OK"
+    ],
+    [
+      "writel 0x10040028 0x8010498",
+      "OK"
+    ],
+    [
+      "writel 0x1004002c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040030 0x8010499",
+      "OK"
+    ],
+    [
+      "writel 0x10040034 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040038 0x80104b0",
+      "OK"
+    ],
+    [
+      "writel 0x1004003c 0x7f123456",
+      "OK"
+    ],
+    [
+      "writel 0x10040040 0x80104c9",
+      "OK"
+    ],
+    [
+      "writel 0x10040044 0x30003",
+      "OK"
+    ],
+    [
+      "writel 0x10040048 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004004c 0x82000006",
+      "OK"
+    ],
+    [
+      "writel 0x10040050 0x20000100",
+      "OK"
+    ],
+    [
+      "writel 0x10040054 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040058 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x1004005c 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040060 0x8010e01",
+      "OK"
+    ],
+    [
+      "writel 0x10040064 0x45",
+      "OK"
+    ],
+    [
+      "writel 0x10040068 0x10000000",
+      "OK"
+    ],
+    [
+      "writel 0x1004006c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x134654 0x10040000",
+      "OK"
+    ],
+    [
+      "writel 0x134658 0x1000e",
+      "OK"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x2600268 0x800000",
+      "OK"
+    ],
+    [
+      "writel 0x10040000 0x8010e00",
+      "OK"
+    ],
+    [
+      "writel 0x10040004 0x1",
+      "OK"
+    ],
+    [
+      "writel 0x10040008 0x801048a",
+      "OK"
+    ],
+    [
+      "writel 0x1004000c 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x10040010 0x801048b",
+      "OK"
+    ],
+    [
+      "writel 0x10040014 0x20",
+      "OK"
+    ],
+    [
+      "writel 0x10040018 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004001c 0x6",
+      "OK"
+    ],
+    [
+      "writel 0x10040020 0x8010497",
+      "OK"
+    ],
+    [
+      "writel 0x10040024 0x200000",
+      "OK"
+    ],
+    [
+      "writel 0x10040028 0x8010498",
+      "OK"
+    ],
+    [
+      "writel 0x1004002c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040030 0x8010499",
+      "OK"
+    ],
+    [
+      "writel 0x10040034 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040038 0x80104b0",
+      "OK"
+    ],
+    [
+      "writel 0x1004003c 0x7f123456",
+      "OK"
+    ],
+    [
+      "writel 0x10040040 0x80104c9",
+      "OK"
+    ],
+    [
+      "writel 0x10040044 0x30003",
+      "OK"
+    ],
+    [
+      "writel 0x10040048 0x801048d",
+      "OK"
+    ],
+    [
+      "writel 0x1004004c 0x6",
+      "OK"
+    ],
+    [
+      "writel 0x10040050 0x20000100",
+      "OK"
+    ],
+    [
+      "writel 0x10040054 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10040058 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x1004005c 0x20002",
+      "OK"
+    ],
+    [
+      "writel 0x10040060 0x8010e01",
+      "OK"
+    ],
+    [
+      "writel 0x10040064 0x45",
+      "OK"
+    ],
+    [
+      "writel 0x10040068 0x10000000",
+      "OK"
+    ],
+    [
+      "writel 0x1004006c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x134654 0x10040000",
+      "OK"
+    ],
+    [
+      "writel 0x134658 0x1000e",
+      "OK"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x134010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x2600268 0x800000",
+      "OK"
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "native_mmui_ready": false,
+  "probes": [
+    {
+      "runtime": "modern libc and original JCI libraries",
+      "result": "SIGSEGV",
+      "location": "libjcids.so DS_Reset+0x78",
+      "caller": "libjcism_service.so SM_NET_SendMessageOnSocket"
+    },
+    {
+      "runtime": "original firmware libc, no private bus",
+      "result": "exit 1; missing/refused service connections"
+    },
+    {
+      "runtime": "original firmware libc, private DBus",
+      "result": "SIGSEGV at DS_Reset from SM send path"
+    }
+  ],
+  "limits": "Missing service-manager/application dependencies. A standalone startup failure is not a reproduction or diagnosis of the vehicle crash."
+}

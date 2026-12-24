@@ -1,0 +1,32 @@
+[
+  {
+    "file": "home-communication.png",
+    "sha256": "b5b85da4738076298c775c477544fb8bcd1fdbcd3991bf7d34018d6b2668123a",
+    "nonblack_pixels": 377355,
+    "observation": "Reviewed original Home: Communication"
+  },
+  {
+    "file": "vip-cw-navigation.png",
+    "sha256": "41b7d9f21e6cad8a4681603a048965b9c0095d1e81ed3a50cc451427b9abae6b",
+    "nonblack_pixels": 377360,
+    "observation": "Reviewed after VIP encoder2 CW: Navigation"
+  },
+  {
+    "file": "vip-ccw-communication.png",
+    "sha256": "b5b85da4738076298c775c477544fb8bcd1fdbcd3991bf7d34018d6b2668123a",
+    "nonblack_pixels": 377355,
+    "observation": "Reviewed after VIP encoder2 CCW: Communication"
+  },
+  {
+    "file": "lvds-blank.png",
+    "sha256": "94ed90ab5cbd201db34230580160c1aa76b41d278162395c11c85959e72f3ed0",
+    "nonblack_pixels": 0,
+    "observation": "LVDS blank"
+  },
+  {
+    "file": "lvds-restored.png",
+    "sha256": "b5b85da4738076298c775c477544fb8bcd1fdbcd3991bf7d34018d6b2668123a",
+    "nonblack_pixels": 377355,
+    "observation": "Reviewed restored original Home: Communication"
+  }
+]

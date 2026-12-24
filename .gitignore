@@ -1,0 +1,19 @@
+/local/
+/build/
+/runs/
+.venv/
+__pycache__/
+*.pyc
+*.core
+*.deb
+*.up
+*.tar
+*.zip
+.env
+
+# scratch render output
+out/
+
+# Local browser HMI lab inputs and private test artifacts
+/hmi_lab/rootfs/
+/hmi_lab/out/

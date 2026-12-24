@@ -1,0 +1,19 @@
+{
+  "firmware": "CMU150 ADR 74.00.333A",
+  "display": {"native_type": 0, "enabled_raw": 0, "disabled_raw": 1},
+  "variant": {"key": "Hud_Type", "chud-mono": 0, "chud-color": 1, "whud-color": 2},
+  "navigation": {
+    "owner": "com.jci.settings", "domain": "com/jci/blm/settings",
+    "section": "HUD", "key": "NavigationSignal",
+    "enabled_raw": 1, "disabled_raw": 2, "key_id": 180,
+    "key_actions": 11796996, "client_lifecycle": "Original BLM_SETTINGS_Client_ExtConnect / SETTINGS_Client_ExtGet-or-ExtSet callbacks / BLM_SETTINGS_Client_ExtDisconnect"
+  },
+  "controls": {
+    "height": {"native_type": 1, "raw": "14 - ui", "ui_range": [-13,13]},
+    "brightness_mode": {"native_type": 2, "auto_raw": 0, "manual_raw": 1},
+    "calibration": {"native_type": 3, "raw": "ui + 2", "ui_range": [-2,2]},
+    "brightness": {"native_type": 5, "raw": "ui + 20", "ui_range": [-20,20]},
+    "rotation": {"native_type": 6, "raw": "ui + 3", "ui_range": [-3,3]}
+  },
+  "correction": "867b14e mislabeled native types 4/5 as display/navigation; 5 is brightness. Its numerical readback did not validate these GUI switches."
+}

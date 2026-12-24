@@ -1,0 +1,704 @@
+{
+  "scope": "Original libraries and kernel, custom public-API probe; direct constructor for CLEAR/BLIT; normal wrapper init fails at decoded VR kick. No full vendor rendering.",
+  "stages": {
+    "clear": {
+      "status": "trace-complete",
+      "workload_status": "passed",
+      "workload_exit_code": 0,
+      "driver_probe_status": 0,
+      "insmod_exit_code": 0,
+      "libgal_direct": true,
+      "captured_2d_setup_probe": false,
+      "captured_setup_used": false,
+      "synthetic_2d_model": 800,
+      "synthetic_2d_features": 512,
+      "vg_control_probe": true,
+      "gpu_2d_draw_probe": true,
+      "legacy_2d_probe": true,
+      "generic_event_control_probe": true,
+      "tracer_sha256": "229f9f3e60c8465eda72cd21427d4d0c105fb0f42d91da34522e68cc95183761",
+      "pixels_validated": true,
+      "hardware_draw_observed": true,
+      "gpu_draws": [
+        {
+          "core": 1,
+          "result": 0,
+          "pixels": 12,
+          "pc": "0x16ca00b0",
+          "destination": "0x30000000",
+          "command": 0,
+          "count": 1,
+          "rect": [
+            "0x00010002",
+            "0x00040006"
+          ],
+          "captured_setup": false
+        }
+      ],
+      "gpu_filters": [],
+      "pixel_readback": {
+        "pass": true,
+        "width": 16,
+        "height": 8,
+        "pixels": [
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xff123456",
+          "0xff123456",
+          "0xff123456",
+          "0xff123456",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xff123456",
+          "0xff123456",
+          "0xff123456",
+          "0xff123456",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xff123456",
+          "0xff123456",
+          "0xff123456",
+          "0xff123456",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669"
+        ],
+        "mismatches": []
+      },
+      "scope": "Original kernel, minimal initramfs, synthetic reset/FE, one CPU, icount shift 3; no GUI or physical timing claim",
+      "inputs": {
+        "qemu": {
+          "sha256": "1ffa427efee6c2278fc2b011390190de9ae83f48834dbe89fbeb042d0a4b2da7"
+        },
+        "kernel": {
+          "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+        },
+        "initrd": {
+          "sha256": "949ec1349841ba065b723db92c52bfadc29f545c2b92e1a74e8ab8112d098514"
+        },
+        "driver": {
+          "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+        },
+        "profile": {
+          "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+        }
+      },
+      "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3",
+      "workload_payloads": {
+        "emu-libgal-probe": {
+          "sha256": "475a0ed86dbfbe056eb4b0c3f4a86d0f66c46c145efae5d89bd88c8e324501fa",
+          "bytes": 15712
+        },
+        "emu-libgal-trace.so": {
+          "sha256": "cf6a3cd82acbc50f26e5aba00aaec070e03a3b33756b4590409ae5cb8cc07a9f",
+          "bytes": 10500
+        },
+        "libGAL.so": {
+          "sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3",
+          "bytes": 825964
+        },
+        "ld-linux.so.3": {
+          "sha256": "8b8924f5e7cb7f148b317eb389a58e27f3653300523ab4a3cc22480e7ab56632",
+          "bytes": 118196
+        },
+        "libdl.so.2": {
+          "sha256": "3053140c4efca21fa8b5a6113fcd5baf1d7583e235b2df1ff108dba132777cf2",
+          "bytes": 9704
+        },
+        "libc.so.6": {
+          "sha256": "398c50696f97d95d98917bb5be0f9ffcd4d77f2bad78a8f68933e025438cae41",
+          "bytes": 1152208
+        },
+        "libm.so.6": {
+          "sha256": "bb6fdfb49dd9942514de2a73c7baff9c696cfd8f9b427d8439cec7a0595f808b",
+          "bytes": 431624
+        },
+        "libpthread.so.0": {
+          "sha256": "fc4b5aba8cdfe17322543ea639cc4a1dee82d99543e9c03b33f662f6b3b723f1",
+          "bytes": 84376
+        },
+        "libgc_wayland_protocol.so.0": {
+          "sha256": "ed2724cc2e7f42289a7d9850fc10a90292168be6f0bafe36777ba8730edff20d",
+          "bytes": 5236
+        },
+        "libwayland-server.so.0": {
+          "sha256": "592a287c159bd0792ddd1f8dbdb532d61ab6bfb9072892adf69087cb9d63477b",
+          "bytes": 45128
+        },
+        "libwayland-client.so.0": {
+          "sha256": "fcf8575f94a354dd5c048473c3a926d45f52e85a4abd1fe84237f8cf766f8c69",
+          "bytes": 32656
+        },
+        "librt.so.1": {
+          "sha256": "852f8b6282787b8634f60f72af3624f2b85f86c6d5558313224558196365d997",
+          "bytes": 26524
+        },
+        "libffi.so.6": {
+          "sha256": "f1f29e302bfeaa255664c7c6fc401e371084cf082a06807d9e6a57a95408b6eb",
+          "bytes": 24096
+        },
+        "libgcc_s.so.1": {
+          "sha256": "e8e04c2ba37f94c209f4d85bc27b8d18e58d8da00e7915c4424bf83ea35d91ea",
+          "bytes": 38124
+        }
+      },
+      "observations": [
+        "PROBE BEGIN stage=clear library=/libGAL.so pointer_bytes=4",
+        "RETURN dlopen handle=0x15018",
+        "RETURN api.gcoOS_Construct(NULL, &os) status=0",
+        "RETURN api.gcoHAL_Construct(NULL, os, &hal) status=0",
+        "RETURN api.gcoHAL_SetHardwareType(hal, GAL_HARDWARE_2D) status=0",
+        "RETURN api.gco2D_Construct(hal, &engine) status=0",
+        "RETURN a->gcoSURF_Construct(hal, WIDTH, HEIGHT, 1, GAL_BITMAP, GAL_ARGB8888, GAL_POOL_DEFAULT, &s.object) status=0",
+        "RETURN a->gcoSURF_GetAlignedSize(s.object, &s.width, &s.height, &s.stride) status=0",
+        "RETURN a->gcoSURF_Lock(s.object, s.address, s.memory) status=0",
+        "RETURN api.gcoSURF_CPUCacheOperation(dst.object, GAL_CACHE_FLUSH) status=0",
+        "RETURN api.gco2D_SetTarget(engine, dst.address[0], (uint32_t)dst.stride, 0, dst.width) status=0",
+        "RETURN api.gco2D_SetClipping(engine, &clip) status=0",
+        "RETURN api.gco2D_DisableAlphaBlend(engine) status=0",
+        "RETURN api.gco2D_Clear(engine, 1, &destination, clear_color, 0, 0, GAL_ARGB8888) status=0",
+        "RETURN api.gco2D_Flush(engine) status=0",
+        "RETURN api.gcoHAL_Commit(hal, 1) status=0",
+        "RETURN api.gcoSURF_CPUCacheOperation(dst.object, GAL_CACHE_INVALIDATE) status=0",
+        "READBACK stage=clear pixels=128 mismatches=0 samples=a55a9669,ff123456,ff123456,a55a9669",
+        "RETURN api.gcoSURF_Unlock(dst.object, dst.memory[0]) status=0",
+        "RETURN api.gcoSURF_Destroy(dst.object) status=0",
+        "RETURN api.gcoHAL_Commit(hal, 1) status=0",
+        "RETURN api.gco2D_Destroy(engine) status=0",
+        "RETURN api.gcoHAL_Destroy(hal) status=0",
+        "RETURN api.gcoOS_Destroy(os) status=0",
+        "PROBE PASS stage=clear"
+      ]
+    },
+    "blit": {
+      "status": "trace-complete",
+      "workload_status": "passed",
+      "workload_exit_code": 0,
+      "driver_probe_status": 0,
+      "insmod_exit_code": 0,
+      "libgal_direct": true,
+      "captured_2d_setup_probe": false,
+      "captured_setup_used": false,
+      "synthetic_2d_model": 800,
+      "synthetic_2d_features": 512,
+      "vg_control_probe": true,
+      "gpu_2d_draw_probe": true,
+      "legacy_2d_probe": true,
+      "generic_event_control_probe": true,
+      "tracer_sha256": "229f9f3e60c8465eda72cd21427d4d0c105fb0f42d91da34522e68cc95183761",
+      "pixels_validated": true,
+      "hardware_draw_observed": true,
+      "gpu_draws": [
+        {
+          "core": 1,
+          "result": 0,
+          "pixels": 12,
+          "pc": "0x16ca00d0",
+          "destination": "0x30000000",
+          "command": 2,
+          "count": 1,
+          "rect": [
+            "0x00020003",
+            "0x00050007"
+          ],
+          "captured_setup": false
+        }
+      ],
+      "gpu_filters": [],
+      "pixel_readback": {
+        "pass": true,
+        "width": 16,
+        "height": 8,
+        "pixels": [
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xff0000ff",
+          "0xffffffff",
+          "0xffff0000",
+          "0xff00ff00",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xffffffff",
+          "0xffff0000",
+          "0xff00ff00",
+          "0xff0000ff",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xffff0000",
+          "0xff00ff00",
+          "0xff0000ff",
+          "0xffffffff",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669",
+          "0xa55a9669"
+        ],
+        "mismatches": []
+      },
+      "scope": "Original kernel, minimal initramfs, synthetic reset/FE, one CPU, icount shift 3; no GUI or physical timing claim",
+      "inputs": {
+        "qemu": {
+          "sha256": "1ffa427efee6c2278fc2b011390190de9ae83f48834dbe89fbeb042d0a4b2da7"
+        },
+        "kernel": {
+          "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+        },
+        "initrd": {
+          "sha256": "949ec1349841ba065b723db92c52bfadc29f545c2b92e1a74e8ab8112d098514"
+        },
+        "driver": {
+          "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+        },
+        "profile": {
+          "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+        }
+      },
+      "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3",
+      "workload_payloads": {
+        "emu-libgal-probe": {
+          "sha256": "475a0ed86dbfbe056eb4b0c3f4a86d0f66c46c145efae5d89bd88c8e324501fa",
+          "bytes": 15712
+        },
+        "emu-libgal-trace.so": {
+          "sha256": "cf6a3cd82acbc50f26e5aba00aaec070e03a3b33756b4590409ae5cb8cc07a9f",
+          "bytes": 10500
+        },
+        "libGAL.so": {
+          "sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3",
+          "bytes": 825964
+        },
+        "ld-linux.so.3": {
+          "sha256": "8b8924f5e7cb7f148b317eb389a58e27f3653300523ab4a3cc22480e7ab56632",
+          "bytes": 118196
+        },
+        "libdl.so.2": {
+          "sha256": "3053140c4efca21fa8b5a6113fcd5baf1d7583e235b2df1ff108dba132777cf2",
+          "bytes": 9704
+        },
+        "libc.so.6": {
+          "sha256": "398c50696f97d95d98917bb5be0f9ffcd4d77f2bad78a8f68933e025438cae41",
+          "bytes": 1152208
+        },
+        "libm.so.6": {
+          "sha256": "bb6fdfb49dd9942514de2a73c7baff9c696cfd8f9b427d8439cec7a0595f808b",
+          "bytes": 431624
+        },
+        "libpthread.so.0": {
+          "sha256": "fc4b5aba8cdfe17322543ea639cc4a1dee82d99543e9c03b33f662f6b3b723f1",
+          "bytes": 84376
+        },
+        "libgc_wayland_protocol.so.0": {
+          "sha256": "ed2724cc2e7f42289a7d9850fc10a90292168be6f0bafe36777ba8730edff20d",
+          "bytes": 5236
+        },
+        "libwayland-server.so.0": {
+          "sha256": "592a287c159bd0792ddd1f8dbdb532d61ab6bfb9072892adf69087cb9d63477b",
+          "bytes": 45128
+        },
+        "libwayland-client.so.0": {
+          "sha256": "fcf8575f94a354dd5c048473c3a926d45f52e85a4abd1fe84237f8cf766f8c69",
+          "bytes": 32656
+        },
+        "librt.so.1": {
+          "sha256": "852f8b6282787b8634f60f72af3624f2b85f86c6d5558313224558196365d997",
+          "bytes": 26524
+        },
+        "libffi.so.6": {
+          "sha256": "f1f29e302bfeaa255664c7c6fc401e371084cf082a06807d9e6a57a95408b6eb",
+          "bytes": 24096
+        },
+        "libgcc_s.so.1": {
+          "sha256": "e8e04c2ba37f94c209f4d85bc27b8d18e58d8da00e7915c4424bf83ea35d91ea",
+          "bytes": 38124
+        }
+      },
+      "observations": [
+        "PROBE BEGIN stage=blit library=/libGAL.so pointer_bytes=4",
+        "RETURN dlopen handle=0x15018",
+        "RETURN api.gcoOS_Construct(NULL, &os) status=0",
+        "RETURN api.gcoHAL_Construct(NULL, os, &hal) status=0",
+        "RETURN api.gcoHAL_SetHardwareType(hal, GAL_HARDWARE_2D) status=0",
+        "RETURN api.gco2D_Construct(hal, &engine) status=0",
+        "RETURN a->gcoSURF_Construct(hal, WIDTH, HEIGHT, 1, GAL_BITMAP, GAL_ARGB8888, GAL_POOL_DEFAULT, &s.object) status=0",
+        "RETURN a->gcoSURF_GetAlignedSize(s.object, &s.width, &s.height, &s.stride) status=0",
+        "RETURN a->gcoSURF_Lock(s.object, s.address, s.memory) status=0",
+        "RETURN api.gcoSURF_CPUCacheOperation(dst.object, GAL_CACHE_FLUSH) status=0",
+        "RETURN api.gco2D_SetTarget(engine, dst.address[0], (uint32_t)dst.stride, 0, dst.width) status=0",
+        "RETURN api.gco2D_SetClipping(engine, &clip) status=0",
+        "RETURN api.gco2D_DisableAlphaBlend(engine) status=0",
+        "RETURN a->gcoSURF_Construct(hal, WIDTH, HEIGHT, 1, GAL_BITMAP, GAL_ARGB8888, GAL_POOL_DEFAULT, &s.object) status=0",
+        "RETURN a->gcoSURF_GetAlignedSize(s.object, &s.width, &s.height, &s.stride) status=0",
+        "RETURN a->gcoSURF_Lock(s.object, s.address, s.memory) status=0",
+        "RETURN api.gcoSURF_CPUCacheOperation(src.object, GAL_CACHE_CLEAN) status=0",
+        "RETURN api.gco2D_SetColorSource(engine, src.address[0], (uint32_t)src.stride, GAL_ARGB8888, 0, src.width, 0, 0, 0) status=0",
+        "RETURN api.gco2D_SetSource(engine, &source) status=0",
+        "RETURN api.gco2D_Blit(engine, 1, &destination, 0xcc, 0xcc, GAL_ARGB8888) status=0",
+        "RETURN api.gco2D_Flush(engine) status=0",
+        "RETURN api.gcoHAL_Commit(hal, 1) status=0",
+        "RETURN api.gcoSURF_CPUCacheOperation(dst.object, GAL_CACHE_INVALIDATE) status=0",
+        "READBACK stage=blit pixels=128 mismatches=0 samples=a55a9669,a55a9669,ff0000ff,a55a9669",
+        "RETURN api.gcoSURF_Unlock(src.object, src.memory[0]) status=0",
+        "RETURN api.gcoSURF_Destroy(src.object) status=0",
+        "RETURN api.gcoSURF_Unlock(dst.object, dst.memory[0]) status=0",
+        "RETURN api.gcoSURF_Destroy(dst.object) status=0",
+        "RETURN api.gcoHAL_Commit(hal, 1) status=0",
+        "RETURN api.gco2D_Destroy(engine) status=0",
+        "RETURN api.gcoHAL_Destroy(hal) status=0",
+        "RETURN api.gcoOS_Destroy(os) status=0",
+        "PROBE PASS stage=blit"
+      ]
+    },
+    "init": {
+      "status": "trace-complete",
+      "workload_status": "unsupported-command",
+      "driver_probe_status": 0,
+      "insmod_exit_code": 0,
+      "libgal_direct": false,
+      "captured_2d_setup_probe": false,
+      "captured_setup_used": false,
+      "synthetic_2d_model": 800,
+      "synthetic_2d_features": 512,
+      "vg_control_probe": true,
+      "gpu_2d_draw_probe": true,
+      "legacy_2d_probe": true,
+      "generic_event_control_probe": true,
+      "tracer_sha256": "229f9f3e60c8465eda72cd21427d4d0c105fb0f42d91da34522e68cc95183761",
+      "pixels_validated": false,
+      "hardware_draw_observed": false,
+      "gpu_draws": [],
+      "gpu_filters": [
+        {
+          "core": 1,
+          "decoded": true,
+          "execution": "unsupported",
+          "pixels": 0,
+          "pc": "0x16ca0218",
+          "axis": 1,
+          "source": "0x30000000",
+          "destination": "0x30080000",
+          "source_size": [
+            64,
+            16
+          ],
+          "target_size": [
+            64,
+            32
+          ],
+          "plan_result": 0
+        }
+      ],
+      "pixel_readback": {
+        "pass": false,
+        "width": 16,
+        "height": 8,
+        "pixels": [],
+        "mismatches": []
+      },
+      "scope": "Original kernel, minimal initramfs, synthetic reset/FE, one CPU, icount shift 3; no GUI or physical timing claim",
+      "inputs": {
+        "qemu": {
+          "sha256": "1ffa427efee6c2278fc2b011390190de9ae83f48834dbe89fbeb042d0a4b2da7"
+        },
+        "kernel": {
+          "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+        },
+        "initrd": {
+          "sha256": "949ec1349841ba065b723db92c52bfadc29f545c2b92e1a74e8ab8112d098514"
+        },
+        "driver": {
+          "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+        },
+        "profile": {
+          "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+        }
+      },
+      "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3",
+      "workload_payloads": {
+        "emu-libgal-probe": {
+          "sha256": "475a0ed86dbfbe056eb4b0c3f4a86d0f66c46c145efae5d89bd88c8e324501fa",
+          "bytes": 15712
+        },
+        "emu-libgal-trace.so": {
+          "sha256": "cf6a3cd82acbc50f26e5aba00aaec070e03a3b33756b4590409ae5cb8cc07a9f",
+          "bytes": 10500
+        },
+        "libGAL.so": {
+          "sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3",
+          "bytes": 825964
+        },
+        "ld-linux.so.3": {
+          "sha256": "8b8924f5e7cb7f148b317eb389a58e27f3653300523ab4a3cc22480e7ab56632",
+          "bytes": 118196
+        },
+        "libdl.so.2": {
+          "sha256": "3053140c4efca21fa8b5a6113fcd5baf1d7583e235b2df1ff108dba132777cf2",
+          "bytes": 9704
+        },
+        "libc.so.6": {
+          "sha256": "398c50696f97d95d98917bb5be0f9ffcd4d77f2bad78a8f68933e025438cae41",
+          "bytes": 1152208
+        },
+        "libm.so.6": {
+          "sha256": "bb6fdfb49dd9942514de2a73c7baff9c696cfd8f9b427d8439cec7a0595f808b",
+          "bytes": 431624
+        },
+        "libpthread.so.0": {
+          "sha256": "fc4b5aba8cdfe17322543ea639cc4a1dee82d99543e9c03b33f662f6b3b723f1",
+          "bytes": 84376
+        },
+        "libgc_wayland_protocol.so.0": {
+          "sha256": "ed2724cc2e7f42289a7d9850fc10a90292168be6f0bafe36777ba8730edff20d",
+          "bytes": 5236
+        },
+        "libwayland-server.so.0": {
+          "sha256": "592a287c159bd0792ddd1f8dbdb532d61ab6bfb9072892adf69087cb9d63477b",
+          "bytes": 45128
+        },
+        "libwayland-client.so.0": {
+          "sha256": "fcf8575f94a354dd5c048473c3a926d45f52e85a4abd1fe84237f8cf766f8c69",
+          "bytes": 32656
+        },
+        "librt.so.1": {
+          "sha256": "852f8b6282787b8634f60f72af3624f2b85f86c6d5558313224558196365d997",
+          "bytes": 26524
+        },
+        "libffi.so.6": {
+          "sha256": "f1f29e302bfeaa255664c7c6fc401e371084cf082a06807d9e6a57a95408b6eb",
+          "bytes": 24096
+        },
+        "libgcc_s.so.1": {
+          "sha256": "e8e04c2ba37f94c209f4d85bc27b8d18e58d8da00e7915c4424bf83ea35d91ea",
+          "bytes": 38124
+        }
+      },
+      "gpu_stop": {
+        "core": 1,
+        "result": 4,
+        "pc": "0x16ca0218",
+        "header": "0x080104a5",
+        "snapshot_header_matches": true
+      },
+      "observations": [
+        "PROBE BEGIN stage=init library=/libGAL.so pointer_bytes=4",
+        "RETURN dlopen handle=0x15018",
+        "RETURN api.gcoOS_Construct(NULL, &os) status=0",
+        "RETURN api.gcoHAL_Construct(NULL, os, &hal) status=0",
+        "RETURN api.gcoHAL_SetHardwareType(hal, GAL_HARDWARE_2D) status=0",
+        "RETURN api.gcoHAL_Get2DEngine(hal, &engine) status=0"
+      ]
+    }
+  }
+}

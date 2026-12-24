@@ -1,0 +1,17 @@
+{
+  "scope": "Separate read-only private RSP snapshot at stopped first VR kick; exact logical64x16 ARGB bytes, not assumed zero; no memory contents published.",
+  "public_tracer_sha256": "6beff8fd24287f3b16e23c0ee908e198f85d6f90856c1d71932b862f0426e9bf",
+  "instrumented_private_tracer_sha256": "ddd92c45b4589a9ddffd95ed2e4a581d7216d20380b0b89950254903f986ce66",
+  "qemu_sha256": "1ffa427efee6c2278fc2b011390190de9ae83f48834dbe89fbeb042d0a4b2da7",
+  "kernel_sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240",
+  "initrd_sha256": "949ec1349841ba065b723db92c52bfadc29f545c2b92e1a74e8ab8112d098514",
+  "check": {
+    "base": "0x30000000",
+    "stride": 1024,
+    "width": 64,
+    "height": 16,
+    "sha256": "bef983449d6c660775f0be689d99d9e72d6ec2f768b92e1d1149008509ca8e06",
+    "nonzero_bytes": 17,
+    "first_nonzero": 0
+  }
+}

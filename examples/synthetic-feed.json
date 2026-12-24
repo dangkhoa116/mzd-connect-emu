@@ -1,0 +1,1442 @@
+[
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 500
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 700
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 490
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 690
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 480
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 680
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 470
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 670
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 460
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 660
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 450
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 650
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 440
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 640
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 430
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 630
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 420
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 620
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 410
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 610
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 400
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 600
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 390
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 590
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 380
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 580
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 370
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 570
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 360
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 560
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 350
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 550
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 340
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 540
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 330
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 530
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 320
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 520
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 310
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 510
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 300
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 500
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 290
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 490
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 280
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 480
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 270
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 470
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 260
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 460
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 250
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 450
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 240
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 440
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 230
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 430
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 220
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 420
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 210
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 410
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 200
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 400
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 190
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 390
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 180
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 380
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 170
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 370
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 160
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 360
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 150
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 350
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 140
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 340
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 130
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 330
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 120
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 320
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 110
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 310
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 100
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 300
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 90
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 290
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 80
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 280
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 70
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 270
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 60
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 260
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 250
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 240
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 230
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 220
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 210
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 200
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 190
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 180
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 170
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 160
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 150
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 140
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 130
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 120
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  },
+  {
+    "gps": {
+      "ok": true,
+      "kmh": 60
+    },
+    "road": {
+      "limit": 60,
+      "name": "Synthetic test road"
+    },
+    "ahead": [
+      {
+        "type": 11,
+        "dist": 50
+      },
+      {
+        "type": 1,
+        "limit": 70,
+        "dist": 110
+      }
+    ],
+    "say": {
+      "n": 0
+    }
+  }
+]

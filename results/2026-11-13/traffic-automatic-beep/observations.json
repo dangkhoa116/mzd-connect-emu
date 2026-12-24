@@ -1,0 +1,241 @@
+[
+  {
+    "session_id": "9edda3ba374841a08c4442dfa2676622",
+    "scenario": "after_RTC_s2idle",
+    "phases": [
+      {
+        "phase": "baseline",
+        "monotonic_ms": 140160,
+        "counter": 0
+      },
+      {
+        "phase": "idle",
+        "monotonic_ms": 145370,
+        "counter": 1
+      },
+      {
+        "phase": "music",
+        "monotonic_ms": 151750,
+        "counter": 2
+      },
+      {
+        "phase": "duplicate_counter",
+        "monotonic_ms": 156960,
+        "counter": 2
+      },
+      {
+        "phase": "call",
+        "monotonic_ms": 164160,
+        "counter": 3
+      },
+      {
+        "phase": "after_call",
+        "monotonic_ms": 170920,
+        "counter": 4
+      }
+    ],
+    "original_manager_callbacks": [
+      {
+        "sessionId": 1,
+        "newFocus": "gained"
+      },
+      {
+        "sessionId": 1,
+        "newFocus": "temporarilyLost"
+      },
+      {
+        "sessionId": 2,
+        "newFocus": "gained"
+      },
+      {
+        "sessionId": 2,
+        "newFocus": "lost"
+      },
+      {
+        "sessionId": 1,
+        "newFocus": "gained"
+      },
+      {
+        "sessionId": 1,
+        "newFocus": "lost"
+      }
+    ],
+    "two_sessions_closed": true,
+    "feed_restored_and_producer_resumed": true,
+    "original_beep_requests": 0,
+    "native_beep_audio_verified": false,
+    "raw_probe_reply_sha256": "851df3b01b71ddcd7f04baa46331f4d230ceac0eb9bb04cb266caeed558b305d",
+    "snapshots": [
+      {
+        "source": "1794543735871492499-vehicle_status-private.log",
+        "sha256": "d1421649087652d35d22f233183cda6ecd7ace283c18c3937da665de1cf3524b",
+        "original_beep_requests": 0,
+        "suspend_success": 0,
+        "suspend_fail": 0,
+        "s2idle_entry_exit": false
+      },
+      {
+        "source": "1794543781528144841-vehicle_status-private.log",
+        "sha256": "3c5b55cacf10589541f0a74164e575ba9d55cc65ace6dfd2576758f8eac8cb33",
+        "original_beep_requests": 0,
+        "suspend_success": 1,
+        "suspend_fail": 0,
+        "s2idle_entry_exit": true
+      },
+      {
+        "source": "1794543819927622202-vehicle_status-private.log",
+        "sha256": "d41448667dcf88df60cc0d3bef1b79bd965a77621c635ff273a7a9a51e7c0833",
+        "original_beep_requests": 0,
+        "suspend_success": 1,
+        "suspend_fail": 0,
+        "s2idle_entry_exit": true
+      }
+    ],
+    "boot_ids": [
+      "cdcf0769-8181-4035-a206-409326bf26c0",
+      "6593234b-1f70-4362-a218-a51ed5b07f53"
+    ],
+    "fresh_alive_statuses": 2,
+    "final_qmp_reset_count": null,
+    "errors": [
+      "Native guest rebooted during operation",
+      "Native guest stopped before the requested condition",
+      "Native guest stopped before the requested condition",
+      "No native framebuffer available yet; no image is fabricated",
+      "Native guest control is not ready; prepare with --agent-control and wait for agent_ready",
+      "Native guest control is not ready; prepare with --agent-control and wait for agent_ready"
+    ],
+    "launcher_timeout": true,
+    "suspend_replies": [
+      {
+        "reply": "DISPLAY_APPLIED blank\nKERNEL_SUSPEND_RETURNED mode=freeze boot_elapsed=5.268195 monotonic_elapsed=5.267478 suspended_seconds=0.000717\nDISPLAY_APPLIED normal\n",
+        "scope": "Actual generic-kernel suspend request; verify counters, same boot and restored UI",
+        "imx6_deep_sleep_verified": false,
+        "resume_verified": false
+      }
+    ],
+    "firmware_reboot_replies": [
+      {
+        "method_call_completed": true,
+        "firmware_reply": "method return sender=:1.6 -> dest=:1.204 reply_serial=2\n   int32 100\n",
+        "previous_boot_id": "cdcf0769-8181-4035-a206-409326bf26c0",
+        "reset_verified": false,
+        "next": "Observe QMP RESET, a new boot_id and fresh guest UI; a method reply alone is not a reboot"
+      }
+    ]
+  },
+  {
+    "session_id": "4e47f275cb8447e2acd3e392ee29ca73",
+    "scenario": "after_original_SafeReboot",
+    "phases": [
+      {
+        "phase": "baseline",
+        "monotonic_ms": 165440,
+        "counter": 0
+      },
+      {
+        "phase": "idle",
+        "monotonic_ms": 170660,
+        "counter": 1
+      },
+      {
+        "phase": "music",
+        "monotonic_ms": 177070,
+        "counter": 2
+      },
+      {
+        "phase": "duplicate_counter",
+        "monotonic_ms": 182290,
+        "counter": 2
+      },
+      {
+        "phase": "call",
+        "monotonic_ms": 189500,
+        "counter": 3
+      },
+      {
+        "phase": "after_call",
+        "monotonic_ms": 196230,
+        "counter": 4
+      }
+    ],
+    "original_manager_callbacks": [
+      {
+        "sessionId": 1,
+        "newFocus": "gained"
+      },
+      {
+        "sessionId": 1,
+        "newFocus": "temporarilyLost"
+      },
+      {
+        "sessionId": 2,
+        "newFocus": "gained"
+      },
+      {
+        "sessionId": 2,
+        "newFocus": "lost"
+      },
+      {
+        "sessionId": 1,
+        "newFocus": "gained"
+      },
+      {
+        "sessionId": 1,
+        "newFocus": "lost"
+      }
+    ],
+    "two_sessions_closed": true,
+    "feed_restored_and_producer_resumed": true,
+    "original_beep_requests": 0,
+    "native_beep_audio_verified": false,
+    "raw_probe_reply_sha256": "1c6ab55aed9234a04d3a2f8a63e8b737b4ea00ff9522fb4fec64ec817796f411",
+    "snapshots": [
+      {
+        "source": "1794553219611614777-vehicle_status-private.log",
+        "sha256": "4760c1be8e367048e36c50f4acd63399b00d35008cd6db2012b23f70c8a0b0ef",
+        "original_beep_requests": 0,
+        "suspend_success": 0,
+        "suspend_fail": 0,
+        "s2idle_entry_exit": false
+      },
+      {
+        "source": "1794553231983599777-vehicle_status-private.log",
+        "sha256": "3956359f0c1b96f100bbe417036a56403332a0756f696a1fbdf11fce09e9c620",
+        "original_beep_requests": 0,
+        "suspend_success": 0,
+        "suspend_fail": 0,
+        "s2idle_entry_exit": false
+      },
+      {
+        "source": "1794553281210738508-vehicle_status-private.log",
+        "sha256": "450bf57ac87589fadc65e394c60d6eec965de758f86598115a591ba3c60de209",
+        "original_beep_requests": 0,
+        "suspend_success": 0,
+        "suspend_fail": 0,
+        "s2idle_entry_exit": false
+      }
+    ],
+    "boot_ids": [
+      "7cb2f7ca-83cc-4239-8b0e-1e36fedd680d",
+      "d8079fd4-7b9d-4f12-a3a3-1ec5c1b9e0e5"
+    ],
+    "fresh_alive_statuses": 3,
+    "final_qmp_reset_count": 1,
+    "errors": [
+      "Native guest rebooted during operation",
+      "VIP switch buttons require --lab-vehicle and enter/back/home"
+    ],
+    "launcher_timeout": false,
+    "suspend_replies": [],
+    "firmware_reboot_replies": [
+      {
+        "method_call_completed": true,
+        "firmware_reply": "method return sender=:1.6 -> dest=:1.63 reply_serial=2\n   int32 100\n",
+        "previous_boot_id": "7cb2f7ca-83cc-4239-8b0e-1e36fedd680d",
+        "reset_verified": false,
+        "next": "Observe QMP RESET, a new boot_id and fresh guest UI; a method reply alone is not a reboot"
+      }
+    ]
+  }
+]

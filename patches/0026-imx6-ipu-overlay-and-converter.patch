@@ -1,0 +1,231 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -92,6 +92,7 @@
+ #define CMU_IPU_CHANNEL 23
+ #define CMU_IPU_BIT (1u << CMU_IPU_CHANNEL)
+ #define CMU_IPU_PIXELS (1024u * 768u)
++#define CMU_IPU_WORK ((CMU_IPU_MAX_SIDE + 1u) * CMU_IPU_MAX_SIDE * 4u)
+ 
+ static bool cmu_ipu_phys_read(void *opaque, uint32_t address, void *data,
+                               size_t size)
+@@ -104,6 +105,40 @@
+                              MEMTXATTRS_UNSPECIFIED, data, size) == MEMTX_OK;
+ }
+ 
++static bool cmu_ipu_phys_write(void *opaque, uint32_t address, const void *data,
++                               size_t size)
++{
++    (void)opaque;
++    if (address < 0x10000000 || (uint64_t)address + size > 0x50000000) {
++        return false;
++    }
++    return address_space_write(&address_space_memory, address,
++                               MEMTXATTRS_UNSPECIFIED, data, size) == MEMTX_OK;
++}
++
++/* Foreground channel through the display processor, over s->pixels. */
++static void cmu_ipu_foreground(CmuIpuProbe *s, const CmuIpuLayout *layout)
++{
++    const uint32_t *dp = &s->store[0x340000 / 4];
++    CmuIpuImage image;
++    CmuIpuResult result;
++
++    if (!s->foreground_shown || !(dp[CMU_DP_COM_CONF] & CMU_DP_FG_ON)) {
++        return;
++    }
++    result = cmu_ipu_image(s->foreground, 0, &image);
++    if (result == CMU_IPU_OK) {
++        const uint8_t *argb = layout->bytes_per_pixel == 4 ? s->scratch : NULL;
++        result = cmu_dp_combine(s->pixels, layout->width, layout->height, argb, &image, dp,
++                                cmu_ipu_phys_read, NULL);
++    }
++    if (result != CMU_IPU_OK && s->logs++ < 16) {
++        fprintf(stderr, "CMU IPU overlay stopped: result=%u conf=%08x format=%u %ux%u\n", result,
++                dp[CMU_DP_COM_CONF], cmu_ipu_field(s->foreground, 1, 85, 4),
++                cmu_ipu_field(s->foreground, 0, 125, 13) + 1, cmu_ipu_field(s->foreground, 0, 138, 12) + 1);
++    }
++}
++
+ static void cmu_ipu_update(void *opaque)
+ {
+     CmuIpuProbe *s = opaque;
+@@ -131,6 +166,9 @@
+         }
+         return;
+     }
++    if (s->work) {
++        cmu_ipu_foreground(s, &layout);
++    }
+     qemu_console_resize(s->con, layout.width, layout.height);
+     surface = qemu_console_surface(s->con);
+     if (surface_bits_per_pixel(surface) != 32) {
+@@ -149,8 +187,8 @@
+ /* Refresh model for cmu-ipu-refresh-probe. Offsets and buffer rules: Linux
+  * 3.0.35 drivers/mxc/ipu3 (GPLv2). Buffers flip at a fixed 60 Hz (assumed),
+  * then channel end-of-frame and new-frame-ack interrupts are raised. The
+- * third buffer of the background channel lives in parameter word 69. Overlay
+- * channels get interrupts but are not composed into the picture.
++ * third buffers of channels 23 and 27 live in parameter words 69 and 70. The
++ * foreground is composed only with cmu-ipu-overlay-probe.
+  */
+ enum { CMU_IPU_CTRL = 0x20003c, CMU_IPU_STAT = 0x200200, CMU_IPU_CUR = 0x20023c,
+        CMU_IPU_GPR = 0x2000ac, CMU_IPU_TRIPLE = 0x200178, CMU_IPU_CUR3 = 0x200258, CMU_IPU_RDY2 = 0x200288 };
+@@ -191,11 +229,69 @@
+     return current;
+ }
+ 
++/* Parameters of a shown channel, with its current buffer moved to buffer 0. */
++static void cmu_ipu_latch(CmuIpuProbe *s, unsigned channel, unsigned current, uint32_t *cpmem)
++{
++    memcpy(cpmem, &s->store[(0x300000 + channel * 64) / 4], 64);
++    if (current == 2) {
++        uint32_t third = s->store[(0x300000 + (channel == 27 ? 70 : 69) * 64) / 4 + 8];
++        cpmem[8] = (cpmem[8] & ~0x1fffffffu) | (third & 0x1fffffff);
++    } else if (current == 1) {
++        cpmem[8] = (cpmem[8] & ~0x1fffffffu) | cmu_ipu_field(cpmem, 1, 29, 29);
++    }
++}
++
++/* Image converter: memory to memory tasks finish at once, when the task, both
++ * channels and buffer 0 on both sides are ready. A refused task never ends, so
++ * the original driver reports its own time-out. Rotation and colour space
++ * conversion inside the converter are refused. */
++static void cmu_ipu_tasks(CmuIpuProbe *s)
++{
++    static const struct { uint8_t in, out, enable, resize; uint32_t extra; } tasks[] = {
++        { 12, 20, 0, 1, 0x6 }, { 12, 21, 8, 2, 0x1e00 }, { 11, 22, 16, 3, 0x1e0000 } };
++    const uint32_t *ic = &s->store[0x220000 / 4];
++
++    for (unsigned i = 0; i < ARRAY_SIZE(tasks); i++) {
++        uint32_t both = 1u << tasks[i].in | 1u << tasks[i].out;
++        const uint32_t *in = &s->store[(0x300000 + tasks[i].in * 64) / 4];
++        const uint32_t *out = &s->store[(0x300000 + tasks[i].out * 64) / 4];
++        CmuIpuImage source, target;
++        CmuIpuResult result;
++
++        if (!(ic[0] & 1u << tasks[i].enable) || (s->store[0x208004 / 4] & both) != both ||
++            (s->ready[0] & both) != both) {
++            continue;
++        }
++        result = ic[0] & tasks[i].extra ? CMU_IPU_UNSUPPORTED : cmu_ipu_image(in, 0, &source);
++        if (result == CMU_IPU_OK) {
++            result = cmu_ipu_image(out, 0, &target);
++        }
++        if (result == CMU_IPU_OK) {
++            result = cmu_ipu_convert(&source, &target, ic[tasks[i].resize], s->work, CMU_IPU_WORK,
++                                     cmu_ipu_phys_read, cmu_ipu_phys_write, NULL);
++        }
++        s->ready[0] &= ~both;
++        if (result != CMU_IPU_OK) {
++            if (s->logs++ < 16) {
++                fprintf(stderr, "CMU IPU convert stopped: result=%u task=%u conf=%08x resize=%08x formats=%u,%u\n",
++                        result, i, ic[0], ic[tasks[i].resize], cmu_ipu_field(in, 1, 85, 4),
++                        cmu_ipu_field(out, 1, 85, 4));
++            }
++            continue;
++        }
++        s->store[CMU_IPU_STAT / 4] |= both;
++        s->store[CMU_IPU_STAT / 4 + 2] |= both;
++        cmu_ipu_irq(s);
++    }
++}
++
+ static void cmu_ipu_refresh(void *opaque)
+ {
+     CmuIpuProbe *s = opaque;
+     uint32_t *enabled = &s->store[0x208004 / 4];
+     static const uint8_t channels[] = { 23, 27, 28 };
++
++    s->foreground_shown = false;
+     timer_mod(s->timer, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + NANOSECONDS_PER_SECOND / 60);
+     for (unsigned i = 0; i < ARRAY_SIZE(channels); i++) {
+         uint32_t bit = 1u << channels[i];
+@@ -207,14 +303,12 @@
+         s->store[CMU_IPU_STAT / 4] |= bit;
+         s->store[CMU_IPU_STAT / 4 + 2] |= bit;
+         if (channels[i] == CMU_IPU_CHANNEL) {
+-            memcpy(s->cpmem, &s->store[(0x300000 + CMU_IPU_CHANNEL * 64) / 4], sizeof(s->cpmem));
+-            if (current == 2) {
+-                uint32_t third = s->store[(0x300000 + 69 * 64) / 4 + 8];
+-                s->cpmem[8] = (s->cpmem[8] & ~0x1fffffffu) | (third & 0x1fffffff);
+-                current = 0;
+-            }
+-            s->current = current;
++            cmu_ipu_latch(s, CMU_IPU_CHANNEL, current, s->cpmem);
++            s->current = 0;
+             s->frames++;
++        } else if (channels[i] == 27) {
++            cmu_ipu_latch(s, 27, current, s->foreground);
++            s->foreground_shown = true;
+         }
+     }
+     cmu_ipu_irq(s);
+@@ -254,6 +348,9 @@
+             cmu_ipu_refresh(s);
+         }
+     }
++    if (s->work && (offset == 0x200268 || offset == 0x208004 || offset == 0x220000)) {
++        cmu_ipu_tasks(s);
++    }
+     return true;
+ }
+ 
+@@ -1539,6 +1636,18 @@
+             s->cmu_ipu.timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, cmu_ipu_refresh, &s->cmu_ipu);
+             s->cmu_ipu.irq = qdev_get_gpio_in(gic, FSL_IMX6_IPU1_SYNC_IRQ);
+         }
++        if (s->cmu_ipu_refresh_probe && s->cmu_ipu_overlay_probe) {
++            /* The second unit has no display here, only its converter. */
++            CmuIpuProbe *second = &s->cmu_ipu2;
++            s->cmu_ipu.work = g_malloc(CMU_IPU_WORK);
++            second->work = g_malloc(CMU_IPU_WORK);
++            second->store = g_malloc0(FSL_IMX6_IPU_2_SIZE);
++            second->timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, cmu_ipu_refresh, second);
++            second->irq = qdev_get_gpio_in(gic, FSL_IMX6_IPU2_SYNC_IRQ);
++            memory_region_init_io(&second->mmio, OBJECT(dev), &cmu_ipu_ops, second,
++                                  "cmu.ipu2-converter-probe", FSL_IMX6_IPU_2_SIZE);
++            memory_region_add_subregion(get_system_memory(), FSL_IMX6_IPU_2_ADDR, &second->mmio);
++        }
+         s->cmu_ipu.con = graphic_console_init(dev, 0, &cmu_ipu_gfx_ops, &s->cmu_ipu);
+         memory_region_init_io(&s->cmu_ipu.mmio, OBJECT(dev), &cmu_ipu_ops,
+                               &s->cmu_ipu, "cmu.ipu1-scanout-probe", FSL_IMX6_IPU_1_SIZE);
+@@ -1636,6 +1745,8 @@
+                      cmu_gpu_vr_filter_approx, false),
+     DEFINE_PROP_BOOL("cmu-ipu-refresh-probe", FslIMX6State,
+                      cmu_ipu_refresh_probe, false),
++    DEFINE_PROP_BOOL("cmu-ipu-overlay-probe", FslIMX6State,
++                     cmu_ipu_overlay_probe, false),
+     DEFINE_PROP_BOOL("cmu-ipu-scanout-probe", FslIMX6State,
+                      cmu_ipu_scanout_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-vg-control-probe", FslIMX6State,
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -60,6 +60,7 @@
+ #include "hw/misc/cmu-gpu-3d.h"
+ #include "hw/misc/cmu-gpu-2d-raster.h"
+ #include "hw/misc/cmu-ipu-scanout.h"
++#include "hw/misc/cmu-ipu-overlay.h"
+ #include "ui/console.h"
+ 
+ typedef struct CmuDrawTarget {
+@@ -105,6 +106,10 @@
+     qemu_irq irq;
+     uint64_t frames;
+     unsigned current;
++    /* cmu-ipu-overlay-probe only: converter work memory, foreground channel. */
++    uint8_t *work;
++    uint32_t foreground[16];
++    bool foreground_shown;
+     MemoryRegion mmio;
+     uint32_t cpmem[16], enabled, ready[2];
+     uint32_t *pixels;
+@@ -150,7 +155,8 @@
+     CmuGpuResetProbe   cmu_gpu[3];
+     bool               cmu_ipu_scanout_probe;
+     bool               cmu_ipu_refresh_probe;
+-    CmuIpuProbe        cmu_ipu;
++    bool               cmu_ipu_overlay_probe;
++    CmuIpuProbe        cmu_ipu, cmu_ipu2;
+     MemoryRegion       caam_mmio;
+     uint32_t           cmu_caam_regs[0x10000 / 4];
+     MemoryRegion       ocram;

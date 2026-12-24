@@ -1,0 +1,65 @@
+{
+  "traffic_branch": "fix-log-collection",
+  "traffic_commit": "9b51563a5869007d01ab7d9f506555383990dd05",
+  "version": "1.3.10",
+  "source_sha256": {
+    "speedmapd.lua": "ebfc3ad659e2231861e3d5b134e6d1746f20590d23989b7323283976135f18f7",
+    "speedmap-cmd.lua": "2a976d3738c4c59320c53cffa573a713712341e709129dd16f92e3a97695961e",
+    "speedmap.js": "c528695818ec61c220d56cdbd0429237773c3a7f7679704ba7fe139567a24b3d",
+    "speedmap.css": "49d6ff76acf62dbda1cd6c619cb1410ad2a16da460b1854a9ff4500d47d285e0",
+    "speedmap.bin": "b5fcf2ca0ae6f8fead3eff610b84dec0016b54e59111d7168c20268327f9e6f9",
+    "start.sh": "5282f8b80e015941e1e62748bd01641e456b4ce132c1f8495f661665774a8981",
+    "harness.lua": "d0650ef3a2fd2ca4a8ac087e485d39048ea0d2e488815dd90a6ab3e2d3097e38",
+    "monitor.js": "9c2ee3861d3bbb0c38164d8c8949897619a6e6efcfafbc3fe51309f0e831326a",
+    "speedmap-memory.lua": "d4251ac42388f1bd22ad74f03a1707808ea789b71e0678e2cfc1b682a7c8caba",
+    "pressure.lua": "b9c6f43894131d0cf597232318b4ca5a55c1b37efc4fcb68a8335d9306e19351"
+  },
+  "analyzer_sha256": "a0abf957323d00d543a7b563869d133074092a25b8b664c3f702a07b181219fc",
+  "route_sha256": "7a8b98faad2bf114230081dba8192cfeacf6ab68b8448d75c89b686cfd0cc77b",
+  "trace_fixes": 8336,
+  "feed_selection": "xhr-http",
+  "guest_seconds_requested": 150,
+  "host_wall_seconds": 177.60314481401292,
+  "kernel_sha256": "82e2368205ee52468cda3c2eebd6472daba2716c855941b4aca5d46da6e4aeac",
+  "initrd_sha256": "d3a53af1b0d0cf9416122dc886201e5425ee98c57accc04a5d2e59137e8b4222",
+  "mcu_simulator_sha256": "44ab68c315741b357f822d6197d379e373662112298a56547139b06dea14d6f4",
+  "mcu_image_sha256": "05cbbe9788b91df4eb6293795175ee7a10a925b714d686f7b42191de268d73aa",
+  "guest_ram_mib": 1024,
+  "guest_cpus": 2,
+  "pressure_worker": "Lab only; delay 35s, anonymous 8MiB blocks, max880MiB, stop above90%, hold18s then release",
+  "staged_sha256": {
+    "speedmap-cmd.lua": "2a976d3738c4c59320c53cffa573a713712341e709129dd16f92e3a97695961e",
+    "trace.csv": "fe70157b3f0aecd7e080346b60cf78fd2c74b0c88f871c882e879052ca546d98",
+    "speedmap-memory.lua": "d4251ac42388f1bd22ad74f03a1707808ea789b71e0678e2cfc1b682a7c8caba",
+    "pressure.lua": "b9c6f43894131d0cf597232318b4ca5a55c1b37efc4fcb68a8335d9306e19351",
+    "speedmap.js": "c528695818ec61c220d56cdbd0429237773c3a7f7679704ba7fe139567a24b3d",
+    "start.sh": "5282f8b80e015941e1e62748bd01641e456b4ce132c1f8495f661665774a8981",
+    "index.html": "14a86ad5b2b63a2f4e09f0523d81817edca52755a32f56a4a9ed3c0d79f2fc3b",
+    "speedmapd.lua": "ebfc3ad659e2231861e3d5b134e6d1746f20590d23989b7323283976135f18f7",
+    "cfg": "a9c2f18c68c56c40ee818a7ce7c63380a024156f2c61c4b5f2b61e92a0397a1e",
+    "speedmap.css": "49d6ff76acf62dbda1cd6c619cb1410ad2a16da460b1854a9ff4500d47d285e0",
+    "harness.lua": "d0650ef3a2fd2ca4a8ac087e485d39048ea0d2e488815dd90a6ab3e2d3097e38",
+    "monitor.js": "f5ff53d5ef4bb4b8f930ade043c5acf6805be37d5a6bd292ff77db06470e438e",
+    "index.original.html": "b0e116b941f29078ced19b864a1b888cf76d8bc3e4974af081efca4693e5c420",
+    "speedmap.bin": "b5fcf2ca0ae6f8fead3eff610b84dec0016b54e59111d7168c20268327f9e6f9"
+  },
+  "archives": {
+    "speedmap-update-1.3.10-memory.zip": {
+      "bytes": 1742515,
+      "sha256": "c83555cb95b981e998a380069f3e839f8bfb6f9bec663040e72ea907978b4d4e",
+      "contains_map": false
+    },
+    "speedmap-usb-1.3.10-memory.zip": {
+      "bytes": 53553944,
+      "sha256": "8c3c38cad654acc7d11399bca2f4a28014fb1295920ceef952be6fce27374544",
+      "contains_map": true
+    }
+  },
+  "original_kernel": false,
+  "vivante_rendering": false,
+  "physical_audio_validated": false,
+  "physical_flash_durability_validated": false,
+  "snapshot_storage": true,
+  "production_installer_run_on_host": false,
+  "console_export": "Temporarily set printk console level1 only during serial artifact export; ring buffer and MCU host logs preserved, restore original level afterward"
+}

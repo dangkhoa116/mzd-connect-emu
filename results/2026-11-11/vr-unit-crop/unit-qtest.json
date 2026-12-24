@@ -1,0 +1,645 @@
+{
+  "pass": true,
+  "checks": {
+    "horizontal_delta_nonzero_origins_strides_mask_unmask_ack": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": true,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": [
+        2,
+        1,
+        3,
+        2,
+        8,
+        4
+      ],
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": true,
+      "stopped": {
+        "result": 2,
+        "pc": 268567088,
+        "header": 268435456
+      },
+      "expected_stop_pc": 268567088,
+      "destination_sha256": "a7b8625e0bd466c7325241599b9148574da7ffc5f1083d1481cf19f7af153441",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "vertical_delta_nonzero_origins_strides_event": {
+      "pass": true,
+      "axis": 1,
+      "copy_expected": true,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": [
+        2,
+        1,
+        3,
+        2,
+        8,
+        4
+      ],
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 2,
+        "pc": 268567088,
+        "header": 268435456
+      },
+      "expected_stop_pc": 268567088,
+      "destination_sha256": "a7b8625e0bd466c7325241599b9148574da7ffc5f1083d1481cf19f7af153441",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "copy_without_event_has_no_irq": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": true,
+      "event_in_program": false,
+      "expected_source_sample_and_target_rect": [
+        2,
+        1,
+        3,
+        2,
+        8,
+        4
+      ],
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 2,
+        "pc": 268567080,
+        "header": 268435456
+      },
+      "expected_stop_pc": 268567080,
+      "destination_sha256": "a7b8625e0bd466c7325241599b9148574da7ffc5f1083d1481cf19f7af153441",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "cropped_horizontal_pixels_guards_event": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": true,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": [
+        3,
+        2,
+        4,
+        3,
+        6,
+        2
+      ],
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 2,
+        "pc": 268567088,
+        "header": 268435456
+      },
+      "expected_stop_pc": 268567088,
+      "destination_sha256": "802ebcad3abb25e01675acfca56e7debffbdfa4cd5588fe7fa0e80b689d34bed",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "cropped_vertical_pixels_guards_event": {
+      "pass": true,
+      "axis": 1,
+      "copy_expected": true,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": [
+        3,
+        2,
+        4,
+        3,
+        6,
+        2
+      ],
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 2,
+        "pc": 268567088,
+        "header": 268435456
+      },
+      "expected_stop_pc": 268567088,
+      "destination_sha256": "802ebcad3abb25e01675acfca56e7debffbdfa4cd5588fe7fa0e80b689d34bed",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "cropped_copy_preserves_live_draw_origin_and_clip": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": true,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": [
+        3,
+        2,
+        4,
+        3,
+        6,
+        2
+      ],
+      "follow_draw_proves_live_origin_clip_preserved": true,
+      "event_masked_initially": true,
+      "stopped": {
+        "result": 2,
+        "pc": 268567136,
+        "header": 268435456
+      },
+      "expected_stop_pc": 268567136,
+      "destination_sha256": "dc03b1ccfba1d6ee6cba1c4f3df94c694a26a7c5814d3dc787f7a040a0958ac3",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "k9_non_delta": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "balanced_single_phase_non_delta": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "scaled_k1": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "format": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "alpha": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "fraction": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "one_pass": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "virtual_source": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "virtual_target": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "overlap": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "ocram_source": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "ocram_target": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "mmio_source": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "mmio_target": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "late_source_span_outside_ram": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "late_target_span_outside_ram": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "cropped_origin_below_bbox_left": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "cropped_origin_below_bbox_top": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "cropped_origin_outside_bbox": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "cropped_sample_right_beyond_bbox": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "cropped_sample_bottom_beyond_bbox": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "cropped_late_source_span_outside_ram": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "cropped_late_target_span_outside_ram": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "default_off_delta_is_unsupported": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "default_off_cropped_delta_is_unsupported": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "expected_source_sample_and_target_rect": null,
+      "follow_draw_proves_live_origin_clip_preserved": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "unit_copy_without_draw_fails_realize": {
+      "pass": true,
+      "exit_code": 1
+    }
+  },
+  "error": null,
+  "qemu_sha256": "e072338b6349d84433572d18360887736a5a211531a997eb127c289158d64a1e",
+  "scope": "Synthetic ARM branch-to-self and qtest, no firmware. Opt-in logical ARGB unit-copy with all17 center-delta phases, unit scale, physical canonical RAM, bounded source subwindows, nonoverlap and atomic bounds. No physical GPU FIR, prefetch/cache/fault order, timing or full-CMU validation.",
+  "physical_gpu_validated": false,
+  "general_filtering_validated": false
+}

@@ -1,0 +1,1075 @@
+{
+  "tool_count": 39,
+  "tools": [
+    {
+      "name": "native_doctor",
+      "description": "Check actual QEMU/kernel/initrd/disks, guest.json and live-control capability.\n\n    Omit profile to use CMU_NATIVE_CONFIG. Does not launch or substitute a simulator.\n    ",
+      "inputSchema": {
+        "properties": {
+          "profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Profile"
+          }
+        },
+        "title": "native_doctorArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_doctorDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_start",
+      "description": "Start the real native software-system runner with snapshots and private sockets.\n\n    Returns after host control connects. Guest boot continues asynchronously. A\n    prepared guest can still auto-exit at its own guest_seconds before this host limit.\n    Optional lab_fixture selects a private fixture directory on a --lab-network\n    profile, with no external lab_server_port. This server owns its loopback TLS\n    listener and temporary profile; input files are not rewritten.\n    ",
+      "inputSchema": {
+        "properties": {
+          "profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Profile"
+          },
+          "seconds": {
+            "default": 900,
+            "maximum": 3600,
+            "minimum": 10,
+            "title": "Seconds",
+            "type": "integer"
+          },
+          "lab_fixture": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lab Fixture"
+          }
+        },
+        "title": "native_startArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_startDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_capabilities",
+      "description": "List prepared profile options and the coverage guide; never assert hardware/UI verification.",
+      "inputSchema": {
+        "properties": {
+          "profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Profile"
+          }
+        },
+        "title": "native_capabilitiesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_capabilitiesDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_fixture_select",
+      "description": "Select response failures/version on this MCP's owned HTTPS fixture, without changing guest settings.",
+      "inputSchema": {
+        "properties": {
+          "mode": {
+            "default": "ok",
+            "enum": [
+              "ok",
+              "auth",
+              "closed",
+              "limit",
+              "bad_hash",
+              "slow",
+              "truncate"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "maximum": 4294967295,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Version"
+          }
+        },
+        "title": "native_fixture_selectArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_fixture_selectDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_fixture_status",
+      "description": "Read bounded fixture response counts; excludes auth, certificates and arbitrary URL/query strings.",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_fixture_statusArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_fixture_statusDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_status",
+      "description": "Read actual QMP run state, observed service events and guest process liveness.\n\n    HomeScreen/UI identity is not guessed. Live guest status requires the opt-in agent.\n    ",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_statusArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_statusDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_wait",
+      "description": "Wait for real native observations. Repeat bounded calls for long boots.\n\n    service_started needs a service name, e.g. jciMMUI; serial_text needs text.\n    frame_nonblack waits for native pixels beyond black/colorbars; intro screens\n    can also match. These assertions do not automatically verify HomeScreen.\n    ",
+      "inputSchema": {
+        "properties": {
+          "condition": {
+            "enum": [
+              "agent_ready",
+              "service_started",
+              "serial_text",
+              "frame",
+              "frame_nonblack",
+              "stopped",
+              "hud_guidance"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "service": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Service"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Text"
+          },
+          "timeout": {
+            "default": 30,
+            "maximum": 60,
+            "minimum": 1,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "condition"
+        ],
+        "title": "native_waitArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_waitDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_screenshot",
+      "description": "Return actual native compositor framebuffer as a PNG image and saved path.\n\n    With live control: freeze compositor briefly, copy frame, resume, then encode.\n    Without it: only a fully received final UI frame is usable; never a fixture image.\n    ",
+      "inputSchema": {
+        "properties": {
+          "label": {
+            "default": "screen",
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "title": "native_screenshotArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_log",
+      "description": "Read bounded native logs. Guest snapshots include Opera/SM/NativeGUI diagnostics.\n\n    Host files support byte cursors; guest/lifecycle are fresh bounded snapshots\n    with no cursor. Lifecycle includes fixed Traffic Alert cfg/runtime and reset\n    diagnostics; keep raw snapshots private when retaining public evidence.\n    ",
+      "inputSchema": {
+        "properties": {
+          "source": {
+            "default": "serial",
+            "enum": [
+              "serial",
+              "qemu",
+              "launcher",
+              "mcu",
+              "guest",
+              "lifecycle",
+              "lab",
+              "vehicle_status"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "offset": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Offset"
+          },
+          "limit": {
+            "default": 16000,
+            "maximum": 65536,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "native_logArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_logDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_hud_status",
+      "description": "Read bounded original VIM/VIP HUD output and modeled receiver state; --lab-hud required.",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_hud_statusArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_hud_statusDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_hud_events",
+      "description": "Read cursor-bounded HUD receiver events in this boot generation; road text may be private.",
+      "inputSchema": {
+        "properties": {
+          "since": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Since",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 64,
+            "maximum": 128,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "native_hud_eventsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_hud_eventsDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_hud_probe",
+      "description": "Issue whitelisted synthetic guidance through original ARM OEM client libraries; verify output separately.",
+      "inputSchema": {
+        "properties": {
+          "case": {
+            "default": "right",
+            "enum": [
+              "right",
+              "left",
+              "long",
+              "clear",
+              "mismatch",
+              "status",
+              "unicode",
+              "roundabout",
+              "invalid_sync"
+            ],
+            "title": "Case",
+            "type": "string"
+          }
+        },
+        "title": "native_hud_probeArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_hud_probeDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_hud_device",
+      "description": "Select synthetic HUD equipment status via original VIM/CAN-module consumer; full record has zero sibling fields.",
+      "inputSchema": {
+        "properties": {
+          "present": {
+            "title": "Present",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "present"
+        ],
+        "title": "native_hud_deviceArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_hud_deviceDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_hud_screenshot",
+      "description": "Render the modeled receiver of original VIM/VIP packets, separate from the CMU framebuffer or physical ECU.",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_hud_screenshotArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_gps_mode",
+      "description": "Control explicitly prepared synthetic LDS input; observe unchanged app/UI separately.",
+      "inputSchema": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "normal",
+              "fast",
+              "lost",
+              "frozen"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "native_gps_modeArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_gps_modeDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_network_link",
+      "description": "Toggle fixture-only virtio Ethernet carrier; does not emulate Wi-Fi silicon or settings.",
+      "inputSchema": {
+        "properties": {
+          "up": {
+            "title": "Up",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "up"
+        ],
+        "title": "native_network_linkArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_network_linkDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_ota_check",
+      "description": "Request the installed Traffic Alert CGI /update on an isolated lab profile.\n\n    A request acknowledgement is not proof of download, validation or replacement.\n    Inspect native_log('lab'), fixture requests and the native UI afterward.\n    ",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_ota_checkArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_ota_checkDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_vehicle_event",
+      "description": "Queue an explicit synthetic VIP vehicle event; verify original VBS readback separately.\n\n    Wheel speed and enum values are raw firmware values; booleans accept only 0/1. This does not inject\n    a physical CAN frame or claim original MCU execution.\n    ",
+      "inputSchema": {
+        "properties": {
+          "feature": {
+            "enum": [
+              "speed_raw",
+              "parking_brake",
+              "reverse",
+              "illumination",
+              "ignition_raw",
+              "gear_raw",
+              "brake_pedal"
+            ],
+            "title": "Feature",
+            "type": "string"
+          },
+          "value": {
+            "maximum": 65535,
+            "minimum": 0,
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "feature",
+          "value"
+        ],
+        "title": "native_vehicle_eventArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_vehicle_eventDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_audio_focus_probe",
+      "description": "Exercise original focus, stock mixer policy or Traffic HMI beep requests; acoustics require independent evidence.",
+      "inputSchema": {
+        "properties": {
+          "mode": {
+            "default": "generic",
+            "enum": [
+              "generic",
+              "stock",
+              "traffic_beep",
+              "beep"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "title": "native_audio_focus_probeArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_audio_focus_probeDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_vip_button",
+      "description": "Press/release through original VIM raw switch groups; physical wiring attribution unverified.",
+      "inputSchema": {
+        "properties": {
+          "button": {
+            "enum": [
+              "enter",
+              "back",
+              "home"
+            ],
+            "title": "Button",
+            "type": "string"
+          }
+        },
+        "required": [
+          "button"
+        ],
+        "title": "native_vip_buttonArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_vip_buttonDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_display_setting",
+      "description": "Experimental original display request; errors remain errors when settings rejects it.",
+      "inputSchema": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "auto",
+              "day",
+              "night"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "native_display_settingArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_display_settingDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_suspend_cycle",
+      "description": "Request actual guest-kernel sleep and RTC wake, not QMP pause; kernel capability required.",
+      "inputSchema": {
+        "properties": {
+          "mode": {
+            "default": "freeze",
+            "enum": [
+              "freeze",
+              "mem"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "seconds": {
+            "default": 5,
+            "maximum": 10,
+            "minimum": 3,
+            "title": "Seconds",
+            "type": "integer"
+          }
+        },
+        "title": "native_suspend_cycleArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_suspend_cycleDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_vip_input",
+      "description": "Queue encoder input through original VIM; not a physical Commander hardware claim.",
+      "inputSchema": {
+        "properties": {
+          "encoder": {
+            "enum": [
+              "encoder1_cw",
+              "encoder1_ccw",
+              "encoder2_cw",
+              "encoder2_ccw"
+            ],
+            "title": "Encoder",
+            "type": "string"
+          },
+          "steps": {
+            "default": 1,
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Steps",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "encoder"
+        ],
+        "title": "native_vip_inputArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_vip_inputDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_display_mode",
+      "description": "Call the LVDS adapter and observe applied compositor state. Not ACC/deep sleep.",
+      "inputSchema": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "normal",
+              "blank",
+              "status"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "native_display_modeArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_display_modeDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_audio_summary",
+      "description": "Measure captured virtual PCM from a frame cursor; raw WAV remains private.\n\n    Nonzero output is not proof of the correct cue, speech or physical audio.\n    ",
+      "inputSchema": {
+        "properties": {
+          "start_frame": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Start Frame",
+            "type": "integer"
+          }
+        },
+        "title": "native_audio_summaryArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_audio_summaryDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_audio_tones",
+      "description": "Measure known virtual tones/short-beep bursts in a stopped capture; at most 120 seconds per slice.\n\n    Detailed windows stay in a private report; bounded summaries are not speech,\n    physical-speaker, call-suppression or latency verification.\n    ",
+      "inputSchema": {
+        "properties": {
+          "card": {
+            "default": 0,
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Card",
+            "type": "integer"
+          },
+          "start_frame": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Start Frame",
+            "type": "integer"
+          },
+          "end_frame": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "End Frame"
+          },
+          "window_ms": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Window Ms",
+            "type": "integer"
+          },
+          "threshold": {
+            "default": 1500,
+            "maximum": 32768,
+            "minimum": 1,
+            "title": "Threshold",
+            "type": "integer"
+          }
+        },
+        "title": "native_audio_tonesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_audio_tonesDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_sync",
+      "description": "Request the existing guest sync helper before USB removal; not physical durability/install proof.",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_syncArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_syncDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_installed_audit",
+      "description": "Read hashes/modes/markers from stopped installed state against an explicit kit ZIP.\n\n    Uses fixed repository specifications and the existing exclusive-lock/base-binding\n    auditor. Never reads arbitrary guest paths or launches kit/installer code.\n    ",
+      "inputSchema": {
+        "properties": {
+          "kit": {
+            "title": "Kit",
+            "type": "string"
+          },
+          "spec": {
+            "default": "traffic_lab",
+            "enum": [
+              "traffic",
+              "traffic_lab",
+              "vietnav_cp"
+            ],
+            "title": "Spec",
+            "type": "string"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Profile"
+          }
+        },
+        "required": [
+          "kit"
+        ],
+        "title": "native_installed_auditArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_installed_auditDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_traffic_sound_test",
+      "description": "Call the installed Traffic Alert /say?test CGI; measure actual PCM afterward.\n\n    Requires an explicitly prepared private clip/backend fixture. An ok reply\n    alone does not prove that the app found, played or routed its clip.\n    ",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_traffic_sound_testArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_traffic_sound_testDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_key",
+      "description": "Write real Linux evdev press/release events through the guest keyboard.\n\n    cw/ccw = Linux M/N, arrows/Enter/Backspace map directly. home_key writes KEY_HOME;\n    OEM interpretation depends on the native input stack. No mock navigation.\n    ",
+      "inputSchema": {
+        "properties": {
+          "action": {
+            "enum": [
+              "cw",
+              "ccw",
+              "up",
+              "down",
+              "left",
+              "right",
+              "enter",
+              "back",
+              "home_key"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "steps": {
+            "default": 1,
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Steps",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "native_keyArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_keyDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_pointer",
+      "description": "Write relative Linux mouse movement and optional real left press/release.\n\n    Relative deltas, not absolute screen coordinates. Inspect screenshots to verify.\n    ",
+      "inputSchema": {
+        "properties": {
+          "dx": {
+            "default": 0,
+            "maximum": 32767,
+            "minimum": -32767,
+            "title": "Dx",
+            "type": "integer"
+          },
+          "dy": {
+            "default": 0,
+            "maximum": 32767,
+            "minimum": -32767,
+            "title": "Dy",
+            "type": "integer"
+          },
+          "click": {
+            "default": false,
+            "title": "Click",
+            "type": "boolean"
+          }
+        },
+        "title": "native_pointerArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_pointerDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_pause",
+      "description": "Pause/resume real guest CPUs through QMP stop/cont. Does not fake boot state.",
+      "inputSchema": {
+        "properties": {
+          "paused": {
+            "title": "Paused",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "paused"
+        ],
+        "title": "native_pauseArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_pauseDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_usb_insert",
+      "description": "Plug a local raw USB disk image into the native guest through QMP.\n\n    Requires usb_storage=true in the guest profile and USB-capable guest kernel.\n    Writes go to a private overlay. This does not launch installers or assert\n    that the guest mounted the disk, displayed a dialog or installed an app.\n    ",
+      "inputSchema": {
+        "properties": {
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "image_format": {
+            "const": "raw",
+            "default": "raw",
+            "title": "Image Format",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image"
+        ],
+        "title": "native_usb_insertArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_usb_insertDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_usb_remove",
+      "description": "Physically unplug the emulated USB device; await DEVICE_DELETED.\n\n    Unplug only after guest writes have completed, as on the car. A timeout\n    retains the device/backend state for retry; it never claims removal.\n    ",
+      "inputSchema": {
+        "properties": {
+          "timeout": {
+            "default": 5,
+            "maximum": 30,
+            "minimum": 1,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "title": "native_usb_removeArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_usb_removeDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_usb_status",
+      "description": "Observe host USB attachment and fresh guest block devices/mounts.\n\n    Guest data requires a newly prepared control helper. No popup or install\n    success is inferred from a block device or filesystem mount.\n    ",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_usb_statusArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_usb_statusDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_collect",
+      "description": "Save native observations and paths to logs/images as a reviewable session report.",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_collectArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_collectDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_firmware_reboot",
+      "description": "Request original SafeReboot over guest D-Bus; no host restart/forced QMP reset.\n\n    Requires a guest prepared with --firmware-reboot. A reply only confirms the\n    method call; observe a new boot_id/QMP RESET and inspect fresh UI separately.\n    ",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_firmware_rebootArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_firmware_rebootDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_reset",
+      "description": "Restart owned QEMU. Opt-in state_dir retains installed root/data changes.\n\n    With no state_dir the ordinary root/mesa snapshots are fresh. Keep artifacts.\n    An owned HTTPS fixture restarts with fresh history and its selected mode/version.\n    ",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_resetArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_resetDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "native_stop",
+      "description": "Stop only this session's native launcher/QEMU/MCU process group; preserve evidence.",
+      "inputSchema": {
+        "properties": {},
+        "title": "native_stopArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "native_stopDictOutput",
+        "type": "object"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "guide",
+      "uri": "native://guide",
+      "description": "Native emulator setup, prepared inputs, tools and honest verification boundaries.",
+      "mimeType": "text/plain"
+    },
+    {
+      "name": "status_resource",
+      "uri": "native://status",
+      "description": "",
+      "mimeType": "text/plain"
+    },
+    {
+      "name": "coverage",
+      "uri": "native://coverage",
+      "description": "Native/HMI tool coverage, CLI-only work and physical limits.",
+      "mimeType": "text/plain"
+    },
+    {
+      "name": "hud_guide",
+      "uri": "native://hud",
+      "description": "HUD preparation, original VBS/VIM wire, modeled receiver and validation limits.",
+      "mimeType": "text/plain"
+    }
+  ],
+  "scope": "Actual final stdio tools/list and resources/list; direct chat registration and physical fidelity are separate"
+}

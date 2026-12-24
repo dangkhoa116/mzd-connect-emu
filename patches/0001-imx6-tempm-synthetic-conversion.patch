@@ -1,0 +1,71 @@
+diff --git a/hw/misc/imx6_ccm.c b/hw/misc/imx6_ccm.c
+index 7d522ed..5be5adb 100644
+--- a/hw/misc/imx6_ccm.c
++++ b/hw/misc/imx6_ccm.c
+@@ -434,6 +434,9 @@ static void imx6_ccm_reset(DeviceState *dev)
+     s->analog[CCM_ANALOG_PFD_480] = 0x1311100C;
+     s->analog[CCM_ANALOG_PFD_528] = 0x1018101B;
+ 
++    s->analog[0x180 / 4] = 1;
++    s->analog[0x190 / 4] = 1;
++
+     s->analog[PMU_REG_1P1] = 0x00001073;
+     s->analog[PMU_REG_3P0] = 0x00000F74;
+     s->analog[PMU_REG_2P5] = 0x00005071;
+@@ -491,12 +494,33 @@ static void imx6_ccm_write(void *opaque, hwaddr offset, uint64_t value,
+     s->ccm[index] = (uint32_t)value;
+ }
+ 
++/* Fixed synthetic sensor for the CMU boot experiment: not thermal accuracy. */
++#define CMU_TEMPSENSE0 (0x180 / 4)
++#define CMU_TEMPSENSE1 (0x190 / 4)
++#define CMU_TEMP_RO ((0xfffu << 8) | (1u << 2))
++
++static void cmu_tempm_update(IMX6CCMState *s)
++{
++    uint32_t *v = &s->analog[CMU_TEMPSENSE0];
++    if (*v & 1u) {
++        *v &= ~CMU_TEMP_RO;
++    } else if (*v & 2u) {
++        /* Complete a requested conversion with a fixed, non-hot raw code. */
++        *v = (*v & ~CMU_TEMP_RO) | (1563u << 8) | (1u << 2);
++    }
++}
++
+ static uint64_t imx6_analog_read(void *opaque, hwaddr offset, unsigned size)
+ {
+     uint32_t value;
+     uint32_t index = offset >> 2;
+     IMX6CCMState *s = (IMX6CCMState *)opaque;
+ 
++    if (index >= CMU_TEMPSENSE0 && index < CMU_TEMPSENSE1 + 4) {
++        cmu_tempm_update(s);
++        return s->analog[index & ~3u];
++    }
++
+     switch (index) {
+     case CCM_ANALOG_PLL_ARM_SET:
+     case CCM_ANALOG_PLL_USB1_SET:
+@@ -591,6 +615,22 @@ static void imx6_analog_write(void *opaque, hwaddr offset, uint64_t value,
+ 
+     trace_imx6_analog_write(imx6_analog_reg_name(index), (uint32_t)value);
+ 
++    if (index >= CMU_TEMPSENSE0 && index < CMU_TEMPSENSE1 + 4) {
++        uint32_t base = index & ~3u;
++        uint32_t old = s->analog[base];
++        switch (index & 3u) {
++        case 0: s->analog[base] = value; break;
++        case 1: s->analog[base] |= value; break;
++        case 2: s->analog[base] &= ~value; break;
++        case 3: s->analog[base] ^= value; break;
++        }
++        if (base == CMU_TEMPSENSE0) {
++            s->analog[base] = (s->analog[base] & ~CMU_TEMP_RO) | (old & CMU_TEMP_RO);
++        }
++        cmu_tempm_update(s);
++        return;
++    }
++
+     switch (index) {
+     case CCM_ANALOG_PLL_ARM_SET:
+     case CCM_ANALOG_PLL_USB1_SET:

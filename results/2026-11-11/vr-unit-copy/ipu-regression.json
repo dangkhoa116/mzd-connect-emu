@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "checks": {
+    "disabled_idmac_preserves_ready": true,
+    "rgb32_stride_alpha_and_literal_pixels": true,
+    "explicit_second_buffer": true,
+    "unsupported_format_preserves_ready_and_frame": true,
+    "invalid_dma_preserves_ready_and_frame": true,
+    "rgb565_exact_expansion_and_stride": true,
+    "other_channels_do_not_report_completion": true,
+    "fe2d_clear_ram_gic_and_ipu_pixels": true,
+    "mmu_command_fetch_blit_and_ipu_pixels": true,
+    "unsupported_draw_has_no_event_or_pixel_change": true,
+    "late_draw_fault_is_transactional": true,
+    "virtual_pixel_buffer_is_explicitly_unsupported": true,
+    "documented_blocks_and_walker_without_preset": true,
+    "walker_bit_off_preserves_linear_clear": true,
+    "documented_reject_unsupported_width_exponent": true,
+    "documented_reject_unsupported_height_exponent": true,
+    "documented_reject_unsupported_destination_flag": true,
+    "documented_reject_unsupported_line": true,
+    "walker_bit_does_not_implement_mono_blit": true
+  },
+  "walker_fields": true,
+  "captured_setup_probe": false,
+  "qemu_sha256": "186325295da9c9116812e8e5ff3cd65162dea19527095b6380a42109c816f2eb",
+  "scope": "Synthetic CPMEM/MMIO and exact PPM pixels; Linux v4.19-derived IPUv3H diagnostic only; no original CMU scanout, DI timing or EOF IRQ claim"
+}

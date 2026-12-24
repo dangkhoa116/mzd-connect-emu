@@ -1,0 +1,354 @@
+{
+  "pass": true,
+  "checks": {
+    "horizontal_delta_nonzero_origins_strides_mask_unmask_ack": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": true,
+      "event_in_program": true,
+      "event_masked_initially": true,
+      "stopped": {
+        "result": 2,
+        "pc": 268567088,
+        "header": 268435456
+      },
+      "expected_stop_pc": 268567088,
+      "destination_sha256": "a7b8625e0bd466c7325241599b9148574da7ffc5f1083d1481cf19f7af153441",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "vertical_delta_nonzero_origins_strides_event": {
+      "pass": true,
+      "axis": 1,
+      "copy_expected": true,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 2,
+        "pc": 268567088,
+        "header": 268435456
+      },
+      "expected_stop_pc": 268567088,
+      "destination_sha256": "a7b8625e0bd466c7325241599b9148574da7ffc5f1083d1481cf19f7af153441",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "copy_without_event_has_no_irq": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": true,
+      "event_in_program": false,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 2,
+        "pc": 268567080,
+        "header": 268435456
+      },
+      "expected_stop_pc": 268567080,
+      "destination_sha256": "a7b8625e0bd466c7325241599b9148574da7ffc5f1083d1481cf19f7af153441",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "k9_non_delta": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "balanced_single_phase_non_delta": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "scaled_k1": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "format": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "alpha": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "fraction": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "one_pass": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "virtual_source": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "virtual_target": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "overlap": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "ocram_source": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "ocram_target": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "mmio_source": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "mmio_target": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "late_source_span_outside_ram": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "late_target_span_outside_ram": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 3,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "default_off_delta_is_unsupported": {
+      "pass": true,
+      "axis": 0,
+      "copy_expected": false,
+      "event_in_program": true,
+      "event_masked_initially": false,
+      "stopped": {
+        "result": 4,
+        "pc": 268567064,
+        "header": 134284453
+      },
+      "expected_stop_pc": 268567064,
+      "destination_sha256": "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e",
+      "source_sha256": "7ca98d6b045bd13d8222d7a0ad2d2d028d31be8ca3b1096f17d4936af7b64326",
+      "all_pixel_and_guard_bytes_matched": true,
+      "physical_gpu_validated": false
+    },
+    "unit_copy_without_draw_fails_realize": {
+      "pass": true,
+      "exit_code": 1
+    }
+  },
+  "error": null,
+  "qemu_sha256": "186325295da9c9116812e8e5ff3cd65162dea19527095b6380a42109c816f2eb",
+  "scope": "Synthetic ARM branch-to-self and qtest, no firmware. Opt-in logical ARGB unit-copy with all17 center-delta phases, unit scale, physical canonical RAM, nonoverlap and atomic bounds. No physical GPU FIR, prefetch/cache/fault order, timing or full-CMU validation.",
+  "physical_gpu_validated": false,
+  "general_filtering_validated": false
+}

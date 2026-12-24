@@ -1,0 +1,62 @@
+/* hello: the template add-on's look (dangkhoa116, MIT License).
+ * Absolute positioning over the HMI, like the TPMS add-on. The simulator
+ * strips Opera's -o- prefixes when it serves this file; on the car, write
+ * both spellings if a property needs one (see tpms.css for examples). */
+
+.helloPanel {
+    position: absolute;
+    left: 160px; top: 60px; right: 160px; bottom: 80px;
+    z-index: 30000;
+    display: none;
+    background: rgba(12, 12, 14, 0.95);
+    border: 1px solid #4a4a52;
+    border-radius: 8px;
+    color: #e8e8ec;
+    font: 20px sans-serif;
+    padding: 16px 20px;
+}
+
+.helloTitle {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.helloBar {
+    height: 44px;
+    margin-bottom: 8px;
+}
+
+.helloBtn {
+    float: left;
+    margin-right: 12px;
+    padding: 8px 16px;
+    border: 1px solid #6a6a74;
+    border-radius: 6px;
+    background: #26262e;
+    cursor: pointer;
+}
+
+.helloBtn:active {
+    background: #3a3a46;
+}
+
+.helloHint {
+    font-size: 15px;
+    color: #9a9aa4;
+    margin-bottom: 6px;
+}
+
+.helloLog {
+    border: 1px solid #3a3a44;
+    border-radius: 6px;
+    background: #101014;
+    padding: 8px 10px;
+    font: 15px monospace;
+    overflow: hidden;
+}
+
+.helloRow {
+    padding: 3px 0;
+    border-bottom: 1px solid #1e1e26;
+    white-space: nowrap;
+}

@@ -1,0 +1,35 @@
+{
+  "emulator_commit": "6d2210ff9dd2a32cbafdbdc9d76246cba726e43c",
+  "kit": {
+    "version": "0.9.1",
+    "artifact_kind": "Rebuilt CP-only kit; original user/release ZIP unavailable",
+    "installer_commit": "54d172b9ec0ef6670ce34d289f7800aea0529645",
+    "toolkit_commit": "2ad5f8ad35154fc4da4c189f06ebc5e920fa9ac0",
+    "cp_sha256": "130b4ed975f42b865a718a7fce3fdff40a64a9577fa0c6f3fa9fdc30e135a756",
+    "cp_bytes": 30699,
+    "rebuilt_sha256": "a7309ae926402ca4b3647ed22fd08c932767586238269b390e7129c64a271f0e",
+    "assembled_sha256": "0c51046d4082a47787a6d7a5b1c3d57d345621f950395344db7b81e720e58c93",
+    "rebuilt_members_unchanged": 10,
+    "genuine_trigger_files_added": 6,
+    "installer_sources_unchanged": true,
+    "aa_payload_included": false,
+    "public_phone_network_enabled": false
+  },
+  "usb": {
+    "kit_sha256": "0c51046d4082a47787a6d7a5b1c3d57d345621f950395344db7b81e720e58c93",
+    "image_sha256": "c913fc67356664b1a9f45286e73789362efdce3a560f163b8fa6a01ab9766f8f",
+    "size_mib": 256,
+    "file_count": 16,
+    "all_files_read_back_exactly": true
+  },
+  "prepared_runtime": {
+    "kernel_sha256": "8d2bb04fd2b32b92642d59123223c40eb36f8c74b269566536f17a7629de699b",
+    "initrd_sha256": "7c1cbf8ea9869556bae0025d28bb47b101dc86c5ecb44dc32f3f3aa0206d3083",
+    "root_image_sha256": "a485de71bfef9f5bd45504dd3583d3bae197f3baedc6de405b465066fa7dea45",
+    "mesa_image_sha256": "d5b6c7f666d9dc3d14a62a98d73706dd4076b5bfb7e4832995d9bd1fe9e9d513",
+    "qemu_sha256": "33c19588451e282105bc11679757b13996da7a4c3d3b71f1fc379de9538937f6"
+  },
+  "original_release_zip_verified": false,
+  "aa_tested": false,
+  "installed_state_preserved": true
+}

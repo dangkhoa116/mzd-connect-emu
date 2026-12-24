@@ -1,0 +1,175 @@
+{
+  "scope": "Original manager controls synthetic clients on virtual dmix; no physical DSP/fractional duck claim",
+  "focus_callbacks": [
+    {
+      "sessionId": 1,
+      "newFocus": "gained"
+    },
+    {
+      "sessionId": 2,
+      "newFocus": "gained"
+    },
+    {
+      "sessionId": 2,
+      "newFocus": "lost"
+    },
+    {
+      "sessionId": 1,
+      "newFocus": "temporarilyLost"
+    },
+    {
+      "sessionId": 3,
+      "newFocus": "gained"
+    },
+    {
+      "sessionId": 3,
+      "newFocus": "lost"
+    },
+    {
+      "sessionId": 1,
+      "newFocus": "gained"
+    },
+    {
+      "sessionId": 1,
+      "newFocus": "lost"
+    }
+  ],
+  "three_sessions_closed": true,
+  "tone_summary": {
+    "silence": {
+      "windows": 5,
+      "median_amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      }
+    },
+    "media": {
+      "windows": 24,
+      "median_amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      }
+    },
+    "media+alert": {
+      "windows": 9,
+      "median_amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      }
+    },
+    "call": {
+      "windows": 6,
+      "median_amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      }
+    },
+    "media+call": {
+      "windows": 1,
+      "median_amplitude_pcm16": {
+        "media": 2262.09,
+        "alert": 22.77,
+        "call": 2303.25
+      }
+    }
+  },
+  "before_probe": {
+    "running": true,
+    "cards": [
+      {
+        "file": "audio0.wav",
+        "frames": 20469,
+        "start_frame": 0,
+        "end_frame": 20469,
+        "measured_frames": 20469,
+        "measurement_capped": false,
+        "rate": 44100,
+        "channels": 2,
+        "duration_seconds": 0.4641496598639456,
+        "nonzero_samples": 0,
+        "peak_pcm16": 0,
+        "rms_pcm16": 0.0,
+        "pcm_sha256": "a08d14c3f892de49be767594a5a1610e7cc77a88f664761365c94c397e5ffca4",
+        "header_finalized": false,
+        "physical_audio_verified": false,
+        "audio_header_ready": true
+      },
+      {
+        "file": "audio1.wav",
+        "audio_header_ready": false,
+        "scope": "No virtual output stream opened"
+      }
+    ],
+    "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+  },
+  "after_probe": {
+    "running": true,
+    "cards": [
+      {
+        "file": "audio0.wav",
+        "frames": 198645,
+        "start_frame": 0,
+        "end_frame": 198645,
+        "measured_frames": 198645,
+        "measurement_capped": false,
+        "rate": 44100,
+        "channels": 2,
+        "duration_seconds": 4.504421768707483,
+        "nonzero_samples": 346388,
+        "peak_pcm16": 9115,
+        "rms_pcm16": 3657.208274955417,
+        "pcm_sha256": "75484d5e199faa265403055ed8ca893f08fc56a2291342b43fa910139d3bdad7",
+        "header_finalized": false,
+        "physical_audio_verified": false,
+        "audio_header_ready": true
+      },
+      {
+        "file": "audio1.wav",
+        "audio_header_ready": false,
+        "scope": "No virtual output stream opened"
+      }
+    ],
+    "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+  },
+  "after_suspend_app_cgi_beep": {
+    "file": "audio0.wav",
+    "frames": 212981,
+    "start_frame": 198645,
+    "end_frame": 212981,
+    "measured_frames": 14336,
+    "measurement_capped": false,
+    "rate": 44100,
+    "channels": 2,
+    "duration_seconds": 0.3250793650793651,
+    "nonzero_samples": 28666,
+    "peak_pcm16": 15572,
+    "rms_pcm16": 7879.855395955859,
+    "pcm_sha256": "dce1697645defd06d3fef711916f9578668c5fd44a81e5423a7dd9eab4c35b16",
+    "header_finalized": false,
+    "physical_audio_verified": false,
+    "audio_header_ready": true
+  },
+  "stopped_capture": {
+    "file": "audio0.wav",
+    "frames": 213301,
+    "start_frame": 0,
+    "end_frame": 213301,
+    "measured_frames": 213301,
+    "measurement_capped": false,
+    "rate": 44100,
+    "channels": 2,
+    "duration_seconds": 4.836757369614513,
+    "nonzero_samples": 375694,
+    "peak_pcm16": 15572,
+    "rms_pcm16": 4090.5479140975954,
+    "pcm_sha256": "b84055d782d5054fe6243424cd53b63f2aa506dd4df07866566aa064d4d13962",
+    "header_finalized": true,
+    "physical_audio_verified": false
+  },
+  "app_code_modified": false,
+  "traffic_alert_focus_integration": false
+}

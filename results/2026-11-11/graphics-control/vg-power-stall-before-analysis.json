@@ -1,0 +1,17 @@
+{
+  "trace_complete": true,
+  "driver_probe_status": -22,
+  "driver_probe_succeeded": false,
+  "device_construct_status": 0,
+  "core_2d_type": 2,
+  "device_start_status": -15,
+  "vg_power_transition_status": -15,
+  "insmod_exit_code": 0,
+  "observed_blocker": "unclassified",
+  "synthetic_2d_model": 800,
+  "vg_control_probe": true,
+  "firmware_status_overrides": false,
+  "full_cmu_boot": false,
+  "vivante_rendering_validated": false,
+  "scope": "Original kernel, minimal initramfs, synthetic reset/FE, one CPU, icount shift 3; no GUI or physical timing claim"
+}

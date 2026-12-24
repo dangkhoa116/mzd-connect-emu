@@ -1,0 +1,12 @@
+# file  pictures  action  md5 of the I420 pictures decoded by ffmpeg; made by scripts/make-h264-fixtures.py
+cavlc 12 decode f3b5e001f3629d75c8750274d79382df
+cabac 12 decode 84b2a2e610bb46257702dd684badaa86
+cavlc8x8 8 decode ee12f833b9dc0102be4f48d43c54765f
+weighted 12 decode 82887ec933b8976460702ed7f417a706
+constrained 6 decode c821cc0e392963c69a9c99deca08308e
+matrix 6 decode e7a3afbc6fc0b6573028d2221d855b7e
+pcm 3 decode c23a5a63ce9ee0ab313d98cd07099ae9
+bframes 6 refuse d5228c8096ce14eb44fb047abe46bf2d
+interlaced 3 refuse 44f9ef6901addf8060c2cb1ede216f48
+motion 30 decode 2fee340e04b8f0906919959cf74f5ae0
+film 400 decode 30baf71daac9840e5c1c1847d04ef6f6

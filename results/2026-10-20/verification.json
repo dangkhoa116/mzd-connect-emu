@@ -1,0 +1,41 @@
+{
+  "status": "VISUAL PASS; continuous warning workload FAIL",
+  "max_telemetry_gap_seconds": 23.69999999999999,
+  "telemetry_samples": 66,
+  "last_route_requests_observed": 129,
+  "captures": {
+    "halo-ql13": {
+      "visible_pixels": 13224
+    },
+    "full-ql13": {
+      "visible_pixels": 53148
+    },
+    "carplay-context": {
+      "visible_pixels": 29034
+    },
+    "carplay-warning": {
+      "visible_pixels": 43353
+    }
+  },
+  "host_only_samples": {
+    "at_30s": {
+      "seconds": 30.5,
+      "requests": 20,
+      "cpu_seconds": 15.88,
+      "VmRSS": "204532 kB",
+      "VmSize": "4561448 kB",
+      "Threads": "4",
+      "fds": 7
+    },
+    "last": {
+      "seconds": 180.6,
+      "requests": 129,
+      "cpu_seconds": 75.54,
+      "VmRSS": "214500 kB",
+      "VmSize": "4562108 kB",
+      "Threads": "4",
+      "fds": 9
+    }
+  },
+  "limitations": "QEMU+softpipe RSS/CPU are not CMU measurements. Font and native framework adaptations apply. No real CarPlay/audio or Vivante."
+}

@@ -1,0 +1,222 @@
+{
+  "status": "PARTIAL_SETTINGS_ASSERTIONS_SUPERSEDED",
+  "firmware": "CMU150 ADR 74.00.333A",
+  "scope": "Original ARM jcinavi/VBS/VIM with synthetic VIP equipment and guidance client",
+  "traffic_alert_tested": false,
+  "physical_hud_verified": false,
+  "original_kernel": false,
+  "original_init": false,
+  "vivante_emulated": false,
+  "kernel": "6.1.176-cmu-soft",
+  "kernel_sha256": "a04b808b7bc2e8ce32b35a8605a7b6544343e8388055cea6b5dc05ff49842d91",
+  "external_backend_commit": "a7e5a7f3994ccd68bf75bde4d482b1785fec4148",
+  "tau_timeout_override_ms": 10000,
+  "mmui_start_timeout_override_ms": 180000,
+  "original_services": {
+    "audio_config": "SM_SVC_CMD_STARTED",
+    "jciAppsdk": "SM_SVC_CMD_STARTED",
+    "jciDbapi": "SM_SVC_CMD_STARTED",
+    "settings": "SM_SVC_CMD_STARTED",
+    "system_mazda_my14": "SM_SVC_CMD_STARTED",
+    "audio_start": "SM_SVC_CMD_STARTED",
+    "jciBLMSettings": "SM_SVC_CMD_STARTED",
+    "jciVBS": "SM_SVC_CMD_STARTED",
+    "usb_drivers": "SM_SVC_CMD_STARTED",
+    "jciUSBMGR": "SM_SVC_CMD_STARTED",
+    "jciMMUI": "SM_SVC_CMD_STARTED",
+    "stage_2": "SM_SVC_CMD_STARTED",
+    "jciTime": "SM_SVC_CMD_STARTED",
+    "jciBLMTIME": "SM_SVC_CMD_STARTED",
+    "jciLDS": "SM_SVC_CMD_STARTED",
+    "jciUpdateS": "SM_SVC_CMD_STARTED",
+    "jciUpdatea": "SM_SVC_CMD_STARTED",
+    "xsesvc2dbus_service": "SM_SVC_CMD_STARTED",
+    "xsesvc2dbus_tau": "SM_SVC_CMD_STARTED",
+    "audio_amplifier": "SM_SVC_CMD_STARTED",
+    "audio_control": "SM_SVC_CMD_STARTED",
+    "audio_manager": "SM_SVC_CMD_STARTED",
+    "stage_3": "SM_SVC_CMD_STARTED",
+    "stage_navi": "SM_SVC_CMD_STARTED",
+    "stage_wifi": "SM_SVC_CMD_STARTED",
+    "jcinavi": "SM_SVC_CMD_STARTED",
+    "tranlogo": "SM_SVC_CMD_STARTED"
+  },
+  "cold_readback": {
+    "display": 1,
+    "navigation": 0
+  },
+  "transitions": [
+    {
+      "setting": "display",
+      "enabled_requested": false,
+      "readback": {
+        "display": 1,
+        "navigation": 0
+      },
+      "installed": true,
+      "control_allowed": 0
+    },
+    {
+      "setting": "navigation",
+      "enabled_requested": false,
+      "readback": {
+        "display": 1,
+        "navigation": 1
+      },
+      "installed": true,
+      "control_allowed": 0
+    },
+    {
+      "setting": "display",
+      "enabled_requested": true,
+      "readback": {
+        "display": 2,
+        "navigation": 1
+      },
+      "installed": true,
+      "control_allowed": 0
+    },
+    {
+      "setting": "navigation",
+      "enabled_requested": true,
+      "readback": {
+        "display": 2,
+        "navigation": 2
+      },
+      "installed": true,
+      "control_allowed": 0
+    }
+  ],
+  "equipment_getters": {
+    "present": {
+      "navi_installed": true,
+      "vbs_status": 1
+    },
+    "absent": {
+      "navi_installed": false,
+      "vbs_status": 0
+    }
+  },
+  "clear": {
+    "cursor": 2,
+    "guidance": {
+      "type": "guidance",
+      "schema": 2,
+      "distance_encoding": "display",
+      "icon": 0,
+      "distance": 0.0,
+      "unit": 0,
+      "speed_limit": 0,
+      "speed_unit": 0,
+      "sync": 3,
+      "road": " ",
+      "clear": true,
+      "wire": {
+        "icon": 0,
+        "distance_raw": 0,
+        "unit": 0,
+        "speed_limit": 0,
+        "speed_unit": 0,
+        "sync": 3
+      },
+      "profile": "cmu150-vn-sender-tenths",
+      "physical_scaling_verified": false
+    }
+  },
+  "sign": {
+    "cursor": 6,
+    "guidance": {
+      "type": "guidance",
+      "schema": 2,
+      "distance_encoding": "display",
+      "icon": 0,
+      "distance": 0.0,
+      "unit": 1,
+      "speed_limit": 60,
+      "speed_unit": 1,
+      "sync": 5,
+      "road": "EMU SIGN ONLY",
+      "clear": false,
+      "wire": {
+        "icon": 0,
+        "distance_raw": 0,
+        "unit": 1,
+        "speed_limit": 60,
+        "speed_unit": 1,
+        "sync": 5
+      },
+      "profile": "cmu150-vn-sender-tenths",
+      "physical_scaling_verified": false
+    },
+    "counters": {
+      "display": 2,
+      "text_chunks": 4,
+      "committed": 2,
+      "invalid": 0,
+      "mismatch": 0,
+      "expired": 0,
+      "wire_gap": 0
+    }
+  },
+  "raw_hud_prefixes": [
+    "DE 5E",
+    "DE 5F"
+  ],
+  "vip_output_id": "0x145",
+  "source_sha256": {
+    "emu-lab-hud-client": "1c080bd60765c98f6dd7b388b36021203d4588641a5313b8382273d60c91aa3f",
+    "emu-lab-hud-settings": "3d11db9155f1df6750e0e11f9da52e83c509c2559127e5f7cf1fa7d0ff0ed836",
+    "emu-agent-control": "c4b8b51fb0a35e10297faddaa950599cf3c340ed45737d24f80e91b3ebbfcd25",
+    "emu-sm-minimal.conf": "44716d87f7c2fa021da3bdabb20e2829006e28d20624a0f4d4a14ab262f60253"
+  },
+  "pinned_firmware_sha256": {
+    "usr/bin/winston": "43d86d994ae178569bef0324f9f9f25fe238b5d06f19a6114e80ab5b7d7ed2e5",
+    "jci/opera/opera": "0807ab186b322f6b1c3f745ca0d438e838d40fa0fc068dfc0f5aa5cc2202b724",
+    "jci/vim/vim_app": "1d3657cfe451dcdc02920b682bee3196fefaa431c3516f774d0ba603cf118605",
+    "jci/vim/JCI_KEY_CONFIG.xml": "f0a6f1795858345c2baf4207de79eb0654982622b16129d1bfb5a736f04107ea",
+    "jci/settings/svcjciblmsettings.so": "84e9a9f4952b14ff9560bc1f6bcd63659ab92d8491f02b0c3a0bf0d82e93b838",
+    "usr/bin/audioMgr.lua": "4fae2ffc6972373a35e99f256a13012b72c1a27c87ee7b7489ec5bf68aee92a1",
+    "usr/share/audio_management/audioMgr_SourceMatrix_JCI.lua": "270026201dbded2ea326ad25e6cee30e926dd361cc23b18c750fab9ef67e2fd2",
+    "usr/share/audio_management/audioMgr_ControlLogic_JCI.lua": "736b7e497d9829538679aca0f2f2f1ead980b28fa08138af9cfecfcc3dd1598f",
+    "jci/vbs/modules/libjcimod_can.so": "bc478f2409e473ef3da8084ebce3b699643b5ee355485122521099d47c78ef22",
+    "jci/vbs/modules/libjcimod_bcm.so": "3214600aa39d7848c3bc15cefd2ece77b5f7440b078c16c04145bc8e19abee6e",
+    "jci/vbs/modules/libjcimod_settings.so": "db651722404468e1293171105ad5fd7bd270289850707f71688ceafe58343251",
+    "jci/lib/libjciblmsettings_common.so": "f202eacc808e3f9884acf13ba84cf104e6ad6c6466e7633cf0014ff3357768f8",
+    "jci/lib/libjcinvram.so": "9fad867b6df4f4aefe00df02e09f5a0b8e8538be052161ca006f85dd22a8c12b",
+    "jci/lib/libjcituireader.so": "56b84009b552c8f1be0721711f25f35a1aabf141946fe98811cfc99ff725e1bd",
+    "jci/lib/libjciuiamgr.so": "1d2c6c1d583493a5b1128a52a75937c6bed720117b1344168bc9b27df6893e29",
+    "jci/mmui/svcjcimmui.so": "034d5339116aa2f2da81ec6caaf3426081c452544f3b527af3a2121b7a7e0bca",
+    "jci/mmui/uia/libjciuiasystem.so": "32431c6b74c8ba531fcc10c50748075416e0f7dc1a3f903f182d816a0f3f5fc2",
+    "jci/vbs/modules/libjcimod_navigation.so": "52d3810360851593618b1c94b33e3804b2442d38e5f8f4ab898b760e69876d70",
+    "jci/lib/libjcivbsnaviclient.so": "afe9088b35581b12a649a1d2e3dc3b7ad73a0f4d143a422a0eaf5c53793f34ae",
+    "jci/lib/libjcidbus.so": "b44b2f462c09376747a380ee3010501e952f557759898fad01a0fdcd573d375f",
+    "jci/navi/svcjcinavi.so": "1e03cc02e78f5b70186857d85d8b8f2d8d4fb740626d089bb27a32bcea8028e8",
+    "jci/lds/svcjcilds.so": "0009af4c01d7628a0be491212ca6d73cfd3210b564b97446111435e3bac6a7ea",
+    "jci/time/svcjcitime.so": "3c828e27fac59a2b2e686908c62afad380726757c00bb7a65db670554696eca9",
+    "jci/time/svcjciblmtime.so": "f06789afd378aa164aa9f6322be2c0ddff3fd893768e858088f9676c7e9e8a2f",
+    "jci/lib/libjcinavi_ihu_client.so": "6fa9b27bb846a31f71b0dbe2d726692ce7d144cef4ce4e40a1333408b90ac9b9",
+    "jci/mmui/uia/libjciuiavehsettings.so": "91d79664f19f7a078b8101955779745c6ee30e6eafe18f1035759044f4727c00",
+    "jci/settings/configurations/blm_settings-system.xml": "a8aaa9a519f25342fa8a147ea6c9920ea6b587dec7210aa538bcc7ec8445e758",
+    "jci/sm/sm.conf": "fa3484d7c644393ab6cb083990e483201129a207e7755459296dde8ec82a4d84",
+    "jci/scripts/stage_2.sh": "2ec71fc955d0107a6e90d1ab4e6f00c9438b56d3e621ef018d57c8ef07bfae7f",
+    "jci/scripts/stage_3.sh": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf",
+    "jci/scripts/stage_navi.sh": "2ec71fc955d0107a6e90d1ab4e6f00c9438b56d3e621ef018d57c8ef07bfae7f"
+  },
+  "validation_script_sha256": "5a4232531eb3fb64e989a769b1957b609fb4b9798da42de6fb04bf3608751a03",
+  "host_hud_tests": 32,
+  "native_api_tests": 6,
+  "mcp_tools_checked": 40,
+  "limits": [
+    "Synthetic VIP equipment input and ARM guidance client, not installed Traffic Alert",
+    "OEM readback establishes service state, not physical HEC settings application",
+    "Control allowed remained 0; no host override",
+    "No navigation engine impersonation; NNG remains optional/non-autorun",
+    "HUD font, projection and physical scaling are modeled; car photographs are pending"
+  ],
+  "correction": {
+    "settings_switches_verified": false,
+    "reason": "Historical display/navigation labels refer to native types 4/5. These are not the OEM display/Navigation switches. Native type 5 is brightness. Original raw historical results below are preserved; do not treat them as switch validation.",
+    "correct_contract": "../../../config/hud-oem-contract.json",
+    "sign_only_forwarding_remains_valid": true
+  }
+}

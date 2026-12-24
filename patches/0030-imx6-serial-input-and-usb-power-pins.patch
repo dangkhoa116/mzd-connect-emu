@@ -1,0 +1,127 @@
+diff --git a/hw/arm/fsl-imx6.c b/hw/arm/fsl-imx6.c
+index 99beb86..a4c9633 100644
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -1358,6 +1358,51 @@ static const MemoryRegionOps cmu_vpu_ops = {
+     .valid = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++/*
++ * Pin settings are kept, not acted on, with one exception: a GPIO output whose
++ * pad has SION set can be read back. The firmware's kernel sets it for the two
++ * USB power switches only, and its services read these back.
++ */
++static const struct { uint16_t mux; uint8_t gpio, pin; } cmu_iomuxc_gpio[] = {
++    { 0x0d0, 2, 31 },   /* EIM_D31:  GPIO3_31 */
++    { 0x21c, 3, 15 },   /* KEY_ROW4: GPIO4_15 */
++};
++
++static uint64_t cmu_iomuxc_read(void *opaque, hwaddr offset, unsigned size)
++{
++    FslIMX6State *s = opaque;
++
++    return s->cmu_iomuxc_regs[offset / 4];
++}
++
++static void cmu_iomuxc_write(void *opaque, hwaddr offset, uint64_t value,
++                             unsigned size)
++{
++    FslIMX6State *s = opaque;
++    bool sion = (value & 0x17) == 0x15;
++
++    s->cmu_iomuxc_regs[offset / 4] = value;
++    for (int i = 0; i < ARRAY_SIZE(cmu_iomuxc_gpio); i++) {
++        if (offset == cmu_iomuxc_gpio[i].mux) {
++            IMXGPIOState *gpio = &s->gpio[cmu_iomuxc_gpio[i].gpio];
++
++            gpio->sion = deposit32(gpio->sion, cmu_iomuxc_gpio[i].pin, 1, sion);
++            return;
++        }
++    }
++    if (sion && offset >= 0x4c && offset < 0x360) {
++        qemu_log_mask(LOG_UNIMP, "cmu-iomuxc: SION of the GPIO pad at 0x%"
++                      HWADDR_PRIx " is not modelled\n", offset);
++    }
++}
++
++static const MemoryRegionOps cmu_iomuxc_ops = {
++    .read = cmu_iomuxc_read,
++    .write = cmu_iomuxc_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ static void fsl_imx6_realize(DeviceState *dev, Error **errp)
+ {
+     MachineState *ms = MACHINE(qdev_get_machine());
+@@ -1714,6 +1759,11 @@ static void fsl_imx6_realize(DeviceState *dev, Error **errp)
+     create_unimplemented_device("pcie-phy", FSL_IMX6_PCIe_ADDR,
+                                 FSL_IMX6_PCIe_SIZE);
+ 
++    memory_region_init_io(&s->cmu_iomuxc, OBJECT(dev), &cmu_iomuxc_ops, s,
++                          "cmu-iomuxc", FSL_IMX6_IOMUXC_SIZE);
++    memory_region_add_subregion(get_system_memory(), FSL_IMX6_IOMUXC_ADDR,
++                                &s->cmu_iomuxc);
++
+     /* ROM memory */
+     if (!memory_region_init_rom(&s->rom, OBJECT(dev), "imx6.rom",
+                                 FSL_IMX6_ROM_SIZE, errp)) {
+diff --git a/hw/char/imx_serial.c b/hw/char/imx_serial.c
+index 6f14f84..0dc71b0 100644
+--- a/hw/char/imx_serial.c
++++ b/hw/char/imx_serial.c
+@@ -387,7 +387,14 @@ static int imx_can_receive(void *opaque)
+ {
+     IMXSerialState *s = (IMXSerialState *)opaque;
+ 
+-    return s->ucr2 & UCR2_RXEN ? fifo32_num_free(&s->rx_fifo) : 0;
++    /*
++     * The character in the last position counts as an overrun, and Linux drops
++     * it. A line at its baud rate does not get that far; input from the host
++     * comes at once, so it waits outside until there is room again.
++     */
++    uint32_t room = fifo32_num_free(&s->rx_fifo);
++
++    return s->ucr2 & UCR2_RXEN && room ? room - 1 : 0;
+ }
+ 
+ static void imx_put_data(void *opaque, uint32_t value)
+diff --git a/hw/gpio/imx_gpio.c b/hw/gpio/imx_gpio.c
+index 8e0ee30..1b8002a 100644
+--- a/hw/gpio/imx_gpio.c
++++ b/hw/gpio/imx_gpio.c
+@@ -160,7 +160,7 @@ static uint64_t imx_gpio_read(void *opaque, hwaddr offset, unsigned size)
+         break;
+ 
+     case PSR_ADDR:
+-        reg_value = s->psr & ~s->gdir;
++        reg_value = (s->psr & ~s->gdir) | (s->dr & s->gdir & s->sion);
+         break;
+ 
+     case ICR1_ADDR:
+diff --git a/include/hw/arm/fsl-imx6.h b/include/hw/arm/fsl-imx6.h
+index 8513924..33a2604 100644
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -164,6 +164,8 @@ struct FslIMX6State {
+     bool               cmu_gpu_vr_filter_approx;
+     bool               cmu_gpu_3d_probe;
+     uint32_t           cmu_gpu_threads;
++    MemoryRegion       cmu_iomuxc;
++    uint32_t           cmu_iomuxc_regs[0x4000 / 4];
+     bool               cmu_gpu_2d_raster_probe;
+     CmuGpuResetProbe   cmu_gpu[3];
+     bool               cmu_ipu_scanout_probe;
+diff --git a/include/hw/gpio/imx_gpio.h b/include/hw/gpio/imx_gpio.h
+index 227860b..59feb20 100644
+--- a/include/hw/gpio/imx_gpio.h
++++ b/include/hw/gpio/imx_gpio.h
+@@ -56,6 +56,8 @@ struct IMXGPIOState {
+     bool has_edge_sel;
+     uint32_t edge_sel;
+     bool has_upper_pin_irq;
++    /* Outputs whose pad also feeds the input path (SION), so PSR shows them. */
++    uint32_t sion;
+ 
+     qemu_irq irq[2];
+     qemu_irq output[IMX_GPIO_PIN_COUNT];

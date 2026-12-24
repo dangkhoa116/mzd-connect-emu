@@ -1,0 +1,55 @@
+{
+  "pass": true,
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "checks": {
+    "gpu-fe": {
+      "source_sha256": "55a6a85805a58e3c4c97c4bacfbd08ec22ac3637ec37f62e4e66016c91a6ad97",
+      "header_sha256": "db7d0b82194da5d60e4b3b53d5e8e251ed4bdf0eabb510b9eccb9142cd2be26e",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "GPU FE: guest patch visibility, control flow, bounds and unsupported commands pass\n"
+    },
+    "gpu-vg": {
+      "source_sha256": "9ed803d5e6736e134bd972773fa07c54d54be017e366ae913e62386bff548966",
+      "header_sha256": "e26be3e939943cfbec182305117546d946ae998264a6c64c89c7fad70b9940a9",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "VG FE2.0: fetch/state/call/return/end, event isolation and fault bounds pass; RESTART/draw unsupported\n"
+    },
+    "gpu-mmu": {
+      "source_sha256": "502075a4317580a97fafcf18322403d957d50da810c355ba76bf01f0e5150880",
+      "header_sha256": "069c90e4299e95dc0d60a04fa515dc4dfcd6259584583f501f3ea12719d04759",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "GPU MMU: distinct legacy tags, live PTEs, cross-page reads and bounds pass\n"
+    },
+    "gpu-2d": {
+      "source_sha256": "f7580b0e6c949c1837d65b5dfa160cf82c71f261ed68b82c30b8385f5ead8d6b",
+      "header_sha256": "ba202003a4728410d0f308c843b98d9151435f4bb43ddde2e45ed3c64e3740d6",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "gpu-2d: strict CLEAR/BLIT, clipping, transaction faults and rejects passed\n"
+    },
+    "gpu-filter": {
+      "source_sha256": "8eee9831bfd8439a62645cbed8b69d3988ced1050bf6388c7654055853d8e385",
+      "header_sha256": "f54c15b9a8e1b9d0068d155a245cda277fb2e3c7992323970b744ee3ad1f09d1",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "gpu-filter: bounded VR state/kernel/plan decode passed; pixel execution unsupported\n"
+    },
+    "ipu-scanout": {
+      "source_sha256": "8ee7c8330bc6eb96ac73f2b941a9bcb070e390e2fb3ac1a1ad3070d9c9b7995b",
+      "header_sha256": "427e70d752edba94a5dc2d193e6111f503e4c8588717d7b4889f0daa63e3f535",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "IPU scanout: literal CPMEM RGB32/RGB565, stride, buffer swap and atomic failure pass\n"
+    }
+  },
+  "scope": "Host semantics and memory bounds; no firmware or GPU timing validation"
+}

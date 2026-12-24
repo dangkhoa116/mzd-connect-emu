@@ -1,0 +1,67 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -153,7 +153,7 @@
+  * channels get interrupts but are not composed into the picture.
+  */
+ enum { CMU_IPU_CTRL = 0x20003c, CMU_IPU_STAT = 0x200200, CMU_IPU_CUR = 0x20023c,
+-       CMU_IPU_TRIPLE = 0x200178, CMU_IPU_CUR3 = 0x200258, CMU_IPU_RDY2 = 0x200288 };
++       CMU_IPU_GPR = 0x2000ac, CMU_IPU_TRIPLE = 0x200178, CMU_IPU_CUR3 = 0x200258, CMU_IPU_RDY2 = 0x200288 };
+ 
+ static void cmu_ipu_irq(CmuIpuProbe *s)
+ {
+@@ -174,9 +174,16 @@
+     unsigned shift = channel % 16 * 2, word = CMU_IPU_CUR3 / 4 + channel / 16;
+     unsigned current = triple ? r[word] >> shift & 3 : !!(r[CMU_IPU_CUR / 4] & bit);
+     unsigned next = (current + 1) % (triple ? 3 : 2);
+-    uint32_t *ready = next == 2 ? &r[CMU_IPU_RDY2 / 4] : &s->ready[next];
++    uint32_t *ready;
++
++    /* After the driver resets the buffer pointer, buffer 0 comes first. */
++    if (s->restarted & bit) {
++        next = s->ready[0] & bit ? 0 : next;
++    }
++    ready = next == 2 ? &r[CMU_IPU_RDY2 / 4] : &s->ready[next];
+     if (*ready & bit) {
+         *ready &= ~bit;
++        s->restarted &= ~bit;
+         current = next;
+         r[word] = (r[word] & ~(3u << shift)) | current << shift;
+         r[CMU_IPU_CUR / 4] = (r[CMU_IPU_CUR / 4] & ~bit) | (current == 1 ? bit : 0);
+@@ -219,9 +226,24 @@
+         s->store[offset / 4] &= ~value;
+         cmu_ipu_irq(s);
+     } else if (offset == 0x200268 || offset == 0x200270) {
+-        s->ready[offset == 0x200270] |= value;
++        uint32_t *ready = &s->ready[offset == 0x200270];
++        /* GPR selects write-one-to-clear while a channel is torn down. */
++        *ready = s->store[CMU_IPU_GPR / 4] & 0xf0000000 ? *ready & ~value : *ready | value;
+     } else if (offset == CMU_IPU_RDY2) {
+-        s->store[offset / 4] |= value;
++        uint32_t *ready = &s->store[offset / 4];
++        *ready = s->store[CMU_IPU_GPR / 4] & 0x00300000 ? *ready & ~value : *ready | value;
++    } else if (offset == CMU_IPU_CUR || offset == CMU_IPU_CUR + 4 ||
++               (offset >= CMU_IPU_CUR3 && offset < CMU_IPU_CUR3 + 16)) {
++        /* Write one to clear: the driver restarts the channel at buffer 0. */
++        s->store[offset / 4] &= ~value;
++        if (offset == CMU_IPU_CUR) {
++            s->restarted |= value;
++        }
++        if (offset == CMU_IPU_CUR3 + 4) {
++            for (unsigned n = 0; n < 16; n++) {
++                s->restarted |= value >> (2 * n) & 3 ? 1u << (16 + n) : 0;
++            }
++        }
+     } else if (offset != 0x2000dc && offset != 0x208100 && offset != 0x208104) {
+         /* Memory reset completes at once; channels are never seen busy. */
+         s->store[offset / 4] = value;
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -100,7 +100,7 @@
+ 
+ typedef struct CmuIpuProbe {
+     /* cmu-ipu-refresh-probe only: register store, refresh timer, IRQ. */
+-    uint32_t *store;
++    uint32_t *store, restarted;
+     QEMUTimer *timer;
+     qemu_irq irq;
+     uint64_t frames;

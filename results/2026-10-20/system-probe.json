@@ -1,0 +1,12 @@
+{
+  "qemu_version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "status": "decompressor-only",
+  "timeout": true,
+  "exit_code": 0,
+  "seconds": 15,
+  "full_cmu_boot": false,
+  "vivante_emulated": false,
+  "kernel_bytes": 2404776,
+  "initramfs_bytes": 1580379,
+  "serial_observation": "Uncompressing Linux... done, booting the kernel."
+}

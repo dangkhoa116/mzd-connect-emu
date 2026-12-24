@@ -1,0 +1,828 @@
+{
+  "probes": [
+    {
+      "phases": [
+        {
+          "phase": "before",
+          "ms": 54540
+        },
+        {
+          "phase": "gained_USB",
+          "ms": 69310
+        },
+        {
+          "phase": "gained_BTHF",
+          "ms": 85650
+        },
+        {
+          "phase": "released_BTHF",
+          "ms": 100740
+        }
+      ],
+      "MCU_command_counts": [
+        {
+          "phase": "before",
+          "before": 0,
+          "after": 1,
+          "delta": 1
+        },
+        {
+          "phase": "gained_USB",
+          "before": 1,
+          "after": 2,
+          "delta": 1
+        },
+        {
+          "phase": "gained_BTHF",
+          "before": 2,
+          "after": 3,
+          "delta": 1
+        },
+        {
+          "phase": "released_BTHF",
+          "before": 3,
+          "after": 4,
+          "delta": 1
+        }
+      ],
+      "original_focus_callbacks": [
+        {
+          "sessionId": 4,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 4,
+          "newFocus": "temporarilyLost"
+        },
+        {
+          "sessionId": 5,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 5,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 4,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 4,
+          "newFocus": "lost"
+        }
+      ],
+      "two_sessions_closed": true,
+      "reply_sha256": "f6a93dca050950aecb67bb13b20b82086d429b0a8664aea1617164c5a6f4d007",
+      "physical_call_suppression_verified": false
+    },
+    {
+      "phases": [
+        {
+          "phase": "before",
+          "ms": 182200
+        },
+        {
+          "phase": "gained_USB",
+          "ms": 194620
+        },
+        {
+          "phase": "gained_BTHF",
+          "ms": 208480
+        },
+        {
+          "phase": "released_BTHF",
+          "ms": 221960
+        }
+      ],
+      "MCU_command_counts": [
+        {
+          "phase": "before",
+          "before": 4,
+          "after": 5,
+          "delta": 1
+        },
+        {
+          "phase": "gained_USB",
+          "before": 5,
+          "after": 6,
+          "delta": 1
+        },
+        {
+          "phase": "gained_BTHF",
+          "before": 6,
+          "after": 7,
+          "delta": 1
+        },
+        {
+          "phase": "released_BTHF",
+          "before": 7,
+          "after": 8,
+          "delta": 1
+        }
+      ],
+      "original_focus_callbacks": [
+        {
+          "sessionId": 6,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 6,
+          "newFocus": "temporarilyLost"
+        },
+        {
+          "sessionId": 7,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 7,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 6,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 6,
+          "newFocus": "lost"
+        }
+      ],
+      "two_sessions_closed": true,
+      "reply_sha256": "06d49f9452179cf318f82e58ce702aa27d5924fce6c61b598eca9c44a8402313",
+      "physical_call_suppression_verified": false
+    },
+    {
+      "phases": [
+        {
+          "phase": "before",
+          "ms": 57740
+        },
+        {
+          "phase": "gained_USB",
+          "ms": 72530
+        },
+        {
+          "phase": "gained_BTHF",
+          "ms": 88830
+        },
+        {
+          "phase": "released_BTHF",
+          "ms": 103830
+        }
+      ],
+      "MCU_command_counts": [
+        {
+          "phase": "before",
+          "before": 0,
+          "after": 1,
+          "delta": 1
+        },
+        {
+          "phase": "gained_USB",
+          "before": 1,
+          "after": 2,
+          "delta": 1
+        },
+        {
+          "phase": "gained_BTHF",
+          "before": 2,
+          "after": 3,
+          "delta": 1
+        },
+        {
+          "phase": "released_BTHF",
+          "before": 3,
+          "after": 4,
+          "delta": 1
+        }
+      ],
+      "original_focus_callbacks": [
+        {
+          "sessionId": 4,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 4,
+          "newFocus": "temporarilyLost"
+        },
+        {
+          "sessionId": 5,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 5,
+          "newFocus": "lost"
+        },
+        {
+          "sessionId": 4,
+          "newFocus": "gained"
+        },
+        {
+          "sessionId": 4,
+          "newFocus": "lost"
+        }
+      ],
+      "two_sessions_closed": true,
+      "reply_sha256": "12d26befe2d486c7dad3b8f9142b2cea031acceab9917eef09504aea2f43c74f",
+      "physical_call_suppression_verified": false
+    }
+  ],
+  "snapshots": [
+    {
+      "source": "1794558167493212710-vehicle_status-private.log",
+      "sha256": "378662a073518fc8aa1cd5a6cda58aee4b46f521a5d56de7018f3ba7fe9ca4ae",
+      "original_MCU_commands": [
+        {
+          "ms": 65872,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 81431,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 98353,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 114161,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "modeled_output": [
+        {
+          "sequence": 1,
+          "ms": 66168,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 2,
+          "ms": 81648,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 3,
+          "ms": 98575,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 4,
+          "ms": 114375,
+          "frames": 9074,
+          "result": 0
+        }
+      ],
+      "original_HMI_client_requests": [],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "s2idle_entry_exit": false
+    },
+    {
+      "source": "1794558288074605771-vehicle_status-private.log",
+      "sha256": "9d3bd0d1eebfc2aec84507cbf9dfc2d46741748e5923b54c8eddb33c078e25ba",
+      "original_MCU_commands": [
+        {
+          "ms": 65872,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 81431,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 98353,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 114161,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 191961,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 204881,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 219531,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 234161,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "modeled_output": [
+        {
+          "sequence": 1,
+          "ms": 66168,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 2,
+          "ms": 81648,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 3,
+          "ms": 98575,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 4,
+          "ms": 114375,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 5,
+          "ms": 192186,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 6,
+          "ms": 205096,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 7,
+          "ms": 219746,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 8,
+          "ms": 234388,
+          "frames": 9074,
+          "result": 0
+        }
+      ],
+      "original_HMI_client_requests": [],
+      "suspend_success": 1,
+      "suspend_fail": 0,
+      "s2idle_entry_exit": true
+    },
+    {
+      "source": "1794558441540981789-vehicle_status-private.log",
+      "sha256": "3649d0c3b6dc59314da2715881f5d7dd0439cf9278b2a37fff17ae593558421d",
+      "original_MCU_commands": [
+        {
+          "ms": 69231,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 84521,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 101521,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 117341,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "modeled_output": [
+        {
+          "sequence": 1,
+          "ms": 69525,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 2,
+          "ms": 84756,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 3,
+          "ms": 101751,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 4,
+          "ms": 117567,
+          "frames": 9074,
+          "result": 0
+        }
+      ],
+      "original_HMI_client_requests": [],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "s2idle_entry_exit": false
+    },
+    {
+      "source": "1794558493876322284-vehicle_status-private.log",
+      "sha256": "216a6b6b996f8d9e034bef8d005b7295c22099c4a7692314f323e65bebf0797d",
+      "original_MCU_commands": [
+        {
+          "ms": 69231,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 84521,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 101521,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 117341,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "modeled_output": [
+        {
+          "sequence": 1,
+          "ms": 69525,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 2,
+          "ms": 84756,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 3,
+          "ms": 101751,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 4,
+          "ms": 117567,
+          "frames": 9074,
+          "result": 0
+        }
+      ],
+      "original_HMI_client_requests": [
+        {
+          "pid": 509,
+          "ms": 164543,
+          "type": 1,
+          "result": 0
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "s2idle_entry_exit": false
+    },
+    {
+      "source": "1794558596572878973-vehicle_status-private.log",
+      "sha256": "2a90a1365863c2b2d23923198c9bce31e89143c1777e01fa49c2b86bb78d0338",
+      "original_MCU_commands": [
+        {
+          "ms": 69231,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 84521,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 101521,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 117341,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 175281,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "modeled_output": [
+        {
+          "sequence": 1,
+          "ms": 69525,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 2,
+          "ms": 84756,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 3,
+          "ms": 101751,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 4,
+          "ms": 117567,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 5,
+          "ms": 175477,
+          "frames": 9074,
+          "result": 0
+        }
+      ],
+      "original_HMI_client_requests": [
+        {
+          "pid": 509,
+          "ms": 164543,
+          "type": 1,
+          "result": 0
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "s2idle_entry_exit": false
+    },
+    {
+      "source": "1794558672017098948-vehicle_status-private.log",
+      "sha256": "bdf9844dd9992d6d4a47e59160387705fd6d1330e2ea3f515a33b6e115e01672",
+      "original_MCU_commands": [
+        {
+          "ms": 69231,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 84521,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 101521,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 117341,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "ms": 175281,
+          "fields": [
+            3,
+            0,
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "modeled_output": [
+        {
+          "sequence": 1,
+          "ms": 69525,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 2,
+          "ms": 84756,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 3,
+          "ms": 101751,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 4,
+          "ms": 117567,
+          "frames": 9074,
+          "result": 0
+        },
+        {
+          "sequence": 5,
+          "ms": 175477,
+          "frames": 9074,
+          "result": 0
+        }
+      ],
+      "original_HMI_client_requests": [
+        {
+          "pid": 509,
+          "ms": 164543,
+          "type": 1,
+          "result": 0
+        }
+      ],
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "s2idle_entry_exit": false
+    }
+  ],
+  "boot_ids": [
+    "76681ee0-755a-4a86-a474-adc98b2344eb",
+    "2b4d455d-4f56-43b5-9a1e-64759aa893ac"
+  ],
+  "qmp_reset_count": 1,
+  "errors": [],
+  "suspend_replies": [
+    {
+      "reply": "DISPLAY_APPLIED blank\nKERNEL_SUSPEND_RETURNED mode=freeze boot_elapsed=5.302410 monotonic_elapsed=5.302036 suspended_seconds=0.000374\nDISPLAY_APPLIED normal\n",
+      "scope": "Actual generic-kernel suspend request; verify counters, same boot and restored UI",
+      "imx6_deep_sleep_verified": false,
+      "resume_verified": false
+    }
+  ],
+  "firmware_reboot_replies": [
+    {
+      "method_call_completed": true,
+      "firmware_reply": "method return sender=:1.6 -> dest=:1.271 reply_serial=2\n   int32 100\n",
+      "previous_boot_id": "76681ee0-755a-4a86-a474-adc98b2344eb",
+      "reset_verified": false,
+      "next": "Observe QMP RESET, a new boot_id and fresh guest UI; a method reply alone is not a reboot"
+    }
+  ],
+  "fresh_alive_statuses": 4
+}

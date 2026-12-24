@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "opera_sha256": "0807ab186b322f6b1c3f745ca0d438e838d40fa0fc068dfc0f5aa5cc2202b724",
+    "widget_js_sha256": "77a34ea1961847413f82ec1df82dd41c778fe8c3da1fdb3c12068deba73128b5",
+    "widget_css_sha256": "49d6ff76acf62dbda1cd6c619cb1410ad2a16da460b1854a9ff4500d47d285e0",
+    "css_override_sha256": "ef089c7d4c6ce668aa896f311b6305ee7e9942b50aa0a65bbf5301cdec6d48e2",
+    "allocator_sampler": true,
+    "warning_period_seconds": 60.0,
+    "warning_on_seconds": 30.0,
+    "cycle_seconds": 60.0,
+    "native_mmui": false,
+    "renderer": "Mesa softpipe",
+    "route_provenance": "external feed; synthetic unless independently documented"
+  },
+  "warmup_seconds": 180,
+  "last_process_sample_seconds": 656.4,
+  "telemetry_samples": 261,
+  "max_telemetry_gap_seconds": 9.299999999999983,
+  "javascript_errors": 0,
+  "allocator_samples": 133,
+  "contexts": [
+    "carplay/CarPlayUI",
+    "system/HomeScreen"
+  ],
+  "layouts": [
+    "halo",
+    "full"
+  ],
+  "warning_observed": true,
+  "node_range": [
+    48,
+    94
+  ],
+  "script_range": [
+    3,
+    4
+  ],
+  "host_pss_kib": {
+    "first": 226145,
+    "last": 233369,
+    "minimum": 226145,
+    "maximum": 233631,
+    "delta": 7224,
+    "ols_per_minute": 347.6946947502955,
+    "window_seconds": 475.7
+  },
+  "host_private_dirty_kib": {
+    "first": 175340,
+    "last": 182564,
+    "minimum": 175340,
+    "maximum": 182796,
+    "delta": 7224,
+    "ols_per_minute": 343.7922506122498,
+    "window_seconds": 475.7
+  },
+  "host_anonymous_kib": {
+    "first": 175340,
+    "last": 182564,
+    "minimum": 175340,
+    "maximum": 182796,
+    "delta": 7224,
+    "ols_per_minute": 343.7922506122498,
+    "window_seconds": 475.7
+  },
+  "opera_allocator_bytes": {
+    "allocated": {
+      "first": 21301848,
+      "last": 21943856,
+      "minimum": 20583576,
+      "maximum": 22376592,
+      "delta": 642008,
+      "ols_per_minute": 120586.25163054913,
+      "window_seconds": 480.0
+    },
+    "free": {
+      "first": 50600,
+      "last": 248272,
+      "minimum": 39288,
+      "maximum": 622960,
+      "delta": 197672,
+      "ols_per_minute": -11661.133179044815,
+      "window_seconds": 480.0
+    },
+    "arena": {
+      "first": 21352448,
+      "last": 22192128,
+      "minimum": 21114880,
+      "maximum": 22437888,
+      "delta": 839680,
+      "ols_per_minute": 108925.11845150433,
+      "window_seconds": 480.0
+    },
+    "mmap": {
+      "first": 211484672,
+      "last": 211484672,
+      "minimum": 211484672,
+      "maximum": 211484672,
+      "delta": 0,
+      "ols_per_minute": 0.0,
+      "window_seconds": 480.0
+    },
+    "allocator_inuse": {
+      "first": 232786520,
+      "last": 233428528,
+      "minimum": 232068248,
+      "maximum": 233861264,
+      "delta": 642008,
+      "ols_per_minute": 120586.25163054914,
+      "window_seconds": 480.0
+    }
+  },
+  "thread_range": [
+    5,
+    5
+  ],
+  "fd_range": [
+    8,
+    11
+  ],
+  "sufficient_allocator_window": true,
+  "runner_outcome": null,
+  "feed_updates_observed": 465,
+  "required_feed_updates": 515,
+  "feed_update_pass": false,
+  "post_warmup_max_telemetry_gap_seconds": 9.299999999999983,
+  "continuous_workload_pass": false,
+  "limits": [
+    "Original ARM Opera with Mesa and mocked framework context, not native MMUI.",
+    "mallinfo covers the Opera allocator and dependent allocations, not isolated JavaScript heap.",
+    "Sampler adds one ARM thread and output file; compare timing against unsampled controls.",
+    "Host PSS includes QEMU; mmap is allocator virtual accounting, not resident memory.",
+    "A finite run cannot establish absence of a slow leak or explain a physical CMU reboot."
+  ],
+  "concurrent_diagnostics_note": "Other local diagnostic processes ran during portions of these tests. Host PSS sharing changes are not attributed to Opera growth; CPU percentages are not compared.",
+  "terminal_failure": "Insufficient feed updates: 470 at completion"
+}

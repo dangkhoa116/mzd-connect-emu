@@ -1,0 +1,426 @@
+{
+  "labels": [
+    "1.3.5",
+    "1.3.9"
+  ],
+  "matching_workload_fields": {
+    "feed_selection": true,
+    "gps": true,
+    "voice": true,
+    "instrumentation": true,
+    "warmup_seconds": true,
+    "speedmap.bin": true,
+    "speedmap-cmd.lua": true,
+    "start.sh": true,
+    "harness.lua": true,
+    "monitor.js": true
+  },
+  "processes": {
+    "opera": {
+      "runs": [
+        {
+          "label": "1.3.5",
+          "rss_kib": {
+            "samples": 53,
+            "first": 129828,
+            "last": 130916,
+            "min": 129828,
+            "max": 132252,
+            "delta": 1088,
+            "slope_per_minute": 132.28101807611824
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 53,
+            "first": 17,
+            "last": 17,
+            "min": 17,
+            "max": 18,
+            "delta": 0,
+            "slope_per_minute": 0.011250552063972038
+          },
+          "threads": {
+            "samples": 53,
+            "first": 7,
+            "last": 7,
+            "min": 7,
+            "max": 7,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 130388
+        },
+        {
+          "label": "1.3.9",
+          "rss_kib": {
+            "samples": 53,
+            "first": 128360,
+            "last": 129272,
+            "min": 128360,
+            "max": 130716,
+            "delta": 912,
+            "slope_per_minute": 81.16599767648113
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 53,
+            "first": 17,
+            "last": 17,
+            "min": 17,
+            "max": 18,
+            "delta": 0,
+            "slope_per_minute": 0.006101633505483862
+          },
+          "threads": {
+            "samples": 53,
+            "first": 7,
+            "last": 7,
+            "min": 7,
+            "max": 7,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 128988
+        }
+      ],
+      "candidate_minus_baseline_median_kib": -1400,
+      "candidate_minus_baseline_median_percent": -1.0737184403472713
+    },
+    "daemon": {
+      "runs": [
+        {
+          "label": "1.3.5",
+          "rss_kib": {
+            "samples": 53,
+            "first": 7240,
+            "last": 8644,
+            "min": 7240,
+            "max": 9664,
+            "delta": 1404,
+            "slope_per_minute": 82.03046859222314
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 53,
+            "first": 4,
+            "last": 4,
+            "min": 4,
+            "max": 4,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 53,
+            "first": 1,
+            "last": 1,
+            "min": 1,
+            "max": 1,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 8876
+        },
+        {
+          "label": "1.3.9",
+          "rss_kib": {
+            "samples": 53,
+            "first": 7212,
+            "last": 8628,
+            "min": 7212,
+            "max": 9664,
+            "delta": 1416,
+            "slope_per_minute": 83.77211673653645
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 53,
+            "first": 4,
+            "last": 4,
+            "min": 4,
+            "max": 5,
+            "delta": 0,
+            "slope_per_minute": -0.015481507879749484
+          },
+          "threads": {
+            "samples": 53,
+            "first": 1,
+            "last": 1,
+            "min": 1,
+            "max": 1,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 8860
+        }
+      ],
+      "candidate_minus_baseline_median_kib": -16,
+      "candidate_minus_baseline_median_percent": -0.18026137899954936
+    },
+    "L_jciMMUI": {
+      "runs": [
+        {
+          "label": "1.3.5",
+          "rss_kib": {
+            "samples": 53,
+            "first": 26360,
+            "last": 26360,
+            "min": 26360,
+            "max": 26360,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 53,
+            "first": 329,
+            "last": 329,
+            "min": 329,
+            "max": 329,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 53,
+            "first": 154,
+            "last": 154,
+            "min": 154,
+            "max": 154,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 26360
+        },
+        {
+          "label": "1.3.9",
+          "rss_kib": {
+            "samples": 53,
+            "first": 26568,
+            "last": 26568,
+            "min": 26568,
+            "max": 26568,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 53,
+            "first": 329,
+            "last": 329,
+            "min": 329,
+            "max": 329,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 53,
+            "first": 154,
+            "last": 154,
+            "min": 154,
+            "max": 154,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 26568
+        }
+      ],
+      "candidate_minus_baseline_median_kib": 208,
+      "candidate_minus_baseline_median_percent": 0.7890743550834598
+    },
+    "L_jciVBS": {
+      "runs": [
+        {
+          "label": "1.3.5",
+          "rss_kib": {
+            "samples": 53,
+            "first": 15908,
+            "last": 15908,
+            "min": 15908,
+            "max": 15908,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 53,
+            "first": 82,
+            "last": 82,
+            "min": 82,
+            "max": 82,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 53,
+            "first": 55,
+            "last": 55,
+            "min": 54,
+            "max": 56,
+            "delta": 0,
+            "slope_per_minute": -0.027640215589261854
+          },
+          "median_rss_kib": 15908
+        },
+        {
+          "label": "1.3.9",
+          "rss_kib": {
+            "samples": 53,
+            "first": 15900,
+            "last": 15900,
+            "min": 15900,
+            "max": 15900,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 53,
+            "first": 82,
+            "last": 82,
+            "min": 82,
+            "max": 82,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 53,
+            "first": 55,
+            "last": 55,
+            "min": 55,
+            "max": 55,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 15900
+        }
+      ],
+      "candidate_minus_baseline_median_kib": -8,
+      "candidate_minus_baseline_median_percent": -0.050289162685441285
+    }
+  },
+  "runs": [
+    {
+      "duration_sampled_seconds": 660.66,
+      "window_seconds": 535.41,
+      "warmup_seconds": 120.0,
+      "passed": false,
+      "checks": {
+        "guest_completed": true,
+        "traffic_collected": true,
+        "opera_alive_at_end": true,
+        "opera_and_daemon_alive_in_all_samples": true,
+        "no_browser_errors_observed": false,
+        "visible_widget_samples": true,
+        "both_layouts_observed": true,
+        "original_engine_observed": true,
+        "no_observed_long_telemetry_gap_after_warmup": true,
+        "daemon_sequence_advanced": true,
+        "captured_frames": true,
+        "gui_health_responses_observed": true,
+        "no_kernel_panic": true,
+        "no_host_timeout": true,
+        "original_mcu_link_completed": false
+      },
+      "browser_errors": [
+        "Syntax error at line 1 while loading: in string literal: unexpected end of script:file://localhost/tmp/speedmap/data.js:1",
+        "Syntax error at line 1 while loading: syntax error:file://localhost/tmp/speedmap/data.js:1",
+        "Syntax error at line 2 while loading: expected expression, got ':':file://localhost/tmp/speedmap/data.js:2",
+        "Syntax error at line 2 while loading: unexpected character: U+0000:file://localhost/tmp/speedmap/data.js:2",
+        "Uncaught exception: TypeError: 'SPEEDMAP_FEED' is not a function:file://localhost/tmp/speedmap/data.js:1"
+      ],
+      "browser_error_occurrences_capped_at_16": 6,
+      "widget_node_counts_by_layout": {
+        "halo": [
+          38,
+          39,
+          86,
+          87
+        ],
+        "full": [
+          86,
+          87
+        ]
+      },
+      "max_telemetry_gap_after_warmup_seconds": 7.335000000000036,
+      "mcu_stop_reason": "unsupported-sfr-read",
+      "max_sampled_zombies": 0,
+      "max_sampled_processes": 79,
+      "final_temporary_files_bytes": {
+        "beep.js": 42,
+        "data.js": 479,
+        "data.json": 463,
+        "drive.log": 60933,
+        "drive.log.1": 0,
+        "health.log": 1143,
+        "hmi.log": 522
+      },
+      "script_count_range_after_warmup": [
+        62,
+        63
+      ]
+    },
+    {
+      "duration_sampled_seconds": 660.46,
+      "window_seconds": 535.5500000000001,
+      "warmup_seconds": 120.0,
+      "passed": false,
+      "checks": {
+        "guest_completed": true,
+        "traffic_collected": true,
+        "opera_alive_at_end": true,
+        "opera_and_daemon_alive_in_all_samples": true,
+        "no_browser_errors_observed": false,
+        "visible_widget_samples": true,
+        "both_layouts_observed": true,
+        "original_engine_observed": true,
+        "no_observed_long_telemetry_gap_after_warmup": true,
+        "daemon_sequence_advanced": true,
+        "captured_frames": true,
+        "gui_health_responses_observed": true,
+        "no_kernel_panic": true,
+        "no_host_timeout": true,
+        "original_mcu_link_completed": false
+      },
+      "browser_errors": [
+        "Syntax error at line 1 while loading: expected '}', got <end of file>:file://localhost/tmp/speedmap/data.js:1",
+        "Syntax error at line 2 while loading: expected ';', got ':':file://localhost/tmp/speedmap/data.js:2",
+        "Syntax error at line 2 while loading: expected ';', got <string>:file://localhost/tmp/speedmap/data.js:2",
+        "Syntax error at line 2 while loading: expected expression, got ':':file://localhost/tmp/speedmap/data.js:2",
+        "Syntax error at line 2 while loading: unexpected character: U+0000:file://localhost/tmp/speedmap/data.js:2",
+        "Syntax error at line 2 while loading: unexpected character: U+0003:file://localhost/tmp/speedmap/data.js:2",
+        "Uncaught exception: TypeError: 'SPEEDMAP_FEED' is not a function:file://localhost/tmp/speedmap/data.js:1"
+      ],
+      "browser_error_occurrences_capped_at_16": 11,
+      "widget_node_counts_by_layout": {
+        "halo": [
+          36,
+          37,
+          80,
+          81
+        ],
+        "full": [
+          80,
+          81,
+          82
+        ]
+      },
+      "max_telemetry_gap_after_warmup_seconds": 7.466000000000008,
+      "mcu_stop_reason": "unsupported-sfr-read",
+      "max_sampled_zombies": 0,
+      "max_sampled_processes": 79,
+      "final_temporary_files_bytes": {
+        "beep.js": 42,
+        "data.js": 479,
+        "data.json": 463,
+        "drive.log": 61019,
+        "drive.log.1": 0,
+        "health.log": 1143,
+        "hmi.log": 729
+      },
+      "script_count_range_after_warmup": [
+        62,
+        63
+      ]
+    }
+  ],
+  "scope": "One finite observation per version, generic ARM Linux and Mesa. Hardware/build matching requires separate provenance. No CPU, FPS, physical Vivante or audio performance measurement; RSS differences do not establish a leak or a statistically significant optimization."
+}

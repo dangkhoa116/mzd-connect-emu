@@ -1,0 +1,1850 @@
+{
+  "checks": {
+    "guest_completed": true,
+    "traffic_collected": true,
+    "opera_alive_at_end": true,
+    "opera_and_daemon_alive_in_all_samples": true,
+    "no_browser_errors_observed": true,
+    "visible_widget_samples": true,
+    "both_layouts_observed": true,
+    "original_engine_observed": true,
+    "no_observed_long_telemetry_gap_after_warmup": true,
+    "daemon_sequence_advanced": true,
+    "captured_frames": true,
+    "gui_health_responses_observed": true,
+    "no_kernel_panic": true,
+    "no_host_timeout": true,
+    "original_mcu_link_completed": true
+  },
+  "passed": true,
+  "source_sha256": {
+    "speedmapd.lua": "59ff12108c0391e22be926599a6526fefd5be32524d527a54692ac325f34dd90",
+    "speedmap-cmd.lua": "2a976d3738c4c59320c53cffa573a713712341e709129dd16f92e3a97695961e",
+    "speedmap.js": "77a34ea1961847413f82ec1df82dd41c778fe8c3da1fdb3c12068deba73128b5",
+    "speedmap.css": "49d6ff76acf62dbda1cd6c619cb1410ad2a16da460b1854a9ff4500d47d285e0",
+    "speedmap.bin": "b5fcf2ca0ae6f8fead3eff610b84dec0016b54e59111d7168c20268327f9e6f9",
+    "start.sh": "e6fc238c388c732a24730057ff00501f709cfe4dc2335d310f276046009ab4c9",
+    "harness.lua": "d0650ef3a2fd2ca4a8ac087e485d39048ea0d2e488815dd90a6ab3e2d3097e38",
+    "monitor.js": "9c2ee3861d3bbb0c38164d8c8949897619a6e6efcfafbc3fe51309f0e831326a"
+  },
+  "feed_selection": "xhr-http",
+  "gps": "QL13 geometry, synthetic 1 Hz positions at 60 km/h, offset 240; reported speed 85 km/h for 60s/180s to exercise overspeed",
+  "voice": "off; physical audio and CarPlay not tested",
+  "instrumentation": "DOM telemetry every 5s, guest /proc every 10s, synthetic layout tap every 90s",
+  "duration_sampled_seconds": 150.52,
+  "warmup_seconds": 30.0,
+  "window_seconds": 118.76,
+  "process_metrics_after_warmup": {
+    "opera": {
+      "rss_kib": {
+        "samples": 13,
+        "first": 112116,
+        "last": 132784,
+        "min": 112116,
+        "max": 132784,
+        "delta": 20668,
+        "slope_per_minute": 7898.552560004409
+      },
+      "pss_kib": null,
+      "fd": {
+        "samples": 13,
+        "first": 17,
+        "last": 17,
+        "min": 17,
+        "max": 21,
+        "delta": 0,
+        "slope_per_minute": -1.0776438085971711
+      },
+      "threads": {
+        "samples": 13,
+        "first": 7,
+        "last": 7,
+        "min": 7,
+        "max": 7,
+        "delta": 0,
+        "slope_per_minute": 0.0
+      }
+    },
+    "daemon": {
+      "rss_kib": {
+        "samples": 13,
+        "first": 6928,
+        "last": 7580,
+        "min": 6928,
+        "max": 7580,
+        "delta": 652,
+        "slope_per_minute": 341.2264513845821
+      },
+      "pss_kib": null,
+      "fd": {
+        "samples": 13,
+        "first": 4,
+        "last": 4,
+        "min": 4,
+        "max": 4,
+        "delta": 0,
+        "slope_per_minute": 0.0
+      },
+      "threads": {
+        "samples": 13,
+        "first": 1,
+        "last": 1,
+        "min": 1,
+        "max": 1,
+        "delta": 0,
+        "slope_per_minute": 0.0
+      }
+    },
+    "L_jciMMUI": {
+      "rss_kib": {
+        "samples": 13,
+        "first": 26488,
+        "last": 26508,
+        "min": 26488,
+        "max": 26508,
+        "delta": 20,
+        "slope_per_minute": 9.786739480148343
+      },
+      "pss_kib": null,
+      "fd": {
+        "samples": 13,
+        "first": 329,
+        "last": 329,
+        "min": 329,
+        "max": 329,
+        "delta": 0,
+        "slope_per_minute": 0.0
+      },
+      "threads": {
+        "samples": 13,
+        "first": 154,
+        "last": 154,
+        "min": 154,
+        "max": 154,
+        "delta": 0,
+        "slope_per_minute": 0.0
+      }
+    },
+    "L_jciVBS": {
+      "rss_kib": {
+        "samples": 13,
+        "first": 15848,
+        "last": 15848,
+        "min": 15848,
+        "max": 15848,
+        "delta": 0,
+        "slope_per_minute": 0.0
+      },
+      "pss_kib": null,
+      "fd": {
+        "samples": 13,
+        "first": 82,
+        "last": 82,
+        "min": 82,
+        "max": 82,
+        "delta": 0,
+        "slope_per_minute": 0.0
+      },
+      "threads": {
+        "samples": 13,
+        "first": 55,
+        "last": 55,
+        "min": 55,
+        "max": 55,
+        "delta": 0,
+        "slope_per_minute": 0.0
+      }
+    }
+  },
+  "samples": [
+    {
+      "available_kib": 978944,
+      "cached_kib": 30916,
+      "daemon": {
+        "alive": true,
+        "fd": 5,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 6588,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 0,
+        "data.js": 0,
+        "data.json": 0,
+        "drive.log": 0,
+        "drive.log.1": 0,
+        "health.log": 0,
+        "hmi.log": 0
+      },
+      "free_kib": 970528,
+      "opera": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 7092,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 7092,
+        "threads": 1
+      },
+      "processes": 67,
+      "services": [
+        {
+          "alive": true,
+          "fd": 4,
+          "hwm_kib": 2320,
+          "name": "sm_svclauncher",
+          "pid": 212,
+          "rss_kib": 2320,
+          "threads": 1
+        },
+        {
+          "alive": true,
+          "fd": 6,
+          "hwm_kib": 3328,
+          "name": "sm_svclauncher",
+          "pid": 210,
+          "rss_kib": 3328,
+          "threads": 1
+        },
+        {
+          "alive": true,
+          "fd": 6,
+          "hwm_kib": 5268,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 5268,
+          "threads": 1
+        },
+        {
+          "alive": true,
+          "fd": 7,
+          "hwm_kib": 5088,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 5088,
+          "threads": 5
+        }
+      ],
+      "shmem_kib": 13092,
+      "uptime": 15.05,
+      "zombies": 0,
+      "seconds": 0.0
+    },
+    {
+      "available_kib": 914452,
+      "cached_kib": 136164,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 6928,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 41,
+        "data.js": 375,
+        "data.json": 359,
+        "drive.log": 841,
+        "drive.log.1": 0,
+        "health.log": 92,
+        "hmi.log": 0
+      },
+      "free_kib": 800024,
+      "opera": {
+        "alive": true,
+        "fd": 11,
+        "hwm_kib": 80772,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 80772,
+        "threads": 6
+      },
+      "processes": 79,
+      "sequence": 11,
+      "services": [
+        {
+          "alive": true,
+          "fd": 328,
+          "hwm_kib": 25504,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 25504,
+          "threads": 153
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15840,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15840,
+          "threads": 56
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10484,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10484,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8028,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8028,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9440,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9440,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 11,
+          "hwm_kib": 8564,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8564,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 8612,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8612,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 14284,
+      "uptime": 25.73,
+      "zombies": 0,
+      "seconds": 10.68
+    },
+    {
+      "available_kib": 875776,
+      "cached_kib": 148924,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 6928,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 41,
+        "data.js": 375,
+        "data.json": 359,
+        "drive.log": 1751,
+        "drive.log.1": 0,
+        "health.log": 92,
+        "hmi.log": 66
+      },
+      "free_kib": 753964,
+      "opera": {
+        "alive": true,
+        "fd": 17,
+        "hwm_kib": 106848,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 106848,
+        "threads": 7
+      },
+      "processes": 80,
+      "sequence": 21,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26488,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26488,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 20524,
+      "uptime": 36.38,
+      "zombies": 0,
+      "seconds": 21.33
+    },
+    {
+      "available_kib": 878508,
+      "cached_kib": 147116,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 6928,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 41,
+        "data.js": 375,
+        "data.json": 359,
+        "drive.log": 2661,
+        "drive.log.1": 0,
+        "health.log": 92,
+        "hmi.log": 66
+      },
+      "free_kib": 755300,
+      "opera": {
+        "alive": true,
+        "fd": 17,
+        "hwm_kib": 113412,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 112116,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 31,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26488,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26488,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 17564,
+      "uptime": 46.81,
+      "zombies": 0,
+      "seconds": 31.76
+    },
+    {
+      "available_kib": 871320,
+      "cached_kib": 148324,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 6928,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 41,
+        "data.js": 479,
+        "data.json": 463,
+        "drive.log": 3601,
+        "drive.log.1": 0,
+        "health.log": 92,
+        "hmi.log": 85
+      },
+      "free_kib": 746856,
+      "opera": {
+        "alive": true,
+        "fd": 21,
+        "hwm_kib": 119484,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 119484,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 41,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26496,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26496,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 17596,
+      "uptime": 57.24,
+      "zombies": 0,
+      "seconds": 42.19
+    },
+    {
+      "available_kib": 867020,
+      "cached_kib": 148512,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 6928,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 41,
+        "data.js": 491,
+        "data.json": 475,
+        "drive.log": 4561,
+        "drive.log.1": 0,
+        "health.log": 92,
+        "hmi.log": 85
+      },
+      "free_kib": 742392,
+      "opera": {
+        "alive": true,
+        "fd": 19,
+        "hwm_kib": 123672,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 123672,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 51,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26496,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26496,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 17620,
+      "uptime": 67.58,
+      "zombies": 0,
+      "seconds": 52.53
+    },
+    {
+      "available_kib": 859088,
+      "cached_kib": 149708,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 6928,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 41,
+        "data.js": 594,
+        "data.json": 578,
+        "drive.log": 5537,
+        "drive.log.1": 0,
+        "health.log": 196,
+        "hmi.log": 85
+      },
+      "free_kib": 734396,
+      "opera": {
+        "alive": true,
+        "fd": 19,
+        "hwm_kib": 129904,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 129896,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 61,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26496,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26496,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 18764,
+      "uptime": 77.91,
+      "zombies": 0,
+      "seconds": 62.86
+    },
+    {
+      "available_kib": 859952,
+      "cached_kib": 149724,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 6928,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 41,
+        "data.js": 498,
+        "data.json": 482,
+        "drive.log": 6519,
+        "drive.log.1": 0,
+        "health.log": 196,
+        "hmi.log": 85
+      },
+      "free_kib": 735256,
+      "opera": {
+        "alive": true,
+        "fd": 17,
+        "hwm_kib": 131400,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 129912,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 71,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26496,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26496,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 18780,
+      "uptime": 88.23,
+      "zombies": 0,
+      "seconds": 73.18
+    },
+    {
+      "available_kib": 859088,
+      "cached_kib": 149744,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 6928,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 41,
+        "data.js": 387,
+        "data.json": 371,
+        "drive.log": 7529,
+        "drive.log.1": 0,
+        "health.log": 196,
+        "hmi.log": 85
+      },
+      "free_kib": 734392,
+      "opera": {
+        "alive": true,
+        "fd": 17,
+        "hwm_kib": 131400,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 129972,
+        "threads": 7
+      },
+      "processes": 77,
+      "sequence": 81,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26496,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26496,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 18800,
+      "uptime": 98.61,
+      "zombies": 0,
+      "seconds": 83.56
+    },
+    {
+      "available_kib": 858584,
+      "cached_kib": 149768,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 6960,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 41,
+        "data.js": 386,
+        "data.json": 370,
+        "drive.log": 8434,
+        "drive.log.1": 0,
+        "health.log": 196,
+        "hmi.log": 85
+      },
+      "free_kib": 733888,
+      "opera": {
+        "alive": true,
+        "fd": 17,
+        "hwm_kib": 131400,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 129996,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 92,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26496,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26496,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 18824,
+      "uptime": 108.91,
+      "zombies": 0,
+      "seconds": 93.86
+    },
+    {
+      "available_kib": 858704,
+      "cached_kib": 149788,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 7060,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 42,
+        "data.js": 387,
+        "data.json": 371,
+        "drive.log": 9334,
+        "drive.log.1": 0,
+        "health.log": 196,
+        "hmi.log": 85
+      },
+      "free_kib": 734000,
+      "opera": {
+        "alive": true,
+        "fd": 18,
+        "hwm_kib": 131400,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 130028,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 102,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26508,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26508,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 18840,
+      "uptime": 119.24,
+      "zombies": 0,
+      "seconds": 104.19
+    },
+    {
+      "available_kib": 855820,
+      "cached_kib": 149812,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 7160,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 42,
+        "data.js": 375,
+        "data.json": 359,
+        "drive.log": 10234,
+        "drive.log.1": 0,
+        "health.log": 196,
+        "hmi.log": 85
+      },
+      "free_kib": 731116,
+      "opera": {
+        "alive": true,
+        "fd": 17,
+        "hwm_kib": 133552,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 132764,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 112,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26508,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26508,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 18864,
+      "uptime": 129.52,
+      "zombies": 0,
+      "seconds": 114.47
+    },
+    {
+      "available_kib": 854596,
+      "cached_kib": 150952,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 7272,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 42,
+        "data.js": 375,
+        "data.json": 359,
+        "drive.log": 11134,
+        "drive.log.1": 0,
+        "health.log": 301,
+        "hmi.log": 85
+      },
+      "free_kib": 729896,
+      "opera": {
+        "alive": true,
+        "fd": 17,
+        "hwm_kib": 133552,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 132764,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 122,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26508,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26508,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 20004,
+      "uptime": 139.77,
+      "zombies": 0,
+      "seconds": 124.72
+    },
+    {
+      "available_kib": 853680,
+      "cached_kib": 151020,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 7432,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 42,
+        "data.js": 375,
+        "data.json": 359,
+        "drive.log": 12034,
+        "drive.log.1": 0,
+        "health.log": 301,
+        "hmi.log": 85
+      },
+      "free_kib": 728924,
+      "opera": {
+        "alive": true,
+        "fd": 17,
+        "hwm_kib": 133552,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 132780,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 132,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26508,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26508,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 20020,
+      "uptime": 150.03,
+      "zombies": 0,
+      "seconds": 134.98
+    },
+    {
+      "available_kib": 854056,
+      "cached_kib": 151044,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 7532,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 42,
+        "data.js": 375,
+        "data.json": 359,
+        "drive.log": 12934,
+        "drive.log.1": 0,
+        "health.log": 301,
+        "hmi.log": 85
+      },
+      "free_kib": 729300,
+      "opera": {
+        "alive": true,
+        "fd": 17,
+        "hwm_kib": 133552,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 132780,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 142,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26508,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26508,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 20044,
+      "uptime": 160.28,
+      "zombies": 0,
+      "seconds": 145.23
+    },
+    {
+      "available_kib": 853824,
+      "cached_kib": 151056,
+      "daemon": {
+        "alive": true,
+        "fd": 4,
+        "hwm_kib": 10208,
+        "name": "lua",
+        "pid": 188,
+        "rss_kib": 7580,
+        "threads": 1
+      },
+      "files": {
+        "beep.js": 42,
+        "data.js": 375,
+        "data.json": 359,
+        "drive.log": 13384,
+        "drive.log.1": 0,
+        "health.log": 301,
+        "hmi.log": 85
+      },
+      "free_kib": 729068,
+      "opera": {
+        "alive": true,
+        "fd": 17,
+        "hwm_kib": 133552,
+        "name": "ld-linux.so.3",
+        "pid": 191,
+        "rss_kib": 132784,
+        "threads": 7
+      },
+      "processes": 79,
+      "sequence": 147,
+      "services": [
+        {
+          "alive": true,
+          "fd": 329,
+          "hwm_kib": 26508,
+          "name": "L_jciMMUI",
+          "pid": 439,
+          "rss_kib": 26508,
+          "threads": 154
+        },
+        {
+          "alive": true,
+          "fd": 82,
+          "hwm_kib": 15848,
+          "name": "L_jciVBS",
+          "pid": 369,
+          "rss_kib": 15848,
+          "threads": 55
+        },
+        {
+          "alive": true,
+          "fd": 31,
+          "hwm_kib": 10620,
+          "name": "L_jciBLMSetting",
+          "pid": 368,
+          "rss_kib": 10620,
+          "threads": 16
+        },
+        {
+          "alive": true,
+          "fd": 29,
+          "hwm_kib": 8040,
+          "name": "L_system_mazda_",
+          "pid": 212,
+          "rss_kib": 8040,
+          "threads": 22
+        },
+        {
+          "alive": true,
+          "fd": 13,
+          "hwm_kib": 9448,
+          "name": "L_settings",
+          "pid": 210,
+          "rss_kib": 9448,
+          "threads": 10
+        },
+        {
+          "alive": true,
+          "fd": 12,
+          "hwm_kib": 8580,
+          "name": "L_jciDbapi",
+          "pid": 209,
+          "rss_kib": 8580,
+          "threads": 13
+        },
+        {
+          "alive": true,
+          "fd": 14,
+          "hwm_kib": 8716,
+          "name": "L_jciAppsdk",
+          "pid": 208,
+          "rss_kib": 8716,
+          "threads": 8
+        }
+      ],
+      "shmem_kib": 20056,
+      "uptime": 165.57,
+      "zombies": 0,
+      "seconds": 150.52
+    }
+  ],
+  "telemetry_samples": 23,
+  "max_telemetry_gap_after_warmup_seconds": 8.191000000000003,
+  "visible_widget_samples": 19,
+  "context_counts": {
+    "null/null": 1,
+    "system/IntroAnimation": 1,
+    "system/Disclaimer": 1,
+    "system/HomeScreen": 20
+  },
+  "overspeed_widget_samples": 10,
+  "urgent_widget_samples": 1,
+  "widget_node_counts_by_layout": {
+    "halo": [
+      36,
+      37
+    ],
+    "full": [
+      80
+    ]
+  },
+  "script_count_range": [
+    33,
+    63
+  ],
+  "script_count_range_after_warmup": [
+    63,
+    63
+  ],
+  "browser_errors": [],
+  "browser_error_occurrences_capped_at_16": 0,
+  "health_response_counters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "frames": [
+    {
+      "file": "frame-120.png",
+      "size": [
+        800,
+        480
+      ]
+    },
+    {
+      "file": "frame-60.png",
+      "size": [
+        800,
+        480
+      ]
+    }
+  ],
+  "native_mmui": true,
+  "original_mcu": true,
+  "mcu_stop_reason": "spi-transport-closed",
+  "original_kernel": false,
+  "vivante_rendering": false,
+  "physical_audio_validated": false,
+  "scope": "Finite native-service software-rendered guest test; synthetic GPS/speed and layout taps. RSS trends do not establish a vehicle leak or physical performance."
+}

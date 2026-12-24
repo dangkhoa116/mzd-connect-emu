@@ -1,0 +1,56 @@
+[
+  {
+    "session_id": "9edda3ba374841a08c4442dfa2676622",
+    "source": "1794543735343626040-lab-private.log",
+    "seq": 38,
+    "voice": "off",
+    "notifications": true,
+    "gps_ok": true,
+    "say_counter": 0
+  },
+  {
+    "session_id": "9edda3ba374841a08c4442dfa2676622",
+    "source": "1794543820064826882-lab-private.log",
+    "seq": 80,
+    "voice": "off",
+    "notifications": true,
+    "gps_ok": true,
+    "say_counter": 0
+  },
+  {
+    "session_id": "4e47f275cb8447e2acd3e392ee29ca73",
+    "source": "1794553219108152484-lab-private.log",
+    "seq": 80,
+    "voice": "off",
+    "notifications": true,
+    "gps_ok": true,
+    "say_counter": 0
+  },
+  {
+    "session_id": "4e47f275cb8447e2acd3e392ee29ca73",
+    "source": "1794553231489954580-lab-private.log",
+    "seq": 91,
+    "voice": "off",
+    "notifications": true,
+    "gps_ok": true,
+    "say_counter": 0
+  },
+  {
+    "session_id": "4e47f275cb8447e2acd3e392ee29ca73",
+    "source": "1794553281370393769-lab-private.log",
+    "seq": 103,
+    "voice": "off",
+    "notifications": true,
+    "gps_ok": true,
+    "say_counter": 0
+  },
+  {
+    "session_id": "4e47f275cb8447e2acd3e392ee29ca73",
+    "source": "1794553312620666928-lab-private.log",
+    "seq": 135,
+    "voice": "off",
+    "notifications": true,
+    "gps_ok": true,
+    "say_counter": 0
+  }
+]

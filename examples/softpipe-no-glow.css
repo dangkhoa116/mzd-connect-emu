@@ -1,0 +1,5 @@
+/* Emulator diagnostic only. Badge blink remains enabled.
+ * This isolates the pre-rendered glow PNG from ARM software rendering.
+ * It is not automatically installed into the external application.
+ */
+.hlGlow { display: none !important; background-image: none !important; }

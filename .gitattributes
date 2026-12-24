@@ -1,0 +1,11 @@
+# Unified diffs preserve upstream blank and tab-indented context verbatim.
+patches/*.patch -whitespace
+*.sh text eol=lf
+tests/fixtures/native_qemu_double.py text eol=lf
+*.ppm binary
+# The coefficient reference is hash-bound byte-for-byte by its manifest.
+results/2026-11-11/filter-kernels/original.jsonl text eol=lf
+# The lab applies this patch to an LF checkout and names its cache by the hash.
+hmi_lab/stock_lab.patch text eol=lf -whitespace
+*.h264 binary
+tests/fixtures/h264/index.txt text eol=lf

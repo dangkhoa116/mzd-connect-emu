@@ -1,0 +1,123 @@
+{
+  "base_binding_verified": true,
+  "exclusive_state_lock": true,
+  "scope": "Stopped-disk file inventory, not UI or reboot proof",
+  "files": [
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/speedmapd.lua",
+      "exists": true,
+      "mode": "0755",
+      "type": "regular",
+      "bytes": 62502,
+      "sha256": "7b960b1d6c8880758bd60b8423fec077731cab719905c581977e89630d040ae5",
+      "kit_sha256": "7b960b1d6c8880758bd60b8423fec077731cab719905c581977e89630d040ae5",
+      "matches_kit": true
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/speedmap-boot.sh",
+      "exists": true,
+      "mode": "0755",
+      "type": "regular",
+      "bytes": 6680,
+      "sha256": "f1ce1394882637637b2ed0d937e787a3bd201ef71af001e345dcf3583ae1f671",
+      "kit_sha256": "f1ce1394882637637b2ed0d937e787a3bd201ef71af001e345dcf3583ae1f671",
+      "matches_kit": true
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/speedmap-say.sh",
+      "exists": true,
+      "mode": "0755",
+      "type": "regular",
+      "bytes": 5603,
+      "sha256": "49313ce4ceda94ebb03f9c7b46fbfa158e907eccebefdd423be647b0ea34b4f2",
+      "kit_sha256": "49313ce4ceda94ebb03f9c7b46fbfa158e907eccebefdd423be647b0ea34b4f2",
+      "matches_kit": true
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/hmi/speedmap.js",
+      "exists": true,
+      "mode": "0755",
+      "type": "regular",
+      "bytes": 120965,
+      "sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9",
+      "kit_sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9",
+      "matches_kit": true
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/speedmap-update.sh",
+      "exists": true,
+      "mode": "0755",
+      "type": "regular",
+      "bytes": 22004,
+      "sha256": "b6482ffa0f27671594626b17a7c3b67dd25ff724b5fce25d0ebcb056b2f44f18",
+      "kit_sha256": "b6482ffa0f27671594626b17a7c3b67dd25ff724b5fce25d0ebcb056b2f44f18",
+      "matches_kit": true
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/speedmap-curl.sh",
+      "exists": true,
+      "mode": "0755",
+      "type": "regular",
+      "bytes": 1052,
+      "sha256": "81deca4d6ee5c93973136112e6c20dcf4977118e83175eba9a7bacde0e96097e",
+      "kit_sha256": "81deca4d6ee5c93973136112e6c20dcf4977118e83175eba9a7bacde0e96097e",
+      "matches_kit": true
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/runtime/bin/curl-tls",
+      "exists": true,
+      "mode": "0755",
+      "type": "regular",
+      "bytes": 1238096,
+      "sha256": "803642991b20e75c96d84b495745258ada179357f95f04fdfbb2094390ca82cf",
+      "kit_sha256": "803642991b20e75c96d84b495745258ada179357f95f04fdfbb2094390ca82cf",
+      "matches_kit": true
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/speedmap-clock.so",
+      "exists": true,
+      "mode": "0755",
+      "type": "regular",
+      "bytes": 4916,
+      "sha256": "e7cad10d146648f7ad39295bdbd1a29b31eaf9fef7e1eaaca718b646483b3f6a",
+      "kit_sha256": "e7cad10d146648f7ad39295bdbd1a29b31eaf9fef7e1eaaca718b646483b3f6a",
+      "matches_kit": true
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/speedmap.bin",
+      "exists": true,
+      "mode": "0644",
+      "type": "regular",
+      "bytes": 1049372,
+      "sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26"
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/version",
+      "exists": true,
+      "mode": "0644",
+      "type": "regular",
+      "bytes": 9,
+      "sha256": "059a723723e1a0e0bd8e9f7c57aab14af58d4d55d6437b3a94ed487da565148f"
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/disabled",
+      "exists": false
+    },
+    {
+      "disk": "data",
+      "path": "/data_persist/speedmap/installing",
+      "exists": false
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "case": "no-wayland-seat",
+    "reason": "Opera exits: set_keyboard_focus receives a null seat; MMUI then stops on health timeout",
+    "ui": {
+      "sha256": "34822b102fe8a90674670c03158132a2d9ab14e53f28d7bd5a48028becdeafc0",
+      "size": [
+        800,
+        480
+      ],
+      "nonblack_pixels": 0,
+      "exact_colorbars": false
+    },
+    "opera_alive": false,
+    "last_service_events": {
+      "jciAppsdk": "SM_SVC_CMD_STARTED",
+      "jciDbapi": "SM_SVC_CMD_STARTED",
+      "settings": "SM_SVC_CMD_STARTED",
+      "jciBLMSettings": "SM_SVC_CMD_STARTED",
+      "jciMMUI": "SM_SVC_CMD_STOPPED"
+    },
+    "health_counters": []
+  },
+  {
+    "case": "services-without-audio",
+    "reason": "Six original services start and GUI health responds, but system has not reached Normal; final frame is black",
+    "ui": {
+      "sha256": "34822b102fe8a90674670c03158132a2d9ab14e53f28d7bd5a48028becdeafc0",
+      "size": [
+        800,
+        480
+      ],
+      "nonblack_pixels": 0,
+      "exact_colorbars": false
+    },
+    "opera_alive": true,
+    "last_service_events": {
+      "jciAppsdk": "SM_SVC_CMD_STARTED",
+      "jciDbapi": "SM_SVC_CMD_STARTED",
+      "settings": "SM_SVC_CMD_STARTED",
+      "system_mazda_my14": "SM_SVC_CMD_STARTED",
+      "jciBLMSettings": "SM_SVC_CMD_STARTED",
+      "jciMMUI": "SM_SVC_CMD_STARTED",
+      "tranlogo": "SM_SVC_CMD_STOPPED"
+    },
+    "health_counters": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "case": "intro-fix-without-audio",
+    "reason": "Conditional intro correction does not force Normal state; final frame remains black",
+    "ui": {
+      "sha256": "34822b102fe8a90674670c03158132a2d9ab14e53f28d7bd5a48028becdeafc0",
+      "size": [
+        800,
+        480
+      ],
+      "nonblack_pixels": 0,
+      "exact_colorbars": false
+    },
+    "opera_alive": true,
+    "last_service_events": {
+      "jciAppsdk": "SM_SVC_CMD_STARTED",
+      "jciDbapi": "SM_SVC_CMD_STARTED",
+      "settings": "SM_SVC_CMD_STARTED",
+      "system_mazda_my14": "SM_SVC_CMD_STARTED",
+      "jciBLMSettings": "SM_SVC_CMD_STARTED",
+      "jciMMUI": "SM_SVC_CMD_STARTED",
+      "tranlogo": "SM_SVC_CMD_STOPPED"
+    },
+    "health_counters": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "case": "audio-without-nativegui",
+    "reason": "VIM/VBS/audio start, Normal and HomeScreen events occur, but the primary surface remains hidden; ALSA procfs is also absent",
+    "ui": {
+      "sha256": "34822b102fe8a90674670c03158132a2d9ab14e53f28d7bd5a48028becdeafc0",
+      "size": [
+        800,
+        480
+      ],
+      "nonblack_pixels": 0,
+      "exact_colorbars": false
+    },
+    "opera_alive": true,
+    "last_service_events": {
+      "audio_config": "SM_SVC_CMD_STARTED",
+      "jciAppsdk": "SM_SVC_CMD_STARTED",
+      "jciDbapi": "SM_SVC_CMD_STARTED",
+      "settings": "SM_SVC_CMD_STARTED",
+      "system_mazda_my14": "SM_SVC_CMD_STARTED",
+      "audio_start": "SM_SVC_CMD_STARTED",
+      "jciBLMSettings": "SM_SVC_CMD_STARTED",
+      "jciVBS": "SM_SVC_CMD_STARTED",
+      "jciMMUI": "SM_SVC_CMD_STARTED",
+      "xsesvc2dbus_service": "SM_SVC_CMD_STARTED",
+      "xsesvc2dbus_tau": "SM_SVC_CMD_STARTED",
+      "audio_amplifier": "SM_SVC_CMD_STARTED",
+      "audio_control": "SM_SVC_CMD_STARTED",
+      "audio_manager": "SM_SVC_CMD_STARTED",
+      "tranlogo": "SM_SVC_CMD_STOPPED"
+    },
+    "health_counters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+]

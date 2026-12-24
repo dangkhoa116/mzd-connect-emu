@@ -1,0 +1,151 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -31,6 +31,9 @@
+ #include "qemu/error-report.h"
+ #include "qemu/module.h"
+ #include "qemu/log.h"
++#include "qemu/timer.h"
++#include "hw/irq.h"
++#include "hw/ssi/ssi.h"
+ #include "target/arm/cpu-qom.h"
+ 
+ #define IMX6_ESDHC_CAPABILITIES     0x057834b4
+@@ -76,6 +79,117 @@
+     .write = cmu_caam_write,
+     .endianness = DEVICE_LITTLE_ENDIAN,
+     .valid = { .min_access_size = 4, .max_access_size = 4 },
++};
++
++/* Optional, synthetic VIP protocol probe. Does not execute VIP firmware. */
++typedef struct CmuVipStub {
++    SSIPeripheral parent_obj;
++    bool enabled;
++    qemu_irq irq;
++    QEMUTimer *timer;
++    uint8_t tx[20], rx[20];
++    unsigned position, messages;
++    uint16_t next_id;
++} CmuVipStub;
++
++static void cmu_vip_packet(CmuVipStub *s)
++{
++    unsigned sum = 0;
++    memset(s->rx, 0, sizeof(s->rx));
++    s->rx[0] = s->next_id & 0xff;
++    s->rx[1] = s->next_id >> 8;
++    s->rx[2] = 0;
++    if (s->next_id == 0xc1) {
++        /* Special transport ACK pattern observed in the supplied VIM binary. */
++        s->rx[1] = 3;
++        return;
++    }
++    for (unsigned i = 0; i < 19; i++) {
++        sum += s->rx[i];
++    }
++    s->rx[19] = sum;
++}
++
++static void cmu_vip_tick(void *opaque)
++{
++    CmuVipStub *s = opaque;
++    if (!s->next_id && !s->position) {
++        s->next_id = 0x31;
++    }
++    qemu_set_irq(s->irq, 0);
++    qemu_set_irq(s->irq, 1);
++    timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 200);
++}
++
++static uint32_t cmu_vip_transfer(SSIPeripheral *dev, uint32_t value)
++{
++    CmuVipStub *s = (CmuVipStub *)dev;
++    uint8_t out;
++    if (!s->enabled) {
++        return 0;
++    }
++    if (!s->position) {
++        cmu_vip_packet(s);
++    }
++    out = s->rx[s->position];
++    s->tx[s->position++] = value;
++    if (s->position == 20) {
++        unsigned id = s->tx[0] | (s->tx[1] << 8), sum = 0;
++        for (unsigned i = 0; i < 19; i++) {
++            sum += s->tx[i];
++        }
++        if (s->messages++ < 64) {
++            fprintf(stderr, "CMU VIP stub: TX id=%03x len=%u checksum=%s bytes=",
++                    id, s->tx[2], (sum & 0xff) == s->tx[19] ? "ok" : "bad");
++            for (unsigned i = 0; i < 20; i++) {
++                fprintf(stderr, "%02x", s->tx[i]);
++            }
++            fprintf(stderr, "\n");
++        }
++        if (s->tx[0] == 0xc1 && s->tx[1] == 3) {
++            s->next_id = 0;
++        } else if (id) {
++            s->next_id = 0xc1;
++        } else {
++            s->next_id = 0;
++        }
++        s->position = 0;
++        qemu_set_irq(s->irq, 0);
++    }
++    return out;
++}
++
++static void cmu_vip_realize(SSIPeripheral *dev, Error **errp)
++{
++    CmuVipStub *s = (CmuVipStub *)dev;
++    qdev_init_gpio_out(DEVICE(dev), &s->irq, 1);
++    s->next_id = 2;
++    s->timer = timer_new_ms(QEMU_CLOCK_VIRTUAL, cmu_vip_tick, s);
++    if (s->enabled) {
++        timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 1000);
++    }
++}
++
++static const Property cmu_vip_properties[] = {
++    DEFINE_PROP_BOOL("enabled", CmuVipStub, enabled, false),
++};
++
++static void cmu_vip_class_init(ObjectClass *klass, void *data)
++{
++    SSIPeripheralClass *sc = SSI_PERIPHERAL_CLASS(klass);
++    DeviceClass *dc = DEVICE_CLASS(klass);
++    sc->realize = cmu_vip_realize;
++    sc->transfer = cmu_vip_transfer;
++    sc->cs_polarity = SSI_CS_NONE;
++    device_class_set_props(dc, cmu_vip_properties);
++    dc->user_creatable = false;
++}
++
++static const TypeInfo cmu_vip_type_info = {
++    .name = "cmu.vip-stub",
++    .parent = TYPE_SSI_PERIPHERAL,
++    .instance_size = sizeof(CmuVipStub),
++    .class_init = cmu_vip_class_init,
+ };
+ 
+ static void fsl_imx6_init(Object *obj)
+@@ -423,6 +537,12 @@
+                            qdev_get_gpio_in(gic, spi_table[i].irq));
+     }
+ 
++    {
++        SSIBus *vip_bus = (SSIBus *)qdev_get_child_bus(DEVICE(&s->spi[1]), "spi");
++        DeviceState *vip = ssi_create_peripheral(vip_bus, "cmu.vip-stub");
++        qdev_connect_gpio_out(vip, 0, qdev_get_gpio_in(DEVICE(&s->gpio[1]), 10));
++    }
++
+     object_property_set_uint(OBJECT(&s->eth), "phy-num", s->phy_num,
+                              &error_abort);
+     qemu_configure_nic_device(DEVICE(&s->eth), true, NULL);
+@@ -554,6 +674,7 @@
+ 
+ static void fsl_imx6_register_types(void)
+ {
++    type_register_static(&cmu_vip_type_info);
+     type_register_static(&fsl_imx6_type_info);
+ }
+ 

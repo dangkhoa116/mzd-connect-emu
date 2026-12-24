@@ -1,0 +1,12 @@
+{
+  "hmi_sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9",
+  "voice_ui_opt_in_flag": "SPEEDMAP_VOICE_UI",
+  "release_flag_enabled": false,
+  "saved_voice_forced_off": true,
+  "counter_beep_requires_voice_beep": true,
+  "traffic_sbn_omits_beepTiming": true,
+  "stock_sbn_default_beepTiming": null,
+  "common_injects_beepTiming": false,
+  "stock_sbn_sha256": "00ac2541e9c249e2590818e55dfadc587682d832603ba108d2a219643790bb2d",
+  "stock_common_sha256": "376b30a46366a543122956d7feb1b44f147425015837a4d83fedf12a67943351"
+}

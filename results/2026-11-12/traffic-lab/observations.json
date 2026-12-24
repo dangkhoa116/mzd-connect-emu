@@ -1,0 +1,509 @@
+{
+  "scope": "Selected synthetic LDS/network/updater observations; UI requires separate visual inspection",
+  "observations": [
+    {
+      "snapshot": "1794473212930143478-lab-private.log",
+      "private_snapshot_sha256": "49a19f527623af099d3ccba58063acbb208b3336f6ed554d6890568660acf36b",
+      "data": {
+        "seq": 5,
+        "db": 20261112,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 90,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 60,
+          "name": "EMU TEST ROAD"
+        },
+        "cam": {
+          "dist": 320,
+          "kind": "speed_cam",
+          "limit": 60,
+          "type": 10
+        }
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "40ddfbf0ddb2e39dd3967e86e658ef2a5634e7582cf5f3cdbbba825229b0290a",
+      "tls_clock_fix_observed": false,
+      "mbedtls_future_certificate_rejected": false
+    },
+    {
+      "snapshot": "1794473387169989866-lab-private.log",
+      "private_snapshot_sha256": "6e5e59946d4f990c52cde6e70c43e55bacd4fa960ecac772dc79a0cabb38a79b",
+      "data": {
+        "seq": 7,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 270,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        }
+      },
+      "update": {
+        "t": 221.77,
+        "state": "updated",
+        "msg": "ok",
+        "installed": 20261112,
+        "server": 20261113
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473417248342048-lab-private.log",
+      "private_snapshot_sha256": "7c9beb768e3b268848f023196c7fddc953b236e777b97b18fdd6fe404bb44f20",
+      "data": {
+        "seq": 37,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 270,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        }
+      },
+      "update": {
+        "t": 258.11,
+        "state": "uptodate",
+        "msg": "ok",
+        "installed": 20261113,
+        "server": 20261113
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473432501965082-lab-private.log",
+      "private_snapshot_sha256": "04e3a66ab89e64ac31ac10f4b567141b92125fe1e622138f9ef18fda210ac368",
+      "data": {
+        "seq": 51,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 90,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        },
+        "cam": {
+          "dist": 270,
+          "kind": "speed_cam",
+          "limit": 50,
+          "type": 10
+        }
+      },
+      "update": {
+        "t": 266.86,
+        "state": "error",
+        "msg": "hash-mismatch",
+        "installed": 20261113,
+        "server": 20261114
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473456233570175-lab-private.log",
+      "private_snapshot_sha256": "d6143de68eaef9d9aaacd690294d1f40008caf066228686fb93d3bc85c26b963",
+      "data": {
+        "seq": 74,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 90,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        }
+      },
+      "update": {
+        "t": 297.62,
+        "state": "error",
+        "msg": "auth",
+        "installed": 0,
+        "server": 0
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473462461918771-lab-private.log",
+      "private_snapshot_sha256": "5704d7d9c1689ef0a0882c3357c933618d10e96cfa7a4aa193e824f585fce160",
+      "data": {
+        "seq": 80,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 90,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        }
+      },
+      "update": {
+        "t": 303.27,
+        "state": "error",
+        "msg": "closed",
+        "installed": 0,
+        "server": 0
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473468671557550-lab-private.log",
+      "private_snapshot_sha256": "04cd766f1bc1b1f2dec34c4e43d2a2de46b2a557555a11f714419971fe3915b8",
+      "data": {
+        "seq": 87,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 90,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        }
+      },
+      "update": {
+        "t": 309.01,
+        "state": "error",
+        "msg": "limit",
+        "installed": 0,
+        "server": 0
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473483894405839-lab-private.log",
+      "private_snapshot_sha256": "d67ccb6c0b8961f11b1afdacf78e82485120887fd445dda96f02a085907f16f0",
+      "data": {
+        "seq": 101,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 270,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        }
+      },
+      "update": {
+        "t": 317.35,
+        "state": "offline",
+        "msg": "offline",
+        "installed": 0,
+        "server": 0
+      },
+      "carrier": false,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473519438309537-lab-private.log",
+      "private_snapshot_sha256": "5ff0fa2c2eb4ad029011a887aa4c41ba06521d7d167abc7855519de8363be78d",
+      "data": {
+        "seq": 135,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 270,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        }
+      },
+      "update": {
+        "t": 356.19,
+        "state": "error",
+        "msg": "download-failed",
+        "installed": 20261113,
+        "server": 20261114
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473528757663755-lab-private.log",
+      "private_snapshot_sha256": "3e0005705048b14dc4e4b85980f2434f637d09c541aef53bba79f8d6970676cd",
+      "data": {
+        "seq": 145,
+        "db": 20261113,
+        "gps": {
+          "ok": false
+        }
+      },
+      "update": {
+        "t": 367.24,
+        "state": "uptodate",
+        "msg": "ok",
+        "installed": 20261113,
+        "server": 20261113
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473534940279370-lab-private.log",
+      "private_snapshot_sha256": "d70b875d5b17117d87e4912bd554a3413984fef38f6f44740a2feaab24804616",
+      "data": {
+        "seq": 150,
+        "db": 20261113,
+        "gps": {
+          "ok": false
+        }
+      },
+      "update": {
+        "t": 367.24,
+        "state": "uptodate",
+        "msg": "ok",
+        "installed": 20261113,
+        "server": 20261113
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473543108943477-lab-private.log",
+      "private_snapshot_sha256": "53332c81f3639d16133b982e34032cb27ab577c1ba373d04ca1a38a64e0b0bf5",
+      "data": {
+        "seq": 159,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 85,
+          "hdg": 90,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        },
+        "cam": {
+          "dist": 220,
+          "kind": "speed_cam",
+          "limit": 50,
+          "type": 10
+        }
+      },
+      "update": {
+        "t": 367.24,
+        "state": "uptodate",
+        "msg": "ok",
+        "installed": 20261113,
+        "server": 20261113
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    },
+    {
+      "snapshot": "1794473612690070231-lab-private.log",
+      "private_snapshot_sha256": "04f105cf0c2d3978f338d101b8e4f0f31da9d9d9053fdd2893443129e5f2e1da",
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": false,
+      "mbedtls_future_certificate_rejected": false
+    },
+    {
+      "snapshot": "1794473643041906265-lab-private.log",
+      "private_snapshot_sha256": "1f55cf0d0a0a5bf5de420d20238ca437fec6b42c3ca3a41e2434fe8b5fbff5bc",
+      "data": {
+        "seq": 22,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 90,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        },
+        "cam": {
+          "dist": 20,
+          "kind": "speed_cam",
+          "limit": 50,
+          "type": 10
+        }
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": false,
+      "mbedtls_future_certificate_rejected": false
+    },
+    {
+      "snapshot": "1794473669976004983-lab-private.log",
+      "private_snapshot_sha256": "daeaf3511316bebb88e8b05210888797cd766175135e6b99923fae5404072dd8",
+      "data": {
+        "seq": 48,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 85,
+          "hdg": 90,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        },
+        "cam": {
+          "dist": 170,
+          "kind": "speed_cam",
+          "limit": 50,
+          "type": 10
+        }
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": false,
+      "mbedtls_future_certificate_rejected": false
+    },
+    {
+      "snapshot": "1794473679400484863-lab-private.log",
+      "private_snapshot_sha256": "1b3e4d747a0d5677871671c76bcec0d816ae6185a70edec813b1480da26d8684",
+      "data": {
+        "seq": 58,
+        "db": 20261113,
+        "gps": {
+          "ok": false
+        }
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": false,
+      "mbedtls_future_certificate_rejected": false
+    },
+    {
+      "snapshot": "1794473689204878782-lab-private.log",
+      "private_snapshot_sha256": "e1707b7aafd899e4f35a16a9239d72d1b83cbeb8229da34d97e37aab635c58f2",
+      "data": {
+        "seq": 67,
+        "db": 20261113,
+        "over": true,
+        "gps": {
+          "ok": true,
+          "kmh": 60,
+          "hdg": 90,
+          "src": "gps"
+        },
+        "road": {
+          "limit": 50,
+          "name": "EMU TEST ROAD"
+        },
+        "cam": {
+          "dist": 270,
+          "kind": "speed_cam",
+          "limit": 50,
+          "type": 10
+        }
+      },
+      "update": {
+        "t": 121.01,
+        "state": "uptodate",
+        "msg": "ok",
+        "installed": 20261113,
+        "server": 20261113
+      },
+      "carrier": true,
+      "default_route_present": false,
+      "map_sha256": "8e9fed5082799645e38db3f6a8a9b8e93d7a64aa4740c29e41b567c1ab2d7f26",
+      "installed_version": 20261113,
+      "tls_clock_fix_observed": true,
+      "mbedtls_future_certificate_rejected": true
+    }
+  ]
+}

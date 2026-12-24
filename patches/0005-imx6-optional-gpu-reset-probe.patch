@@ -1,0 +1,124 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -34,6 +34,7 @@
+ #include "qemu/timer.h"
+ #include "hw/irq.h"
+ #include "hw/ssi/ssi.h"
++#include "exec/address-spaces.h"
+ #include "target/arm/cpu-qom.h"
+ 
+ #define IMX6_ESDHC_CAPABILITIES     0x057834b4
+@@ -77,6 +78,60 @@
+ static const MemoryRegionOps cmu_caam_ops = {
+     .read = cmu_caam_read,
+     .write = cmu_caam_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++};
++
++/* Diagnostic reset/idle probe only. Identity and execution are unsupported. */
++static uint64_t cmu_gpu_read(void *opaque, hwaddr offset, unsigned size)
++{
++    CmuGpuResetProbe *s = opaque;
++    uint32_t value = s->regs[offset / 4];
++    if (offset == 0) {
++        value |= 0x30000; /* Clock stable status for an otherwise inert core. */
++    } else if (offset == 4) {
++        value = 1; /* No front-end work exists in this diagnostic model. */
++    }
++    if (s->log_count++ < 160) {
++        fprintf(stderr, "CMU GPU%u reset probe: read 0x%03x -> 0x%08x\n",
++                s->core, (unsigned)offset, value);
++    }
++    return value;
++}
++
++static void cmu_gpu_write(void *opaque, hwaddr offset, uint64_t value,
++                          unsigned size)
++{
++    CmuGpuResetProbe *s = opaque;
++    if (s->log_count++ < 160) {
++        fprintf(stderr, "CMU GPU%u reset probe: write 0x%03x = 0x%08x\n",
++                s->core, (unsigned)offset, (unsigned)value);
++    }
++    /* Identity, execution and completion registers remain unavailable. */
++    if (offset == 0 || offset == 0x104 || offset == 0x10c || offset == 0x654) {
++        s->regs[offset / 4] = value;
++    }
++    if (offset == 0x658 && (value & 0x10000) &&
++        s->command_logs++ < 8) {
++        hwaddr address = s->regs[0x654 / 4];
++        uint8_t data[64];
++        /* Bounded diagnostic read of guest DRAM only; never execute the stream. */
++        if (address >= 0x10000000 && address <= 0x4fffffc0 &&
++            address_space_read(&address_space_memory, address,
++                               MEMTXATTRS_UNSPECIFIED, data, sizeof(data)) == MEMTX_OK) {
++            fprintf(stderr, "CMU GPU%u reset probe: unsupported FE stream @0x%08x:",
++                    s->core, (unsigned)address);
++            for (unsigned i = 0; i < sizeof(data); i += 4) {
++                fprintf(stderr, " %08x", ldl_le_p(data + i));
++            }
++            fprintf(stderr, "\n");
++        }
++    }
++}
++
++static const MemoryRegionOps cmu_gpu_ops = {
++    .read = cmu_gpu_read,
++    .write = cmu_gpu_write,
+     .endianness = DEVICE_LITTLE_ENDIAN,
+     .valid = { .min_access_size = 4, .max_access_size = 4 },
+ };
+@@ -626,6 +681,20 @@
+     memory_region_add_subregion(get_system_memory(), FSL_IMX6_CAAM_ADDR,
+                                 &s->caam_mmio);
+ 
++    if (s->cmu_gpu_reset_probe) {
++        const hwaddr bases[] = { FSL_IMX6_GPU_3D_ADDR, FSL_IMX6_GPU_2D_ADDR, FSL_IMX6_OPENVG_ADDR };
++        for (unsigned i = 0; i < ARRAY_SIZE(bases); i++) {
++            s->cmu_gpu[i].core = i;
++            memory_region_init_io(&s->cmu_gpu[i].mmio, OBJECT(dev),
++                                  &cmu_gpu_ops, &s->cmu_gpu[i],
++                                  i == 2 ? "cmu.gpuvg-reset-probe" :
++                                  i ? "cmu.gpu2d-reset-probe" : "cmu.gpu3d-reset-probe",
++                                  0x4000);
++            memory_region_add_subregion(get_system_memory(), bases[i],
++                                        &s->cmu_gpu[i].mmio);
++        }
++    }
++
+     /* CAAM memory */
+     if (!memory_region_init_rom(&s->caam, OBJECT(dev), "imx6.caam",
+                                 FSL_IMX6_CAAM_MEM_SIZE, errp)) {
+@@ -650,6 +719,7 @@
+ }
+ 
+ static const Property fsl_imx6_properties[] = {
++    DEFINE_PROP_BOOL("cmu-gpu-reset-probe", FslIMX6State, cmu_gpu_reset_probe, false),
+     DEFINE_PROP_UINT32("fec-phy-num", FslIMX6State, phy_num, 0),
+ };
+ 
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -51,6 +51,12 @@
+ #define FSL_IMX6_NUM_WDTS 2
+ #define FSL_IMX6_NUM_USB_PHYS 2
+ #define FSL_IMX6_NUM_USBS 4
++
++typedef struct CmuGpuResetProbe {
++    MemoryRegion mmio;
++    uint32_t regs[0x4000 / 4];
++    unsigned log_count, command_logs, core;
++} CmuGpuResetProbe;
+ 
+ struct FslIMX6State {
+     /*< private >*/
+@@ -77,6 +83,8 @@
+     OrIRQState         pcie4_msi_irq;
+     MemoryRegion       rom;
+     MemoryRegion       caam;
++    bool               cmu_gpu_reset_probe;
++    CmuGpuResetProbe   cmu_gpu[3];
+     MemoryRegion       caam_mmio;
+     uint32_t           cmu_caam_regs[0x10000 / 4];
+     MemoryRegion       ocram;

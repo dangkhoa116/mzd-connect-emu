@@ -1,0 +1,37 @@
+{
+  "kernel": "Original Linux 3.0.35",
+  "winston": "0.13.5 141205",
+  "default_vivante_output": {
+    "exit_status": 139,
+    "signal": "SIGSEGV",
+    "null_address": "0xe4",
+    "library": "libGAL-wl.so",
+    "pc_file_offset": "0x18a40",
+    "function": "gcoHAL_QuerySeparated3D2D + 0x2c",
+    "instruction": "ldr r5, [r3, #228]"
+  },
+  "dbus_original_wrapper": {
+    "first_attempt": "Address family not supported by protocol",
+    "recovered_by": [
+      "Load original IPv6 module",
+      "Provide original backup account database in the disposable guest"
+    ],
+    "buses": [
+      "hmi",
+      "service"
+    ]
+  },
+  "software_winston_pattern": {
+    "exact_pixels": 384000,
+    "frame_callback_received": true,
+    "ppm_sha256": "187ad82d76c34f5cd795e2a6c994ceadc2b42cf1381b5c67cf84d20843b5a64f"
+  },
+  "native_init_with_software_winston": {
+    "winston_alive": true,
+    "nativeguictrl_launched": true,
+    "next_observed_failure": "Original /dev/ffx01p4 relfs mount fails ENOENT without storage substitution",
+    "adapted_data_mount_result": 0,
+    "full_boot": false
+  },
+  "interpretation": "Emulator hardware/storage dependencies; not proof of the physical CMU Opera crash or vehicle OOM cause"
+}

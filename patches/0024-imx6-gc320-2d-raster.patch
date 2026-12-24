@@ -1,0 +1,307 @@
+diff --git a/hw/arm/fsl-imx6.c b/hw/arm/fsl-imx6.c
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -111,10 +111,16 @@
+     DisplaySurface *surface;
+     unsigned buffer;
+     CmuIpuResult result;
+-    if (!(s->enabled & CMU_IPU_BIT) || !(s->ready[0] | s->ready[1])) {
+-        return;
+-    }
+-    buffer = s->ready[0] ? 0 : 1;
++    if (s->store) {
++        if (!s->frames) {
++            return;
++        }
++        buffer = s->current;
++    } else if (!(s->enabled & CMU_IPU_BIT) || !(s->ready[0] | s->ready[1])) {
++        return;
++    } else {
++        buffer = s->ready[0] ? 0 : 1;
++    }
+     result = cmu_ipu_scanout(s->cpmem, buffer, s->pixels, CMU_IPU_PIXELS,
+                              s->scratch, CMU_IPU_PIXELS * 4,
+                              cmu_ipu_phys_read, NULL, &layout);
+@@ -134,8 +140,99 @@
+         memcpy(surface_data(surface) + y * surface_stride(surface),
+                s->pixels + (size_t)y * layout.width, layout.width * 4);
+     }
+-    s->ready[buffer] = 0;
++    if (!s->store) {
++        s->ready[buffer] = 0;
++    }
+     dpy_gfx_update(s->con, 0, 0, layout.width, layout.height);
++}
++
++/* Refresh model for cmu-ipu-refresh-probe. Offsets and buffer rules: Linux
++ * 3.0.35 drivers/mxc/ipu3 (GPLv2). Buffers flip at a fixed 60 Hz (assumed),
++ * then channel end-of-frame and new-frame-ack interrupts are raised. The
++ * third buffer of the background channel lives in parameter word 69. Overlay
++ * channels get interrupts but are not composed into the picture.
++ */
++enum { CMU_IPU_CTRL = 0x20003c, CMU_IPU_STAT = 0x200200, CMU_IPU_CUR = 0x20023c,
++       CMU_IPU_TRIPLE = 0x200178, CMU_IPU_CUR3 = 0x200258, CMU_IPU_RDY2 = 0x200288 };
++
++static void cmu_ipu_irq(CmuIpuProbe *s)
++{
++    uint32_t active = 0;
++    for (unsigned i = 0; i < 15; i++) {
++        /* Banks 5, 6, 9 and 10 belong to the error interrupt. */
++        if (i != 4 && i != 5 && i != 8 && i != 9) {
++            active |= s->store[CMU_IPU_CTRL / 4 + i] & s->store[CMU_IPU_STAT / 4 + i];
++        }
++    }
++    qemu_set_irq(s->irq, active != 0);
++}
++
++static unsigned cmu_ipu_flip(CmuIpuProbe *s, unsigned channel)
++{
++    uint32_t *r = s->store, bit = 1u << channel;
++    bool triple = r[CMU_IPU_TRIPLE / 4] & bit;
++    unsigned shift = channel % 16 * 2, word = CMU_IPU_CUR3 / 4 + channel / 16;
++    unsigned current = triple ? r[word] >> shift & 3 : !!(r[CMU_IPU_CUR / 4] & bit);
++    unsigned next = (current + 1) % (triple ? 3 : 2);
++    uint32_t *ready = next == 2 ? &r[CMU_IPU_RDY2 / 4] : &s->ready[next];
++    if (*ready & bit) {
++        *ready &= ~bit;
++        current = next;
++        r[word] = (r[word] & ~(3u << shift)) | current << shift;
++        r[CMU_IPU_CUR / 4] = (r[CMU_IPU_CUR / 4] & ~bit) | (current == 1 ? bit : 0);
++    }
++    return current;
++}
++
++static void cmu_ipu_refresh(void *opaque)
++{
++    CmuIpuProbe *s = opaque;
++    uint32_t *enabled = &s->store[0x208004 / 4];
++    static const uint8_t channels[] = { 23, 27, 28 };
++    timer_mod(s->timer, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + NANOSECONDS_PER_SECOND / 60);
++    for (unsigned i = 0; i < ARRAY_SIZE(channels); i++) {
++        uint32_t bit = 1u << channels[i];
++        unsigned current;
++        if (!(*enabled & bit)) {
++            continue;
++        }
++        current = cmu_ipu_flip(s, channels[i]);
++        s->store[CMU_IPU_STAT / 4] |= bit;
++        s->store[CMU_IPU_STAT / 4 + 2] |= bit;
++        if (channels[i] == CMU_IPU_CHANNEL) {
++            memcpy(s->cpmem, &s->store[(0x300000 + CMU_IPU_CHANNEL * 64) / 4], sizeof(s->cpmem));
++            if (current == 2) {
++                uint32_t third = s->store[(0x300000 + 69 * 64) / 4 + 8];
++                s->cpmem[8] = (s->cpmem[8] & ~0x1fffffffu) | (third & 0x1fffffff);
++                current = 0;
++            }
++            s->current = current;
++            s->frames++;
++        }
++    }
++    cmu_ipu_irq(s);
++}
++
++static bool cmu_ipu_refresh_write(CmuIpuProbe *s, hwaddr offset, uint32_t value)
++{
++    if (offset >= CMU_IPU_STAT && offset < CMU_IPU_STAT + 60) {
++        s->store[offset / 4] &= ~value;
++        cmu_ipu_irq(s);
++    } else if (offset == 0x200268 || offset == 0x200270) {
++        s->ready[offset == 0x200270] |= value;
++    } else if (offset == CMU_IPU_RDY2) {
++        s->store[offset / 4] |= value;
++    } else if (offset != 0x2000dc && offset != 0x208100 && offset != 0x208104) {
++        /* Memory reset completes at once; channels are never seen busy. */
++        s->store[offset / 4] = value;
++        if (offset >= CMU_IPU_CTRL && offset < CMU_IPU_CTRL + 60) {
++            cmu_ipu_irq(s);
++        }
++        if (offset == 0x208004 && !timer_pending(s->timer)) {
++            cmu_ipu_refresh(s);
++        }
++    }
++    return true;
+ }
+ 
+ static const GraphicHwOps cmu_ipu_gfx_ops = { .gfx_update = cmu_ipu_update };
+@@ -144,6 +241,9 @@
+ {
+     CmuIpuProbe *s = opaque;
+     hwaddr channel = 0x300000 + CMU_IPU_CHANNEL * 64;
++    if (s->store && offset != 0x200268 && offset != 0x200270) {
++        return s->store[offset / 4];
++    }
+     if (offset >= channel && offset < channel + 64) {
+         return s->cpmem[(offset - channel) / 4];
+     }
+@@ -160,6 +260,9 @@
+ {
+     CmuIpuProbe *s = opaque;
+     hwaddr channel = 0x300000 + CMU_IPU_CHANNEL * 64;
++    if (s->store && cmu_ipu_refresh_write(s, offset, value)) {
++        return;
++    }
+     if (offset >= channel && offset < channel + 64) {
+         s->cpmem[(offset - channel) / 4] = value;
+         return;
+@@ -664,28 +767,34 @@
+ static CmuFeResult cmu_gpu_3d_step(CmuGpuResetProbe *s)
+ {
+     uint64_t draws = s->gl->draws, pixels = s->gl->pixels;
+-    CmuFeResult result = cmu_3d_step(s->gl, &s->fe, cmu_gpu_fe_read, s);
+-    if (s->gl->draws != draws && s->gl_logs++ < 64) {
+-        fprintf(stderr, "CMU GPU0 3D draw: number=%" PRIu64 " pixels=%" PRIu64
+-                " resolves=%" PRIu64 "\n", s->gl->draws, s->gl->pixels - pixels,
+-                s->gl->resolves);
++    CmuFeResult result = (s->core ? cmu_2r_step : cmu_3d_step)(
++        s->gl, &s->fe, cmu_gpu_fe_read, s);
++    /* The compositor repeats thousands of small background tiles. */
++    if (s->gl->draws != draws && (!s->core || s->gl->pixels - pixels > 1024) && s->gl_logs++ < 64) {
++        fprintf(stderr, "CMU GPU%u %s draw: number=%" PRIu64 " pixels=%" PRIu64
++                " resolves=%" PRIu64 "\n", s->core, s->core ? "2D raster" : "3D",
++                s->gl->draws, s->gl->pixels - pixels, s->gl->resolves);
+     }
+     if (result == CMU_FE_UNSUPPORTED && s->gl->why) {
+-        fprintf(stderr, "CMU GPU0 3D stopped: %s (0x%08x)\n", s->gl->why, s->gl->why_value);
++        fprintf(stderr, "CMU GPU%u %s stopped: %s (0x%08x)\n", s->core,
++                s->core ? "2D raster" : "3D", s->gl->why, s->gl->why_value);
+     }
+     return result;
+ }
+ 
+-static bool cmu_gpu_3d_identity(hwaddr offset, uint32_t *value)
+-{
+-    /* Public GC2000 r5108 table (etnaviv gpus_comparison). The registers are
+-     * the ones the original _IdentifyHardware reads. Not read from a CMU. */
+-    static const struct { uint16_t offset; uint32_t value; } words[] = {
+-        {0x1c, 0xe0296cad}, {0x20, 0x2000}, {0x24, 0x5108},
+-        {0x34, 0xc9799eff}, {0x74, 0x2efbf2d9}, {0x48, 0x94410a68},
++static bool cmu_gpu_3d_identity(unsigned core, hwaddr offset, uint32_t *value)
++{
++    /* Public GC2000 r5108 and GC320 r5007 tables (etnaviv gpus_comparison).
++     * The registers are the ones the original _IdentifyHardware reads. Not
++     * read from a CMU. */
++    static const struct { uint8_t core; uint16_t offset; uint32_t value; } words[] = {
++        {0, 0x1c, 0xe0296cad}, {0, 0x20, 0x2000}, {0, 0x24, 0x5108},
++        {0, 0x34, 0xc9799eff}, {0, 0x74, 0x2efbf2d9}, {0, 0x48, 0x94410a68},
++        {1, 0x1c, 0xe02c7eca}, {1, 0x20, 0x320}, {1, 0x24, 0x5007},
++        {1, 0x34, 0xc1399eff}, {1, 0x74, 0x020fb2db},
+     };
+     for (unsigned n = 0; n < ARRAY_SIZE(words); n++) {
+-        if (words[n].offset == offset) {
++        if (words[n].core == core && words[n].offset == offset) {
+             *value = words[n].value;
+             return true;
+         }
+@@ -714,7 +823,7 @@
+         return;
+     }
+     /* Hard per-tick bound, including malicious LINK-only cycles. */
+-    for (unsigned i = 0; i < 64 && result == CMU_FE_RUN; i++) {
++    for (unsigned i = 0; i < (s->gl ? 4096 : 64) && result == CMU_FE_RUN; i++) {
+         result = s->gl ? cmu_gpu_3d_step(s) :
+                  s->draw_enabled ? cmu_gpu_2d_step(s) :
+                  s->event_control_enabled ? cmu_gpu_event_step(s) :
+@@ -762,7 +871,7 @@
+         value = s->chip_model_probe; /* Explicit lab identity only. */
+     }
+     if (s->gl) {
+-        cmu_gpu_3d_identity(offset, &value);
++        cmu_gpu_3d_identity(s->core, offset, &value);
+     }
+     if (s->log_count++ < 160) {
+         fprintf(stderr, "CMU GPU%u reset probe: read 0x%03x -> 0x%08x\n",
+@@ -1403,6 +1512,11 @@
+     if (s->cmu_ipu_scanout_probe) {
+         s->cmu_ipu.pixels = g_new0(uint32_t, CMU_IPU_PIXELS);
+         s->cmu_ipu.scratch = g_malloc0(CMU_IPU_PIXELS * 4);
++        if (s->cmu_ipu_refresh_probe) {
++            s->cmu_ipu.store = g_malloc0(FSL_IMX6_IPU_1_SIZE);
++            s->cmu_ipu.timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, cmu_ipu_refresh, &s->cmu_ipu);
++            s->cmu_ipu.irq = qdev_get_gpio_in(gic, FSL_IMX6_IPU1_SYNC_IRQ);
++        }
+         s->cmu_ipu.con = graphic_console_init(dev, 0, &cmu_ipu_gfx_ops, &s->cmu_ipu);
+         memory_region_init_io(&s->cmu_ipu.mmio, OBJECT(dev), &cmu_ipu_ops,
+                               &s->cmu_ipu, "cmu.ipu1-scanout-probe", FSL_IMX6_IPU_1_SIZE);
+@@ -1411,7 +1525,7 @@
+     }
+ 
+     if (s->cmu_gpu_reset_probe || s->cmu_gpu_fe_probe || s->cmu_gpu_vg_control_probe || s->cmu_gpu_2d_draw_probe || s->cmu_gpu_event_control_probe ||
+-        s->cmu_gpu_3d_probe) {
++        s->cmu_gpu_3d_probe || s->cmu_gpu_2d_raster_probe) {
+         const hwaddr bases[] = { FSL_IMX6_GPU_3D_ADDR, FSL_IMX6_GPU_2D_ADDR, FSL_IMX6_OPENVG_ADDR };
+         for (unsigned i = 0; i < ARRAY_SIZE(bases); i++) {
+             s->cmu_gpu[i].core = i;
+@@ -1433,10 +1547,10 @@
+             cmu_filter_init(&s->cmu_gpu[i].filter);
+             s->cmu_gpu[i].features_probe = i == 1 ? s->cmu_gpu_2d_features_probe : 0;
+             s->cmu_gpu[i].event_control_enabled = i < 2 && s->cmu_gpu_event_control_probe;
+-            if (i == 0 && s->cmu_gpu_3d_probe) {
++            if ((i == 0 && s->cmu_gpu_3d_probe) || (i == 1 && s->cmu_gpu_2d_raster_probe)) {
+                 s->cmu_gpu[i].gl = g_new0(Cmu3d, 1);
+-                cmu_3d_init(s->cmu_gpu[i].gl, cmu_gpu_3d_page, cmu_gpu_3d_dirty,
+-                            cmu_gpu_3d_device, &s->cmu_gpu[i]);
++                (i ? cmu_2r_init : cmu_3d_init)(s->cmu_gpu[i].gl, cmu_gpu_3d_page,
++                    cmu_gpu_3d_dirty, cmu_gpu_3d_device, &s->cmu_gpu[i]);
+                 s->cmu_gpu[i].event_control_enabled = true;
+             }
+             s->cmu_gpu[i].fe_enabled = s->cmu_gpu_fe_probe || s->cmu_gpu[i].draw_enabled ||
+@@ -1492,10 +1606,14 @@
+                      cmu_gpu_2d_draw_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-vr-unit-copy-probe", FslIMX6State,
+                      cmu_gpu_vr_unit_copy_probe, false),
++    DEFINE_PROP_BOOL("cmu-gpu-2d-raster-probe", FslIMX6State,
++                     cmu_gpu_2d_raster_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-3d-probe", FslIMX6State,
+                      cmu_gpu_3d_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-vr-filter-approx", FslIMX6State,
+                      cmu_gpu_vr_filter_approx, false),
++    DEFINE_PROP_BOOL("cmu-ipu-refresh-probe", FslIMX6State,
++                     cmu_ipu_refresh_probe, false),
+     DEFINE_PROP_BOOL("cmu-ipu-scanout-probe", FslIMX6State,
+                      cmu_ipu_scanout_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-vg-control-probe", FslIMX6State,
+diff --git a/include/hw/arm/fsl-imx6.h b/include/hw/arm/fsl-imx6.h
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -58,6 +58,7 @@
+ #include "hw/misc/cmu-gpu-2d.h"
+ #include "hw/misc/cmu-gpu-filter.h"
+ #include "hw/misc/cmu-gpu-3d.h"
++#include "hw/misc/cmu-gpu-2d-raster.h"
+ #include "hw/misc/cmu-ipu-scanout.h"
+ #include "ui/console.h"
+ 
+@@ -84,7 +85,8 @@
+     MemoryRegion *pixel_ram;
+     unsigned copy_logs;
+     bool event_control_enabled;
+-    Cmu3d *gl;          /* Allocated only for core 0 with cmu-gpu-3d-probe. */
++    /* Core 0 with cmu-gpu-3d-probe, core 1 with cmu-gpu-2d-raster-probe. */
++    Cmu3d *gl;
+     unsigned gl_logs;
+     uint32_t semaphore_token, filter_kernel[128];
+     Cmu2d draw;
+@@ -97,6 +99,12 @@
+ } CmuGpuResetProbe;
+ 
+ typedef struct CmuIpuProbe {
++    /* cmu-ipu-refresh-probe only: register store, refresh timer, IRQ. */
++    uint32_t *store;
++    QEMUTimer *timer;
++    qemu_irq irq;
++    uint64_t frames;
++    unsigned current;
+     MemoryRegion mmio;
+     uint32_t cpmem[16], enabled, ready[2];
+     uint32_t *pixels;
+@@ -138,8 +146,10 @@
+     bool               cmu_gpu_vr_unit_copy_probe;
+     bool               cmu_gpu_vr_filter_approx;
+     bool               cmu_gpu_3d_probe;
++    bool               cmu_gpu_2d_raster_probe;
+     CmuGpuResetProbe   cmu_gpu[3];
+     bool               cmu_ipu_scanout_probe;
++    bool               cmu_ipu_refresh_probe;
+     CmuIpuProbe        cmu_ipu;
+     MemoryRegion       caam_mmio;
+     uint32_t           cmu_caam_regs[0x10000 / 4];

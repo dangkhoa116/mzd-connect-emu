@@ -1,0 +1,8406 @@
+{
+  "scope": "Known synthetic lab tones at virtual output; not physical DSP gain or speech validation",
+  "rate": 44100,
+  "channels": 2,
+  "frames": 1563637,
+  "threshold_pcm16": 500,
+  "windows": [
+    {
+      "start_frame": 0,
+      "end_frame": 4410,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 4410,
+      "end_frame": 8820,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 8820,
+      "end_frame": 13230,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 13230,
+      "end_frame": 17640,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 17640,
+      "end_frame": 22050,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 22050,
+      "end_frame": 26460,
+      "amplitude_pcm16": {
+        "media": 1259.97,
+        "alert": 14.88,
+        "call": 10.44
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 1259.97,
+          "alert": 14.88,
+          "call": 10.44
+        },
+        {
+          "media": 1259.97,
+          "alert": 14.88,
+          "call": 10.44
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 26460,
+      "end_frame": 30870,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 30870,
+      "end_frame": 35280,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 35280,
+      "end_frame": 39690,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 39690,
+      "end_frame": 44100,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 44100,
+      "end_frame": 48510,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 48510,
+      "end_frame": 52920,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 52920,
+      "end_frame": 57330,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 57330,
+      "end_frame": 61740,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 61740,
+      "end_frame": 66150,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 66150,
+      "end_frame": 70560,
+      "amplitude_pcm16": {
+        "media": 4960.52,
+        "alert": 4028.27,
+        "call": 8.28
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4960.52,
+          "alert": 4028.27,
+          "call": 8.28
+        },
+        {
+          "media": 4960.52,
+          "alert": 4028.27,
+          "call": 8.28
+        }
+      ],
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 70560,
+      "end_frame": 74970,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 74970,
+      "end_frame": 79380,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 79380,
+      "end_frame": 83790,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 83790,
+      "end_frame": 88200,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 88200,
+      "end_frame": 92610,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 92610,
+      "end_frame": 97020,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 97020,
+      "end_frame": 101430,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 5000.12,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 5000.12,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 101430,
+      "end_frame": 105840,
+      "amplitude_pcm16": {
+        "media": 571.5,
+        "alert": 587.16,
+        "call": 3267.99
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 571.5,
+          "alert": 587.16,
+          "call": 3267.99
+        },
+        {
+          "media": 571.5,
+          "alert": 587.16,
+          "call": 3267.99
+        }
+      ],
+      "present": [
+        "media",
+        "alert",
+        "call"
+      ]
+    },
+    {
+      "start_frame": 105840,
+      "end_frame": 110250,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 110250,
+      "end_frame": 114660,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 114660,
+      "end_frame": 119070,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 119070,
+      "end_frame": 123480,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 123480,
+      "end_frame": 127890,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 127890,
+      "end_frame": 132300,
+      "amplitude_pcm16": {
+        "media": 1870.58,
+        "alert": 9.77,
+        "call": 2805.95
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 1870.58,
+          "alert": 9.77,
+          "call": 2805.95
+        },
+        {
+          "media": 1870.58,
+          "alert": 9.77,
+          "call": 2805.95
+        }
+      ],
+      "present": [
+        "media",
+        "call"
+      ]
+    },
+    {
+      "start_frame": 132300,
+      "end_frame": 136710,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 136710,
+      "end_frame": 141120,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 141120,
+      "end_frame": 145530,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 145530,
+      "end_frame": 149940,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 149940,
+      "end_frame": 154350,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 154350,
+      "end_frame": 158760,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 158760,
+      "end_frame": 163170,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 163170,
+      "end_frame": 167580,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 167580,
+      "end_frame": 171990,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 171990,
+      "end_frame": 176400,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 176400,
+      "end_frame": 180810,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 180810,
+      "end_frame": 185220,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 185220,
+      "end_frame": 189630,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 189630,
+      "end_frame": 194040,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 194040,
+      "end_frame": 198450,
+      "amplitude_pcm16": {
+        "media": 4577.43,
+        "alert": 28.47,
+        "call": 9.02
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4577.43,
+          "alert": 28.47,
+          "call": 9.02
+        },
+        {
+          "media": 4577.43,
+          "alert": 28.47,
+          "call": 9.02
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 198450,
+      "end_frame": 202860,
+      "amplitude_pcm16": {
+        "media": 1528.29,
+        "alert": 20.87,
+        "call": 8.23
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 1528.29,
+          "alert": 20.87,
+          "call": 8.23
+        },
+        {
+          "media": 1528.29,
+          "alert": 20.87,
+          "call": 8.23
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 202860,
+      "end_frame": 207270,
+      "amplitude_pcm16": {
+        "media": 4987.35,
+        "alert": 0.32,
+        "call": 0.17
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4987.35,
+          "alert": 0.32,
+          "call": 0.17
+        },
+        {
+          "media": 4987.35,
+          "alert": 0.32,
+          "call": 0.17
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 207270,
+      "end_frame": 211680,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 211680,
+      "end_frame": 216090,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 216090,
+      "end_frame": 220500,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 220500,
+      "end_frame": 224910,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 224910,
+      "end_frame": 229320,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 229320,
+      "end_frame": 233730,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 233730,
+      "end_frame": 238140,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 238140,
+      "end_frame": 242550,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 242550,
+      "end_frame": 246960,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 246960,
+      "end_frame": 251370,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 251370,
+      "end_frame": 255780,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 255780,
+      "end_frame": 260190,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 260190,
+      "end_frame": 264600,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 264600,
+      "end_frame": 269010,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 269010,
+      "end_frame": 273420,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 273420,
+      "end_frame": 277830,
+      "amplitude_pcm16": {
+        "media": 4994.09,
+        "alert": 3.93,
+        "call": 1.27
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4994.09,
+          "alert": 3.93,
+          "call": 1.27
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 277830,
+      "end_frame": 282240,
+      "amplitude_pcm16": {
+        "media": 388.62,
+        "alert": 18.43,
+        "call": 7.2
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 388.62,
+          "alert": 18.43,
+          "call": 7.2
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 282240,
+      "end_frame": 286650,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 286650,
+      "end_frame": 291060,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 291060,
+      "end_frame": 295470,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 295470,
+      "end_frame": 299880,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 299880,
+      "end_frame": 304290,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 304290,
+      "end_frame": 308700,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 308700,
+      "end_frame": 313110,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 313110,
+      "end_frame": 317520,
+      "amplitude_pcm16": {
+        "media": 36.54,
+        "alert": 3579.62,
+        "call": 0.09
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 36.54,
+          "alert": 3579.62,
+          "call": 0.09
+        },
+        {
+          "media": 4958.1,
+          "alert": 3579.63,
+          "call": 0.09
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 317520,
+      "end_frame": 321930,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 321930,
+      "end_frame": 326340,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 326340,
+      "end_frame": 330750,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 330750,
+      "end_frame": 335160,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 335160,
+      "end_frame": 339570,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 339570,
+      "end_frame": 343980,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 343980,
+      "end_frame": 348390,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 348390,
+      "end_frame": 352800,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 352800,
+      "end_frame": 357210,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 357210,
+      "end_frame": 361620,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 361620,
+      "end_frame": 366030,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 366030,
+      "end_frame": 370440,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 370440,
+      "end_frame": 374850,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 374850,
+      "end_frame": 379260,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 379260,
+      "end_frame": 383670,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 383670,
+      "end_frame": 388080,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 388080,
+      "end_frame": 392490,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 392490,
+      "end_frame": 396900,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 396900,
+      "end_frame": 401310,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 401310,
+      "end_frame": 405720,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 405720,
+      "end_frame": 410130,
+      "amplitude_pcm16": {
+        "media": 279.93,
+        "alert": 4985.51,
+        "call": 6.18
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 279.93,
+          "alert": 4985.51,
+          "call": 6.18
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 410130,
+      "end_frame": 414540,
+      "amplitude_pcm16": {
+        "media": 4896.46,
+        "alert": 495.66,
+        "call": 13.54
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4896.46,
+          "alert": 495.66,
+          "call": 13.54
+        },
+        {
+          "media": 5028.18,
+          "alert": 501.36,
+          "call": 11.31
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 414540,
+      "end_frame": 418950,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 418950,
+      "end_frame": 423360,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 423360,
+      "end_frame": 427770,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 427770,
+      "end_frame": 432180,
+      "amplitude_pcm16": {
+        "media": 3025.81,
+        "alert": 20.92,
+        "call": 8.4
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 3025.81,
+          "alert": 20.92,
+          "call": 8.4
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 432180,
+      "end_frame": 436590,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 436590,
+      "end_frame": 441000,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 441000,
+      "end_frame": 445410,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 445410,
+      "end_frame": 449820,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 449820,
+      "end_frame": 454230,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 454230,
+      "end_frame": 458640,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 458640,
+      "end_frame": 463050,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 463050,
+      "end_frame": 467460,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 467460,
+      "end_frame": 471870,
+      "amplitude_pcm16": {
+        "media": 37.84,
+        "alert": 4289.76,
+        "call": 12.72
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 37.84,
+          "alert": 4289.76,
+          "call": 12.72
+        },
+        {
+          "media": 5003.57,
+          "alert": 4289.76,
+          "call": 12.72
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 471870,
+      "end_frame": 476280,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 476280,
+      "end_frame": 480690,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 480690,
+      "end_frame": 485100,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 485100,
+      "end_frame": 489510,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 489510,
+      "end_frame": 493920,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 493920,
+      "end_frame": 498330,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 498330,
+      "end_frame": 502740,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 502740,
+      "end_frame": 507150,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 507150,
+      "end_frame": 511560,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 511560,
+      "end_frame": 515970,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 515970,
+      "end_frame": 520380,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 520380,
+      "end_frame": 524790,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 524790,
+      "end_frame": 529200,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 529200,
+      "end_frame": 533610,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 533610,
+      "end_frame": 538020,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 538020,
+      "end_frame": 542430,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 542430,
+      "end_frame": 546840,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 546840,
+      "end_frame": 551250,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 551250,
+      "end_frame": 555660,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 555660,
+      "end_frame": 560070,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 560070,
+      "end_frame": 564480,
+      "amplitude_pcm16": {
+        "media": 11.73,
+        "alert": 3505.3,
+        "call": 1052.13
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 11.73,
+          "alert": 3505.3,
+          "call": 1052.13
+        },
+        {
+          "media": 3508.49,
+          "alert": 3501.24,
+          "call": 1047.71
+        }
+      ],
+      "present": [
+        "alert",
+        "call"
+      ]
+    },
+    {
+      "start_frame": 564480,
+      "end_frame": 568890,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 568890,
+      "end_frame": 573300,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 573300,
+      "end_frame": 577710,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 577710,
+      "end_frame": 582120,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 582120,
+      "end_frame": 586530,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 586530,
+      "end_frame": 590940,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 590940,
+      "end_frame": 595350,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 595350,
+      "end_frame": 599760,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 599760,
+      "end_frame": 604170,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 604170,
+      "end_frame": 608580,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 608580,
+      "end_frame": 612990,
+      "amplitude_pcm16": {
+        "media": 379.29,
+        "alert": 5.84,
+        "call": 406.18
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 379.29,
+          "alert": 5.84,
+          "call": 406.18
+        },
+        {
+          "media": 379.29,
+          "alert": 5.84,
+          "call": 406.18
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 612990,
+      "end_frame": 617400,
+      "amplitude_pcm16": {
+        "media": 4900.43,
+        "alert": 2.88,
+        "call": 0.93
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4900.43,
+          "alert": 2.88,
+          "call": 0.93
+        },
+        {
+          "media": 4900.43,
+          "alert": 2.88,
+          "call": 0.93
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 617400,
+      "end_frame": 621810,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 621810,
+      "end_frame": 626220,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 626220,
+      "end_frame": 630630,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 630630,
+      "end_frame": 635040,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 635040,
+      "end_frame": 639450,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 639450,
+      "end_frame": 643860,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 643860,
+      "end_frame": 648270,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 648270,
+      "end_frame": 652680,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 652680,
+      "end_frame": 657090,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 657090,
+      "end_frame": 661500,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 661500,
+      "end_frame": 665910,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 665910,
+      "end_frame": 670320,
+      "amplitude_pcm16": {
+        "media": 1873.33,
+        "alert": 20.12,
+        "call": 7.84
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 1873.33,
+          "alert": 20.12,
+          "call": 7.84
+        },
+        {
+          "media": 1873.33,
+          "alert": 20.12,
+          "call": 7.84
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 670320,
+      "end_frame": 674730,
+      "amplitude_pcm16": {
+        "media": 4933.42,
+        "alert": 2.99,
+        "call": 1.2
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4933.42,
+          "alert": 2.99,
+          "call": 1.2
+        },
+        {
+          "media": 4933.42,
+          "alert": 2.99,
+          "call": 1.2
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 674730,
+      "end_frame": 679140,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 679140,
+      "end_frame": 683550,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 683550,
+      "end_frame": 687960,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 687960,
+      "end_frame": 692370,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 692370,
+      "end_frame": 696780,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 696780,
+      "end_frame": 701190,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 701190,
+      "end_frame": 705600,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 705600,
+      "end_frame": 710010,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 710010,
+      "end_frame": 714420,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 714420,
+      "end_frame": 718830,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 718830,
+      "end_frame": 723240,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 723240,
+      "end_frame": 727650,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 727650,
+      "end_frame": 732060,
+      "amplitude_pcm16": {
+        "media": 2868.17,
+        "alert": 24.29,
+        "call": 9.34
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 2868.17,
+          "alert": 24.29,
+          "call": 9.34
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 732060,
+      "end_frame": 736470,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 736470,
+      "end_frame": 740880,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 740880,
+      "end_frame": 745290,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 745290,
+      "end_frame": 749700,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 749700,
+      "end_frame": 754110,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 754110,
+      "end_frame": 758520,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 758520,
+      "end_frame": 762930,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 762930,
+      "end_frame": 767340,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 767340,
+      "end_frame": 771750,
+      "amplitude_pcm16": {
+        "media": 43.09,
+        "alert": 4858.06,
+        "call": 12.15
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 43.09,
+          "alert": 4858.06,
+          "call": 12.15
+        },
+        {
+          "media": 5017.7,
+          "alert": 4858.05,
+          "call": 12.15
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 771750,
+      "end_frame": 776160,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 776160,
+      "end_frame": 780570,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 780570,
+      "end_frame": 784980,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 784980,
+      "end_frame": 789390,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 789390,
+      "end_frame": 793800,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 793800,
+      "end_frame": 798210,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 798210,
+      "end_frame": 802620,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 802620,
+      "end_frame": 807030,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 807030,
+      "end_frame": 811440,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 811440,
+      "end_frame": 815850,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 815850,
+      "end_frame": 820260,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 820260,
+      "end_frame": 824670,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 824670,
+      "end_frame": 829080,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 829080,
+      "end_frame": 833490,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 833490,
+      "end_frame": 837900,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 837900,
+      "end_frame": 842310,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 842310,
+      "end_frame": 846720,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 846720,
+      "end_frame": 851130,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 851130,
+      "end_frame": 855540,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 855540,
+      "end_frame": 859950,
+      "amplitude_pcm16": {
+        "media": 162.47,
+        "alert": 5014.97,
+        "call": 5.61
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 162.47,
+          "alert": 5014.97,
+          "call": 5.61
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 859950,
+      "end_frame": 864360,
+      "amplitude_pcm16": {
+        "media": 4768.87,
+        "alert": 747.98,
+        "call": 3.78
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4768.87,
+          "alert": 747.98,
+          "call": 3.78
+        },
+        {
+          "media": 4953.12,
+          "alert": 738.65,
+          "call": 0.06
+        }
+      ],
+      "present": [
+        "media",
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 864360,
+      "end_frame": 868770,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 868770,
+      "end_frame": 873180,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 873180,
+      "end_frame": 877590,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 877590,
+      "end_frame": 882000,
+      "amplitude_pcm16": {
+        "media": 889.77,
+        "alert": 22.86,
+        "call": 9.44
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 889.77,
+          "alert": 22.86,
+          "call": 9.44
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 882000,
+      "end_frame": 886410,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 886410,
+      "end_frame": 890820,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 890820,
+      "end_frame": 895230,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 895230,
+      "end_frame": 899640,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 899640,
+      "end_frame": 904050,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 904050,
+      "end_frame": 908460,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 908460,
+      "end_frame": 912870,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 912870,
+      "end_frame": 917280,
+      "amplitude_pcm16": {
+        "media": 32.97,
+        "alert": 3904.5,
+        "call": 14.31
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 32.97,
+          "alert": 3904.5,
+          "call": 14.31
+        },
+        {
+          "media": 4993.41,
+          "alert": 3904.5,
+          "call": 14.31
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 917280,
+      "end_frame": 921690,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 921690,
+      "end_frame": 926100,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 926100,
+      "end_frame": 930510,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 930510,
+      "end_frame": 934920,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 934920,
+      "end_frame": 939330,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 939330,
+      "end_frame": 943740,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 943740,
+      "end_frame": 948150,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 948150,
+      "end_frame": 952560,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 952560,
+      "end_frame": 956970,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 956970,
+      "end_frame": 961380,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 961380,
+      "end_frame": 965790,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 965790,
+      "end_frame": 970200,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 970200,
+      "end_frame": 974610,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 974610,
+      "end_frame": 979020,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 979020,
+      "end_frame": 983430,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 983430,
+      "end_frame": 987840,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 987840,
+      "end_frame": 992250,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 992250,
+      "end_frame": 996660,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 996660,
+      "end_frame": 1001070,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1001070,
+      "end_frame": 1005480,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1005480,
+      "end_frame": 1009890,
+      "amplitude_pcm16": {
+        "media": 14.07,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.07,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.89,
+          "alert": 5000.11,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1009890,
+      "end_frame": 1014300,
+      "amplitude_pcm16": {
+        "media": 29.56,
+        "alert": 1190.44,
+        "call": 3448.59
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 29.56,
+          "alert": 1190.44,
+          "call": 3448.59
+        },
+        {
+          "media": 1143.98,
+          "alert": 1165.71,
+          "call": 3456.6
+        }
+      ],
+      "present": [
+        "alert",
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1014300,
+      "end_frame": 1018710,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1018710,
+      "end_frame": 1023120,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1023120,
+      "end_frame": 1027530,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1027530,
+      "end_frame": 1031940,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1031940,
+      "end_frame": 1036350,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1036350,
+      "end_frame": 1040760,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1040760,
+      "end_frame": 1045170,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1045170,
+      "end_frame": 1049580,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1049580,
+      "end_frame": 1053990,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1053990,
+      "end_frame": 1058400,
+      "amplitude_pcm16": {
+        "media": 202.64,
+        "alert": 9.76,
+        "call": 2563.51
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 202.64,
+          "alert": 9.76,
+          "call": 2563.51
+        },
+        {
+          "media": 202.64,
+          "alert": 9.76,
+          "call": 2563.51
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1058400,
+      "end_frame": 1062810,
+      "amplitude_pcm16": {
+        "media": 4841.08,
+        "alert": 6.23,
+        "call": 2.37
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4841.08,
+          "alert": 6.23,
+          "call": 2.37
+        },
+        {
+          "media": 4841.08,
+          "alert": 6.23,
+          "call": 2.37
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1062810,
+      "end_frame": 1067220,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1067220,
+      "end_frame": 1071630,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1071630,
+      "end_frame": 1076040,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1076040,
+      "end_frame": 1080450,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1080450,
+      "end_frame": 1084860,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1084860,
+      "end_frame": 1089270,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1089270,
+      "end_frame": 1093680,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1093680,
+      "end_frame": 1098090,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1098090,
+      "end_frame": 1102500,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1102500,
+      "end_frame": 1106910,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1106910,
+      "end_frame": 1111320,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1111320,
+      "end_frame": 1115730,
+      "amplitude_pcm16": {
+        "media": 1090.78,
+        "alert": 34.07,
+        "call": 4.69
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 1090.78,
+          "alert": 34.07,
+          "call": 4.69
+        },
+        {
+          "media": 1090.78,
+          "alert": 34.07,
+          "call": 4.69
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1115730,
+      "end_frame": 1120140,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1120140,
+      "end_frame": 1124550,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1124550,
+      "end_frame": 1128960,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1128960,
+      "end_frame": 1133370,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1133370,
+      "end_frame": 1137780,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1137780,
+      "end_frame": 1142190,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 0.0,
+          "alert": 0.0,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1142190,
+      "end_frame": 1146600,
+      "amplitude_pcm16": {
+        "media": 1975.66,
+        "alert": 21.48,
+        "call": 8.55
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 1975.66,
+          "alert": 21.48,
+          "call": 8.55
+        },
+        {
+          "media": 1975.66,
+          "alert": 21.48,
+          "call": 8.55
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1146600,
+      "end_frame": 1151010,
+      "amplitude_pcm16": {
+        "media": 4992.94,
+        "alert": 0.17,
+        "call": 0.11
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4992.94,
+          "alert": 0.17,
+          "call": 0.11
+        },
+        {
+          "media": 4992.94,
+          "alert": 0.17,
+          "call": 0.11
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1151010,
+      "end_frame": 1155420,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1155420,
+      "end_frame": 1159830,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1159830,
+      "end_frame": 1164240,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1164240,
+      "end_frame": 1168650,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1168650,
+      "end_frame": 1173060,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1173060,
+      "end_frame": 1177470,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1177470,
+      "end_frame": 1181880,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1181880,
+      "end_frame": 1186290,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1186290,
+      "end_frame": 1190700,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1190700,
+      "end_frame": 1195110,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1195110,
+      "end_frame": 1199520,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1199520,
+      "end_frame": 1203930,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1203930,
+      "end_frame": 1208340,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1208340,
+      "end_frame": 1212750,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1212750,
+      "end_frame": 1217160,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1217160,
+      "end_frame": 1221570,
+      "amplitude_pcm16": {
+        "media": 2605.96,
+        "alert": 22.11,
+        "call": 8.65
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 2605.96,
+          "alert": 22.11,
+          "call": 8.65
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1221570,
+      "end_frame": 1225980,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1225980,
+      "end_frame": 1230390,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1230390,
+      "end_frame": 1234800,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1234800,
+      "end_frame": 1239210,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1239210,
+      "end_frame": 1243620,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1243620,
+      "end_frame": 1248030,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1248030,
+      "end_frame": 1252440,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1252440,
+      "end_frame": 1256850,
+      "amplitude_pcm16": {
+        "media": 31.68,
+        "alert": 1574.17,
+        "call": 14.58
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 31.68,
+          "alert": 1574.17,
+          "call": 14.58
+        },
+        {
+          "media": 5014.05,
+          "alert": 1574.16,
+          "call": 14.58
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1256850,
+      "end_frame": 1261260,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1261260,
+      "end_frame": 1265670,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1265670,
+      "end_frame": 1270080,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1270080,
+      "end_frame": 1274490,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1274490,
+      "end_frame": 1278900,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1278900,
+      "end_frame": 1283310,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1283310,
+      "end_frame": 1287720,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1287720,
+      "end_frame": 1292130,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1292130,
+      "end_frame": 1296540,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1296540,
+      "end_frame": 1300950,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1300950,
+      "end_frame": 1305360,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1305360,
+      "end_frame": 1309770,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1309770,
+      "end_frame": 1314180,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1314180,
+      "end_frame": 1318590,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1318590,
+      "end_frame": 1323000,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1323000,
+      "end_frame": 1327410,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1327410,
+      "end_frame": 1331820,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1331820,
+      "end_frame": 1336230,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1336230,
+      "end_frame": 1340640,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1340640,
+      "end_frame": 1345050,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1345050,
+      "end_frame": 1349460,
+      "amplitude_pcm16": {
+        "media": 346.19,
+        "alert": 5007.32,
+        "call": 6.71
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 346.19,
+          "alert": 5007.32,
+          "call": 6.71
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1349460,
+      "end_frame": 1353870,
+      "amplitude_pcm16": {
+        "media": 4885.71,
+        "alert": 188.9,
+        "call": 16.44
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4885.71,
+          "alert": 188.9,
+          "call": 16.44
+        },
+        {
+          "media": 4996.08,
+          "alert": 186.66,
+          "call": 14.63
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1353870,
+      "end_frame": 1358280,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1358280,
+      "end_frame": 1362690,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1362690,
+      "end_frame": 1367100,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1367100,
+      "end_frame": 1371510,
+      "amplitude_pcm16": {
+        "media": 1782.76,
+        "alert": 21.35,
+        "call": 8.69
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 1782.76,
+          "alert": 21.35,
+          "call": 8.69
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1371510,
+      "end_frame": 1375920,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1375920,
+      "end_frame": 1380330,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1380330,
+      "end_frame": 1384740,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1384740,
+      "end_frame": 1389150,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1389150,
+      "end_frame": 1393560,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1393560,
+      "end_frame": 1397970,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1397970,
+      "end_frame": 1402380,
+      "amplitude_pcm16": {
+        "media": 14.08,
+        "alert": 0.0,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.08,
+          "alert": 0.0,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": []
+    },
+    {
+      "start_frame": 1402380,
+      "end_frame": 1406790,
+      "amplitude_pcm16": {
+        "media": 40.11,
+        "alert": 3496.19,
+        "call": 14.89
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 40.11,
+          "alert": 3496.19,
+          "call": 14.89
+        },
+        {
+          "media": 5016.77,
+          "alert": 3496.18,
+          "call": 14.89
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1406790,
+      "end_frame": 1411200,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1411200,
+      "end_frame": 1415610,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1415610,
+      "end_frame": 1420020,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1420020,
+      "end_frame": 1424430,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1424430,
+      "end_frame": 1428840,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1428840,
+      "end_frame": 1433250,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1433250,
+      "end_frame": 1437660,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1437660,
+      "end_frame": 1442070,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1442070,
+      "end_frame": 1446480,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1446480,
+      "end_frame": 1450890,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1450890,
+      "end_frame": 1455300,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1455300,
+      "end_frame": 1459710,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1459710,
+      "end_frame": 1464120,
+      "amplitude_pcm16": {
+        "media": 14.1,
+        "alert": 5000.11,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 14.1,
+          "alert": 5000.11,
+          "call": 0.0
+        },
+        {
+          "media": 4999.91,
+          "alert": 5000.1,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "alert"
+      ]
+    },
+    {
+      "start_frame": 1464120,
+      "end_frame": 1468530,
+      "amplitude_pcm16": {
+        "media": 40.91,
+        "alert": 280.48,
+        "call": 3731.95
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 40.91,
+          "alert": 280.48,
+          "call": 3731.95
+        },
+        {
+          "media": 209.83,
+          "alert": 248.01,
+          "call": 3730.39
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1468530,
+      "end_frame": 1472940,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1472940,
+      "end_frame": 1477350,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1477350,
+      "end_frame": 1481760,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1481760,
+      "end_frame": 1486170,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1486170,
+      "end_frame": 1490580,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1490580,
+      "end_frame": 1494990,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1494990,
+      "end_frame": 1499400,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1499400,
+      "end_frame": 1503810,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1503810,
+      "end_frame": 1508220,
+      "amplitude_pcm16": {
+        "media": 0.0,
+        "alert": 0.02,
+        "call": 4999.98
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        },
+        {
+          "media": 0.0,
+          "alert": 0.02,
+          "call": 4999.98
+        }
+      ],
+      "present": [
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1508220,
+      "end_frame": 1512630,
+      "amplitude_pcm16": {
+        "media": 553.08,
+        "alert": 18.99,
+        "call": 1650.64
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 553.08,
+          "alert": 18.99,
+          "call": 1650.64
+        },
+        {
+          "media": 553.08,
+          "alert": 18.99,
+          "call": 1650.64
+        }
+      ],
+      "present": [
+        "media",
+        "call"
+      ]
+    },
+    {
+      "start_frame": 1512630,
+      "end_frame": 1517040,
+      "amplitude_pcm16": {
+        "media": 4933.15,
+        "alert": 3.03,
+        "call": 1.21
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4933.15,
+          "alert": 3.03,
+          "call": 1.21
+        },
+        {
+          "media": 4933.15,
+          "alert": 3.03,
+          "call": 1.21
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1517040,
+      "end_frame": 1521450,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1521450,
+      "end_frame": 1525860,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1525860,
+      "end_frame": 1530270,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1530270,
+      "end_frame": 1534680,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1534680,
+      "end_frame": 1539090,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1539090,
+      "end_frame": 1543500,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1543500,
+      "end_frame": 1547910,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1547910,
+      "end_frame": 1552320,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1552320,
+      "end_frame": 1556730,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    },
+    {
+      "start_frame": 1556730,
+      "end_frame": 1561140,
+      "amplitude_pcm16": {
+        "media": 4999.9,
+        "alert": 0.01,
+        "call": 0.0
+      },
+      "channel_amplitude_pcm16": [
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        },
+        {
+          "media": 4999.9,
+          "alert": 0.01,
+          "call": 0.0
+        }
+      ],
+      "present": [
+        "media"
+      ]
+    }
+  ]
+}

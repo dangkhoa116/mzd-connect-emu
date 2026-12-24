@@ -1,0 +1,17 @@
+{
+  "jci/vim/vim_app": "1d3657cfe451dcdc02920b682bee3196fefaa431c3516f774d0ba603cf118605",
+  "jci/vim/JCI_KEY_CONFIG.xml": "f0a6f1795858345c2baf4207de79eb0654982622b16129d1bfb5a736f04107ea",
+  "jci/settings/svcjciblmsettings.so": "84e9a9f4952b14ff9560bc1f6bcd63659ab92d8491f02b0c3a0bf0d82e93b838",
+  "usr/bin/audioMgr.lua": "4fae2ffc6972373a35e99f256a13012b72c1a27c87ee7b7489ec5bf68aee92a1",
+  "usr/share/audio_management/audioMgr_SourceMatrix_JCI.lua": "270026201dbded2ea326ad25e6cee30e926dd361cc23b18c750fab9ef67e2fd2",
+  "usr/share/audio_management/audioMgr_ControlLogic_JCI.lua": "736b7e497d9829538679aca0f2f2f1ead980b28fa08138af9cfecfcc3dd1598f",
+  "jci/vbs/modules/libjcimod_can.so": "bc478f2409e473ef3da8084ebce3b699643b5ee355485122521099d47c78ef22",
+  "jci/vbs/modules/libjcimod_bcm.so": "3214600aa39d7848c3bc15cefd2ece77b5f7440b078c16c04145bc8e19abee6e",
+  "jci/vbs/modules/libjcimod_settings.so": "db651722404468e1293171105ad5fd7bd270289850707f71688ceafe58343251",
+  "jci/lib/libjciblmsettings_common.so": "f202eacc808e3f9884acf13ba84cf104e6ad6c6466e7633cf0014ff3357768f8",
+  "jci/lib/libjcinvram.so": "9fad867b6df4f4aefe00df02e09f5a0b8e8538be052161ca006f85dd22a8c12b",
+  "jci/lib/libjcituireader.so": "56b84009b552c8f1be0721711f25f35a1aabf141946fe98811cfc99ff725e1bd",
+  "jci/lib/libjciuiamgr.so": "1d2c6c1d583493a5b1128a52a75937c6bed720117b1344168bc9b27df6893e29",
+  "jci/mmui/svcjcimmui.so": "034d5339116aa2f2da81ec6caaf3426081c452544f3b527af3a2121b7a7e0bca",
+  "jci/mmui/uia/libjciuiasystem.so": "32431c6b74c8ba531fcc10c50748075416e0f7dc1a3f903f182d816a0f3f5fc2"
+}

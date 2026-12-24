@@ -1,0 +1,47 @@
+{
+  "pass": true,
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "checks": {
+    "gpu-fe": {
+      "source_sha256": "55a6a85805a58e3c4c97c4bacfbd08ec22ac3637ec37f62e4e66016c91a6ad97",
+      "header_sha256": "db7d0b82194da5d60e4b3b53d5e8e251ed4bdf0eabb510b9eccb9142cd2be26e",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "GPU FE: guest patch visibility, control flow, bounds and unsupported commands pass\n"
+    },
+    "gpu-vg": {
+      "source_sha256": "d67fae5b81656d34a2c462babcb4d98dca670c5d6c7e8a052a88cc5fc53219bf",
+      "header_sha256": "4d25d14f16b82ab7d67295ff0743d6be051ea45f847a6d5ae9a6f463dd84980f",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "VG FE2.0: fetch/state/call/return/end, event isolation and fault bounds pass; RESTART/draw unsupported\n"
+    },
+    "gpu-mmu": {
+      "source_sha256": "b6f954297f1bd49a5495e0b462fed60107e6aaf56fdcdd3765e19d58b21f38fd",
+      "header_sha256": "fe21e21ccea2aea509bd07e3374f094453cc79dd162f432e9076904a910a2d5c",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "GPU MMU: distinct legacy tags, live PTEs, cross-page reads and bounds pass\n"
+    },
+    "gpu-2d": {
+      "source_sha256": "2ffd0fa5fc0a1a2f1b0acc03b301203fe8a73457d096e8ed96a1d8ad9d2e443f",
+      "header_sha256": "3bdd2652200742d83f6a72625b7ecfcaa25267d904ff30ba0e884f1d55f9ceb4",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "gpu-2d: strict CLEAR/BLIT, clipping, transaction faults and rejects passed\n"
+    },
+    "ipu-scanout": {
+      "source_sha256": "e3cc91202722c94da7595475ce0feb54f8391c4f91d8228a8a88a1522fbe5c43",
+      "header_sha256": "4d427415e17b479cda09dfe5c05837935694eb288dcdc08a4a6846fc97858d65",
+      "build_exit": 0,
+      "build_output": "",
+      "run_exit": 0,
+      "output": "IPU scanout: literal CPMEM RGB32/RGB565, stride, buffer swap and atomic failure pass\n"
+    }
+  },
+  "scope": "Host semantics and memory bounds; no firmware or GPU timing validation"
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "file": "home.png",
+    "source": "1794558169110686818-beep-verified-home.png",
+    "sha256": "3a2c3a4c438d4754e6a5343b4c1fa9fc4c31995bba7a85ceec02ec2e02430797",
+    "reviewed": true
+  },
+  {
+    "file": "after-wake.png",
+    "source": "1794558289215601493-beep-after-wake.png",
+    "sha256": "3a2c3a4c438d4754e6a5343b4c1fa9fc4c31995bba7a85ceec02ec2e02430797",
+    "reviewed": true
+  },
+  {
+    "file": "after-reboot.png",
+    "source": "1794558442809765109-beep-after-reboot.png",
+    "sha256": "8a26054a9c03d6e345245a62b5b53723598fcdbf41f7c8c9f733af51f73c11f8",
+    "reviewed": true
+  },
+  {
+    "file": "manual-touch.png",
+    "source": "1794558495197916380-beep-manual-touch.png",
+    "sha256": "14e5f91833cf22b392852ac4cedf464692e6916991f569ce865745451525a45c",
+    "reviewed": true
+  },
+  {
+    "file": "automatic-notice.png",
+    "session_id": "6c89278be9af4d24a78e77cc905276c4",
+    "source": "1794558598120366134-integration-automatic-notice.png",
+    "sha256": "75a8b62c5ab633e0029783951771aa2ff4ccd1f4871530a89f3aca7f8da31ecd",
+    "reviewed": true
+  }
+]

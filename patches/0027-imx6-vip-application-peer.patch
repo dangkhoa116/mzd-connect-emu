@@ -1,0 +1,105 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -1083,8 +1083,50 @@
+     uint8_t tx[20], rx[20];
+     unsigned position, messages;
+     uint16_t next_id;
++    /* Optional application peer: answers waiting for the VIM's ACK. */
++    bool peer, waiting;
++    uint8_t queue[8][20], last[20];
++    unsigned head, queued;
+ } CmuVipStub;
+ 
++static void cmu_vip_reply(CmuVipStub *s, uint16_t id, const uint8_t *data, unsigned length)
++{
++    uint8_t *frame = s->queue[(s->head + s->queued) % 8];
++    unsigned sum = 0;
++
++    if (s->queued == 8) {
++        fprintf(stderr, "CMU VIP peer: queue full, reply %03x lost\n", id);
++        return;
++    }
++    memset(frame, 0, 20);
++    frame[0] = id & 0xff;
++    frame[1] = id >> 8;
++    frame[2] = length;
++    memcpy(frame + 3, data, length);
++    for (unsigned i = 0; i < 19; i++) {
++        sum += frame[i];
++    }
++    frame[19] = sum;
++    s->queued++;
++}
++
++/* The two requests that hold back the original VBS and system services. */
++static void cmu_vip_request(CmuVipStub *s)
++{
++    unsigned id = (s->tx[0] | (s->tx[1] << 8)) & 0x3ff;
++
++    if (!memcmp(s->tx, s->last, 20)) {
++        return;     /* retransmission */
++    }
++    if (id == 0x144 && s->tx[2] == 1 && s->tx[3] <= 1) {
++        cmu_vip_reply(s, 0x144, s->tx + 3, 1);          /* VBS ready */
++    } else if (id == 0x1d5 && s->tx[2] == 2 && s->tx[3] == 0x95 && s->tx[4] == 1) {
++        static const uint8_t tau[2] = { 0x08, 1 };
++
++        cmu_vip_reply(s, 0x195, tau, sizeof(tau));      /* tuner unit connected */
++    }
++}
++
+ static void cmu_vip_packet(CmuVipStub *s)
+ {
+     unsigned sum = 0;
+@@ -1092,6 +1134,11 @@
+     s->rx[0] = s->next_id & 0xff;
+     s->rx[1] = s->next_id >> 8;
+     s->rx[2] = 0;
++    if (s->next_id == 0x3ff) {
++        memcpy(s->rx, s->queue[s->head], 20);
++        s->waiting = true;
++        return;
++    }
+     if (s->next_id == 0xc1) {
+         /* Special transport ACK pattern observed in the supplied VIM binary. */
+         s->rx[1] = 3;
+@@ -1107,11 +1154,11 @@
+ {
+     CmuVipStub *s = opaque;
+     if (!s->next_id && !s->position) {
+-        s->next_id = 0x31;
++        s->next_id = s->queued ? 0x3ff : 0x31;
+     }
+     qemu_set_irq(s->irq, 0);
+     qemu_set_irq(s->irq, 1);
+-    timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 200);
++    timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + (s->peer ? 50 : 200));
+ }
+ 
+ static uint32_t cmu_vip_transfer(SSIPeripheral *dev, uint32_t value)
+@@ -1141,7 +1188,17 @@
+         }
+         if (s->tx[0] == 0xc1 && s->tx[1] == 3) {
+             s->next_id = 0;
++            if (s->waiting) {
++                s->waiting = false;
++                s->head = (s->head + 1) % 8;
++                s->queued--;
++            }
++            memset(s->last, 0, sizeof(s->last));
+         } else if (id) {
++            if (s->peer && (sum & 0xff) == s->tx[19]) {
++                cmu_vip_request(s);
++                memcpy(s->last, s->tx, 20);
++            }
+             s->next_id = 0xc1;
+         } else {
+             s->next_id = 0;
+@@ -1165,6 +1222,7 @@
+ 
+ static const Property cmu_vip_properties[] = {
+     DEFINE_PROP_BOOL("enabled", CmuVipStub, enabled, false),
++    DEFINE_PROP_BOOL("peer", CmuVipStub, peer, false),
+ };
+ 
+ static void cmu_vip_class_init(ObjectClass *klass, void *data)

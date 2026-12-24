@@ -1,0 +1,6 @@
+{
+  "jci/vbs/modules/libjcimod_navigation.so": "52d3810360851593618b1c94b33e3804b2442d38e5f8f4ab898b760e69876d70",
+  "jci/lib/libjcivbsnaviclient.so": "afe9088b35581b12a649a1d2e3dc3b7ad73a0f4d143a422a0eaf5c53793f34ae",
+  "jci/lib/libjcidbus.so": "b44b2f462c09376747a380ee3010501e952f557759898fad01a0fdcd573d375f",
+  "jci/vim/vim_app": "1d3657cfe451dcdc02920b682bee3196fefaa431c3516f774d0ba603cf118605"
+}

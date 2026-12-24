@@ -1,0 +1,5671 @@
+{
+  "scope": "43 initialized original-API first-kick captures, not successful GPU filtering",
+  "pass": true,
+  "capture_count": 43,
+  "coefficient_slots_matched": 6579,
+  "cohorts": {
+    "matrix1": {
+      "pass": true,
+      "complete": true,
+      "scope": "Initialized input/target capture and unsupported filter stop only; no GPU pixel execution",
+      "cases": [
+        {
+          "case": "h-down",
+          "kernel": 1,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                12,
+                4
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-down",
+              "kernel": 1,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                12,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x00019249",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-down",
+          "kernel": 3,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                12,
+                4
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-down",
+              "kernel": 3,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                12,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x00019249",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "5de5eef9b2fb2cc0edb407511e85cb378b16bc35320664eafea4a8a11dacd5fc",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-down",
+          "kernel": 5,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                12,
+                4
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-down",
+              "kernel": 5,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                12,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x00019249",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "099b09fc2852319a27e3596951795cb6d639b8c879151fc7b533e1e87f674e2e",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-down",
+          "kernel": 7,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                12,
+                4
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-down",
+              "kernel": 7,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                12,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x00019249",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "017871fbfe51577f314ff382fcefa7fe56de29ec3b464c40c0e1a25edb7fc5ff",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-down",
+          "kernel": 9,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                12,
+                4
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-down",
+              "kernel": 9,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                12,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x00019249",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "c49fb22967f4a7ec3e1ac5689692736cbf97de45247cec62db3a636331e785e2",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-up",
+          "kernel": 1,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                12,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-up",
+              "kernel": 1,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x0000a2e8",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-up",
+          "kernel": 3,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                12,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-up",
+              "kernel": 3,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x0000a2e8",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "5a2605a06aaddb5276290fdc28fb577fe91d40abd776f343543877c47ce7c421",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-up",
+          "kernel": 5,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                12,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-up",
+              "kernel": 5,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x0000a2e8",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "ca4cc38e55d526ce5cba1f0675ffe892557bb09d7cdbd5be5be7f8f8990f8bcb",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-up",
+          "kernel": 7,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                12,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-up",
+              "kernel": 7,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x0000a2e8",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "e1b5e53bb7d5e213afae0364071b7d94a76e44acdcc709c4c02f6a4ac35c7780",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-up",
+          "kernel": 9,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                12,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-up",
+              "kernel": 9,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x0000a2e8",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "99b01ac10bd844da25b892033b5b027057f482d22109b32c11ac2e20e00d222c",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "identity",
+          "kernel": 1,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "identity",
+              "kernel": 1,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x00010000",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "identity",
+          "kernel": 3,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "identity",
+              "kernel": 3,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x00010000",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "5a2605a06aaddb5276290fdc28fb577fe91d40abd776f343543877c47ce7c421",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "identity",
+          "kernel": 5,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "identity",
+              "kernel": 5,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x00010000",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "ca4cc38e55d526ce5cba1f0675ffe892557bb09d7cdbd5be5be7f8f8990f8bcb",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "identity",
+          "kernel": 7,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "identity",
+              "kernel": 7,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x00010000",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "e1b5e53bb7d5e213afae0364071b7d94a76e44acdcc709c4c02f6a4ac35c7780",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "identity",
+          "kernel": 9,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "identity",
+              "kernel": 9,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x00010000",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "99b01ac10bd844da25b892033b5b027057f482d22109b32c11ac2e20e00d222c",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "mixed",
+          "kernel": 1,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0218",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000400",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "mixed",
+              "kernel": 1,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "mixed",
+          "kernel": 3,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0218",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000400",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "mixed",
+              "kernel": 3,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "5a2605a06aaddb5276290fdc28fb577fe91d40abd776f343543877c47ce7c421",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "mixed",
+          "kernel": 5,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0218",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000400",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "mixed",
+              "kernel": 5,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "ca4cc38e55d526ce5cba1f0675ffe892557bb09d7cdbd5be5be7f8f8990f8bcb",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "mixed",
+          "kernel": 7,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0218",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000400",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "mixed",
+              "kernel": 7,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "e1b5e53bb7d5e213afae0364071b7d94a76e44acdcc709c4c02f6a4ac35c7780",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "mixed",
+          "kernel": 9,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0218",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000400",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "mixed",
+              "kernel": 9,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "99b01ac10bd844da25b892033b5b027057f482d22109b32c11ac2e20e00d222c",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "subrect",
+          "kernel": 1,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": false,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0218",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000400",
+              "source_size": [
+                0,
+                0
+              ],
+              "target_size": [
+                0,
+                0
+              ],
+              "plan_result": 1
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "subrect",
+              "kernel": 1,
+              "pattern": "ramp",
+              "source_rect": [
+                2,
+                1,
+                10,
+                5
+              ],
+              "target_rect": [
+                3,
+                1,
+                15,
+                7
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00010002",
+              "x": 2,
+              "y": 1
+            },
+            "source_bbox_br": {
+              "raw": "0x0005000a",
+              "x": 10,
+              "y": 5
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00028000",
+              "y": "0x00018000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000002",
+              "x": 2,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0006000a",
+              "x": 10,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "subrect",
+          "kernel": 3,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": false,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0218",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000400",
+              "source_size": [
+                0,
+                0
+              ],
+              "target_size": [
+                0,
+                0
+              ],
+              "plan_result": 1
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "subrect",
+              "kernel": 3,
+              "pattern": "ramp",
+              "source_rect": [
+                2,
+                1,
+                10,
+                5
+              ],
+              "target_rect": [
+                3,
+                1,
+                15,
+                7
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00010002",
+              "x": 2,
+              "y": 1
+            },
+            "source_bbox_br": {
+              "raw": "0x0005000a",
+              "x": 10,
+              "y": 5
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00028000",
+              "y": "0x00018000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000002",
+              "x": 2,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0006000a",
+              "x": 10,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "5a2605a06aaddb5276290fdc28fb577fe91d40abd776f343543877c47ce7c421",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "subrect",
+          "kernel": 5,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": false,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0218",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000400",
+              "source_size": [
+                0,
+                0
+              ],
+              "target_size": [
+                0,
+                0
+              ],
+              "plan_result": 1
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "subrect",
+              "kernel": 5,
+              "pattern": "ramp",
+              "source_rect": [
+                2,
+                1,
+                10,
+                5
+              ],
+              "target_rect": [
+                3,
+                1,
+                15,
+                7
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00010002",
+              "x": 2,
+              "y": 1
+            },
+            "source_bbox_br": {
+              "raw": "0x0005000a",
+              "x": 10,
+              "y": 5
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00028000",
+              "y": "0x00018000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000002",
+              "x": 2,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0006000a",
+              "x": 10,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "ca4cc38e55d526ce5cba1f0675ffe892557bb09d7cdbd5be5be7f8f8990f8bcb",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "subrect",
+          "kernel": 7,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": false,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0218",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000400",
+              "source_size": [
+                0,
+                0
+              ],
+              "target_size": [
+                0,
+                0
+              ],
+              "plan_result": 1
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "subrect",
+              "kernel": 7,
+              "pattern": "ramp",
+              "source_rect": [
+                2,
+                1,
+                10,
+                5
+              ],
+              "target_rect": [
+                3,
+                1,
+                15,
+                7
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00010002",
+              "x": 2,
+              "y": 1
+            },
+            "source_bbox_br": {
+              "raw": "0x0005000a",
+              "x": 10,
+              "y": 5
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00028000",
+              "y": "0x00018000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000002",
+              "x": 2,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0006000a",
+              "x": 10,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "e1b5e53bb7d5e213afae0364071b7d94a76e44acdcc709c4c02f6a4ac35c7780",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "subrect",
+          "kernel": 9,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": false,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0218",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000400",
+              "source_size": [
+                0,
+                0
+              ],
+              "target_size": [
+                0,
+                0
+              ],
+              "plan_result": 1
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "subrect",
+              "kernel": 9,
+              "pattern": "ramp",
+              "source_rect": [
+                2,
+                1,
+                10,
+                5
+              ],
+              "target_rect": [
+                3,
+                1,
+                15,
+                7
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00010002",
+              "x": 2,
+              "y": 1
+            },
+            "source_bbox_br": {
+              "raw": "0x0005000a",
+              "x": 10,
+              "y": 5
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00028000",
+              "y": "0x00018000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000002",
+              "x": 2,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0006000a",
+              "x": 10,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "99b01ac10bd844da25b892033b5b027057f482d22109b32c11ac2e20e00d222c",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-down",
+          "kernel": 1,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                6
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-down",
+              "kernel": 1,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                6
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x0001aaaa"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-down",
+          "kernel": 3,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                6
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-down",
+              "kernel": 3,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                6
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x0001aaaa"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "5de5eef9b2fb2cc0edb407511e85cb378b16bc35320664eafea4a8a11dacd5fc",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-down",
+          "kernel": 5,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                6
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-down",
+              "kernel": 5,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                6
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x0001aaaa"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "099b09fc2852319a27e3596951795cb6d639b8c879151fc7b533e1e87f674e2e",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-down",
+          "kernel": 7,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                6
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-down",
+              "kernel": 7,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                6
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x0001aaaa"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "017871fbfe51577f314ff382fcefa7fe56de29ec3b464c40c0e1a25edb7fc5ff",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-down",
+          "kernel": 9,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                6
+              ],
+              "target_size": [
+                8,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-down",
+              "kernel": 9,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                6
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x0001aaaa"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "c49fb22967f4a7ec3e1ac5689692736cbf97de45247cec62db3a636331e785e2",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-up",
+          "kernel": 1,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-up",
+              "kernel": 1,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-up",
+          "kernel": 3,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-up",
+              "kernel": 3,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "5a2605a06aaddb5276290fdc28fb577fe91d40abd776f343543877c47ce7c421",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-up",
+          "kernel": 5,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-up",
+              "kernel": 5,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "ca4cc38e55d526ce5cba1f0675ffe892557bb09d7cdbd5be5be7f8f8990f8bcb",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-up",
+          "kernel": 7,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-up",
+              "kernel": 7,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "e1b5e53bb7d5e213afae0364071b7d94a76e44acdcc709c4c02f6a4ac35c7780",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-up",
+          "kernel": 9,
+          "pattern": "ramp",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-up",
+              "kernel": 9,
+              "pattern": "ramp",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "8697de5c614a449bc9ad1b276fd6380269b96e22a9387a1eca872d25153678eb",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 507
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "99b01ac10bd844da25b892033b5b027057f482d22109b32c11ac2e20e00d222c",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        }
+      ],
+      "pattern": "ramp",
+      "coefficient_reference_sha256": "2e94c90466161c180954f0974ed67c3396bc667eb7fdb0c247f7323064f8270e",
+      "runner_sha256": "07e1c2d25a232dd439e4b3679f7aaf2eedcd3e3fe4714eb6cbc48a0f20fcbb7f"
+    },
+    "zero": {
+      "pass": true,
+      "complete": true,
+      "scope": "Initialized input/target capture and unsupported filter stop only; no GPU pixel execution",
+      "cases": [
+        {
+          "case": "h-up",
+          "kernel": 1,
+          "pattern": "zero",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                12,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-up",
+              "kernel": 1,
+              "pattern": "zero",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 0
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x0000a2e8",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-up",
+          "kernel": 9,
+          "pattern": "zero",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                12,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-up",
+              "kernel": 9,
+              "pattern": "zero",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 0
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x0000a2e8",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "99b01ac10bd844da25b892033b5b027057f482d22109b32c11ac2e20e00d222c",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-up",
+          "kernel": 1,
+          "pattern": "zero",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-up",
+              "kernel": 1,
+              "pattern": "zero",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 0
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-up",
+          "kernel": 9,
+          "pattern": "zero",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-up",
+              "kernel": 9,
+              "pattern": "zero",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 0
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "99b01ac10bd844da25b892033b5b027057f482d22109b32c11ac2e20e00d222c",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        }
+      ],
+      "pattern": "zero",
+      "coefficient_reference_sha256": "2e94c90466161c180954f0974ed67c3396bc667eb7fdb0c247f7323064f8270e",
+      "runner_sha256": "07e1c2d25a232dd439e4b3679f7aaf2eedcd3e3fe4714eb6cbc48a0f20fcbb7f"
+    },
+    "impulse": {
+      "pass": true,
+      "complete": true,
+      "scope": "Initialized input/target capture and unsupported filter stop only; no GPU pixel execution",
+      "cases": [
+        {
+          "case": "h-up",
+          "kernel": 1,
+          "pattern": "impulse",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                12,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-up",
+              "kernel": 1,
+              "pattern": "impulse",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "c1e3278742bd6dac1ed314acfa8434c1f93d87d8c826815b557dc85d13f24bdd",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 4
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x0000a2e8",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "h-up",
+          "kernel": 9,
+          "pattern": "impulse",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0208",
+              "axis": 0,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                12,
+                4
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "h-up",
+              "kernel": 9,
+              "pattern": "impulse",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                12,
+                4
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "c1e3278742bd6dac1ed314acfa8434c1f93d87d8c826815b557dc85d13f24bdd",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 4
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000000",
+            "start_masked": false,
+            "kick_axis": "horizontal",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x0004000c",
+              "x": 12,
+              "y": 4
+            },
+            "stretch_15_16_raw": {
+              "x": "0x0000a2e8",
+              "y": null
+            },
+            "vr_config_ex_raw": null
+          },
+          "coefficient_table_sha256": "99b01ac10bd844da25b892033b5b027057f482d22109b32c11ac2e20e00d222c",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-up",
+          "kernel": 1,
+          "pattern": "impulse",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-up",
+              "kernel": 1,
+              "pattern": "impulse",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "c1e3278742bd6dac1ed314acfa8434c1f93d87d8c826815b557dc85d13f24bdd",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 4
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "a25720ded077770f52f3ba7c69defbf70cbfdd08de262fda8de0906442ce3f37",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        },
+        {
+          "case": "v-up",
+          "kernel": 9,
+          "pattern": "impulse",
+          "trace_exit": null,
+          "capture_validated": true,
+          "workload_status": "unsupported-command",
+          "gpu_filters": [
+            {
+              "core": 1,
+              "decoded": true,
+              "execution": "unsupported",
+              "pixels": 0,
+              "pc": "0x16ca0210",
+              "axis": 1,
+              "source": "0x30000200",
+              "destination": "0x30000000",
+              "source_size": [
+                8,
+                4
+              ],
+              "target_size": [
+                8,
+                6
+              ],
+              "plan_result": 0
+            }
+          ],
+          "filter_memory": {
+            "inputs_validated": true,
+            "scope": "Stopped physical backing, including padding; no filtered-pixel validation",
+            "request": {
+              "case": "v-up",
+              "kernel": 9,
+              "pattern": "impulse",
+              "source_rect": [
+                0,
+                0,
+                8,
+                4
+              ],
+              "target_rect": [
+                0,
+                0,
+                8,
+                6
+              ]
+            },
+            "surfaces": {
+              "source": {
+                "address": "0x30000200",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "c1e3278742bd6dac1ed314acfa8434c1f93d87d8c826815b557dc85d13f24bdd",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 4
+              },
+              "destination": {
+                "address": "0x30000000",
+                "width": 16,
+                "height": 8,
+                "stride": 64,
+                "bytes": 512,
+                "sha256": "0b49cb3ce4b86800400276206911f68cd08c1f33a57c7736d490fc9ce05be73f",
+                "matches_initialized_backing": true,
+                "nonzero_bytes": 512
+              }
+            }
+          },
+          "error": null,
+          "prefix_decode_complete": true,
+          "geometry": {
+            "kick_raw": "0x00000001",
+            "start_masked": false,
+            "kick_axis": "vertical",
+            "source_bbox_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "source_bbox_br": {
+              "raw": "0x00040008",
+              "x": 8,
+              "y": 4
+            },
+            "source_origin_16_16_raw": {
+              "x": "0x00008000",
+              "y": "0x00008000"
+            },
+            "target_window_tl": {
+              "raw": "0x00000000",
+              "x": 0,
+              "y": 0
+            },
+            "target_window_br": {
+              "raw": "0x00060008",
+              "x": 8,
+              "y": 6
+            },
+            "stretch_15_16_raw": {
+              "x": null,
+              "y": "0x00009999"
+            },
+            "vr_config_ex_raw": "0xfffffff4"
+          },
+          "coefficient_table_sha256": "99b01ac10bd844da25b892033b5b027057f482d22109b32c11ac2e20e00d222c",
+          "padding_halfword": 0,
+          "geometry_matches_request": true,
+          "coefficients_match_reference": true,
+          "inputs": {
+            "qemu": {
+              "sha256": "87867d70c81acdc9b2e265125ca9580b235cb062552263c1c861486a19584491"
+            },
+            "kernel": {
+              "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+            },
+            "initrd": {
+              "sha256": "872031f8530c53dd5f36571dc96999bdf94367732f4ad73168fc8f416d1f5a45"
+            },
+            "driver": {
+              "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+            },
+            "profile": {
+              "sha256": "4887036ed5094b9f5b50aa97a1f2b2cefd8d87228ef24dd1aebe76320d362a28"
+            }
+          },
+          "tracer_sha256": "7b5abd14cb77e3b6a658f3f56c62ecd1407a2177fab9ae408ab55259a83a6b14",
+          "original_library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3"
+        }
+      ],
+      "pattern": "impulse",
+      "coefficient_reference_sha256": "2e94c90466161c180954f0974ed67c3396bc667eb7fdb0c247f7323064f8270e",
+      "runner_sha256": "07e1c2d25a232dd439e4b3679f7aaf2eedcd3e3fe4714eb6cbc48a0f20fcbb7f"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "model": "Unit factor10000/all17 center-delta phases; half-pixel origin selects a source window wholly contained in its full bbox",
+  "source_sha256": {
+    "src/gpu-filter.h": "100af054e9ffcff4d10b06039308a29bc6e9b46b53e5036c7d856424b8b3558b",
+    "src/libgal-probe.c": "2fbf762c1707a0a6cbe2de0de4b692ff7b691489f85867a517302a349b16566f",
+    "tests/gpu-filter-copy.c": "a7a3d1ef62415a87bec7beed53db334428870fd98a6635bde211d18aa52ccd93",
+    "scripts/check-vr-unit-copy.py": "1f5fb33d5076e3d16de6831b88e4942c2d068c007d0862f833adb13a4fa74a11",
+    "scripts/trace-galcore.py": "0d8bb3e7641b2567013fa7cf2fa45dabebc8cd918d8031c962d87d2e564f3590",
+    "scripts/check-libgal-filters.py": "6d42afc68879517d44476170b231e7ae345511132c315c73b9a14a4346c25326",
+    "scripts/apply-qemu-patches.py": "733e930891480504a7ae37d32b8676f012373d8e6d59101bd1d8fdd297503d29"
+  },
+  "qemu_sha256": "e072338b6349d84433572d18360887736a5a211531a997eb127c289158d64a1e",
+  "patch20_sha256": "73f90382b749edd552b495c4795d549ccfcc3a6343587f5301903181c4f3a223",
+  "producer_evidence": {
+    "library_sha256": "bd293e649a4fd093f8c5244e7c31cd0fa3e694203a2b2128c3021900ddf585a3",
+    "relative_subrect_addition": "5be18..5be8c",
+    "source_displacement_and_half_pixel": "5c310..5c404",
+    "source_tl_addition": [
+      "5cbd8",
+      "5cbf4"
+    ],
+    "bbox_origin_emission": "5b714",
+    "target_window_emission": "5b7f8"
+  },
+  "fidelity_limits": [
+    "general FIR/scaling",
+    "non-half fractional origins",
+    "one-pixel dimensions",
+    "pixel MMU",
+    "prefetch/cache/fault order",
+    "physical timing",
+    "vendor GPU full HMI"
+  ],
+  "conservative_rules": [
+    "pin/count entire source bbox",
+    "reject full bounding-span overlap"
+  ],
+  "physical_gpu_validated": false
+}

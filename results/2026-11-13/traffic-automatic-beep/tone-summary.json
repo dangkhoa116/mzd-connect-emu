@@ -1,0 +1,56 @@
+[
+  {
+    "session_id": "9edda3ba374841a08c4442dfa2676622",
+    "scope": "Owned USB/BTHF background tones only; automatic beep never emitted",
+    "start_frame": 19445,
+    "end_frame": 976885,
+    "steady_windows": {
+      "media_both": 163,
+      "call_both": 51
+    },
+    "final_capture": {
+      "file": "audio0.wav",
+      "frames": 1017338,
+      "start_frame": 0,
+      "end_frame": 1017338,
+      "measured_frames": 1017338,
+      "measurement_capped": false,
+      "rate": 44100,
+      "channels": 2,
+      "duration_seconds": 23.06888888888889,
+      "nonzero_samples": 1910654,
+      "peak_pcm16": 5003,
+      "rms_pcm16": 3426.294043912056,
+      "pcm_sha256": "39334fae6caea4d792a67aa3466543ed1ae16002d268ac3ed0955731de7206b7",
+      "header_finalized": true,
+      "physical_audio_verified": false
+    }
+  },
+  {
+    "session_id": "4e47f275cb8447e2acd3e392ee29ca73",
+    "scope": "Owned USB/BTHF background tones only; automatic beep never emitted",
+    "start_frame": 65525,
+    "end_frame": 1026037,
+    "steady_windows": {
+      "media_both": 163,
+      "call_both": 52
+    },
+    "final_capture": {
+      "file": "audio0.wav",
+      "frames": 1026770,
+      "start_frame": 0,
+      "end_frame": 1026770,
+      "measured_frames": 1026770,
+      "measurement_capped": false,
+      "rate": 44100,
+      "channels": 2,
+      "duration_seconds": 23.282766439909295,
+      "nonzero_samples": 1915714,
+      "peak_pcm16": 5003,
+      "rms_pcm16": 3415.0151781696313,
+      "pcm_sha256": "cbebacb0abd29bfe93d67bba7582167e3ee9bf9232b9719059c02486f03ccebd",
+      "header_finalized": true,
+      "physical_audio_verified": false
+    }
+  }
+]

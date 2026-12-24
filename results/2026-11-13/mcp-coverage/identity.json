@@ -1,0 +1,35 @@
+{
+  "baseline_commit": "7bd0e164c71ecb1459918d5979a5806b5bacdedf",
+  "host_sources": {
+    "native_mcp/runtime.py": "2071236220f4f6ff98324996f4055f6523f38a9d0ea36d0d85ae0f8158e64ada",
+    "native_mcp/server.py": "3219940c240503cefd590f75f55e7717580a91e6568d7b1b113e3a4f8b6ad473",
+    "native_mcp/workbench.py": "6bf5795537e39c9bda2e23638e166c994bd1306ae5102a91d29e78bfd4b7636a",
+    "native_mcp/lab.py": "7906df5e4cb3661ce049c7e0b2ef9de53a294556200c9d813c11919affd38282",
+    "scripts/check-native-mcp.py": "749a1cf06c766f402c7c0deb93e93457a20394d57063b993b6625453a165f664"
+  },
+  "guest_inputs": {
+    "kernel": {
+      "name": "vmlinuz-6.1.176-cmu-soft",
+      "sha256": "8d2bb04fd2b32b92642d59123223c40eb36f8c74b269566536f17a7629de699b"
+    },
+    "initrd": {
+      "name": "initramfs-49.gz",
+      "sha256": "e6794aa87e5dfd96c558d684cbc34357505e1c6e2bf11fa044abe4c9c4383515"
+    },
+    "root_image": {
+      "name": "rootfs.ext2",
+      "sha256": "a485de71bfef9f5bd45504dd3583d3bae197f3baedc6de405b465066fa7dea45"
+    },
+    "mesa_image": {
+      "name": "mesa.ext2",
+      "sha256": "d5b6c7f666d9dc3d14a62a98d73706dd4076b5bfb7e4832995d9bd1fe9e9d513"
+    },
+    "qemu": {
+      "name": "qemu-system-arm",
+      "sha256": "33c19588451e282105bc11679757b13996da7a4c3d3b71f1fc379de9538937f6"
+    }
+  },
+  "generated_artifact_count": 50,
+  "kit_sha256": "84b6b53af6311fea6e7d571190d9c2894961bd133c22d89065e2479d2b1a7edd",
+  "private_report_sha256": "674a8bc7e5c9cc14fc92c868b45d41190110bb6c92de709b3aea60702c22b7a8"
+}

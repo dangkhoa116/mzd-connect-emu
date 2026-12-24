@@ -1,0 +1,34 @@
+{
+  "firmware": "74.00.333A ADR, owner supplied",
+  "sha256": {
+    "kernel": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240",
+    "lua": "0f728b68a64d115f1e34d2bd0f3b345e9ae2ed10a7f1186618771b35903c2f68",
+    "liblua": "a40a6e93123d8b81ccabe9e3e40c59594a46565770a44668a2f7bc29eb1b462c",
+    "libc": "398c50696f97d95d98917bb5be0f9ffcd4d77f2bad78a8f68933e025438cae41",
+    "busybox": "401b642a6eb113a84c04da8323407a24e1de83e5a716ed5eca74a2230e49cdc3",
+    "jci_cpu_gauge": "23cd673bd8ad3e24d3dcc78ed226d4a11c5bd442b9e723e265607927613a7eb4"
+  },
+  "application_sources": {
+    "1.3.5": "d55c997",
+    "1.3.9": "f0c50be"
+  },
+  "rootfs": "Offline SD image with original archive uid/gid/mode; diagnostic initramfs, no native init handoff",
+  "rootfs_binaries_verified_against_firmware_hashes": true,
+  "qemu_before_clock_probe_sha256": "f5669bcb25e2e88e2b69bb4b97363e4a7ab4d64a56683a4764fc694494a4b68c",
+  "qemu_with_optional_clock_probe_sha256": "7b9cca73c795f5db9e23b2f5a01860ac952b03d962f2c76a4c2957449c9163a9",
+  "qemu_source_commit": "98f88efe8f07067667b8d9b1a5ce9551d34036c1",
+  "memory_run_patches": "0001..0005; optional 0006 tested separately without changing timer semantics",
+  "gauge_analysis": {
+    "method": "Static inspection of named ARM functions; no binary or disassembly redistributed",
+    "functions": {
+      "getsystemmemory": "0xb4a4",
+      "calculate_system_performance": "0xc820",
+      "runMemoryMonitor": "0xbc78",
+      "draw_smallwindowversion": "0xe340"
+    },
+    "with_cache_percent": "100 - trunc(100 * MemFree / MemTotal)",
+    "without_cache_percent": "100 - trunc(100 * (MemFree + Cached) / MemTotal)",
+    "over_threshold": "without_cache > 90",
+    "scope": "System-wide Linux memory; not an Opera-only heap gauge"
+  }
+}

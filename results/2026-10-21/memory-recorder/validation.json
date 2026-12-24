@@ -1,0 +1,581 @@
+{
+  "checks": {
+    "samples_collected": true,
+    "valid_records": true,
+    "guest_completed": true,
+    "opera_alive_at_end": true,
+    "recorder_observed": true,
+    "final_targeted_sync_succeeded": true,
+    "no_reported_write_errors": true,
+    "no_dropped_records": true,
+    "final_pending_buffer_empty": true,
+    "recorder_stopped_cleanly": true,
+    "native_gauge_alarm_observed": true,
+    "bounded_pressure_worker_observed": true,
+    "normal_after_pressure": true,
+    "native_opera_and_mmui_observed_during_pressure": true
+  },
+  "independent_recorder_checks_passed": true,
+  "source_sha256": {
+    "speedmapd.lua": "ebfc3ad659e2231861e3d5b134e6d1746f20590d23989b7323283976135f18f7",
+    "speedmap-cmd.lua": "2a976d3738c4c59320c53cffa573a713712341e709129dd16f92e3a97695961e",
+    "speedmap.js": "c528695818ec61c220d56cdbd0429237773c3a7f7679704ba7fe139567a24b3d",
+    "speedmap.css": "49d6ff76acf62dbda1cd6c619cb1410ad2a16da460b1854a9ff4500d47d285e0",
+    "speedmap.bin": "b5fcf2ca0ae6f8fead3eff610b84dec0016b54e59111d7168c20268327f9e6f9",
+    "start.sh": "5282f8b80e015941e1e62748bd01641e456b4ce132c1f8495f661665774a8981",
+    "harness.lua": "d0650ef3a2fd2ca4a8ac087e485d39048ea0d2e488815dd90a6ab3e2d3097e38",
+    "monitor.js": "9c2ee3861d3bbb0c38164d8c8949897619a6e6efcfafbc3fe51309f0e831326a",
+    "speedmap-memory.lua": "d4251ac42388f1bd22ad74f03a1707808ea789b71e0678e2cfc1b682a7c8caba",
+    "pressure.lua": "b9c6f43894131d0cf597232318b4ca5a55c1b37efc4fcb68a8335d9306e19351"
+  },
+  "feed_selection": "xhr-http",
+  "memory_pressure": {
+    "allocated_mib": 760,
+    "gauge_without_cache": 91
+  },
+  "runtime_status": {
+    "boot": "2a66f55c-526e-49fc-895c-e93770b31a0f",
+    "dropped_records": 0,
+    "gauge": {
+      "with_cache": 22,
+      "without_cache": 15
+    },
+    "incident": true,
+    "last_checkpoint": 165.87,
+    "mode": "normal",
+    "pending_bytes": 0,
+    "stopped": true,
+    "sync_ok": true,
+    "t": 165.87,
+    "version": "1.3.10",
+    "write_errors": 0
+  },
+  "summary": {
+    "boots": {
+      "2a66f55c-526e-49fc-895c-e93770b31a0f": {
+        "samples": 39,
+        "from_uptime": 14.48,
+        "to_uptime": 160.85,
+        "max_gauge_without_cache_percent": 91,
+        "max_anon_kib": 895980,
+        "max_shmem_kib": 20564,
+        "max_slab_kib": 18596,
+        "max_kernel_stack_kib": 3440,
+        "max_reported_write_errors": 0,
+        "max_reported_dropped_records": 0,
+        "max_core_counter": null,
+        "events": [
+          {
+            "t": 19.53,
+            "exit_225": {
+              "name": "start_audio.sh",
+              "role": "audio",
+              "start": 1439
+            }
+          },
+          {
+            "t": 120.36,
+            "memory": "normal->pressure"
+          },
+          {
+            "t": 130.54,
+            "memory": "pressure->critical"
+          },
+          {
+            "t": 148.73,
+            "memory": "critical->pressure"
+          },
+          {
+            "t": 150.81,
+            "memory": "pressure->normal"
+          }
+        ],
+        "processes": [
+          {
+            "pid": 194,
+            "start_ticks": 1415,
+            "name": "lua",
+            "role": null,
+            "observed_from": 49.76,
+            "observed_to": 148.73,
+            "rss_first_kib": 9148,
+            "rss_last_kib": 711428,
+            "rss_max_kib": 786216,
+            "rss_delta_kib": 702280,
+            "threads_range": [
+              1,
+              1
+            ],
+            "fd_range": [
+              3,
+              3
+            ]
+          },
+          {
+            "pid": 199,
+            "start_ticks": 1415,
+            "name": "ld-linux.so.3",
+            "role": "opera",
+            "observed_from": 14.48,
+            "observed_to": 160.85,
+            "rss_first_kib": 2404,
+            "rss_last_kib": 104752,
+            "rss_max_kib": 128244,
+            "rss_delta_kib": 102348,
+            "threads_range": [
+              1,
+              7
+            ],
+            "fd_range": [
+              3,
+              20
+            ]
+          },
+          {
+            "pid": 111,
+            "start_ticks": 718,
+            "name": "winston",
+            "role": "display",
+            "observed_from": 14.48,
+            "observed_to": 160.85,
+            "rss_first_kib": 3276,
+            "rss_last_kib": 9596,
+            "rss_max_kib": 15992,
+            "rss_delta_kib": 6320,
+            "threads_range": [
+              1,
+              1
+            ],
+            "fd_range": [
+              18,
+              21
+            ]
+          },
+          {
+            "pid": 463,
+            "start_ticks": 1732,
+            "name": "L_jciMMUI",
+            "role": "mmui",
+            "observed_from": 19.53,
+            "observed_to": 160.85,
+            "rss_first_kib": 16896,
+            "rss_last_kib": 20092,
+            "rss_max_kib": 26132,
+            "rss_delta_kib": 3196,
+            "threads_range": [
+              67,
+              154
+            ],
+            "fd_range": [
+              329,
+              329
+            ]
+          },
+          {
+            "pid": 210,
+            "start_ticks": 1424,
+            "name": "L_jciAppsdk",
+            "role": null,
+            "observed_from": 14.48,
+            "observed_to": 126.47,
+            "rss_first_kib": 5780,
+            "rss_last_kib": 8868,
+            "rss_max_kib": 8868,
+            "rss_delta_kib": 3088,
+            "threads_range": [
+              6,
+              8
+            ],
+            "fd_range": [
+              13,
+              14
+            ]
+          },
+          {
+            "pid": 213,
+            "start_ticks": 1426,
+            "name": "L_jciDbapi",
+            "role": null,
+            "observed_from": 14.48,
+            "observed_to": 44.73,
+            "rss_first_kib": 6396,
+            "rss_last_kib": 8744,
+            "rss_max_kib": 8744,
+            "rss_delta_kib": 2348,
+            "threads_range": [
+              5,
+              13
+            ],
+            "fd_range": [
+              11,
+              12
+            ]
+          },
+          {
+            "pid": 135,
+            "start_ticks": 1152,
+            "name": "dbus-daemon",
+            "role": "bus",
+            "observed_from": 14.48,
+            "observed_to": 160.85,
+            "rss_first_kib": 1460,
+            "rss_last_kib": 2660,
+            "rss_max_kib": 2660,
+            "rss_delta_kib": 1200,
+            "threads_range": [
+              1,
+              1
+            ],
+            "fd_range": [
+              12,
+              108
+            ]
+          },
+          {
+            "pid": 137,
+            "start_ticks": 1155,
+            "name": "dbus-daemon",
+            "role": "bus",
+            "observed_from": 14.48,
+            "observed_to": 160.85,
+            "rss_first_kib": 1200,
+            "rss_last_kib": 1728,
+            "rss_max_kib": 1728,
+            "rss_delta_kib": 528,
+            "threads_range": [
+              1,
+              1
+            ],
+            "fd_range": [
+              12,
+              46
+            ]
+          },
+          {
+            "pid": 193,
+            "start_ticks": 1414,
+            "name": "lua",
+            "role": "recorder",
+            "observed_from": 14.48,
+            "observed_to": 160.85,
+            "rss_first_kib": 1616,
+            "rss_last_kib": 1924,
+            "rss_max_kib": 1924,
+            "rss_delta_kib": 308,
+            "threads_range": [
+              1,
+              1
+            ],
+            "fd_range": [
+              4,
+              4
+            ],
+            "cpu_percent_of_all_guest_cores_including_reaped_helpers": 3.5834535834535837
+          },
+          {
+            "pid": 142,
+            "start_ticks": 1258,
+            "name": "vim_app",
+            "role": null,
+            "observed_from": 14.48,
+            "observed_to": 14.48,
+            "rss_first_kib": 4916,
+            "rss_last_kib": 4916,
+            "rss_max_kib": 4916,
+            "rss_delta_kib": 0,
+            "threads_range": [
+              8,
+              8
+            ],
+            "fd_range": [
+              19,
+              19
+            ]
+          },
+          {
+            "pid": 178,
+            "start_ticks": 1401,
+            "name": "[SM]MainThread",
+            "role": null,
+            "observed_from": 14.48,
+            "observed_to": 14.48,
+            "rss_first_kib": 6508,
+            "rss_last_kib": 6508,
+            "rss_max_kib": 6508,
+            "rss_delta_kib": 0,
+            "threads_range": [
+              14,
+              14
+            ],
+            "fd_range": [
+              12,
+              12
+            ]
+          },
+          {
+            "pid": 225,
+            "start_ticks": 1439,
+            "name": "start_audio.sh",
+            "role": "audio",
+            "observed_from": 14.48,
+            "observed_to": 14.48,
+            "rss_first_kib": 1320,
+            "rss_last_kib": 1320,
+            "rss_max_kib": 1320,
+            "rss_delta_kib": 0,
+            "threads_range": [
+              1,
+              1
+            ],
+            "fd_range": [
+              5,
+              5
+            ]
+          },
+          {
+            "pid": 437,
+            "start_ticks": 1664,
+            "name": "dbus-tracker",
+            "role": "bus",
+            "observed_from": 19.53,
+            "observed_to": 160.85,
+            "rss_first_kib": 1336,
+            "rss_last_kib": 1260,
+            "rss_max_kib": 1336,
+            "rss_delta_kib": -76,
+            "threads_range": [
+              1,
+              1
+            ],
+            "fd_range": [
+              5,
+              5
+            ]
+          },
+          {
+            "pid": 441,
+            "start_ticks": 1673,
+            "name": "dbus-tracker",
+            "role": "bus",
+            "observed_from": 19.53,
+            "observed_to": 160.85,
+            "rss_first_kib": 1452,
+            "rss_last_kib": 1376,
+            "rss_max_kib": 1452,
+            "rss_delta_kib": -76,
+            "threads_range": [
+              1,
+              1
+            ],
+            "fd_range": [
+              5,
+              5
+            ]
+          },
+          {
+            "pid": 651,
+            "start_ticks": 1973,
+            "name": "lua",
+            "role": "audio",
+            "observed_from": 24.58,
+            "observed_to": 160.85,
+            "rss_first_kib": 4596,
+            "rss_last_kib": 4060,
+            "rss_max_kib": 4604,
+            "rss_delta_kib": -536,
+            "threads_range": [
+              2,
+              2
+            ],
+            "fd_range": [
+              33,
+              33
+            ]
+          },
+          {
+            "pid": 725,
+            "start_ticks": 2049,
+            "name": "lua",
+            "role": "audio",
+            "observed_from": 24.58,
+            "observed_to": 160.85,
+            "rss_first_kib": 4736,
+            "rss_last_kib": 4192,
+            "rss_max_kib": 4736,
+            "rss_delta_kib": -544,
+            "threads_range": [
+              2,
+              2
+            ],
+            "fd_range": [
+              39,
+              39
+            ]
+          },
+          {
+            "pid": 652,
+            "start_ticks": 1973,
+            "name": "lua",
+            "role": "audio",
+            "observed_from": 24.58,
+            "observed_to": 160.85,
+            "rss_first_kib": 4360,
+            "rss_last_kib": 3812,
+            "rss_max_kib": 4360,
+            "rss_delta_kib": -548,
+            "threads_range": [
+              2,
+              2
+            ],
+            "fd_range": [
+              32,
+              32
+            ]
+          },
+          {
+            "pid": 214,
+            "start_ticks": 1427,
+            "name": "L_settings",
+            "role": null,
+            "observed_from": 14.48,
+            "observed_to": 160.85,
+            "rss_first_kib": 5544,
+            "rss_last_kib": 4556,
+            "rss_max_kib": 9448,
+            "rss_delta_kib": -988,
+            "threads_range": [
+              6,
+              10
+            ],
+            "fd_range": [
+              7,
+              13
+            ]
+          },
+          {
+            "pid": 196,
+            "start_ticks": 1415,
+            "name": "lua",
+            "role": "traffic",
+            "observed_from": 14.48,
+            "observed_to": 160.85,
+            "rss_first_kib": 8828,
+            "rss_last_kib": 7460,
+            "rss_max_kib": 8828,
+            "rss_delta_kib": -1368,
+            "threads_range": [
+              1,
+              1
+            ],
+            "fd_range": [
+              4,
+              5
+            ]
+          },
+          {
+            "pid": 177,
+            "start_ticks": 1401,
+            "name": "svcjcinativegui",
+            "role": "display",
+            "observed_from": 14.48,
+            "observed_to": 160.85,
+            "rss_first_kib": 4936,
+            "rss_last_kib": 2236,
+            "rss_max_kib": 5392,
+            "rss_delta_kib": -2700,
+            "threads_range": [
+              2,
+              3
+            ],
+            "fd_range": [
+              5,
+              8
+            ]
+          },
+          {
+            "pid": 216,
+            "start_ticks": 1429,
+            "name": "L_system_mazda_",
+            "role": "audio",
+            "observed_from": 14.48,
+            "observed_to": 160.85,
+            "rss_first_kib": 6564,
+            "rss_last_kib": 3232,
+            "rss_max_kib": 8040,
+            "rss_delta_kib": -3332,
+            "threads_range": [
+              5,
+              22
+            ],
+            "fd_range": [
+              12,
+              29
+            ]
+          },
+          {
+            "pid": 395,
+            "start_ticks": 1622,
+            "name": "L_jciBLMSetting",
+            "role": null,
+            "observed_from": 19.53,
+            "observed_to": 160.85,
+            "rss_first_kib": 10584,
+            "rss_last_kib": 5924,
+            "rss_max_kib": 10820,
+            "rss_delta_kib": -4660,
+            "threads_range": [
+              16,
+              17
+            ],
+            "fd_range": [
+              31,
+              31
+            ]
+          },
+          {
+            "pid": 396,
+            "start_ticks": 1622,
+            "name": "L_jciVBS",
+            "role": "bus",
+            "observed_from": 19.53,
+            "observed_to": 160.85,
+            "rss_first_kib": 15544,
+            "rss_last_kib": 10780,
+            "rss_max_kib": 15672,
+            "rss_delta_kib": -4764,
+            "threads_range": [
+              55,
+              57
+            ],
+            "fd_range": [
+              82,
+              82
+            ]
+          }
+        ]
+      }
+    },
+    "runtime_status": {
+      "boot": "2a66f55c-526e-49fc-895c-e93770b31a0f",
+      "dropped_records": 0,
+      "gauge": {
+        "with_cache": 22,
+        "without_cache": 15
+      },
+      "incident": true,
+      "last_checkpoint": 165.87,
+      "mode": "normal",
+      "pending_bytes": 0,
+      "stopped": true,
+      "sync_ok": true,
+      "t": 165.87,
+      "version": "1.3.10",
+      "write_errors": 0
+    },
+    "malformed_records": [],
+    "scope": "Observed process samples, with shared pages in RSS. PID/start identities separate restarts. Selected/top processes may have incomplete intervals. A process exit or high gauge does not prove OOM; correlate same-boot kernel/reset/core evidence. Last uncheckpointed records or an interrupted write may be missing."
+  },
+  "mcu_stop_reason": "unsupported-sfr-read",
+  "complete_mcu": false,
+  "scope": "Recorder evidence in a disposable ARM/Mesa snapshot guest. External analyzer is pinned separately. Independent pass does not imply complete MCU, physical CMU flash durability, or physical audio validation."
+}

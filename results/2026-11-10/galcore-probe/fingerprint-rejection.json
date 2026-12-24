@@ -1,0 +1,37 @@
+{
+  "status": "incomplete",
+  "events": [],
+  "full_cmu_boot": false,
+  "vivante_emulated": false,
+  "firmware_status_overrides": false,
+  "synthetic_2d_model": null,
+  "tracer_sha256": "4925ca60a4761d4f536ef54601e98e9612a01f6d251abd5c7b81d16c0012c215",
+  "embedded_driver_sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822",
+  "scope": "Original kernel, minimal initramfs, synthetic reset/FE, one CPU, icount shift 3; no GUI or physical timing claim",
+  "inputs": {
+    "qemu": {
+      "sha256": "463e848761a50cbb5d87aa39de503bf257041fe2882e4e79e7fc407d5c940671"
+    },
+    "kernel": {
+      "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+    },
+    "initrd": {
+      "sha256": "1a70f138429f9aa2081889c42a968c9105e2f4320c6cfe90bcaeacf628baa322"
+    },
+    "driver": {
+      "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+    },
+    "profile": {
+      "sha256": "b199199c1fc7b735a8893c854bc139c91744d348dcae14fbcc8fd7ab58080b53"
+    }
+  },
+  "do_one_initcall": "0x80040600",
+  "runtime_sections": {
+    ".init.text": "0x7f053000",
+    ".devinit.text": "0x7f0492e4",
+    ".text": "0x7f02b000"
+  },
+  "error": "ValueError: Runtime instruction fingerprint mismatch at 0x7f040548",
+  "exit_code": 0,
+  "host_wall_seconds": 6.339147605001926
+}

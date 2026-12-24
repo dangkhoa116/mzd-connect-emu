@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+R=/mnt/c/work/mazda/work/repos/mzd-connect-emu
+L=local
+U=$L/usb-install-20261111
+python3 "$R/scripts/prepare-software-system.py" \
+ --firmware-root $HOME/rootfs-333 --base-initramfs "$U/base-sd/initramfs-7.gz" \
+ --root-image "$U/base-sd/rootfs.ext2" --mesa-root "$L/mesa-root" --mesa-image "$U/guest1/mesa.ext2" \
+ --kernel-root "$U/kernel-power2/package" --kernel-release 6.1.176-cmu-soft --kernel-build "$U/kernel-power/build" \
+ --dependency-root "$U/inputs-audio/root" --upstream "$U/software-upstream" \
+ --vehicle-services --agent-control --agent-virtio --usb-services --firmware-reboot \
+ --lab-location-epoch 1794472286 --lab-network --lab-vehicle --lab-audio-pcm --lab-audio-mixer \
+ --lab-audio-player --lab-audio-car-pcm --intro-race-fix --tau-timeout-ms 10000 --mmui-start-timeout-ms 120000 \
+ --guest-seconds 1800 --out $HOME/audioplayer-20261120/final-guest \
+ > "$R/out/audioplayer-private/final-prepare.json"

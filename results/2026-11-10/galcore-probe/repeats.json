@@ -1,0 +1,160 @@
+[
+  {
+    "run": "run5-final-baseline",
+    "status": "trace-complete",
+    "synthetic_2d_model": null,
+    "driver_probe_status": -22,
+    "insmod_exit_code": 0,
+    "device_construct_status": -1,
+    "tracer_sha256": "99d22bc341cb114fa5d790a2334394ecbe609f756f0df0842a16b30edcf0cc89",
+    "inputs": {
+      "qemu": {
+        "sha256": "463e848761a50cbb5d87aa39de503bf257041fe2882e4e79e7fc407d5c940671"
+      },
+      "kernel": {
+        "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+      },
+      "initrd": {
+        "sha256": "3166b1efb84508802f71d3d92da69d33419c9ec5d03bae68de40376bafa6bb6d"
+      },
+      "driver": {
+        "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+      },
+      "profile": {
+        "sha256": "069a77b28bbd72cf5db74b691251a4e1f4c007118ace9a1b45a962ea62f15a3e"
+      }
+    }
+  },
+  {
+    "run": "run7-prepared-baseline",
+    "status": "trace-complete",
+    "synthetic_2d_model": null,
+    "driver_probe_status": -22,
+    "insmod_exit_code": 0,
+    "device_construct_status": -1,
+    "tracer_sha256": "cc3a3fb30461ea314b4841848504cf069fc498c0807b28aa2a036e4553219257",
+    "inputs": {
+      "qemu": {
+        "sha256": "463e848761a50cbb5d87aa39de503bf257041fe2882e4e79e7fc407d5c940671"
+      },
+      "kernel": {
+        "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+      },
+      "initrd": {
+        "sha256": "1a70f138429f9aa2081889c42a968c9105e2f4320c6cfe90bcaeacf628baa322"
+      },
+      "driver": {
+        "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+      },
+      "profile": {
+        "sha256": "45b099cb7cda6688dc44bcde718a2d819e65d3abe17d5d24f61e36bda9025152"
+      }
+    }
+  },
+  {
+    "run": "run6-final-vg",
+    "status": "trace-complete",
+    "synthetic_2d_model": 800,
+    "driver_probe_status": -22,
+    "insmod_exit_code": 0,
+    "device_construct_status": -13,
+    "tracer_sha256": "99d22bc341cb114fa5d790a2334394ecbe609f756f0df0842a16b30edcf0cc89",
+    "inputs": {
+      "qemu": {
+        "sha256": "463e848761a50cbb5d87aa39de503bf257041fe2882e4e79e7fc407d5c940671"
+      },
+      "kernel": {
+        "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+      },
+      "initrd": {
+        "sha256": "3166b1efb84508802f71d3d92da69d33419c9ec5d03bae68de40376bafa6bb6d"
+      },
+      "driver": {
+        "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+      },
+      "profile": {
+        "sha256": "069a77b28bbd72cf5db74b691251a4e1f4c007118ace9a1b45a962ea62f15a3e"
+      }
+    }
+  },
+  {
+    "run": "run8-prepared-vg",
+    "status": "trace-complete",
+    "synthetic_2d_model": 800,
+    "driver_probe_status": -22,
+    "insmod_exit_code": 0,
+    "device_construct_status": -13,
+    "tracer_sha256": "cc3a3fb30461ea314b4841848504cf069fc498c0807b28aa2a036e4553219257",
+    "inputs": {
+      "qemu": {
+        "sha256": "463e848761a50cbb5d87aa39de503bf257041fe2882e4e79e7fc407d5c940671"
+      },
+      "kernel": {
+        "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+      },
+      "initrd": {
+        "sha256": "1a70f138429f9aa2081889c42a968c9105e2f4320c6cfe90bcaeacf628baa322"
+      },
+      "driver": {
+        "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+      },
+      "profile": {
+        "sha256": "45b099cb7cda6688dc44bcde718a2d819e65d3abe17d5d24f61e36bda9025152"
+      }
+    }
+  },
+  {
+    "run": "run10-bound-baseline",
+    "status": "trace-complete",
+    "synthetic_2d_model": null,
+    "driver_probe_status": -22,
+    "insmod_exit_code": 0,
+    "embedded_driver_sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822",
+    "device_construct_status": -1,
+    "tracer_sha256": "4925ca60a4761d4f536ef54601e98e9612a01f6d251abd5c7b81d16c0012c215",
+    "inputs": {
+      "qemu": {
+        "sha256": "463e848761a50cbb5d87aa39de503bf257041fe2882e4e79e7fc407d5c940671"
+      },
+      "kernel": {
+        "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+      },
+      "initrd": {
+        "sha256": "1a70f138429f9aa2081889c42a968c9105e2f4320c6cfe90bcaeacf628baa322"
+      },
+      "driver": {
+        "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+      },
+      "profile": {
+        "sha256": "45b099cb7cda6688dc44bcde718a2d819e65d3abe17d5d24f61e36bda9025152"
+      }
+    }
+  },
+  {
+    "run": "run11-bound-vg",
+    "status": "trace-complete",
+    "synthetic_2d_model": 800,
+    "driver_probe_status": -22,
+    "insmod_exit_code": 0,
+    "embedded_driver_sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822",
+    "device_construct_status": -13,
+    "tracer_sha256": "4925ca60a4761d4f536ef54601e98e9612a01f6d251abd5c7b81d16c0012c215",
+    "inputs": {
+      "qemu": {
+        "sha256": "463e848761a50cbb5d87aa39de503bf257041fe2882e4e79e7fc407d5c940671"
+      },
+      "kernel": {
+        "sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+      },
+      "initrd": {
+        "sha256": "1a70f138429f9aa2081889c42a968c9105e2f4320c6cfe90bcaeacf628baa322"
+      },
+      "driver": {
+        "sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822"
+      },
+      "profile": {
+        "sha256": "45b099cb7cda6688dc44bcde718a2d819e65d3abe17d5d24f61e36bda9025152"
+      }
+    }
+  }
+]

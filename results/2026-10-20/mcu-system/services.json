@@ -1,0 +1,163 @@
+{
+  "pattern": {
+    "sha256": "187ad82d76c34f5cd795e2a6c994ceadc2b42cf1381b5c67cf84d20843b5a64f",
+    "size": [
+      800,
+      480
+    ],
+    "nonblack_pixels": 384000,
+    "exact_colorbars": true
+  },
+  "ui": {
+    "sha256": "34822b102fe8a90674670c03158132a2d9ab14e53f28d7bd5a48028becdeafc0",
+    "size": [
+      800,
+      480
+    ],
+    "nonblack_pixels": 0,
+    "exact_colorbars": false
+  },
+  "frame_callback": true,
+  "service_last_events": {
+    "audio_config": "SM_SVC_CMD_STARTED",
+    "jciAppsdk": "SM_SVC_CMD_STARTED",
+    "jciDbapi": "SM_SVC_CMD_STARTED",
+    "settings": "SM_SVC_CMD_STARTED",
+    "system_mazda_my14": "SM_SVC_CMD_STARTED",
+    "audio_start": "SM_SVC_CMD_STARTED",
+    "jciBLMSettings": "SM_SVC_CMD_STARTED",
+    "jciVBS": "SM_SVC_CMD_STARTED",
+    "jciMMUI": "SM_SVC_CMD_STARTED",
+    "xsesvc2dbus_service": "SM_SVC_CMD_STARTED",
+    "xsesvc2dbus_tau": "SM_SVC_CMD_STARTED",
+    "audio_amplifier": "SM_SVC_CMD_STARTED",
+    "audio_control": "SM_SVC_CMD_STARTED",
+    "audio_manager": "SM_SVC_CMD_STARTED",
+    "tranlogo": "SM_SVC_CMD_STOPPED"
+  },
+  "started_events": [
+    {
+      "service": "audio_config",
+      "guest_timestamp": 14.39
+    },
+    {
+      "service": "jciDbapi",
+      "guest_timestamp": 14.952
+    },
+    {
+      "service": "jciAppsdk",
+      "guest_timestamp": 15.29
+    },
+    {
+      "service": "system_mazda_my14",
+      "guest_timestamp": 15.512
+    },
+    {
+      "service": "settings",
+      "guest_timestamp": 15.76
+    },
+    {
+      "service": "audio_start",
+      "guest_timestamp": 16.19
+    },
+    {
+      "service": "jciBLMSettings",
+      "guest_timestamp": 16.586
+    },
+    {
+      "service": "jciVBS",
+      "guest_timestamp": 18.749
+    },
+    {
+      "service": "xsesvc2dbus_service",
+      "guest_timestamp": 18.81
+    },
+    {
+      "service": "xsesvc2dbus_tau",
+      "guest_timestamp": 18.852
+    },
+    {
+      "service": "audio_control",
+      "guest_timestamp": 20.04
+    },
+    {
+      "service": "audio_amplifier",
+      "guest_timestamp": 21.1
+    },
+    {
+      "service": "audio_manager",
+      "guest_timestamp": 21.101
+    },
+    {
+      "service": "jciMMUI",
+      "guest_timestamp": 21.918
+    },
+    {
+      "service": "tranlogo",
+      "guest_timestamp": 26.15
+    }
+  ],
+  "health_response_counters_observed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "intro_race_fix_enabled": true,
+  "opera_alive_marker": true,
+  "guest_completed": true,
+  "memory_samples": [
+    {
+      "name": "winston",
+      "rss_kib": 6224,
+      "threads": 1
+    },
+    {
+      "name": "ld-linux.so.3",
+      "rss_kib": 110736,
+      "threads": 7
+    },
+    {
+      "name": "L_jciMMUI",
+      "rss_kib": 26376,
+      "threads": 154
+    },
+    {
+      "name": "L_jciVBS",
+      "rss_kib": 15740,
+      "threads": 55
+    },
+    {
+      "name": "L_jciBLMSetting",
+      "rss_kib": 10628,
+      "threads": 16
+    },
+    {
+      "name": "L_system_mazda_",
+      "rss_kib": 7728,
+      "threads": 22
+    },
+    {
+      "name": "L_settings",
+      "rss_kib": 9196,
+      "threads": 10
+    },
+    {
+      "name": "L_jciDbapi",
+      "rss_kib": 8348,
+      "threads": 13
+    },
+    {
+      "name": "L_jciAppsdk",
+      "rss_kib": 8764,
+      "threads": 8
+    }
+  ],
+  "home_screen_verified": false,
+  "scope": "Rendering/service evidence; UI screen identity requires image inspection",
+  "full_cmu_boot": false,
+  "original_kernel": false,
+  "vivante_emulated": false,
+  "physical_performance_measurement": false
+}

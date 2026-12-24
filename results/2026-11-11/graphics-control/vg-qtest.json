@@ -1,0 +1,537 @@
+{
+  "pass": true,
+  "checks": {
+    "feature_isolated_to_explicit_vg_mode": true,
+    "masked_event_and_read_to_clear_gic_delivery": true,
+    "state_event_fetch_end": true,
+    "original_power_stall_slot30_and_end13": true,
+    "bus_error_is_not_a_success_event": true,
+    "call_return_end": true,
+    "unsupported_state_cannot_complete_later_end": true,
+    "restart_is_not_a_fake_fetch_or_completion": true,
+    "legacy_vg_page_walk": true,
+    "invalid_page_cannot_complete": true,
+    "guest_page_table_edits_visible": true,
+    "end_zero_not_normal_completion": true
+  },
+  "qemu_sha256": "34a087ee3762899de3a21bfd453f3754e1099af41cb2044698f4bd0048e2e586",
+  "scope": "Synthetic ARM loop + qtest; real VG/MMU/GIC model, no firmware, draw or physical timing claim",
+  "transcript": [
+    [
+      "readl 0x220401c",
+      "OK 0x0000000010000000"
+    ],
+    [
+      "readl 0x13001c",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x13401c",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "irq_intercept_in /machine/soc/a9mpcore",
+      "OK"
+    ],
+    [
+      "writel 0x2204014 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10020000 0x7",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x1",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "async",
+      "IRQ raise 11"
+    ],
+    [
+      "writel 0x2204014 0x80",
+      "OK"
+    ],
+    [
+      "async",
+      "IRQ lower 11"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000000080"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x2204014 0xfffffffe",
+      "OK"
+    ],
+    [
+      "writel 0x10020000 0x30010e01",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0x4",
+      "OK"
+    ],
+    [
+      "writel 0x10020008 0x50000001",
+      "OK"
+    ],
+    [
+      "writel 0x1002000c 0x10020040",
+      "OK"
+    ],
+    [
+      "writel 0x10020040 0x8",
+      "OK"
+    ],
+    [
+      "writel 0x10020044 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x2",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "async",
+      "IRQ raise 11"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "async",
+      "IRQ lower 11"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000000110"
+    ],
+    [
+      "writel 0x10020000 0x30010e01",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0x5e",
+      "OK"
+    ],
+    [
+      "writel 0x10020008 0xd",
+      "OK"
+    ],
+    [
+      "writel 0x1002000c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x2",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "async",
+      "IRQ raise 11"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "async",
+      "IRQ lower 11"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000040002000"
+    ],
+    [
+      "writel 0x10020000 0x1f",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x1",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x10020000 0x60000001",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0x10020040",
+      "OK"
+    ],
+    [
+      "writel 0x10020008 0x9",
+      "OK"
+    ],
+    [
+      "writel 0x1002000c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10020040 0x70000000",
+      "OK"
+    ],
+    [
+      "writel 0x10020044 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x2",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "async",
+      "IRQ raise 11"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "async",
+      "IRQ lower 11"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000000200"
+    ],
+    [
+      "writel 0x10020000 0x30010001",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0xdeadbeef",
+      "OK"
+    ],
+    [
+      "writel 0x10020008 0xa",
+      "OK"
+    ],
+    [
+      "writel 0x1002000c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x2",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x10020000 0x90000002",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x10020008 0xa",
+      "OK"
+    ],
+    [
+      "writel 0x1002000c 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x2",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x10020000 0xb",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10030000 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x2204400 0x10030000",
+      "OK"
+    ],
+    [
+      "writel 0x2204404 0x10030000",
+      "OK"
+    ],
+    [
+      "writel 0x2204408 0x10030000",
+      "OK"
+    ],
+    [
+      "writel 0x220440c 0x10030000",
+      "OK"
+    ],
+    [
+      "writel 0x2204410 0x10030000",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x2",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x1",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "async",
+      "IRQ raise 11"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "async",
+      "IRQ lower 11"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000000800"
+    ],
+    [
+      "writel 0x10030000 0xffffffff",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x2",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x1",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "writel 0x10021000 0xc",
+      "OK"
+    ],
+    [
+      "writel 0x10021004 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10030000 0x10021000",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x2",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x1",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "async",
+      "IRQ raise 11"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "async",
+      "IRQ lower 11"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000001000"
+    ],
+    [
+      "writel 0x2204014 0xffffffff",
+      "OK"
+    ],
+    [
+      "writel 0x10020000 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x10020004 0x0",
+      "OK"
+    ],
+    [
+      "writel 0x2204500 0x10020000",
+      "OK"
+    ],
+    [
+      "writel 0x2204504 0x1",
+      "OK"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000000"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204004",
+      "OK 0x0000000000000001"
+    ],
+    [
+      "readl 0x2204010",
+      "OK 0x0000000000000000"
+    ]
+  ]
+}

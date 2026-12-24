@@ -1,0 +1,84 @@
+diff --git a/hw/arm/fsl-imx6.c b/hw/arm/fsl-imx6.c
+index a114dc0..375459c 100644
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -30,12 +30,54 @@
+ #include "chardev/char.h"
+ #include "qemu/error-report.h"
+ #include "qemu/module.h"
++#include "qemu/log.h"
+ #include "target/arm/cpu-qom.h"
+ 
+ #define IMX6_ESDHC_CAPABILITIES     0x057834b4
+ 
+ #define NAME_SIZE 20
+ 
++/* CMU boot-only CAAM control model. No cryptographic job execution. */
++static uint64_t cmu_caam_read(void *opaque, hwaddr offset, unsigned size)
++{
++    FslIMX6State *s = opaque;
++    unsigned page = offset >> 12;
++    unsigned reg = offset & 0xfff;
++    if (page >= 1 && page <= 4 && reg == 0x14) {
++        /* Do not advertise input slots for unimplemented crypto jobs. */
++        return 0;
++    }
++    return s->cmu_caam_regs[offset / 4];
++}
++
++static void cmu_caam_write(void *opaque, hwaddr offset, uint64_t value,
++                           unsigned size)
++{
++    FslIMX6State *s = opaque;
++    unsigned page = offset >> 12;
++    unsigned reg = offset & 0xfff;
++    if (page >= 1 && page <= 4 && reg == 0x6c && (value & 1)) {
++        unsigned status = ((offset & ~0xfff) + 0x4c) / 4;
++        /* First RESET requests a flush; second resets the halted ring. */
++        s->cmu_caam_regs[status] =
++            (s->cmu_caam_regs[status] & 0xc) == 8 ? 0 : 8;
++        s->cmu_caam_regs[offset / 4] = 0;
++        return;
++    }
++    if (page >= 1 && page <= 4 && reg == 0x1c && value) {
++        qemu_log_mask(LOG_UNIMP, "CMU CAAM: crypto job execution is unsupported\n");
++        return;
++    }
++    s->cmu_caam_regs[offset / 4] = value;
++}
++
++static const MemoryRegionOps cmu_caam_ops = {
++    .read = cmu_caam_read,
++    .write = cmu_caam_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ static void fsl_imx6_init(Object *obj)
+ {
+     MachineState *ms = MACHINE(qdev_get_machine());
+@@ -457,6 +499,11 @@ static void fsl_imx6_realize(DeviceState *dev, Error **errp)
+     memory_region_add_subregion(get_system_memory(), FSL_IMX6_ROM_ADDR,
+                                 &s->rom);
+ 
++    memory_region_init_io(&s->caam_mmio, OBJECT(dev), &cmu_caam_ops, s,
++                          "cmu.caam.control", FSL_IMX6_CAAM_SIZE);
++    memory_region_add_subregion(get_system_memory(), FSL_IMX6_CAAM_ADDR,
++                                &s->caam_mmio);
++
+     /* CAAM memory */
+     if (!memory_region_init_rom(&s->caam, OBJECT(dev), "imx6.caam",
+                                 FSL_IMX6_CAAM_MEM_SIZE, errp)) {
+diff --git a/include/hw/arm/fsl-imx6.h b/include/hw/arm/fsl-imx6.h
+index 9da32fc..e249931 100644
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -77,6 +77,8 @@ struct FslIMX6State {
+     OrIRQState         pcie4_msi_irq;
+     MemoryRegion       rom;
+     MemoryRegion       caam;
++    MemoryRegion       caam_mmio;
++    uint32_t           cmu_caam_regs[0x10000 / 4];
+     MemoryRegion       ocram;
+     MemoryRegion       ocram_alias;
+     uint32_t           phy_num;

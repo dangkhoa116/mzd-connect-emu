@@ -1,0 +1,16 @@
+{
+  "source_url": "https://ftp.gnu.org/gnu/gdb/gdb-13.2.tar.xz",
+  "source_sha256": "fd5bebb7be1833abdb6e023c2f498a354498281df9d05523d8915babeb893f0a",
+  "patch_sha256": "ef6beb1787cd8f74b946520437a8f8ca1c05a104dbc1e4651ff18b36fff3a818",
+  "board_sha256": "e44119b8d39d79c076e11b0f8d5a5bdf0cae15c00f97301e0791b270df09863b",
+  "can_model_sha256": "597469251d55cdf9ab7acc16fa3ecaf5e0a7cfd9f05cded0be78c67921eae348",
+  "test_sha256": {
+    "core": "6eeb144c4e42cd2bb6c998d85ad6c8901431c5677a6611f9819d52f4175a1e1c",
+    "peripherals": "4de4d9533fd217c1a9c74cc8c218674fb2e5481bf79ab2a3e5283fdfeed16b99",
+    "can": "a3c2ed0c08e271d865beb334525b3d8151c64bef133150f7e718675f68637356"
+  },
+  "license": "GPL-3.0-or-later",
+  "core_test_passed": true,
+  "peripheral_test_passed": true,
+  "can_test_passed": true
+}

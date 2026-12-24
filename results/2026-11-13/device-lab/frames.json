@@ -1,0 +1,32 @@
+[
+  {
+    "file": "enter.png",
+    "source": "1794512816193666136-settled-enter.png",
+    "sha256": "78ede0e10137ffb457a4a5750dc6a6a90977b8a882decf2328eced4fe2129c4b",
+    "observation": "Reviewed original No Phone Connected dialog after original VIM Enter"
+  },
+  {
+    "file": "back.png",
+    "source": "1794512844351340749-settled-back.png",
+    "sha256": "b5b85da4738076298c775c477544fb8bcd1fdbcd3991bf7d34018d6b2668123a",
+    "observation": "Reviewed Home Communication after original VIM Back"
+  },
+  {
+    "file": "before-home.png",
+    "source": "1794512877345022879-settled-dialog-for-home.png",
+    "sha256": "78ede0e10137ffb457a4a5750dc6a6a90977b8a882decf2328eced4fe2129c4b",
+    "observation": "Reviewed original dialog before Home"
+  },
+  {
+    "file": "home.png",
+    "source": "1794512967808990038-settled-home.png",
+    "sha256": "78ede0e10137ffb457a4a5750dc6a6a90977b8a882decf2328eced4fe2129c4b",
+    "observation": "Home request left original No Phone Connected dialog visible; no navigation pass"
+  },
+  {
+    "file": "resume.png",
+    "source": "1794513035705514229-final-restored-home.png",
+    "sha256": "8d3430261fb34d7e80277804742858918a1cd975eb16519c819de14330db3b4f",
+    "observation": "Reviewed live original Home and Traffic Alert after RTC s2idle and Back"
+  }
+]

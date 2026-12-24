@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "original_gui": true,
+    "native_mmui": false,
+    "renderer": "llvmpipe",
+    "allocator_sampler": true,
+    "widget": true,
+    "route_provenance": "External map-derived synthetic GPS, not recorded driving"
+  },
+  "warmup_seconds": 90.0,
+  "last_process_sample_seconds": 359.4229880549974,
+  "telemetry_samples": 162,
+  "max_telemetry_gap_seconds": 7.797481728994171,
+  "javascript_errors": 0,
+  "allocator_samples": 73,
+  "contexts": [
+    "null/null",
+    "system/Disclaimer",
+    "system/HomeScreen"
+  ],
+  "layouts": [
+    "halo",
+    "full"
+  ],
+  "warning_observed": true,
+  "node_range": [
+    77,
+    196
+  ],
+  "script_range": [
+    35,
+    43
+  ],
+  "host_pss_kib": {
+    "first": 248425,
+    "last": 283840,
+    "minimum": 248425,
+    "maximum": 284390,
+    "delta": 35415,
+    "ols_per_minute": 11222.19733851776,
+    "window_seconds": 268.6872299819952
+  },
+  "host_private_dirty_kib": {
+    "first": 214644,
+    "last": 216704,
+    "minimum": 214644,
+    "maximum": 216944,
+    "delta": 2060,
+    "ols_per_minute": 244.02988636920975,
+    "window_seconds": 268.6872299819952
+  },
+  "host_anonymous_kib": {
+    "first": 214316,
+    "last": 216704,
+    "minimum": 214316,
+    "maximum": 216944,
+    "delta": 2388,
+    "ols_per_minute": 313.83183742897864,
+    "window_seconds": 268.6872299819952
+  },
+  "opera_allocator_bytes": {
+    "allocated": {
+      "first": 32486824,
+      "last": 33200376,
+      "minimum": 32259960,
+      "maximum": 33515504,
+      "delta": 713552,
+      "ols_per_minute": 108057.94632034632,
+      "window_seconds": 270.0
+    },
+    "free": {
+      "first": 219736,
+      "last": 153352,
+      "minimum": 83880,
+      "maximum": 612712,
+      "delta": -66384,
+      "ols_per_minute": 20368.4987012987,
+      "window_seconds": 270.0
+    },
+    "arena": {
+      "first": 32706560,
+      "last": 33353728,
+      "minimum": 32706560,
+      "maximum": 33685504,
+      "delta": 647168,
+      "ols_per_minute": 128426.44502164504,
+      "window_seconds": 270.0
+    },
+    "mmap": {
+      "first": 19877888,
+      "last": 21417984,
+      "minimum": 19877888,
+      "maximum": 21417984,
+      "delta": 1540096,
+      "ols_per_minute": 166677.05627705628,
+      "window_seconds": 270.0
+    },
+    "allocator_inuse": {
+      "first": 52364712,
+      "last": 54618360,
+      "minimum": 52137848,
+      "maximum": 54933488,
+      "delta": 2253648,
+      "ols_per_minute": 274735.0025974026,
+      "window_seconds": 270.0
+    }
+  },
+  "thread_range": [
+    11,
+    11
+  ],
+  "fd_range": [
+    11,
+    13
+  ],
+  "sufficient_allocator_window": true,
+  "runner_outcome": null,
+  "feed_updates_observed": 309,
+  "required_feed_updates": 283,
+  "feed_update_pass": true,
+  "post_warmup_max_telemetry_gap_seconds": 3.992510347001371,
+  "continuous_workload_pass": true,
+  "limits": [
+    "Original ARM Opera with Mesa and original JCI GUI plus mock MMUI backend, not native MMUI.",
+    "mallinfo covers the Opera allocator and dependent allocations, not isolated JavaScript heap.",
+    "Sampler adds one ARM thread and output file; compare timing against unsampled controls.",
+    "Host PSS includes QEMU; mmap is allocator virtual accounting, not resident memory.",
+    "A finite run cannot establish absence of a slow leak or explain a physical CMU reboot."
+  ],
+  "concurrent_diagnostics_note": "Other local diagnostic processes ran during portions of these tests. Host PSS sharing changes are not attributed to Opera growth; CPU percentages are not compared.",
+  "supervisor_completed_requested_360_seconds": true,
+  "updates_are_last_process_sample_lower_bound": true
+}

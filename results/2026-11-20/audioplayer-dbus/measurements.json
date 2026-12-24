@@ -1,0 +1,1455 @@
+{
+  "baseline": {
+    "session_id": "e90c853f575f44c08ac64652346521e8",
+    "boot_id": "ccae2b07-5a22-4489-a8cf-9de010a492ac",
+    "service_started": {
+      "audio_config": "SM_SVC_CMD_STARTED",
+      "jciAppsdk": "SM_SVC_CMD_STARTED",
+      "jciDbapi": "SM_SVC_CMD_STARTED",
+      "settings": "SM_SVC_CMD_STARTED",
+      "system_mazda_my14": "SM_SVC_CMD_STARTED",
+      "audio_start": "SM_SVC_CMD_STARTED",
+      "jciBLMSettings": "SM_SVC_CMD_STARTED",
+      "jciVBS": "SM_SVC_CMD_STARTED",
+      "usb_drivers": "SM_SVC_CMD_STARTED",
+      "jciUSBMGR": "SM_SVC_CMD_STARTED",
+      "jciMMUI": "SM_SVC_CMD_STARTED",
+      "jciUpdateS": "SM_SVC_CMD_STARTED",
+      "jciUpdatea": "SM_SVC_CMD_STARTED",
+      "xsesvc2dbus_service": "SM_SVC_CMD_STARTED",
+      "xsesvc2dbus_tau": "SM_SVC_CMD_STARTED",
+      "audio_amplifier": "SM_SVC_CMD_STARTED",
+      "audio_control": "SM_SVC_CMD_STARTED",
+      "audio_manager": "SM_SVC_CMD_STARTED",
+      "jciAudioPlayer": "SM_SVC_CMD_STARTED",
+      "stage_wifi": "SM_SVC_CMD_STARTED"
+    },
+    "inputs_sha256": {
+      "kernel": "8d2bb04fd2b32b92642d59123223c40eb36f8c74b269566536f17a7629de699b",
+      "initrd": "5681f5f5b85e680a1ccfdbb1bc1bf69422474e173b8f9a6d9cd2735292f40a42",
+      "root_image": "a485de71bfef9f5bd45504dd3583d3bae197f3baedc6de405b465066fa7dea45",
+      "mesa_image": "d5b6c7f666d9dc3d14a62a98d73706dd4076b5bfb7e4832995d9bd1fe9e9d513"
+    },
+    "qemu_sha256": "33c19588451e282105bc11679757b13996da7a4c3d3b71f1fc379de9538937f6",
+    "profile_sha256": "eac616d077c5134538449e26b4fcc726f2b6984754d54e65db8933ed6bd34458",
+    "generated_sha256": {
+      "emu-mod-spidev.ko": "f7cbd16d645e3e9000d5b1c5d4a3aabcbd7e41fe40d8b8bb863bd439a2d27429",
+      "emu-mod-snd_timer.ko": "90fa250944f7ec75585fc32e2f6fa0c2cf93adc8beb5d717488bfc0a6e1d68e0",
+      "emu-mod-snd_pcm.ko": "53808d3fe98ac18d58ce173c0f60d9848184974630b08002a4884ba51788a091",
+      "emu-mod-snd_hda_core.ko": "3f6daf3d33e591f26c21605393c4ae4c2e593f19f9eee609cfcf3a913fca9519",
+      "emu-mod-snd_hda_codec.ko": "06e3119ce7b89e2916b71d6f14fa7acb08d81fc3afd6df135fd2d399e25fcae1",
+      "emu-mod-snd_hda_codec_generic.ko": "ece81a6728965344ca778847f56acac63cec647d5d910587a957d142a1835cd8",
+      "emu-mod-snd_intel_dspcfg.ko": "a1a3cc3c6fddca45bcf5006c2966bc4711e3112f0f5e4f2f7b080d26ace2999f",
+      "emu-mod-snd_hda_intel.ko": "f2acfc08e5c2c658bd50f51d9323cfb8e0f19df9f2fbca6a36d27ab030433828",
+      "emu-mod-snd_aloop.ko": "e2c59c27276dc662afeec42bfe97b50a6a0428af0f56e2eb3dfceb8106db47bd",
+      "emu-modules": "ede02d8038855026e3afa54a02145270d25c675b7b0da8da4bc9d7dbdefa92b9",
+      "emu-virt-init": "0bbca92203be6970d22d59a827202f52dffd5c12b7bb739de40f554c9a0e31e0",
+      "emu-virt-services": "16b4ef042ba79ded5d7b482ce5b5d702a953bf39926e5ecc735e69a871aab223",
+      "emu-mazda-gpio.ko": "bd40ece0985a81e0788f50b69780d0db12dba72ff66aeb3f69d2b8f4c0c9aacd",
+      "emu-libwlxs-software.so": "cf61e7219d952bf0dfd88373d064c509295aea5ce4b64b68356fb074bb38f7c2",
+      "emu-component-fault.so": "5f68622af55382a2b0793e26f71f6c1798536ea5fcaa085206764a1baf471dd9",
+      "emu-shm-pattern": "86cb3b95da0552c01314bec28a3d1f99c8dcc261ab12c8976e7d9d4bdb547b20",
+      "emu-input-devices": "89eaa6d2803bb94c14d9c1e4ee172a2e756868e2ff7df944a185362d871413c1",
+      "emu-display-service": "d8233636f3b35f7f3f2c27f9652f17dd738c8c245421a161fd9c03fcfd21ff69",
+      "emu-splashplayer": "60ce4531bbc7d6dffc086736163b7c55bfc1d36364f1570e3cbe1c1e4244ada5",
+      "emu-sm-minimal.conf": "99a08c80baa10ab3eb99f42f071784d67991a1b1ed5b437ec2e2abd48223afcf",
+      "emu-seconds": "c267474c93af2067e40091d895da371640e61d19fb8712be9550366c79854a16",
+      "emu-agent-input": "0e2ab3d539e692ed7924a4806efcb405608c6191a85a04294daf765fab253c0a",
+      "emu-agent-control": "08b9343b73e183d5a25d8a1892ac03e6031863466284ad42ed6053655edfbcdf",
+      "emu-lab-location": "13f32f8ec4ab2d70f5704c31de7b2483a174efc4916b141e5c0f93ac69989a8e",
+      "emu-lab-epoch": "5954f40474f1dd27d7f5bfd79980457fc1b294bc60da58dda7c858b353a42198",
+      "emu-lab-network": "db64e55296d3cb3c38619dae7b7cce54bb74a83956423be38443258ebb0724da",
+      "emu-lab-vehicle": "77279a48e1ed387ab0445a91ee539b6c29de7468d2ace10732bc8608b606699e",
+      "emu-lab-display": "a8b7c6e51999544a72ac2bd5baf7ee63a13d8dfbb3bdc1b1cd7643b79872d570",
+      "emu-lab-vbs-query": "bd3f92a67c6670b4e2d9712da5bd28e55bb914b107b6d8c25e5bf9b2f252beb9",
+      "emu-lab-audio-focus.lua": "a5d8604dcbeea0d4b30735af99ef222757389bf0058ed886955416cb047ad161",
+      "emu-lab-lighting-readback": "e47cea87b9f5a30ab1804c071f0cf1f681c1f8a824a2f9a9f7132d8993bb7ac6",
+      "emu-lab-nvram.ko": "cedba59f32952c9cca461a5524d30a0a40b9465c521e3590517731b19b7541d4",
+      "emu-lab-nvram-persist": "0889fde2b57235bf55b283792bc39e6c9f8f3636ba7c2f5212cb53ebe3b95d0f",
+      "emu-lab-audio-pcm": "05373c2313ed430cbc4c2a4cd3d3792bb90fdd1f6ff7bd43b538d3651eb554d0",
+      "emu-lab-audio-mixer": "a84a61563bd8500f87be5fcd56a3b4a7b7e6a6535962baca2b6c43661998b8bb",
+      "emu-lab-audioplayer-trace.so": "17e5747b27b9e9b07db44548af236196a8121ec171d5bfbd8b819096d80acf0a",
+      "emu-lab-audioplayer-probe.lua": "182123b13329d4e92542228a03384f83576e8b7ce82607cee04c43fd3fd685fa",
+      "emu-usb-ready": "043432a94f31fe5efb0fecb0de63bbce2be75bda8f63173a36c9e8bd954e2f82",
+      "emu-reflash-virt.ini": "0317dca73a66ac986ffc5125e3a891b6069947a41edac14da572cae7ea215f57",
+      "emu-libjciuiasystem-intro-fix.so": "bc8e213013e9090e17acb287f1727b72d7873f0b357712fb335b2fb72e48b91c",
+      "emu-mazda-vip.ko": "d2d609deee6a2223838141d664d70841a00c5cfb150ad6abc6750c0acfa24d7e",
+      "emu-mazda-hda-mic.ko": "84eade6cc5ab3ce8270f1d1957623c93987c899bfde2f59a7c6f98331618f9b0",
+      "emu-vip-service": "733613aa3a1dd0a323374b50169febb49bec8477a43537f82541170b92789ffd",
+      "emu-audio-adapter.conf": "09b284c0770b6cda80d5252c8eba3dea10779b6d40986f6f896b228758be7bad"
+    },
+    "firmware_sha256": {
+      "usr/bin/winston": "43d86d994ae178569bef0324f9f9f25fe238b5d06f19a6114e80ab5b7d7ed2e5",
+      "jci/opera/opera": "0807ab186b322f6b1c3f745ca0d438e838d40fa0fc068dfc0f5aa5cc2202b724",
+      "jci/vim/vim_app": "1d3657cfe451dcdc02920b682bee3196fefaa431c3516f774d0ba603cf118605",
+      "jci/vim/JCI_KEY_CONFIG.xml": "f0a6f1795858345c2baf4207de79eb0654982622b16129d1bfb5a736f04107ea",
+      "jci/settings/svcjciblmsettings.so": "84e9a9f4952b14ff9560bc1f6bcd63659ab92d8491f02b0c3a0bf0d82e93b838",
+      "usr/bin/audioMgr.lua": "4fae2ffc6972373a35e99f256a13012b72c1a27c87ee7b7489ec5bf68aee92a1",
+      "usr/share/audio_management/audioMgr_SourceMatrix_JCI.lua": "270026201dbded2ea326ad25e6cee30e926dd361cc23b18c750fab9ef67e2fd2",
+      "usr/share/audio_management/audioMgr_ControlLogic_JCI.lua": "736b7e497d9829538679aca0f2f2f1ead980b28fa08138af9cfecfcc3dd1598f",
+      "jci/vbs/modules/libjcimod_can.so": "bc478f2409e473ef3da8084ebce3b699643b5ee355485122521099d47c78ef22",
+      "jci/vbs/modules/libjcimod_bcm.so": "3214600aa39d7848c3bc15cefd2ece77b5f7440b078c16c04145bc8e19abee6e",
+      "jci/vbs/modules/libjcimod_settings.so": "db651722404468e1293171105ad5fd7bd270289850707f71688ceafe58343251",
+      "jci/lib/libjciblmsettings_common.so": "f202eacc808e3f9884acf13ba84cf104e6ad6c6466e7633cf0014ff3357768f8",
+      "jci/lib/libjcinvram.so": "9fad867b6df4f4aefe00df02e09f5a0b8e8538be052161ca006f85dd22a8c12b",
+      "jci/lib/libjcituireader.so": "56b84009b552c8f1be0721711f25f35a1aabf141946fe98811cfc99ff725e1bd",
+      "jci/lib/libjciuiamgr.so": "1d2c6c1d583493a5b1128a52a75937c6bed720117b1344168bc9b27df6893e29",
+      "jci/mmui/svcjcimmui.so": "034d5339116aa2f2da81ec6caaf3426081c452544f3b527af3a2121b7a7e0bca",
+      "jci/mmui/uia/libjciuiasystem.so": "32431c6b74c8ba531fcc10c50748075416e0f7dc1a3f903f182d816a0f3f5fc2",
+      "usr/bin/audioCtrl.lua": "99b16913d917bfa0dce5c8ca7a8585668c1774ea28708d4de2fb6f997eebdb65",
+      "usr/share/audio_management/audioCtrl_Config_JCI.lua": "f933e7385dd450b8b0413ba23018dfabaa749043b1db16dd705b67b61816047b",
+      "usr/share/lua/5.1/pluginCmds_AudioCtrl.lua": "ba4720306448e519725ccbe001740a46543d15142a73923bad689d82766df16a",
+      "usr/lib/lua/5.1/amixer.so": "e9eb9afe9b2aa5f63af6130349b45f6246b06da18c957d3350c7cd3122b26eae",
+      "usr/lib/libasound.so.2.0.0": "46b2efb6efa5a8b6aeacd95fcbe85b845f989e4494440380449123b870cc18a4"
+    },
+    "capture_sha256": {
+      "audio0.wav": "422e2e89a66734ed0f240507a9abb16386c6e715c4b43c03e88c6efe3b395952",
+      "audio1.wav": "991cd2a53281fab26a26b23f2b3d7a020e277b83978ea36796679e0952ae7575"
+    },
+    "probes": [
+      {
+        "kind": "probe",
+        "device": "BTHFALERT",
+        "file": "fixture",
+        "dbus_results": {
+          "open_result": 0,
+          "client_id": 0,
+          "play_result": -4,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 14325,
+              "start_frame": 14325,
+              "end_frame": 14325,
+              "measured_frames": 0,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 0.0,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0,
+              "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1017 ms=30661 name=BTHFALERT stream=0 mode=0 result=-2 error=No such file or directory"
+        ],
+        "mixer_controls": {}
+      },
+      {
+        "kind": "probe",
+        "device": "BTHF",
+        "file": "fixture",
+        "dbus_results": {
+          "open_result": 0,
+          "client_id": 0,
+          "play_result": -4,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 14325,
+              "start_frame": 14325,
+              "end_frame": 14325,
+              "measured_frames": 0,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 0.0,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0,
+              "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1017 ms=32069 name=BTHF stream=0 mode=0 result=-2 error=No such file or directory"
+        ],
+        "mixer_controls": {}
+      },
+      {
+        "kind": "probe",
+        "device": "NAVIVR",
+        "file": "fixture",
+        "dbus_results": {
+          "open_result": 0,
+          "client_id": 0,
+          "play_result": -4,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 14325,
+              "start_frame": 14325,
+              "end_frame": 14325,
+              "measured_frames": 0,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 0.0,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0,
+              "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1017 ms=34171 name=NAVIVR stream=0 mode=0 result=-2 error=No such file or directory"
+        ],
+        "mixer_controls": {}
+      },
+      {
+        "kind": "probe",
+        "device": "SYSVR",
+        "file": "fixture",
+        "dbus_results": {
+          "open_result": 0,
+          "client_id": 0,
+          "play_result": -4,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 14325,
+              "start_frame": 14325,
+              "end_frame": 14325,
+              "measured_frames": 0,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 0.0,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0,
+              "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1017 ms=36197 name=SYSVR stream=0 mode=0 result=-2 error=No such file or directory"
+        ],
+        "mixer_controls": {}
+      },
+      {
+        "kind": "probe",
+        "device": "telephonyPromptBt",
+        "file": "fixture",
+        "dbus_results": {
+          "open_result": 0,
+          "client_id": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 74741,
+              "start_frame": 14325,
+              "end_frame": 74741,
+              "measured_frames": 60416,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 1.3699773242630386,
+              "nonzero_samples": 88350,
+              "peak_pcm16": 12001,
+              "rms_pcm16": 7219.121434671454,
+              "pcm_sha256": "38491ff12d25ad960d258f0c25a10738680fceba8619065d99f135584d5224d4",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1017 ms=38695 name=telephonyPromptBt stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {}
+      },
+      {
+        "kind": "probe",
+        "device": "telephonyPrompt",
+        "file": "fixture",
+        "dbus_results": {
+          "open_result": 0,
+          "client_id": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 134133,
+              "start_frame": 74741,
+              "end_frame": 134133,
+              "measured_frames": 59392,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 1.3467573696145125,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0.0,
+              "pcm_sha256": "5cf159770f0ba1d00b6510073731f52574ec87241f4b465f472a149f61958745",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1017 ms=42153 name=telephonyPrompt stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {}
+      },
+      {
+        "kind": "probe",
+        "device": "vrGeneric",
+        "file": "fixture",
+        "dbus_results": {
+          "open_result": 0,
+          "client_id": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 194549,
+              "start_frame": 134133,
+              "end_frame": 194549,
+              "measured_frames": 60416,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 1.3699773242630386,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0.0,
+              "pcm_sha256": "711c0396e298d17b744fca0338c6ac446e17433e3e26b168a53f0b5a39251752",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1017 ms=45333 name=vrGeneric stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {}
+      },
+      {
+        "kind": "probe",
+        "device": "informationNavi",
+        "file": "fixture",
+        "dbus_results": {
+          "open_result": 0,
+          "client_id": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 253941,
+              "start_frame": 194549,
+              "end_frame": 253941,
+              "measured_frames": 59392,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 1.3467573696145125,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0.0,
+              "pcm_sha256": "5cf159770f0ba1d00b6510073731f52574ec87241f4b465f472a149f61958745",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1017 ms=48159 name=informationNavi stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {}
+      },
+      {
+        "kind": "probe",
+        "device": "alertGeneric",
+        "file": "fixture",
+        "dbus_results": {
+          "open_result": 0,
+          "client_id": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 313333,
+              "start_frame": 253941,
+              "end_frame": 313333,
+              "measured_frames": 59392,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 1.3467573696145125,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0.0,
+              "pcm_sha256": "5cf159770f0ba1d00b6510073731f52574ec87241f4b465f472a149f61958745",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1017 ms=50937 name=alertGeneric stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {}
+      }
+    ],
+    "stopped": true
+  },
+  "shared_hda": {
+    "session_id": "8a8378a7ddea4479b68f588a8b2a3ef3",
+    "boot_id": "b7f41f0a-b7c6-4a3b-b36a-57ac11cca6a7",
+    "service_started": {
+      "audio_config": "SM_SVC_CMD_STARTED",
+      "jciAppsdk": "SM_SVC_CMD_STARTED",
+      "jciDbapi": "SM_SVC_CMD_STARTED",
+      "settings": "SM_SVC_CMD_STARTED",
+      "system_mazda_my14": "SM_SVC_CMD_STARTED",
+      "audio_start": "SM_SVC_CMD_STARTED",
+      "jciBLMSettings": "SM_SVC_CMD_STARTED",
+      "jciVBS": "SM_SVC_CMD_STARTED",
+      "usb_drivers": "SM_SVC_CMD_STARTED",
+      "jciUSBMGR": "SM_SVC_CMD_STARTED",
+      "jciMMUI": "SM_SVC_CMD_STARTED",
+      "jciUpdateS": "SM_SVC_CMD_STARTED",
+      "jciUpdatea": "SM_SVC_CMD_STARTED",
+      "xsesvc2dbus_service": "SM_SVC_CMD_STARTED",
+      "xsesvc2dbus_tau": "SM_SVC_CMD_STARTED",
+      "audio_amplifier": "SM_SVC_CMD_STARTED",
+      "audio_control": "SM_SVC_CMD_STARTED",
+      "audio_manager": "SM_SVC_CMD_STARTED",
+      "jciAudioPlayer": "SM_SVC_CMD_STARTED",
+      "stage_wifi": "SM_SVC_CMD_STARTED"
+    },
+    "inputs_sha256": {
+      "kernel": "8d2bb04fd2b32b92642d59123223c40eb36f8c74b269566536f17a7629de699b",
+      "initrd": "4aa5c26218cc7be0f24074fcba13009106f62d616a239b53403c5895f25fc274",
+      "root_image": "a485de71bfef9f5bd45504dd3583d3bae197f3baedc6de405b465066fa7dea45",
+      "mesa_image": "d5b6c7f666d9dc3d14a62a98d73706dd4076b5bfb7e4832995d9bd1fe9e9d513"
+    },
+    "qemu_sha256": "33c19588451e282105bc11679757b13996da7a4c3d3b71f1fc379de9538937f6",
+    "profile_sha256": "0f2766504459c6a3499c2dcd17e30d07207ba4e7de5475b72cc8dbfc6e83dad3",
+    "generated_sha256": {
+      "emu-mod-spidev.ko": "f7cbd16d645e3e9000d5b1c5d4a3aabcbd7e41fe40d8b8bb863bd439a2d27429",
+      "emu-mod-snd_timer.ko": "90fa250944f7ec75585fc32e2f6fa0c2cf93adc8beb5d717488bfc0a6e1d68e0",
+      "emu-mod-snd_pcm.ko": "53808d3fe98ac18d58ce173c0f60d9848184974630b08002a4884ba51788a091",
+      "emu-mod-snd_hda_core.ko": "3f6daf3d33e591f26c21605393c4ae4c2e593f19f9eee609cfcf3a913fca9519",
+      "emu-mod-snd_hda_codec.ko": "06e3119ce7b89e2916b71d6f14fa7acb08d81fc3afd6df135fd2d399e25fcae1",
+      "emu-mod-snd_hda_codec_generic.ko": "ece81a6728965344ca778847f56acac63cec647d5d910587a957d142a1835cd8",
+      "emu-mod-snd_intel_dspcfg.ko": "a1a3cc3c6fddca45bcf5006c2966bc4711e3112f0f5e4f2f7b080d26ace2999f",
+      "emu-mod-snd_hda_intel.ko": "f2acfc08e5c2c658bd50f51d9323cfb8e0f19df9f2fbca6a36d27ab030433828",
+      "emu-mod-snd_aloop.ko": "e2c59c27276dc662afeec42bfe97b50a6a0428af0f56e2eb3dfceb8106db47bd",
+      "emu-modules": "ede02d8038855026e3afa54a02145270d25c675b7b0da8da4bc9d7dbdefa92b9",
+      "emu-virt-init": "0bbca92203be6970d22d59a827202f52dffd5c12b7bb739de40f554c9a0e31e0",
+      "emu-virt-services": "16b4ef042ba79ded5d7b482ce5b5d702a953bf39926e5ecc735e69a871aab223",
+      "emu-mazda-gpio.ko": "bd40ece0985a81e0788f50b69780d0db12dba72ff66aeb3f69d2b8f4c0c9aacd",
+      "emu-libwlxs-software.so": "cf61e7219d952bf0dfd88373d064c509295aea5ce4b64b68356fb074bb38f7c2",
+      "emu-component-fault.so": "5f68622af55382a2b0793e26f71f6c1798536ea5fcaa085206764a1baf471dd9",
+      "emu-shm-pattern": "86cb3b95da0552c01314bec28a3d1f99c8dcc261ab12c8976e7d9d4bdb547b20",
+      "emu-input-devices": "89eaa6d2803bb94c14d9c1e4ee172a2e756868e2ff7df944a185362d871413c1",
+      "emu-display-service": "d8233636f3b35f7f3f2c27f9652f17dd738c8c245421a161fd9c03fcfd21ff69",
+      "emu-splashplayer": "60ce4531bbc7d6dffc086736163b7c55bfc1d36364f1570e3cbe1c1e4244ada5",
+      "emu-sm-minimal.conf": "99a08c80baa10ab3eb99f42f071784d67991a1b1ed5b437ec2e2abd48223afcf",
+      "emu-seconds": "c267474c93af2067e40091d895da371640e61d19fb8712be9550366c79854a16",
+      "emu-agent-input": "0e2ab3d539e692ed7924a4806efcb405608c6191a85a04294daf765fab253c0a",
+      "emu-agent-control": "cb8d353cfcbee1f9690cd10899cb2218e8fbc96bfab6b818ceba3c5be9e249bc",
+      "emu-lab-location": "13f32f8ec4ab2d70f5704c31de7b2483a174efc4916b141e5c0f93ac69989a8e",
+      "emu-lab-epoch": "5954f40474f1dd27d7f5bfd79980457fc1b294bc60da58dda7c858b353a42198",
+      "emu-lab-network": "db64e55296d3cb3c38619dae7b7cce54bb74a83956423be38443258ebb0724da",
+      "emu-lab-vehicle": "77279a48e1ed387ab0445a91ee539b6c29de7468d2ace10732bc8608b606699e",
+      "emu-lab-display": "a8b7c6e51999544a72ac2bd5baf7ee63a13d8dfbb3bdc1b1cd7643b79872d570",
+      "emu-lab-vbs-query": "bd3f92a67c6670b4e2d9712da5bd28e55bb914b107b6d8c25e5bf9b2f252beb9",
+      "emu-lab-audio-focus.lua": "c8c5b51a3fc2ab6670c935344b7feeda7ff50e6ced966b009c305c0f237c91cf",
+      "emu-lab-lighting-readback": "e47cea87b9f5a30ab1804c071f0cf1f681c1f8a824a2f9a9f7132d8993bb7ac6",
+      "emu-lab-nvram.ko": "cedba59f32952c9cca461a5524d30a0a40b9465c521e3590517731b19b7541d4",
+      "emu-lab-nvram-persist": "0889fde2b57235bf55b283792bc39e6c9f8f3636ba7c2f5212cb53ebe3b95d0f",
+      "emu-lab-audio-pcm": "05373c2313ed430cbc4c2a4cd3d3792bb90fdd1f6ff7bd43b538d3651eb554d0",
+      "emu-lab-audio-mixer": "a84a61563bd8500f87be5fcd56a3b4a7b7e6a6535962baca2b6c43661998b8bb",
+      "emu-lab-audioplayer-trace.so": "17e5747b27b9e9b07db44548af236196a8121ec171d5bfbd8b819096d80acf0a",
+      "emu-lab-audioplayer-probe.lua": "8fec7d17302eca9dc4fededd22a17f779e3ed0686a88b890be78b9621351b6d2",
+      "emu-usb-ready": "043432a94f31fe5efb0fecb0de63bbce2be75bda8f63173a36c9e8bd954e2f82",
+      "emu-reflash-virt.ini": "0317dca73a66ac986ffc5125e3a891b6069947a41edac14da572cae7ea215f57",
+      "emu-libjciuiasystem-intro-fix.so": "bc8e213013e9090e17acb287f1727b72d7873f0b357712fb335b2fb72e48b91c",
+      "emu-mazda-vip.ko": "d2d609deee6a2223838141d664d70841a00c5cfb150ad6abc6750c0acfa24d7e",
+      "emu-mazda-hda-mic.ko": "84eade6cc5ab3ce8270f1d1957623c93987c899bfde2f59a7c6f98331618f9b0",
+      "emu-vip-service": "733613aa3a1dd0a323374b50169febb49bec8477a43537f82541170b92789ffd",
+      "emu-audio-adapter.conf": "3c9a3faf5ef5312c1db62ab09b381f144148b2827b6ae63e4ad61ccca08535fc"
+    },
+    "firmware_sha256": {
+      "usr/bin/winston": "43d86d994ae178569bef0324f9f9f25fe238b5d06f19a6114e80ab5b7d7ed2e5",
+      "jci/opera/opera": "0807ab186b322f6b1c3f745ca0d438e838d40fa0fc068dfc0f5aa5cc2202b724",
+      "jci/vim/vim_app": "1d3657cfe451dcdc02920b682bee3196fefaa431c3516f774d0ba603cf118605",
+      "jci/vim/JCI_KEY_CONFIG.xml": "f0a6f1795858345c2baf4207de79eb0654982622b16129d1bfb5a736f04107ea",
+      "jci/settings/svcjciblmsettings.so": "84e9a9f4952b14ff9560bc1f6bcd63659ab92d8491f02b0c3a0bf0d82e93b838",
+      "usr/bin/audioMgr.lua": "4fae2ffc6972373a35e99f256a13012b72c1a27c87ee7b7489ec5bf68aee92a1",
+      "usr/share/audio_management/audioMgr_SourceMatrix_JCI.lua": "270026201dbded2ea326ad25e6cee30e926dd361cc23b18c750fab9ef67e2fd2",
+      "usr/share/audio_management/audioMgr_ControlLogic_JCI.lua": "736b7e497d9829538679aca0f2f2f1ead980b28fa08138af9cfecfcc3dd1598f",
+      "jci/vbs/modules/libjcimod_can.so": "bc478f2409e473ef3da8084ebce3b699643b5ee355485122521099d47c78ef22",
+      "jci/vbs/modules/libjcimod_bcm.so": "3214600aa39d7848c3bc15cefd2ece77b5f7440b078c16c04145bc8e19abee6e",
+      "jci/vbs/modules/libjcimod_settings.so": "db651722404468e1293171105ad5fd7bd270289850707f71688ceafe58343251",
+      "jci/lib/libjciblmsettings_common.so": "f202eacc808e3f9884acf13ba84cf104e6ad6c6466e7633cf0014ff3357768f8",
+      "jci/lib/libjcinvram.so": "9fad867b6df4f4aefe00df02e09f5a0b8e8538be052161ca006f85dd22a8c12b",
+      "jci/lib/libjcituireader.so": "56b84009b552c8f1be0721711f25f35a1aabf141946fe98811cfc99ff725e1bd",
+      "jci/lib/libjciuiamgr.so": "1d2c6c1d583493a5b1128a52a75937c6bed720117b1344168bc9b27df6893e29",
+      "jci/mmui/svcjcimmui.so": "034d5339116aa2f2da81ec6caaf3426081c452544f3b527af3a2121b7a7e0bca",
+      "jci/mmui/uia/libjciuiasystem.so": "32431c6b74c8ba531fcc10c50748075416e0f7dc1a3f903f182d816a0f3f5fc2",
+      "usr/bin/audioCtrl.lua": "99b16913d917bfa0dce5c8ca7a8585668c1774ea28708d4de2fb6f997eebdb65",
+      "usr/share/audio_management/audioCtrl_Config_JCI.lua": "f933e7385dd450b8b0413ba23018dfabaa749043b1db16dd705b67b61816047b",
+      "usr/share/lua/5.1/pluginCmds_AudioCtrl.lua": "ba4720306448e519725ccbe001740a46543d15142a73923bad689d82766df16a",
+      "usr/lib/lua/5.1/amixer.so": "e9eb9afe9b2aa5f63af6130349b45f6246b06da18c957d3350c7cd3122b26eae",
+      "usr/lib/libasound.so.2.0.0": "46b2efb6efa5a8b6aeacd95fcbe85b845f989e4494440380449123b870cc18a4",
+      "jci/audioplayer/libjciaudioplayer.so": "3eafa743283115766bc35987b1ca5285699c340aab6500181c4e06b2ece8e029",
+      "jci/lib/libjciaal.so": "8116eb33514e6dc9e145aa0b3b8934ee26464c6cd4ddb5d38d1b3f51c0203697",
+      "etc/asound.conf.RHD": "48a960bfb6abb4bcc0e942453c2ab85bcfee0a61703da932c909e5492012537b",
+      "etc/asound.conf.LHD": "3516692e624e43788d82be8c95531d92d3ea7b36eead73877726971b423c99fb",
+      "jci/am/audioconfigupdate.sh": "220410ea2a3504fd1e349b550d431166afb0c8852c983adc3d71a99b3d17ec07"
+    },
+    "capture_sha256": {
+      "audio0.wav": "570374ad7ce0903c5eabacec0ec460f05c661a580255d5f8e598bba945ddbcb4",
+      "audio1.wav": "991cd2a53281fab26a26b23f2b3d7a020e277b83978ea36796679e0952ae7575"
+    },
+    "probes": [
+      {
+        "kind": "probe",
+        "device": "BTHFALERT",
+        "file": "fixture",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": -4,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 17397,
+              "start_frame": 17397,
+              "end_frame": 17397,
+              "measured_frames": 0,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 0.0,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0,
+              "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=30828 name=BTHFALERT stream=0 mode=0 result=-2 error=No such file or directory"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "probe",
+        "device": "BTHF",
+        "file": "fixture",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": -4,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 17397,
+              "start_frame": 17397,
+              "end_frame": 17397,
+              "measured_frames": 0,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 0.0,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0,
+              "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=33218 name=BTHF stream=0 mode=0 result=-2 error=No such file or directory"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "probe",
+        "device": "NAVIVR",
+        "file": "fixture",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": -4,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 17397,
+              "start_frame": 17397,
+              "end_frame": 17397,
+              "measured_frames": 0,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 0.0,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0,
+              "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=36080 name=NAVIVR stream=0 mode=0 result=-2 error=No such file or directory"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "probe",
+        "device": "SYSVR",
+        "file": "fixture",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": -4,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 17397,
+              "start_frame": 17397,
+              "end_frame": 17397,
+              "measured_frames": 0,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 0.0,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0,
+              "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=38661 name=SYSVR stream=0 mode=0 result=-2 error=No such file or directory"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "probe",
+        "device": "telephonyPromptBt",
+        "file": "fixture",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 77813,
+              "start_frame": 17397,
+              "end_frame": 77813,
+              "measured_frames": 60416,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 1.3699773242630386,
+              "nonzero_samples": 88396,
+              "peak_pcm16": 12001,
+              "rms_pcm16": 7219.119725493797,
+              "pcm_sha256": "874f24c0ce31260ddc9daa1c24931b74841ee586318377d1c43f42826c806046",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=41707 name=telephonyPromptBt stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "probe",
+        "device": "telephonyPrompt",
+        "file": "fixture",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 137205,
+              "start_frame": 77813,
+              "end_frame": 137205,
+              "measured_frames": 59392,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 1.3467573696145125,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0.0,
+              "pcm_sha256": "5cf159770f0ba1d00b6510073731f52574ec87241f4b465f472a149f61958745",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=45905 name=telephonyPrompt stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "probe",
+        "device": "vrGeneric",
+        "file": "fixture",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 197621,
+              "start_frame": 137205,
+              "end_frame": 197621,
+              "measured_frames": 60416,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 1.3699773242630386,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0.0,
+              "pcm_sha256": "711c0396e298d17b744fca0338c6ac446e17433e3e26b168a53f0b5a39251752",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=49221 name=vrGeneric stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "probe",
+        "device": "informationNavi",
+        "file": "fixture",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 257013,
+              "start_frame": 197621,
+              "end_frame": 257013,
+              "measured_frames": 59392,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 1.3467573696145125,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0.0,
+              "pcm_sha256": "5cf159770f0ba1d00b6510073731f52574ec87241f4b465f472a149f61958745",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=52376 name=informationNavi stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "probe",
+        "device": "alertGeneric",
+        "file": "fixture",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 317429,
+              "start_frame": 257013,
+              "end_frame": 317429,
+              "measured_frames": 60416,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 1.3699773242630386,
+              "nonzero_samples": 0,
+              "peak_pcm16": 0,
+              "rms_pcm16": 0.0,
+              "pcm_sha256": "711c0396e298d17b744fca0338c6ac446e17433e3e26b168a53f0b5a39251752",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=55584 name=alertGeneric stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "original_prompt",
+        "device": "telephonyPromptBt",
+        "file": "/jci/bthf/prompts/IncomingCall_englishADR.wav",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 461813,
+              "start_frame": 317429,
+              "end_frame": 461813,
+              "measured_frames": 144384,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 3.274013605442177,
+              "nonzero_samples": 242076,
+              "peak_pcm16": 22036,
+              "rms_pcm16": 4147.047771196056,
+              "pcm_sha256": "259bbca6019415ededf11f76608fe9dc435fa89efb0da198a727274e7e7c75d6",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=41707 name=telephonyPromptBt stream=0 mode=0 result=0 error=Success",
+          "ORIGINAL_PCM_OPEN pid=1010 ms=58251 name=telephonyPromptBt stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "media_probe",
+        "device": "telephonyPromptBt",
+        "file": "fixture",
+        "dbus_results": {
+          "client_id": 0,
+          "open_result": 0,
+          "play_result": 0,
+          "close_result": 0
+        },
+        "pcm": {
+          "running": true,
+          "cards": [
+            {
+              "file": "audio0.wav",
+              "frames": 669685,
+              "start_frame": 461813,
+              "end_frame": 669685,
+              "measured_frames": 207872,
+              "measurement_capped": false,
+              "rate": 44100,
+              "channels": 2,
+              "duration_seconds": 4.713650793650793,
+              "nonzero_samples": 393174,
+              "peak_pcm16": 16531,
+              "rms_pcm16": 5188.186483448267,
+              "pcm_sha256": "d2511742eb2d458e74cea390609aeef14e665fb7c6b24289cde0b0b85989b581",
+              "header_finalized": false,
+              "physical_audio_verified": false,
+              "audio_header_ready": true
+            },
+            {
+              "file": "audio1.wav",
+              "audio_header_ready": false,
+              "scope": "No virtual output stream opened"
+            }
+          ],
+          "scope": "Virtual PCM output only; identify its trigger and inspect sound separately"
+        },
+        "pcm_open_trace": [
+          "ORIGINAL_PCM_OPEN pid=1010 ms=41707 name=telephonyPromptBt stream=0 mode=0 result=0 error=Success",
+          "ORIGINAL_PCM_OPEN pid=1010 ms=58251 name=telephonyPromptBt stream=0 mode=0 result=0 error=Success",
+          "ORIGINAL_PCM_OPEN pid=1010 ms=66375 name=telephonyPromptBt stream=0 mode=0 result=0 error=Success"
+        ],
+        "mixer_controls": {
+          "driversideMute": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptBtIn": [
+            99,
+            99
+          ],
+          "telephonyMuxPromptIn": [
+            0,
+            0
+          ],
+          "vrMuxGenericIn": [
+            0,
+            0
+          ],
+          "informationMuxNaviIn": [
+            0,
+            0
+          ],
+          "alertGenericIn": [
+            0,
+            0
+          ]
+        },
+        "spectral": {
+          "window_ms": 100,
+          "method": "Goertzel amplitude 2*sqrt(energy)/N, PCM16, no window taper",
+          "simultaneous_windows": 10,
+          "media_only_before_windows": 21,
+          "channels": [
+            {
+              "media_before_median": 4987.11,
+              "media_during_median": 4987.445,
+              "player_during_median": 11928.435000000001
+            },
+            {
+              "media_before_median": 4987.11,
+              "media_during_median": 4987.445,
+              "player_during_median": 11928.435000000001
+            }
+          ]
+        },
+        "focus_observations": [
+          "AUDIO_FOCUS_REPLY enableStatus {\"enable\":true}",
+          "AUDIO_MIXER_PHASE before",
+          "ORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true",
+          "AUDIO_FOCUS_REPLY openSession {\"sessionId\":1}",
+          "AUDIO_FOCUS_REPLY registerAudioStream {}",
+          "AUDIO_FOCUS_REPLY requestAudioFocus {}",
+          "AUDIO_FOCUS_CALLBACK {\"sessionId\":1,\"newFocus\":\"gained\"}",
+          "AUDIO_MIXER_PHASE gained_USB",
+          "ORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true",
+          "AUDIOPLAYER_MEDIA_BEGIN device=telephonyPromptBt",
+          "AUDIO_MIXER_PHASE audioplayer_complete",
+          "ORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true",
+          "AUDIOPLAYER_MEDIA_END",
+          "AUDIO_FOCUS_REPLY abandonAudioFocus {}",
+          "AUDIO_FOCUS_CALLBACK {\"sessionId\":1,\"newFocus\":\"lost\"}",
+          "AUDIO_FOCUS_REPLY closeSession {}",
+          "AUDIO_MIXER_PHASE released_USB",
+          "ORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true",
+          "AUDIO_FOCUS_PROBE_FINISHED policy=original pcm_fixture=true stock_names=true virtual_pcm_verified=false"
+        ]
+      }
+    ],
+    "stopped": true,
+    "stock_focus_control": "AUDIO_FOCUS_REPLY enableStatus {\"enable\":true}\nAUDIO_MIXER_PHASE before\nORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true\nAUDIO_FOCUS_REPLY openSession {\"sessionId\":2}\nAUDIO_FOCUS_REPLY registerAudioStream {}\nAUDIO_FOCUS_REPLY requestAudioFocus {}\nAUDIO_FOCUS_CALLBACK {\"sessionId\":2,\"newFocus\":\"gained\"}\nAUDIO_TONE_START session=2\nAUDIO_MIXER_PHASE gained_USB\nORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true\nAUDIO_FOCUS_REPLY openSession {\"sessionId\":3}\nAUDIO_FOCUS_REPLY registerAudioStream {}\nAUDIO_FOCUS_REPLY requestAudioFocus {}\nAUDIO_FOCUS_CALLBACK {\"sessionId\":3,\"newFocus\":\"gained\"}\nAUDIO_TONE_START session=3\nAUDIO_MIXER_PHASE gained_Navi\nORIGINAL_MIXER_ENDPOINT left=0 right=99 min=0 max=99 virtual=true\nAUDIO_FOCUS_REPLY abandonAudioFocus {}\nAUDIO_FOCUS_CALLBACK {\"sessionId\":3,\"newFocus\":\"lost\"}\nAUDIO_TONE_STOP session=3\nAUDIO_MIXER_PHASE alert_released\nORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true\nAUDIO_FOCUS_REPLY requestAudioFocus {}\nAUDIO_FOCUS_CALLBACK {\"sessionId\":3,\"newFocus\":\"gained\"}\nAUDIO_TONE_START session=3\nAUDIO_MIXER_PHASE alert_repeated\nORIGINAL_MIXER_ENDPOINT left=0 right=99 min=0 max=99 virtual=true\nAUDIO_FOCUS_REPLY openSession {\"sessionId\":4}\nAUDIO_FOCUS_REPLY registerAudioStream {}\nAUDIO_FOCUS_REPLY requestAudioFocus {}\nAUDIO_FOCUS_CALLBACK {\"sessionId\":3,\"newFocus\":\"lost\"}\nAUDIO_TONE_STOP session=3\nAUDIO_FOCUS_CALLBACK {\"sessionId\":2,\"newFocus\":\"temporarilyLost\"}\nAUDIO_TONE_STOP session=2\nAUDIO_FOCUS_CALLBACK {\"sessionId\":4,\"newFocus\":\"gained\"}\nAUDIO_TONE_START session=4\nAUDIO_MIXER_PHASE gained_BTHF\nORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true\nAUDIO_FOCUS_REPLY abandonAudioFocus {}\nAUDIO_FOCUS_CALLBACK {\"sessionId\":4,\"newFocus\":\"lost\"}\nAUDIO_TONE_STOP session=4\nAUDIO_FOCUS_REPLY closeSession {}\nAUDIO_MIXER_PHASE released_BTHF\nORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true\nAUDIO_FOCUS_CALLBACK {\"sessionId\":2,\"newFocus\":\"gained\"}\nAUDIO_FOCUS_REPLY abandonAudioFocus {}\nAUDIO_TONE_START session=2\nAUDIO_FOCUS_REPLY closeSession {}\nAUDIO_MIXER_PHASE released_Navi\nORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true\nAUDIO_FOCUS_REPLY abandonAudioFocus {}\nAUDIO_FOCUS_CALLBACK {\"sessionId\":2,\"newFocus\":\"lost\"}\nAUDIO_TONE_STOP session=2\nAUDIO_FOCUS_REPLY closeSession {}\nAUDIO_MIXER_PHASE released_USB\nORIGINAL_MIXER_ENDPOINT left=99 right=99 min=0 max=99 virtual=true\nAUDIO_FOCUS_PROBE_FINISHED policy=original pcm_fixture=true stock_names=true virtual_pcm_verified=false\n"
+  },
+  "scope": "Original 74.00.333A player/AAL; generic kernel, virtual HDA and modeled AudioControl endpoint. No real DSP/Bose, BT, call or physical output verification. Source hashes identify private firmware; no binaries or raw audio included.",
+  "reference_commit": "f1a1692910cd87fa3e10ddbf46d59b850626173c",
+  "original_prompt": {
+    "path": "jci/bthf/prompts/IncomingCall_englishADR.wav",
+    "sha256": "7cacf4b0b5e24066e9e6a37f9e1a19d8c7c09d31f5b4c0d5cd9c89d21342a98e",
+    "channels": 1,
+    "rate": 22050,
+    "bits": 16,
+    "frames": 69441
+  },
+  "failed_adapter": {
+    "session_id": "192000d6b41841baba6fd3bf39270b27",
+    "diagnostic": "Replacing dmix hardware leaves with nested plug/rate converters made the legacy ALSA library abort: pcm_params.c:170 snd1_pcm_hw_param_get_min assertion !snd_interval_empty(i). No PlaySync reply, service disappeared. Final adapter retains a 48000 Hz dmix leaf."
+  },
+  "source_sha256": {
+    "scripts/prepare-software-system.py": "3c5de1aaa4ba208b8cd889bba6ca4959a8ee080c099365e57a2a16be25960686",
+    "examples/lab-audio-car-pcm.conf": "a3363f35f69010e0f78a2bbd442453c216e7b7594ee3ffc30b756705727f0067",
+    "examples/lab-audioplayer-probe.lua": "8fec7d17302eca9dc4fededd22a17f779e3ed0686a88b890be78b9621351b6d2",
+    "examples/lab-audio-focus.lua": "c8c5b51a3fc2ab6670c935344b7feeda7ff50e6ced966b009c305c0f237c91cf",
+    "examples/native-agent.sh": "cb8d353cfcbee1f9690cd10899cb2218e8fbc96bfab6b818ceba3c5be9e249bc",
+    "examples/software-boot.sh": "ec08771f9daccafd3d9403cc2c49405bc8174e7e1a5bb089e81734d6e526ff1b",
+    "examples/software-services.sh": "16b4ef042ba79ded5d7b482ce5b5d702a953bf39926e5ecc735e69a871aab223",
+    "src/lab-audioplayer-trace.c": "34ed577a9f3026ddc7843701ffc7e9053791553a4a3a0ac5ec1e6423beaaf579",
+    "native_mcp/runtime.py": "5746e027f3bd9e9741a6c707e08b4f102e127abe4b5fbfe4aa55d9045d790776",
+    "native_mcp/server.py": "4755ad5202920dddc110f23c1f060f3d775114133aacf427d7211ff37849a73f",
+    "skills/mzd-usb-install-test/scripts/native-usb-session.py": "c8a3175229fcd1ca2b9c52e686351c7242f11daec2a440c8e47b5dfebdc49762",
+    "config/lab-audioplayer-inputs.json": "442d34c734bb71eacb9530e28f65da6a6f8e323fd1c716cca8eeef1420638b00"
+  }
+}

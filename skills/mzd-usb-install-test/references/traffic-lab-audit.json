@@ -1,0 +1,14 @@
+[
+  {"disk":"data","path":"/data_persist/speedmap/speedmapd.lua","kit_member":"speedmap-kit/daemon/speedmapd.lua"},
+  {"disk":"data","path":"/data_persist/speedmap/speedmap-boot.sh","kit_member":"speedmap-kit/install/speedmap-boot.sh"},
+  {"disk":"data","path":"/data_persist/speedmap/speedmap-say.sh","kit_member":"speedmap-kit/daemon/speedmap-say.sh"},
+  {"disk":"data","path":"/data_persist/speedmap/hmi/speedmap.js","kit_member":"speedmap-kit/hmi/speedmap.js"},
+  {"disk":"data","path":"/data_persist/speedmap/speedmap-update.sh","kit_member":"speedmap-kit/update/speedmap-update.sh"},
+  {"disk":"data","path":"/data_persist/speedmap/speedmap-curl.sh","kit_member":"speedmap-kit/update/speedmap-curl.sh"},
+  {"disk":"data","path":"/data_persist/speedmap/runtime/bin/curl-tls","kit_member":"speedmap-kit/runtime/bin/curl-tls"},
+  {"disk":"data","path":"/data_persist/speedmap/speedmap-clock.so","kit_member":"speedmap-kit/update/speedmap-clock.so"},
+  {"disk":"data","path":"/data_persist/speedmap/speedmap.bin"},
+  {"disk":"data","path":"/data_persist/speedmap/version"},
+  {"disk":"data","path":"/data_persist/speedmap/disabled"},
+  {"disk":"data","path":"/data_persist/speedmap/installing"}
+]

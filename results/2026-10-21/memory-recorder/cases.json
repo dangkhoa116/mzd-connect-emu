@@ -1,0 +1,35 @@
+[
+  {
+    "case": "traffic-memory-1310",
+    "note": "Exploratory: kernel SPI warnings interleaved encoded frame120; Traffic image analyzer rejected the capture",
+    "recorder_sha256": "19eb9d29da00738d273af605e2b56412812826cb32e023163f5bcbf197396a64",
+    "guest_completed": true,
+    "opera_alive": true,
+    "host_wall_seconds": 179.5320348719979,
+    "mcu_reason": "unsupported-sfr-read",
+    "mcu_instructions": 163594900,
+    "spi_frames_each_way": 1367
+  },
+  {
+    "case": "traffic-memory-1310-final",
+    "note": "Exploratory: pressure/recovery captured; runtime snapshot predates final stop checkpoint",
+    "recorder_sha256": "3c798ec579e29c61a588e33740f3bb626a5f54ef5c962dddf3d7ca2674bd6f5f",
+    "guest_completed": true,
+    "opera_alive": true,
+    "host_wall_seconds": 177.62707216700073,
+    "mcu_reason": "unsupported-sfr-read",
+    "mcu_instructions": 163594900,
+    "spi_frames_each_way": 1370
+  },
+  {
+    "case": "traffic-memory-1310-verified",
+    "note": "Release source: sparse normal directory scans and explicit final stopped/checkpoint status",
+    "recorder_sha256": "d4251ac42388f1bd22ad74f03a1707808ea789b71e0678e2cfc1b682a7c8caba",
+    "guest_completed": true,
+    "opera_alive": true,
+    "host_wall_seconds": 177.60314481401292,
+    "mcu_reason": "unsupported-sfr-read",
+    "mcu_instructions": 163594900,
+    "spi_frames_each_way": 1362
+  }
+]

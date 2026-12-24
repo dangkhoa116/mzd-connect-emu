@@ -1,0 +1,52 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -321,8 +321,19 @@
+                 if (reg == 0x400) {
+                     s->mmu.table_base = values[i];
+                 }
+-            } else if (reg == 0x3800 && values[i] == 1) {
+-                s->pipe_2d = true;
++            } else if (reg == 0x3800 && values[i] <= 1) {
++                /* Selecting3D does not implement any3D drawing/state. */
++                s->pipe_2d = values[i] == 1;
++            } else if (reg == 0x380c && values[i] == 8) {
++                /* All supported2D writes commit synchronously to coherent
++                 * guest RAM. Flushing PE2D has no deferred dirty cache here. */
++            } else if (reg == 0x3808 && values[i] == 0x701) {
++                s->semaphore_token = values[i];
++                s->semaphore_valid = true;
++            } else if (s->pipe_2d && reg >= 0x1800 && reg < 0x1a00) {
++                /* Preserve PE10 filter coefficients; actual filtered draw
++                 * commands remain unsupported, never silently rasterized. */
++                s->filter_kernel[(reg - 0x1800) / 4] = values[i];
+             } else if (reg == 0x3804 && !(values[i] & ~0x7fu) &&
+                        (values[i] & 31) < 30) {
+                 s->irq_status |= 1u << (values[i] & 31);
+@@ -331,6 +342,15 @@
+                 return fe->result = CMU_FE_UNSUPPORTED;
+             }
+         }
++    } else if (header == 0x48000000) {
++        uint32_t token;
++        if (!cmu_gpu_fe_read(s, fe->pc + 4, &token) ||
++            !s->semaphore_valid || token != s->semaphore_token) {
++            return fe->result = CMU_FE_UNSUPPORTED;
++        }
++        /* FE1->PE7 can complete because supported2D work is synchronous. */
++        s->semaphore_valid = false;
++        bytes = 8;
+     } else if (header >> 27 == 4) {
+         Cmu2dResult result;
+         count = (header >> 8) & 255;
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -76,7 +76,8 @@
+     qemu_irq irq;
+     uint32_t irq_status, irq_mask;
+     unsigned vg_logs;
+-    bool draw_enabled, pipe_2d;
++    bool draw_enabled, pipe_2d, semaphore_valid;
++    uint32_t semaphore_token, filter_kernel[128];
+     Cmu2d draw;
+     CmuDrawTarget *draw_targets;
+     unsigned draw_count, draw_index, draw_logs;

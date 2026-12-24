@@ -1,0 +1,94 @@
+{
+  "scope": "Two diagnostic configurations; physical timing uncalibrated",
+  "before": {
+    "session_id": "5c819a9a3dc24b788bde1e00c70cb2e3",
+    "startup_diagnostics": true,
+    "silent_guard_frames": 0,
+    "detected_3k_bursts": 12,
+    "accepted_commands_across_two_boots": 13,
+    "output_binary_sha256": "c3a5284068849822266d55f57a77423aa84e20581727c69f7014c9b23eee2ef5"
+  },
+  "after": {
+    "session_id": "6c89278be9af4d24a78e77cc905276c4",
+    "startup_diagnostics": false,
+    "silent_guard_frames": 8192,
+    "detected_3k_bursts": 13,
+    "output_binary_sha256": "a37975d2c76d9796190260bacc3ba4fa90caf9a94868a9c22f1b3e542929869c",
+    "checker_sha256": "ba3f765e218a2fa8b54a16d346396b34901c5a46b6e023f9e965fa4d34a403f5",
+    "window_ms": 10,
+    "hop_ms": 10,
+    "threshold_pcm16": 1500,
+    "slice_boundaries": [
+      0,
+      5292000,
+      6624800
+    ],
+    "events": [
+      {
+        "first_frame": 14553,
+        "last_frame": 15435,
+        "peak_min_channel_amplitude": 3999.35
+      },
+      {
+        "first_frame": 625338,
+        "last_frame": 626220,
+        "peak_min_channel_amplitude": 4025.33
+      },
+      {
+        "first_frame": 1293012,
+        "last_frame": 1294335,
+        "peak_min_channel_amplitude": 3916.9
+      },
+      {
+        "first_frame": 1929375,
+        "last_frame": 1930257,
+        "peak_min_channel_amplitude": 3993.58
+      },
+      {
+        "first_frame": 1959804,
+        "last_frame": 1961127,
+        "peak_min_channel_amplitude": 3999.35
+      },
+      {
+        "first_frame": 2477538,
+        "last_frame": 2478420,
+        "peak_min_channel_amplitude": 4040.44
+      },
+      {
+        "first_frame": 3042018,
+        "last_frame": 3042900,
+        "peak_min_channel_amplitude": 4016.14
+      },
+      {
+        "first_frame": 3628548,
+        "last_frame": 3629430,
+        "peak_min_channel_amplitude": 3999.59
+      },
+      {
+        "first_frame": 3711015,
+        "last_frame": 3712338,
+        "peak_min_channel_amplitude": 3999.35
+      },
+      {
+        "first_frame": 4317831,
+        "last_frame": 4318713,
+        "peak_min_channel_amplitude": 4005.34
+      },
+      {
+        "first_frame": 4988592,
+        "last_frame": 4989915,
+        "peak_min_channel_amplitude": 4061.2
+      },
+      {
+        "first_frame": 5628924,
+        "last_frame": 5629806,
+        "peak_min_channel_amplitude": 3941.34
+      },
+      {
+        "first_frame": 5655825,
+        "last_frame": 5656707,
+        "peak_min_channel_amplitude": 3999.35
+      }
+    ]
+  }
+}

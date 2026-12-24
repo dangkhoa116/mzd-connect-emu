@@ -1,0 +1,469 @@
+{
+  "session_id": "83e628749f894336a06fe113f6a61636",
+  "tool_count": 39,
+  "initial": {
+    "generation": "83e628749f894336a06fe113f6a61636:0598d024-d43a-4083-a3fd-646f1ef402a8",
+    "cursor": 0,
+    "guidance": null,
+    "counters": {
+      "display": 0,
+      "text_chunks": 0,
+      "committed": 0,
+      "invalid": 0,
+      "mismatch": 0,
+      "expired": 0,
+      "wire_gap": 0
+    },
+    "retained_events": 0,
+    "source": "original-vim-vip",
+    "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+    "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+    "last_wire_ms": null,
+    "pair_pending": false,
+    "physical_hud_verified": false
+  },
+  "cases": {
+    "right": {
+      "state": {
+        "generation": "83e628749f894336a06fe113f6a61636:0598d024-d43a-4083-a3fd-646f1ef402a8",
+        "cursor": 4,
+        "guidance": {
+          "type": "guidance",
+          "schema": 2,
+          "distance_encoding": "display",
+          "icon": 3,
+          "distance": 150.0,
+          "unit": 1,
+          "speed_limit": 60,
+          "speed_unit": 1,
+          "sync": 1,
+          "road": "EMU HUD TEST",
+          "clear": false,
+          "wire": {
+            "icon": 3,
+            "distance_raw": 1500,
+            "unit": 1,
+            "speed_limit": 60,
+            "speed_unit": 1,
+            "sync": 1
+          },
+          "profile": "cmu150-vn-sender-tenths",
+          "physical_scaling_verified": false
+        },
+        "counters": {
+          "display": 1,
+          "text_chunks": 3,
+          "committed": 1,
+          "invalid": 0,
+          "mismatch": 0,
+          "expired": 0,
+          "wire_gap": 0
+        },
+        "retained_events": 2,
+        "source": "original-vim-vip",
+        "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+        "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+        "last_wire_ms": 39661,
+        "pair_pending": false,
+        "physical_hud_verified": false
+      },
+      "setter_callback_results": [
+        100,
+        100
+      ]
+    },
+    "left": {
+      "state": {
+        "generation": "83e628749f894336a06fe113f6a61636:0598d024-d43a-4083-a3fd-646f1ef402a8",
+        "cursor": 8,
+        "guidance": {
+          "type": "guidance",
+          "schema": 2,
+          "distance_encoding": "display",
+          "icon": 2,
+          "distance": 150.0,
+          "unit": 1,
+          "speed_limit": 60,
+          "speed_unit": 1,
+          "sync": 2,
+          "road": "EMU HUD TEST",
+          "clear": false,
+          "wire": {
+            "icon": 2,
+            "distance_raw": 1500,
+            "unit": 1,
+            "speed_limit": 60,
+            "speed_unit": 1,
+            "sync": 2
+          },
+          "profile": "cmu150-vn-sender-tenths",
+          "physical_scaling_verified": false
+        },
+        "counters": {
+          "display": 2,
+          "text_chunks": 6,
+          "committed": 2,
+          "invalid": 0,
+          "mismatch": 0,
+          "expired": 0,
+          "wire_gap": 0
+        },
+        "retained_events": 4,
+        "source": "original-vim-vip",
+        "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+        "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+        "last_wire_ms": 53562,
+        "pair_pending": false,
+        "physical_hud_verified": false
+      },
+      "setter_callback_results": [
+        100,
+        100
+      ]
+    },
+    "long": {
+      "state": {
+        "generation": "83e628749f894336a06fe113f6a61636:0598d024-d43a-4083-a3fd-646f1ef402a8",
+        "cursor": 14,
+        "guidance": {
+          "type": "guidance",
+          "schema": 2,
+          "distance_encoding": "display",
+          "icon": 3,
+          "distance": 1.5,
+          "unit": 3,
+          "speed_limit": 60,
+          "speed_unit": 1,
+          "sync": 4,
+          "road": "Duong Nguyen Van Linh",
+          "clear": false,
+          "wire": {
+            "icon": 3,
+            "distance_raw": 15,
+            "unit": 3,
+            "speed_limit": 60,
+            "speed_unit": 1,
+            "sync": 4
+          },
+          "profile": "cmu150-vn-sender-tenths",
+          "physical_scaling_verified": false
+        },
+        "counters": {
+          "display": 3,
+          "text_chunks": 11,
+          "committed": 3,
+          "invalid": 0,
+          "mismatch": 0,
+          "expired": 0,
+          "wire_gap": 0
+        },
+        "retained_events": 6,
+        "source": "original-vim-vip",
+        "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+        "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+        "last_wire_ms": 67741,
+        "pair_pending": false,
+        "physical_hud_verified": false
+      },
+      "setter_callback_results": [
+        100,
+        100
+      ]
+    },
+    "unicode": {
+      "state": {
+        "generation": "83e628749f894336a06fe113f6a61636:0598d024-d43a-4083-a3fd-646f1ef402a8",
+        "cursor": 18,
+        "guidance": {
+          "type": "guidance",
+          "schema": 2,
+          "distance_encoding": "display",
+          "icon": 3,
+          "distance": 150.0,
+          "unit": 1,
+          "speed_limit": 60,
+          "speed_unit": 1,
+          "sync": 6,
+          "road": "Đường \"A\" \\ B",
+          "clear": false,
+          "wire": {
+            "icon": 3,
+            "distance_raw": 1500,
+            "unit": 1,
+            "speed_limit": 60,
+            "speed_unit": 1,
+            "sync": 6
+          },
+          "profile": "cmu150-vn-sender-tenths",
+          "physical_scaling_verified": false
+        },
+        "counters": {
+          "display": 4,
+          "text_chunks": 14,
+          "committed": 4,
+          "invalid": 0,
+          "mismatch": 0,
+          "expired": 0,
+          "wire_gap": 0
+        },
+        "retained_events": 8,
+        "source": "original-vim-vip",
+        "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+        "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+        "last_wire_ms": 82611,
+        "pair_pending": false,
+        "physical_hud_verified": false
+      },
+      "setter_callback_results": [
+        100,
+        100
+      ]
+    },
+    "roundabout": {
+      "state": {
+        "generation": "83e628749f894336a06fe113f6a61636:0598d024-d43a-4083-a3fd-646f1ef402a8",
+        "cursor": 22,
+        "guidance": {
+          "type": "guidance",
+          "schema": 2,
+          "distance_encoding": "display",
+          "icon": 40,
+          "distance": 150.0,
+          "unit": 1,
+          "speed_limit": 60,
+          "speed_unit": 1,
+          "sync": 7,
+          "road": "EMU HUD TEST",
+          "clear": false,
+          "wire": {
+            "icon": 40,
+            "distance_raw": 1500,
+            "unit": 1,
+            "speed_limit": 60,
+            "speed_unit": 1,
+            "sync": 7
+          },
+          "profile": "cmu150-vn-sender-tenths",
+          "physical_scaling_verified": false
+        },
+        "counters": {
+          "display": 5,
+          "text_chunks": 17,
+          "committed": 5,
+          "invalid": 0,
+          "mismatch": 0,
+          "expired": 0,
+          "wire_gap": 0
+        },
+        "retained_events": 10,
+        "source": "original-vim-vip",
+        "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+        "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+        "last_wire_ms": 97491,
+        "pair_pending": false,
+        "physical_hud_verified": false
+      },
+      "setter_callback_results": [
+        100,
+        100
+      ]
+    },
+    "mismatch": {
+      "state": {
+        "generation": "83e628749f894336a06fe113f6a61636:0598d024-d43a-4083-a3fd-646f1ef402a8",
+        "cursor": 26,
+        "guidance": {
+          "type": "guidance",
+          "schema": 2,
+          "distance_encoding": "display",
+          "icon": 40,
+          "distance": 150.0,
+          "unit": 1,
+          "speed_limit": 60,
+          "speed_unit": 1,
+          "sync": 7,
+          "road": "EMU HUD TEST",
+          "clear": false,
+          "wire": {
+            "icon": 40,
+            "distance_raw": 1500,
+            "unit": 1,
+            "speed_limit": 60,
+            "speed_unit": 1,
+            "sync": 7
+          },
+          "profile": "cmu150-vn-sender-tenths",
+          "physical_scaling_verified": false
+        },
+        "counters": {
+          "display": 6,
+          "text_chunks": 20,
+          "committed": 5,
+          "invalid": 0,
+          "mismatch": 1,
+          "expired": 0,
+          "wire_gap": 0
+        },
+        "retained_events": 12,
+        "source": "original-vim-vip",
+        "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+        "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+        "last_wire_ms": 112371,
+        "pair_pending": true,
+        "physical_hud_verified": false
+      },
+      "setter_callback_results": [
+        100,
+        100
+      ]
+    },
+    "clear": {
+      "state": {
+        "generation": "83e628749f894336a06fe113f6a61636:0598d024-d43a-4083-a3fd-646f1ef402a8",
+        "cursor": 28,
+        "guidance": {
+          "type": "guidance",
+          "schema": 2,
+          "distance_encoding": "display",
+          "icon": 0,
+          "distance": 0.0,
+          "unit": 0,
+          "speed_limit": 0,
+          "speed_unit": 0,
+          "sync": 3,
+          "road": " ",
+          "clear": true,
+          "wire": {
+            "icon": 0,
+            "distance_raw": 0,
+            "unit": 0,
+            "speed_limit": 0,
+            "speed_unit": 0,
+            "sync": 3
+          },
+          "profile": "cmu150-vn-sender-tenths",
+          "physical_scaling_verified": false
+        },
+        "counters": {
+          "display": 7,
+          "text_chunks": 21,
+          "committed": 6,
+          "invalid": 0,
+          "mismatch": 1,
+          "expired": 1,
+          "wire_gap": 0
+        },
+        "retained_events": 14,
+        "source": "original-vim-vip",
+        "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+        "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+        "last_wire_ms": 126761,
+        "pair_pending": false,
+        "physical_hud_verified": false
+      },
+      "setter_callback_results": [
+        100,
+        100
+      ]
+    }
+  },
+  "original_equipment_getter": {
+    "present": 1,
+    "absent": 0,
+    "verified_from_original_callbacks": true
+  },
+  "reboot": {
+    "boot_ids": [
+      "0598d024-d43a-4083-a3fd-646f1ef402a8",
+      "20d5ccd4-8b0d-4b19-ba21-98029a6569be"
+    ],
+    "boot_count": 2,
+    "qemu_reset_count": 1,
+    "stopped": true
+  },
+  "after_reboot": {
+    "hud": {
+      "generation": "83e628749f894336a06fe113f6a61636:20d5ccd4-8b0d-4b19-ba21-98029a6569be",
+      "cursor": 0,
+      "guidance": null,
+      "counters": {
+        "display": 0,
+        "text_chunks": 0,
+        "committed": 0,
+        "invalid": 0,
+        "mismatch": 0,
+        "expired": 0,
+        "wire_gap": 0
+      },
+      "retained_events": 0,
+      "source": "original-vim-vip",
+      "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+      "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+      "last_wire_ms": null,
+      "pair_pending": false,
+      "physical_hud_verified": false
+    },
+    "cursor": {
+      "generation": "83e628749f894336a06fe113f6a61636:20d5ccd4-8b0d-4b19-ba21-98029a6569be",
+      "events": [],
+      "next_cursor": 0,
+      "history_lost": false,
+      "cursor_reset_required": true
+    }
+  },
+  "check_completed": true,
+  "installed_app_source": false,
+  "physical_hud_verified": false,
+  "invalid_sync": {
+    "requested_text_sync": 8,
+    "mcp_error": true,
+    "setter_callback_results": [
+      100,
+      0
+    ],
+    "previous_complete_guidance_preserved": true,
+    "state": {
+      "generation": "83e628749f894336a06fe113f6a61636:0598d024-d43a-4083-a3fd-646f1ef402a8",
+      "cursor": 28,
+      "guidance": {
+        "type": "guidance",
+        "schema": 2,
+        "distance_encoding": "display",
+        "icon": 0,
+        "distance": 0.0,
+        "unit": 0,
+        "speed_limit": 0,
+        "speed_unit": 0,
+        "sync": 3,
+        "road": " ",
+        "clear": true,
+        "wire": {
+          "icon": 0,
+          "distance_raw": 0,
+          "unit": 0,
+          "speed_limit": 0,
+          "speed_unit": 0,
+          "sync": 3
+        },
+        "profile": "cmu150-vn-sender-tenths",
+        "physical_scaling_verified": false
+      },
+      "counters": {
+        "display": 7,
+        "text_chunks": 21,
+        "committed": 6,
+        "invalid": 0,
+        "mismatch": 1,
+        "expired": 1,
+        "wire_gap": 0
+      },
+      "retained_events": 14,
+      "source": "original-vim-vip",
+      "scope": "Modeled receiver of OEM-serialized packets; ECU font/physics/timing unverified",
+      "pairing_policy": "same sync, ordered text chunks, 2 s gap bound; modeled, not ECU code",
+      "last_wire_ms": 126761,
+      "pair_pending": false,
+      "physical_hud_verified": false
+    }
+  }
+}

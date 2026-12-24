@@ -1,0 +1,29 @@
+{
+  "session_id": "6c89278be9af4d24a78e77cc905276c4",
+  "kit_sha256": "84b6b53af6311fea6e7d571190d9c2894961bd133c22d89065e2479d2b1a7edd",
+  "automatic_beep_enabled": false,
+  "probe_reply_sha256": "4e94d4064adee4eec01137a468d65978646ec381dc4591dcf900d57787547e0b",
+  "raw_player_disabled": true,
+  "feed_restored_and_producer_resumed": true,
+  "native_service_running": true,
+  "snapshots": [
+    {
+      "source": "1794558596572878973-vehicle_status-private.log",
+      "sha256": "2a90a1365863c2b2d23923198c9bce31e89143c1777e01fa49c2b86bb78d0338",
+      "MCU_commands": 5,
+      "HMI_requests": 1,
+      "modeled_output_count": 5
+    },
+    {
+      "source": "1794558672017098948-vehicle_status-private.log",
+      "sha256": "bdf9844dd9992d6d4a47e59160387705fd6d1330e2ea3f515a33b6e115e01672",
+      "MCU_commands": 5,
+      "HMI_requests": 1,
+      "modeled_output_count": 5
+    }
+  ],
+  "new_HMI_requests": 0,
+  "new_MCU_commands": 0,
+  "new_modeled_beeps": 0,
+  "integration_uses_same_profile": true
+}

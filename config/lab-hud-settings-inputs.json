@@ -1,0 +1,16 @@
+{
+  "jci/navi/svcjcinavi.so": "1e03cc02e78f5b70186857d85d8b8f2d8d4fb740626d089bb27a32bcea8028e8",
+  "jci/lib/libjcisettings_client.so": "cd86e501475a619d3b15a382dc10666e09d6be448e7a92f56e7f5c20886a1099",
+  "jci/settings/svc-com-jci-cpp-settings.so": "be34983c359089f75106fa0a5d8902ffbc8bdc54170c70ee6bb9c2d07fd975c3",
+  "jci/settings/svcjciblmsettings.so": "84e9a9f4952b14ff9560bc1f6bcd63659ab92d8491f02b0c3a0bf0d82e93b838",
+  "jci/lds/svcjcilds.so": "0009af4c01d7628a0be491212ca6d73cfd3210b564b97446111435e3bac6a7ea",
+  "jci/time/svcjcitime.so": "3c828e27fac59a2b2e686908c62afad380726757c00bb7a65db670554696eca9",
+  "jci/time/svcjciblmtime.so": "f06789afd378aa164aa9f6322be2c0ddff3fd893768e858088f9676c7e9e8a2f",
+  "jci/lib/libjcinavi_ihu_client.so": "6fa9b27bb846a31f71b0dbe2d726692ce7d144cef4ce4e40a1333408b90ac9b9",
+  "jci/mmui/uia/libjciuiavehsettings.so": "91d79664f19f7a078b8101955779745c6ee30e6eafe18f1035759044f4727c00",
+  "jci/settings/configurations/blm_settings-system.xml": "a8aaa9a519f25342fa8a147ea6c9920ea6b587dec7210aa538bcc7ec8445e758",
+  "jci/sm/sm.conf": "fa3484d7c644393ab6cb083990e483201129a207e7755459296dde8ec82a4d84",
+  "jci/scripts/stage_2.sh": "2ec71fc955d0107a6e90d1ab4e6f00c9438b56d3e621ef018d57c8ef07bfae7f",
+  "jci/scripts/stage_3.sh": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf",
+  "jci/scripts/stage_navi.sh": "2ec71fc955d0107a6e90d1ab4e6f00c9438b56d3e621ef018d57c8ef07bfae7f"
+}

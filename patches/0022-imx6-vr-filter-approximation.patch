@@ -1,0 +1,97 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -351,25 +351,27 @@
+     m->committed++;
+ }
+ 
+-/* Documented logical unit-copy only; no general FIR or precise prefetch model.
++/* The documented logical unit copy, or (approx) the scaled FIR with assumed
++ * edges and rounding; no precise prefetch model.
+  * Pin both complete spans before any source read; canonical offsets prevent
+  * physical aliases, and all preparations/reads precede any helper commit.
+  */
+-static Cmu2dResult cmu_gpu_vr_unit_copy(CmuGpuResetProbe *s, unsigned axis,
+-                                       const CmuFilterPlan *plan)
++static Cmu2dResult cmu_gpu_vr_execute(CmuGpuResetProbe *s, unsigned axis,
++                                      const CmuFilterPlan *plan, bool approx)
+ {
+     CmuVRCopyMemory m = {.plan = *plan};
+     Cmu2dResult result = CMU_2D_BAD_ACCESS;
+     if (cmu_gpu_pin_pixels(s, plan->source_start, plan->source_limit - plan->source_start, &m.source) &&
+         cmu_gpu_pin_pixels(s, plan->target_start, plan->target_limit - plan->target_start, &m.target)) {
+-        result = cmu_filter_unit_copy(&s->filter, &s->draw, axis,
+-                                     cmu_gpu_vr_read, cmu_gpu_vr_prepare,
+-                                     cmu_gpu_vr_commit, &m);
++        result = (approx ? cmu_filter_approx : cmu_filter_unit_copy)(
++            &s->filter, &s->draw, axis, cmu_gpu_vr_read, cmu_gpu_vr_prepare,
++            cmu_gpu_vr_commit, &m);
+     }
+     if (s->copy_logs++ < 32) {
+-        fprintf(stderr, "CMU GPU%u filter-copy: result=%u pixels=%u pc=0x%08x axis=%u"
++        fprintf(stderr, "CMU GPU%u %s: result=%u pixels=%u pc=0x%08x axis=%u"
+                 " src=0x%08x dst=0x%08x source_rect=%u,%u,%u,%u target_rect=%u,%u,%u,%u\n",
+-                s->core, result, m.committed, s->fe.pc, axis, plan->source, plan->destination,
++                s->core, approx ? "filter-approx" : "filter-copy", result,
++                m.committed, s->fe.pc, axis, plan->source, plan->destination,
+                 plan->source_left, plan->source_top, plan->source_left + plan->source_width,
+                 plan->source_top + plan->source_height,
+                 plan->target_left, plan->target_top, plan->target_left + plan->target_width,
+@@ -395,8 +397,10 @@
+                              cmu_2d_reg(&s->draw, 0x1228)) & 0x80000000)) {
+         result = cmu_filter_plan(&s->filter, &s->draw, axis, &plan);
+     }
+-    if (result == CMU_2D_OK && s->unit_copy_enabled) {
+-        result = cmu_gpu_vr_unit_copy(s, axis, &plan);
++    bool approx = plan.scale != 0x10000;
++    if (result == CMU_2D_OK &&
++        (approx ? s->filter_approx_enabled : s->unit_copy_enabled)) {
++        result = cmu_gpu_vr_execute(s, axis, &plan, approx);
+         if (result == CMU_2D_OK) {
+             return CMU_FE_RUN; /* Caller must advance this LOAD_STATE normally. */
+         }
+@@ -958,6 +962,10 @@
+     DeviceState *mpcore = DEVICE(&s->a9mpcore);
+     DeviceState *gic;
+ 
++    if (s->cmu_gpu_vr_filter_approx && !s->cmu_gpu_2d_draw_probe) {
++        error_setg(errp, "cmu-gpu-vr-filter-approx requires cmu-gpu-2d-draw-probe");
++        return;
++    }
+     if (s->cmu_gpu_vr_unit_copy_probe && !s->cmu_gpu_2d_draw_probe) {
+         error_setg(errp, "cmu-gpu-vr-unit-copy-probe requires cmu-gpu-2d-draw-probe");
+         return;
+@@ -1339,6 +1347,7 @@
+                 i == 1 ? s->cmu_gpu_2d_model_probe : 0;
+             s->cmu_gpu[i].draw_enabled = i == 1 && s->cmu_gpu_2d_draw_probe;
+             s->cmu_gpu[i].unit_copy_enabled = i == 1 && s->cmu_gpu_vr_unit_copy_probe;
++            s->cmu_gpu[i].filter_approx_enabled = i == 1 && s->cmu_gpu_vr_filter_approx;
+             s->cmu_gpu[i].pixel_ram = ms->ram;
+             cmu_2d_init(&s->cmu_gpu[i].draw, s->cmu_gpu_2d_pe20_probe);
+             cmu_filter_init(&s->cmu_gpu[i].filter);
+@@ -1397,6 +1406,8 @@
+                      cmu_gpu_2d_draw_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-vr-unit-copy-probe", FslIMX6State,
+                      cmu_gpu_vr_unit_copy_probe, false),
++    DEFINE_PROP_BOOL("cmu-gpu-vr-filter-approx", FslIMX6State,
++                     cmu_gpu_vr_filter_approx, false),
+     DEFINE_PROP_BOOL("cmu-ipu-scanout-probe", FslIMX6State,
+                      cmu_ipu_scanout_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-vg-control-probe", FslIMX6State,
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -79,6 +79,7 @@
+     unsigned vg_logs;
+     bool draw_enabled, pipe_2d, semaphore_valid;
+     bool unit_copy_enabled;
++    bool filter_approx_enabled;
+     MemoryRegion *pixel_ram;
+     unsigned copy_logs;
+     bool event_control_enabled;
+@@ -132,6 +133,7 @@
+     bool               cmu_gpu_vg_control_probe, cmu_gpu_2d_draw_probe;
+     bool               cmu_gpu_event_control_probe;
+     bool               cmu_gpu_vr_unit_copy_probe;
++    bool               cmu_gpu_vr_filter_approx;
+     CmuGpuResetProbe   cmu_gpu[3];
+     bool               cmu_ipu_scanout_probe;
+     CmuIpuProbe        cmu_ipu;

@@ -1,0 +1,230 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -244,22 +244,55 @@
+  * but virtual pixel buffers are rejected before reads/writes to avoid hidden
+  * physical aliases. Prepared RAM references remain pinned under the BQL.
+  */
++/* Pixel buffers must be a linear, writable view of canonical machine RAM.
++ * Numerical DRAM addresses alone do not exclude MMIO/ROM/readonly aliases.
++ * References are held under the BQL until all callbacks have completed.
++ */
++static bool cmu_gpu_pin_pixels(CmuGpuResetProbe *s, uint64_t address,
++                               uint64_t size, MemoryRegionSection *out)
++{
++    MemoryRegionSection section;
++    *out = (MemoryRegionSection){0};
++    if (!size || address < 0x10000000 || address >= 0x50000000 ||
++        size > 0x50000000 - address || !s->pixel_ram) {
++        return false;
++    }
++    section = memory_region_find(get_system_memory(), address, size);
++    if (!section.mr) {
++        return false;
++    }
++    if (section.mr != s->pixel_ram || section.readonly ||
++        !memory_region_is_ram(section.mr) || memory_region_is_rom(section.mr) ||
++        memory_region_is_ram_device(section.mr) || memory_region_is_protected(section.mr) ||
++        section.offset_within_address_space != address ||
++        section.offset_within_region != address - 0x10000000 ||
++        !int128_ge(section.size, int128_make64(size))) {
++        memory_region_unref(section.mr);
++        return false;
++    }
++    *out = section;
++    return true;
++}
++
++static bool cmu_gpu_draw_ram_read(void *opaque, uint32_t address,
++                                  void *data, size_t size)
++{
++    MemoryRegionSection section;
++    if (!cmu_gpu_pin_pixels(opaque, address, size, &section)) {
++        return false;
++    }
++    memcpy(data, memory_region_get_ram_ptr(section.mr) + section.offset_within_region, size);
++    memory_region_unref(section.mr);
++    return true;
++}
++
+ static bool cmu_gpu_draw_prepare(void *opaque, uint32_t address, size_t size)
+ {
+     CmuGpuResetProbe *s = opaque;
+     MemoryRegionSection section;
+     CmuDrawTarget *target;
+-    if (s->draw_count == CMU_2D_MAX_PIXELS || address < 0x10000000 ||
+-        (uint64_t)address + size > 0x50000000) {
+-        return false;
+-    }
+-    section = memory_region_find(get_system_memory(), address, size);
+-    if (!section.mr) {
+-        return false;
+-    }
+-    if (!memory_region_is_ram(section.mr) || memory_region_is_rom(section.mr) ||
+-        !int128_ge(section.size, int128_make64(size))) {
+-        memory_region_unref(section.mr);
++    if (s->draw_count == CMU_2D_MAX_PIXELS ||
++        !cmu_gpu_pin_pixels(s, address, size, &section)) {
+         return false;
+     }
+     target = &s->draw_targets[s->draw_count++];
+@@ -283,6 +316,74 @@
+         target->pointer - memory_region_get_ram_ptr(target->mr), write->bytes);
+ }
+ 
++typedef struct CmuVRCopyMemory {
++    MemoryRegionSection source, target;
++    CmuFilterPlan plan;
++    unsigned committed;
++} CmuVRCopyMemory;
++
++static bool cmu_gpu_vr_read(void *opaque, uint32_t address, void *data, size_t size)
++{
++    CmuVRCopyMemory *m = opaque;
++    if (address < m->plan.source_start || (uint64_t)address + size > m->plan.source_limit) {
++        return false;
++    }
++    uint64_t offset = m->source.offset_within_region +
++                      ((uint64_t)address - m->plan.source_start);
++    memcpy(data, memory_region_get_ram_ptr(m->source.mr) + offset, size);
++    return true;
++}
++
++static bool cmu_gpu_vr_prepare(void *opaque, uint32_t address, size_t size)
++{
++    CmuVRCopyMemory *m = opaque;
++    return address >= m->plan.target_start &&
++           (uint64_t)address + size <= m->plan.target_limit;
++}
++
++static void cmu_gpu_vr_commit(void *opaque, const Cmu2dWrite *write)
++{
++    CmuVRCopyMemory *m = opaque;
++    uint64_t offset = m->target.offset_within_region + write->address - m->plan.target_start;
++    assert(write->bytes == 4);
++    stl_le_p(memory_region_get_ram_ptr(m->target.mr) + offset, write->value);
++    memory_region_set_dirty(m->target.mr, offset, write->bytes);
++    m->committed++;
++}
++
++/* Documented logical unit-copy only; no general FIR or precise prefetch model.
++ * Pin both complete spans before any source read; canonical offsets prevent
++ * physical aliases, and all preparations/reads precede any helper commit.
++ */
++static Cmu2dResult cmu_gpu_vr_unit_copy(CmuGpuResetProbe *s, unsigned axis,
++                                       const CmuFilterPlan *plan)
++{
++    CmuVRCopyMemory m = {.plan = *plan};
++    Cmu2dResult result = CMU_2D_BAD_ACCESS;
++    if (cmu_gpu_pin_pixels(s, plan->source_start, plan->source_limit - plan->source_start, &m.source) &&
++        cmu_gpu_pin_pixels(s, plan->target_start, plan->target_limit - plan->target_start, &m.target)) {
++        result = cmu_filter_unit_copy(&s->filter, &s->draw, axis,
++                                     cmu_gpu_vr_read, cmu_gpu_vr_prepare,
++                                     cmu_gpu_vr_commit, &m);
++    }
++    if (s->copy_logs++ < 32) {
++        fprintf(stderr, "CMU GPU%u filter-copy: result=%u pixels=%u pc=0x%08x axis=%u"
++                " src=0x%08x dst=0x%08x source_rect=%u,%u,%u,%u target_rect=%u,%u,%u,%u\n",
++                s->core, result, m.committed, s->fe.pc, axis, plan->source, plan->destination,
++                plan->source_left, plan->source_top, plan->source_left + plan->source_width,
++                plan->source_top + plan->source_height,
++                plan->target_left, plan->target_top, plan->target_left + plan->target_width,
++                plan->target_top + plan->target_height);
++    }
++    if (m.source.mr) {
++        memory_region_unref(m.source.mr);
++    }
++    if (m.target.mr) {
++        memory_region_unref(m.target.mr);
++    }
++    return result;
++}
++
+ /* Decode recognized VR geometry, but never execute unresolved filtering.
+  * All kicks stop before later EVENT/END; no source/target RAM is accessed.
+  */
+@@ -293,6 +394,15 @@
+     if (s->draw_enabled && !((cmu_2d_reg(&s->draw, 0x1200) |
+                              cmu_2d_reg(&s->draw, 0x1228)) & 0x80000000)) {
+         result = cmu_filter_plan(&s->filter, &s->draw, axis, &plan);
++    }
++    if (result == CMU_2D_OK && s->unit_copy_enabled) {
++        result = cmu_gpu_vr_unit_copy(s, axis, &plan);
++        if (result == CMU_2D_OK) {
++            return CMU_FE_RUN; /* Caller must advance this LOAD_STATE normally. */
++        }
++        if (result == CMU_2D_BAD_ACCESS) {
++            return s->fe.result = CMU_FE_BAD_FETCH;
++        }
+     }
+     if (s->filter_logs++ < 32) {
+         fprintf(stderr, "CMU GPU%u filter: decoded=%u execute=unsupported pixels=0"
+@@ -370,7 +480,9 @@
+                 if (values[i] & 8) {
+                     continue; /* Active-low START_MASK: no kick. */
+                 }
+-                return cmu_gpu_filter_stop(s, values[i] & 3);
++                if (cmu_gpu_filter_stop(s, values[i] & 3) != CMU_FE_RUN) {
++                    return fe->result;
++                }
+             } else if (s->pipe_2d && cmu_filter_state(&s->filter, reg, values[i])) {
+                 /* State decoding never implies executable pixel support. */
+             } else if (s->pipe_2d && reg >= 0x1934 && reg < 0x1a00) {
+@@ -414,7 +526,7 @@
+         s->draw_count = s->draw_index = 0;
+         s->draw_targets = g_new(CmuDrawTarget, CMU_2D_MAX_PIXELS);
+         result = cmu_2d_draw(&s->draw, header, values, count * 2,
+-                              cmu_gpu_phys_read, cmu_gpu_draw_prepare,
++                              cmu_gpu_draw_ram_read, cmu_gpu_draw_prepare,
+                               cmu_gpu_draw_commit, s);
+         if (s->draw_logs++ < 32) {
+             fprintf(stderr, "CMU GPU%u draw: result=%u pixels=%u pc=0x%08x"
+@@ -845,6 +957,11 @@
+     unsigned int smp_cpus = ms->smp.cpus;
+     DeviceState *mpcore = DEVICE(&s->a9mpcore);
+     DeviceState *gic;
++
++    if (s->cmu_gpu_vr_unit_copy_probe && !s->cmu_gpu_2d_draw_probe) {
++        error_setg(errp, "cmu-gpu-vr-unit-copy-probe requires cmu-gpu-2d-draw-probe");
++        return;
++    }
+ 
+     if (smp_cpus > FSL_IMX6_NUM_CPUS) {
+         error_setg(errp, "%s: Only %d CPUs are supported (%d requested)",
+@@ -1221,6 +1338,8 @@
+             s->cmu_gpu[i].chip_model_probe =
+                 i == 1 ? s->cmu_gpu_2d_model_probe : 0;
+             s->cmu_gpu[i].draw_enabled = i == 1 && s->cmu_gpu_2d_draw_probe;
++            s->cmu_gpu[i].unit_copy_enabled = i == 1 && s->cmu_gpu_vr_unit_copy_probe;
++            s->cmu_gpu[i].pixel_ram = ms->ram;
+             cmu_2d_init(&s->cmu_gpu[i].draw, s->cmu_gpu_2d_pe20_probe);
+             cmu_filter_init(&s->cmu_gpu[i].filter);
+             s->cmu_gpu[i].features_probe = i == 1 ? s->cmu_gpu_2d_features_probe : 0;
+@@ -1276,6 +1395,8 @@
+                      cmu_gpu_2d_pe20_probe, true),
+     DEFINE_PROP_BOOL("cmu-gpu-2d-draw-probe", FslIMX6State,
+                      cmu_gpu_2d_draw_probe, false),
++    DEFINE_PROP_BOOL("cmu-gpu-vr-unit-copy-probe", FslIMX6State,
++                     cmu_gpu_vr_unit_copy_probe, false),
+     DEFINE_PROP_BOOL("cmu-ipu-scanout-probe", FslIMX6State,
+                      cmu_ipu_scanout_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-vg-control-probe", FslIMX6State,
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -78,6 +78,9 @@
+     uint32_t irq_status, irq_mask;
+     unsigned vg_logs;
+     bool draw_enabled, pipe_2d, semaphore_valid;
++    bool unit_copy_enabled;
++    MemoryRegion *pixel_ram;
++    unsigned copy_logs;
+     bool event_control_enabled;
+     uint32_t semaphore_token, filter_kernel[128];
+     Cmu2d draw;
+@@ -128,6 +131,7 @@
+     bool               cmu_gpu_2d_pe20_probe, cmu_gpu_2d_captured_setup_probe;
+     bool               cmu_gpu_vg_control_probe, cmu_gpu_2d_draw_probe;
+     bool               cmu_gpu_event_control_probe;
++    bool               cmu_gpu_vr_unit_copy_probe;
+     CmuGpuResetProbe   cmu_gpu[3];
+     bool               cmu_ipu_scanout_probe;
+     CmuIpuProbe        cmu_ipu;

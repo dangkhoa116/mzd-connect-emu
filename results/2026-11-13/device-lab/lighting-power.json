@@ -1,0 +1,177 @@
+{
+  "observations": [
+    {
+      "source_sha256": "8972b097049d9c96d91b6b3b794f8f665f552c7b0115d70ace1aecf939430734",
+      "source": "1794512704748838504-vehicle_status-private.log",
+      "pin": 0,
+      "original_day_night": 3,
+      "adapter_events": 1,
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "DisplayDayNight": {
+        "status": 100,
+        "value": 1
+      },
+      "DisplayDayNight_VBS": {
+        "status": 219,
+        "value_accepted": false
+      },
+      "kernel_s2idle_entry_exit_observed": false
+    },
+    {
+      "source_sha256": "1f70ea0b0ee0e474e5bae289639b05c51b3187ecab0d54453927ce78bc5cae30",
+      "source": "1794512710262650703-vehicle_status-private.log",
+      "pin": 1,
+      "original_day_night": 2,
+      "adapter_events": 2,
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "DisplayDayNight": {
+        "status": 100,
+        "value": 1
+      },
+      "DisplayDayNight_VBS": {
+        "status": 219,
+        "value_accepted": false
+      },
+      "kernel_s2idle_entry_exit_observed": false
+    },
+    {
+      "source_sha256": "60ebaca1b5b34ac092e2fc62170e1fd0eca036efcdb5ba947709248287f79e85",
+      "source": "1794512726332898091-vehicle_status-private.log",
+      "pin": 0,
+      "original_day_night": 3,
+      "adapter_events": 3,
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "DisplayDayNight": {
+        "status": 100,
+        "value": 1
+      },
+      "DisplayDayNight_VBS": {
+        "status": 219,
+        "value_accepted": false
+      },
+      "kernel_s2idle_entry_exit_observed": false
+    },
+    {
+      "source_sha256": "4356960d60ca50f37be733ae2ff57738c21af77bc95ab18d1074a5d6a6afed08",
+      "source": "1794512728826340438-vehicle_status-private.log",
+      "pin": 1,
+      "original_day_night": 2,
+      "adapter_events": 4,
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "DisplayDayNight": {
+        "status": 100,
+        "value": 1
+      },
+      "DisplayDayNight_VBS": {
+        "status": 219,
+        "value_accepted": false
+      },
+      "kernel_s2idle_entry_exit_observed": false
+    },
+    {
+      "source_sha256": "118f0c0bef0a98806aef230b204b724b16f783c55423c92a4e39c4b16f638391",
+      "source": "1794512777567196344-vehicle_status-private.log",
+      "pin": 1,
+      "original_day_night": 2,
+      "adapter_events": 4,
+      "suspend_success": 0,
+      "suspend_fail": 0,
+      "DisplayDayNight": {
+        "status": 100,
+        "value": 1
+      },
+      "DisplayDayNight_VBS": {
+        "status": 219,
+        "value_accepted": false
+      },
+      "kernel_s2idle_entry_exit_observed": false
+    },
+    {
+      "source_sha256": "c4d63da8c89dace74764e18676a0f2e8826ab30b6205ea466c787a3d80756643",
+      "source": "1794512787884432668-vehicle_status-private.log",
+      "pin": 1,
+      "original_day_night": 2,
+      "adapter_events": 4,
+      "suspend_success": 1,
+      "suspend_fail": 0,
+      "DisplayDayNight": {
+        "status": 100,
+        "value": 1
+      },
+      "DisplayDayNight_VBS": {
+        "status": 219,
+        "value_accepted": false
+      },
+      "kernel_s2idle_entry_exit_observed": true
+    },
+    {
+      "source_sha256": "2984cfbe817dfdf14e43620882e8190626c56bb34131071d425ab4d716133cdf",
+      "source": "1794512970289884917-vehicle_status-private.log",
+      "pin": 0,
+      "original_day_night": 2,
+      "adapter_events": 4,
+      "suspend_success": 1,
+      "suspend_fail": 0,
+      "DisplayDayNight": {
+        "status": 100,
+        "value": 1
+      },
+      "DisplayDayNight_VBS": {
+        "status": 219,
+        "value_accepted": false
+      },
+      "kernel_s2idle_entry_exit_observed": true
+    },
+    {
+      "source_sha256": "5b95824ef17e671875d39c0197d01d630b4d11cad0e56188d1ad396a1cc26c76",
+      "source": "1794512972795153698-vehicle_status-private.log",
+      "pin": 1,
+      "original_day_night": 2,
+      "adapter_events": 4,
+      "suspend_success": 1,
+      "suspend_fail": 0,
+      "DisplayDayNight": {
+        "status": 100,
+        "value": 1
+      },
+      "DisplayDayNight_VBS": {
+        "status": 219,
+        "value_accepted": false
+      },
+      "kernel_s2idle_entry_exit_observed": true
+    },
+    {
+      "source_sha256": "dcd4ec0cbd80548c6bda3905b34b1087b1169d409cd84e7a311d9a31a1610043",
+      "source": "1794513039239409994-vehicle_status-private.log",
+      "pin": 0,
+      "original_day_night": 2,
+      "adapter_events": 4,
+      "suspend_success": 1,
+      "suspend_fail": 0,
+      "DisplayDayNight": {
+        "status": 100,
+        "value": 1
+      },
+      "DisplayDayNight_VBS": {
+        "status": 219,
+        "value_accepted": false
+      },
+      "kernel_s2idle_entry_exit_observed": true
+    }
+  ],
+  "suspend": {
+    "reply": "DISPLAY_APPLIED blank\nKERNEL_SUSPEND_RETURNED mode=freeze boot_elapsed=5.293789 monotonic_elapsed=5.293070 suspended_seconds=0.000719\nDISPLAY_APPLIED normal\n",
+    "scope": "Actual generic-kernel suspend request; verify counters, same boot and restored UI",
+    "imx6_deep_sleep_verified": false,
+    "resume_verified": false
+  },
+  "same_boot_id": true,
+  "fresh_alive_statuses": 3,
+  "post_resume_lighting_verified": false,
+  "home_navigation_verified": false,
+  "deep_mode_rejected": true
+}

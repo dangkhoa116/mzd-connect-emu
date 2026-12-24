@@ -1,0 +1,405 @@
+{
+  "labels": [
+    "1.3.5",
+    "1.3.9"
+  ],
+  "matching_workload_fields": {
+    "feed_selection": true,
+    "gps": true,
+    "voice": true,
+    "instrumentation": true,
+    "warmup_seconds": true,
+    "speedmap.bin": true,
+    "speedmap-cmd.lua": true,
+    "start.sh": true,
+    "harness.lua": true,
+    "monitor.js": true
+  },
+  "processes": {
+    "opera": {
+      "runs": [
+        {
+          "label": "1.3.5",
+          "rss_kib": {
+            "samples": 13,
+            "first": 114944,
+            "last": 129956,
+            "min": 114944,
+            "max": 129956,
+            "delta": 15012,
+            "slope_per_minute": 5538.073872017447
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 13,
+            "first": 20,
+            "last": 17,
+            "min": 17,
+            "max": 20,
+            "delta": -3,
+            "slope_per_minute": -0.8828070279419411
+          },
+          "threads": {
+            "samples": 13,
+            "first": 7,
+            "last": 7,
+            "min": 7,
+            "max": 7,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 128236
+        },
+        {
+          "label": "1.3.9",
+          "rss_kib": {
+            "samples": 13,
+            "first": 112116,
+            "last": 132784,
+            "min": 112116,
+            "max": 132784,
+            "delta": 20668,
+            "slope_per_minute": 7898.552560004409
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 13,
+            "first": 17,
+            "last": 17,
+            "min": 17,
+            "max": 21,
+            "delta": 0,
+            "slope_per_minute": -1.0776438085971711
+          },
+          "threads": {
+            "samples": 13,
+            "first": 7,
+            "last": 7,
+            "min": 7,
+            "max": 7,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 129996
+        }
+      ],
+      "candidate_minus_baseline_median_kib": 1760,
+      "candidate_minus_baseline_median_percent": 1.3724695093421504
+    },
+    "daemon": {
+      "runs": [
+        {
+          "label": "1.3.5",
+          "rss_kib": {
+            "samples": 13,
+            "first": 6924,
+            "last": 7576,
+            "min": 6924,
+            "max": 7576,
+            "delta": 652,
+            "slope_per_minute": 340.62652506499944
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 13,
+            "first": 4,
+            "last": 4,
+            "min": 4,
+            "max": 4,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 13,
+            "first": 1,
+            "last": 1,
+            "min": 1,
+            "max": 1,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 6956
+        },
+        {
+          "label": "1.3.9",
+          "rss_kib": {
+            "samples": 13,
+            "first": 6928,
+            "last": 7580,
+            "min": 6928,
+            "max": 7580,
+            "delta": 652,
+            "slope_per_minute": 341.2264513845821
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 13,
+            "first": 4,
+            "last": 4,
+            "min": 4,
+            "max": 4,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 13,
+            "first": 1,
+            "last": 1,
+            "min": 1,
+            "max": 1,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 6960
+        }
+      ],
+      "candidate_minus_baseline_median_kib": 4,
+      "candidate_minus_baseline_median_percent": 0.05750431282346176
+    },
+    "L_jciMMUI": {
+      "runs": [
+        {
+          "label": "1.3.5",
+          "rss_kib": {
+            "samples": 13,
+            "first": 26216,
+            "last": 26228,
+            "min": 26216,
+            "max": 26228,
+            "delta": 12,
+            "slope_per_minute": 8.194641965271613
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 13,
+            "first": 329,
+            "last": 329,
+            "min": 329,
+            "max": 329,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 13,
+            "first": 154,
+            "last": 154,
+            "min": 154,
+            "max": 154,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 26216
+        },
+        {
+          "label": "1.3.9",
+          "rss_kib": {
+            "samples": 13,
+            "first": 26488,
+            "last": 26508,
+            "min": 26488,
+            "max": 26508,
+            "delta": 20,
+            "slope_per_minute": 9.786739480148343
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 13,
+            "first": 329,
+            "last": 329,
+            "min": 329,
+            "max": 329,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 13,
+            "first": 154,
+            "last": 154,
+            "min": 154,
+            "max": 154,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 26496
+        }
+      ],
+      "candidate_minus_baseline_median_kib": 280,
+      "candidate_minus_baseline_median_percent": 1.0680500457735733
+    },
+    "L_jciVBS": {
+      "runs": [
+        {
+          "label": "1.3.5",
+          "rss_kib": {
+            "samples": 13,
+            "first": 15976,
+            "last": 15976,
+            "min": 15976,
+            "max": 15976,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 13,
+            "first": 82,
+            "last": 82,
+            "min": 82,
+            "max": 82,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 13,
+            "first": 55,
+            "last": 55,
+            "min": 55,
+            "max": 56,
+            "delta": 0,
+            "slope_per_minute": 0.10015889489163421
+          },
+          "median_rss_kib": 15976
+        },
+        {
+          "label": "1.3.9",
+          "rss_kib": {
+            "samples": 13,
+            "first": 15848,
+            "last": 15848,
+            "min": 15848,
+            "max": 15848,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "pss_kib": null,
+          "fd": {
+            "samples": 13,
+            "first": 82,
+            "last": 82,
+            "min": 82,
+            "max": 82,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "threads": {
+            "samples": 13,
+            "first": 55,
+            "last": 55,
+            "min": 55,
+            "max": 55,
+            "delta": 0,
+            "slope_per_minute": 0.0
+          },
+          "median_rss_kib": 15848
+        }
+      ],
+      "candidate_minus_baseline_median_kib": -128,
+      "candidate_minus_baseline_median_percent": -0.801201802704056
+    }
+  },
+  "runs": [
+    {
+      "duration_sampled_seconds": 150.62,
+      "window_seconds": 118.80000000000001,
+      "warmup_seconds": 30.0,
+      "passed": true,
+      "checks": {
+        "guest_completed": true,
+        "traffic_collected": true,
+        "opera_alive_at_end": true,
+        "opera_and_daemon_alive_in_all_samples": true,
+        "no_browser_errors_observed": true,
+        "visible_widget_samples": true,
+        "both_layouts_observed": true,
+        "original_engine_observed": true,
+        "no_observed_long_telemetry_gap_after_warmup": true,
+        "daemon_sequence_advanced": true,
+        "captured_frames": true,
+        "gui_health_responses_observed": true,
+        "no_kernel_panic": true,
+        "no_host_timeout": true,
+        "original_mcu_link_completed": true
+      },
+      "browser_errors": [],
+      "browser_error_occurrences_capped_at_16": 0,
+      "widget_node_counts_by_layout": {
+        "halo": [
+          38,
+          39
+        ],
+        "full": [
+          86
+        ]
+      },
+      "max_telemetry_gap_after_warmup_seconds": 6.759,
+      "mcu_stop_reason": "spi-transport-closed",
+      "max_sampled_zombies": 0,
+      "max_sampled_processes": 78,
+      "final_temporary_files_bytes": {
+        "beep.js": 42,
+        "data.js": 375,
+        "data.json": 359,
+        "drive.log": 13384,
+        "drive.log.1": 0,
+        "health.log": 301,
+        "hmi.log": 85
+      },
+      "script_count_range_after_warmup": [
+        62,
+        62
+      ]
+    },
+    {
+      "duration_sampled_seconds": 150.52,
+      "window_seconds": 118.76,
+      "warmup_seconds": 30.0,
+      "passed": true,
+      "checks": {
+        "guest_completed": true,
+        "traffic_collected": true,
+        "opera_alive_at_end": true,
+        "opera_and_daemon_alive_in_all_samples": true,
+        "no_browser_errors_observed": true,
+        "visible_widget_samples": true,
+        "both_layouts_observed": true,
+        "original_engine_observed": true,
+        "no_observed_long_telemetry_gap_after_warmup": true,
+        "daemon_sequence_advanced": true,
+        "captured_frames": true,
+        "gui_health_responses_observed": true,
+        "no_kernel_panic": true,
+        "no_host_timeout": true,
+        "original_mcu_link_completed": true
+      },
+      "browser_errors": [],
+      "browser_error_occurrences_capped_at_16": 0,
+      "widget_node_counts_by_layout": {
+        "halo": [
+          36,
+          37
+        ],
+        "full": [
+          80
+        ]
+      },
+      "max_telemetry_gap_after_warmup_seconds": 8.191000000000003,
+      "mcu_stop_reason": "spi-transport-closed",
+      "max_sampled_zombies": 0,
+      "max_sampled_processes": 80,
+      "final_temporary_files_bytes": {
+        "beep.js": 42,
+        "data.js": 375,
+        "data.json": 359,
+        "drive.log": 13384,
+        "drive.log.1": 0,
+        "health.log": 301,
+        "hmi.log": 85
+      },
+      "script_count_range_after_warmup": [
+        63,
+        63
+      ]
+    }
+  ],
+  "scope": "One finite observation per version, generic ARM Linux and Mesa. Hardware/build matching requires separate provenance. No CPU, FPS, physical Vivante or audio performance measurement; RSS differences do not establish a leak or a statistically significant optimization."
+}

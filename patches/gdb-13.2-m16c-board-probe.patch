@@ -1,0 +1,285 @@
+--- a/sim/m32c/main.c
++++ b/sim/m32c/main.c
+@@ -49,6 +49,10 @@
+ #include "bfd.h"
+ 
+ #include "cpu.h"
++extern int cmu_probe_requested;
++extern void cmu_probe_begin(void);
++extern void cmu_probe_before_step(void);
++extern void cmu_probe_after_step(void);
+ #include "mem.h"
+ #include "misc.h"
+ #include "load.h"
+@@ -201,10 +205,12 @@
+       exit (1);
+     }
+ 
++  cmu_probe_requested = getenv("CMU_MCU_PROBE") != NULL;
+   save_trace = trace;
+   trace = 0;
+   m32c_load (prog);
+   trace = save_trace;
++  cmu_probe_begin();
+ 
+ #ifdef HAVE_networking
+   if (console_port_s)
+@@ -217,6 +223,7 @@
+     {
+       int rc;
+ 
++      if (cmu_probe_requested && getenv("CMU_MCU_TRACE_APP") && regs.r_pc >= 0xc0000) trace = 1;
+       if (trace)
+ 	printf ("\n");
+ 
+@@ -224,8 +231,10 @@
+ 	sim_disasm_one ();
+ 
+       enable_counting = verbose;
++      cmu_probe_before_step();
+       cycles++;
+       rc = decode_opcode ();
++      cmu_probe_after_step();
+       enable_counting = 0;
+ 
+       if (M32C_HIT_BREAK (rc))
+@@ -238,7 +247,8 @@
+       trace_register_changes ();
+ 
+ #ifdef TIMER_A
+-      update_timer_a ();
++      if (!cmu_probe_requested)
++        update_timer_a ();
+ #endif
+     }
+ }
+--- a/sim/m32c/mem.c
++++ b/sim/m32c/mem.c
+@@ -36,6 +36,10 @@
+ 
+ #include "mem.h"
+ #include "cpu.h"
++extern int cmu_probe_requested;
++extern int cmu_probe_active(void);
++extern int cmu_probe_read(unsigned address, unsigned char *value);
++extern int cmu_probe_write(unsigned address, unsigned char value);
+ #include "syscalls.h"
+ #include "misc.h"
+ #ifdef TIMER_A
+@@ -96,7 +100,7 @@
+   int pt2 = (address >> OFF_BITS) & ((1 << L2_BITS) - 1);
+   int pto = address & ((1 << OFF_BITS) - 1);
+ 
+-  if (address == 0 && !recursing)
++  if (address == 0 && !recursing && !cmu_probe_requested)
+     {
+       recursing = 1;
+       put_reg (pc, m32c_opcode_pc);
+@@ -210,10 +214,12 @@
+ {
+   unsigned char *m;
+   address &= membus_mask;
++  if (cmu_probe_write(address, value)) return;
+   m = mem_ptr (address);
+   if (trace)
+     printf (" %02x", value);
+   *m = value;
++  if (cmu_probe_active()) return;
+   switch (address)
+     {
+     case 0x00e1:
+@@ -330,7 +336,7 @@
+ void
+ mem_put_hi (int address, unsigned short value)
+ {
+-  if (address == 0x402)
++  if (address == 0x402 && !cmu_probe_active())
+     {
+       printf ("SimTrace: %06lx %04x\n", regs.r_pc, value);
+       return;
+@@ -419,7 +425,10 @@
+ {
+   unsigned char *m;
+   address &= membus_mask;
++  unsigned char cmu_value;
++  if (cmu_probe_read(address, &cmu_value)) return cmu_value;
+   m = mem_ptr (address);
++  if (cmu_probe_active()) return *m;
+   switch (address)
+     {
+ #ifdef HAVE_TERMIOS_H
+--- a/sim/m32c/Makefile.in
++++ b/sim/m32c/Makefile.in
+@@ -25,6 +25,7 @@
+ SIM_RUN_OBJS = main.o
+ 
+ SIM_OBJS = \
++	cmu-probe.o \
+ 	gdb-if.o \
+ 	int.o \
+ 	load.o \
+--- a/sim/m32c/srcdest.c
++++ b/sim/m32c/srcdest.c
+@@ -26,6 +26,7 @@
+ 
+ #include "libiberty.h"
+ #include "cpu.h"
++extern int cmu_probe_requested;
+ #include "mem.h"
+ 
+ static int src_indirect = 0;
+@@ -278,7 +279,8 @@
+       abort ();
+     }
+   if (sd.mem)
+-    sd.u.addr &= addr_mask;
++    sd.u.addr &= (cmu_probe_requested && (destcode == 0xc || destcode == 0xd))
++                 ? membus_mask : addr_mask;
+   return sd;
+ }
+ 
+--- a/sim/m32c/int.c
++++ b/sim/m32c/int.c
+@@ -23,6 +23,7 @@
+ 
+ #include "int.h"
+ #include "cpu.h"
++extern int cmu_probe_requested;
+ #include "mem.h"
+ 
+ static void
+@@ -35,6 +36,7 @@
+   if (clear_u)
+     set_flags (FLAGBIT_U, 0);
+   set_flags (FLAGBIT_I | FLAGBIT_D, 0);
++  if (cmu_probe_requested) s = get_reg (sp);
+ 
+   if (A16)
+     {
+@@ -42,7 +44,9 @@
+       put_reg (sp, s);
+       mem_put_hi (s, p);
+       mem_put_qi (s + 2, f);
+-      mem_put_qi (s + 3, ((f >> 4) & 0x0f) | (p >> 16));
++      mem_put_qi (s + 3, cmu_probe_requested
++                  ? ((f >> 8) & 0xf0) | ((p >> 16) & 0x0f)
++                  : ((f >> 4) & 0x0f) | (p >> 16));
+     }
+   else
+     {
+--- a/sim/m32c/r8c.opc
++++ b/sim/m32c/r8c.opc
+@@ -26,6 +26,8 @@
+ 
+ #include "ansidecl.h"
+ #include "cpu.h"
++extern int cmu_probe_requested;
++extern void cmu_probe_context(int load, unsigned task_address, unsigned table_address);
+ #include "mem.h"
+ #include "misc.h"
+ #include "int.h"
+@@ -275,6 +277,7 @@
+ }
+ 
+ #define MATH_OP(dc,s,c,op,carryrel) \
++  if (cmu_probe_requested && !dc.mem && (dc.u.reg == a0 || dc.u.reg == a1)) dc.bytes = 2; \
+   a = get_src(dc); \
+   b = s & b2mask[dc.bytes]; \
+   v2 = a op b op c; \
+@@ -334,31 +337,31 @@
+ 
+   dc = decode_srcdest4(dest, w);
+   imm = IMM(w);
+-  MATH_OP (dc, imm, carry, +, > (w?0xffff:0xff));
++  MATH_OP (dc, imm, carry, +, > b2mask[dc.bytes]);
+ 
+   /** 1011 000w srcx dest  ADC.size src,dest */
+ 
+   sc = decode_srcdest4(srcx, w);
+   dc = decode_srcdest4(dest, w);
+   b = get_src (sc);
+-  MATH_OP (dc, b, carry, +, > (w?0xffff:0xff));
++  MATH_OP (dc, b, carry, +, > b2mask[dc.bytes]);
+ 
+   /** 0111 011w 1110 dest  ADCF.size dest */
+ 
+   dc = decode_srcdest4(dest, w);
+-  MATH_OP (dc, 0, carry, +, > (w?0xffff:0xff));
++  MATH_OP (dc, 0, carry, +, > b2mask[dc.bytes]);
+ 
+   /** 0111 011w 0100 dest  ADD.size:G #imm,dest */
+ 
+   dc = decode_srcdest4(dest, w);
+   imm = IMM(w);
+-  MATH_OP (dc, imm, 0, +, > (w?0xffff:0xff));
++  MATH_OP (dc, imm, 0, +, > b2mask[dc.bytes]);
+ 
+   /** 1100 100w immm dest  ADD.size:Q #IMM,dest */
+ 
+   dc = decode_srcdest4(dest, w);
+   imm = sign_ext (immm, 4);
+-  MATH_OP (dc, imm, 0, +, > (w?0xffff:0xff));
++  MATH_OP (dc, imm, 0, +, > b2mask[dc.bytes]);
+ 
+   /** 1000 0dst            ADD.B:S #IMM8,dst */
+ 
+@@ -371,7 +374,7 @@
+   sc = decode_srcdest4(srcx, w);
+   dc = decode_srcdest4(dest, w);
+   b = get_src (sc);
+-  MATH_OP (dc, b, 0, +, > (w?0xffff:0xff));
++  MATH_OP (dc, b, 0, +, > b2mask[dc.bytes]);
+ 
+   /** 0010 0d sr           ADD.B:S src,R0L/R0H */
+ 
+@@ -848,7 +851,9 @@
+ 
+   /** 0111 1100 1111 0000  LDCTX abs16,abs20 */
+ 
+-  NOTYET();
++  if (!cmu_probe_requested) NOTYET();
++  a = IMM(1); b = IMM(2);
++  cmu_probe_context(1, a, b);
+ 
+   /** 0111 010w 1000 dest  LDE.size abs20,dest */
+ 
+@@ -882,7 +887,8 @@
+ 
+   /** 0111 1101 1010 0imm  LDIPL #IMM */
+ 
+-  set_flags (0x700, imm*0x100);
++  if (cmu_probe_requested) set_flags (0x7000, imm*0x1000);
++  else set_flags (0x700, imm*0x100);
+ 
+   /** 0111 010w 1100 dest  MOV.size:G #IMM,dest */
+ 
+@@ -1258,12 +1264,15 @@
+ 
+   a = get_reg (sp);
+   v = (mem_get_hi (a)
+-       + 4096 * (mem_get_qi (a+3) & 0xf0));
++       + (cmu_probe_requested ? 65536 * (mem_get_qi (a+3) & 0x0f)
++                              : 4096 * (mem_get_qi (a+3) & 0xf0)));
+   b = (mem_get_qi (a+2)
+-       + 256 * (mem_get_qi (a+3) & 0xff));
++       + (cmu_probe_requested ? 256 * (mem_get_qi (a+3) & 0xf0)
++                              : 256 * (mem_get_qi (a+3) & 0xff)));
+   put_reg (pc, v);
++  if (cmu_probe_requested) put_reg (sp, a + 4);
+   put_reg (flags, b);
+-  put_reg (sp, get_reg (sp) + 4);
++  if (!cmu_probe_requested) put_reg (sp, get_reg (sp) + 4);
+ 
+   /** 0111 110w 1111 0001  RMPA.size */
+ 
+@@ -1449,7 +1458,9 @@
+ 
+   /** 0111 1101 1111 0000  STCTX abs16,abs20 */
+ 
+-  NOTYET();
++  if (!cmu_probe_requested) NOTYET();
++  a = IMM(1); b = IMM(2);
++  cmu_probe_context(0, a, b);
+ 
+   /** 0111 010w 0000 srcx  STE.size src,abs20 */
+ 

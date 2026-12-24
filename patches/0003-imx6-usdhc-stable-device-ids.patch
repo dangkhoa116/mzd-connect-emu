@@ -1,0 +1,11 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -369,6 +369,8 @@
+                                  &error_abort);
+         object_property_set_uint(OBJECT(&s->esdhc[i]), "capareg",
+                                  IMX6_ESDHC_CAPABILITIES, &error_abort);
++        /* Stable CLI bus selection for the CMU SD-rootfs experiment. */
++        DEVICE(&s->esdhc[i])->id = g_strdup_printf("cmu-usdhc%u", i + 1);
+         if (!sysbus_realize(SYS_BUS_DEVICE(&s->esdhc[i]), errp)) {
+             return;
+         }

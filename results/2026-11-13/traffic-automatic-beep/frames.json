@@ -1,0 +1,44 @@
+[
+  {
+    "file": "notifications-enabled.png",
+    "session_id": "7f97516040164508bc847a05742198f6",
+    "source": "1794543079555414033-beep-notifications-enabled.png",
+    "sha256": "42402f092dacbf1ca5655d19f6918c1aeee9ad969a66baeaf210780306d37823",
+    "reviewed": true
+  },
+  {
+    "file": "camera-notice.png",
+    "session_id": "7f97516040164508bc847a05742198f6",
+    "source": "1794543131773270557-beep-home-touch-control.png",
+    "sha256": "e7db9c078e06bb2cbe118ee55f56e685e53f6b7091da810d8767d1ccad8e23b4",
+    "reviewed": true
+  },
+  {
+    "file": "manual-touch-control.png",
+    "session_id": "7f97516040164508bc847a05742198f6",
+    "source": "1794543178036029233-beep-widget-tap.png",
+    "sha256": "3a2c3a4c438d4754e6a5343b4c1fa9fc4c31995bba7a85ceec02ec2e02430797",
+    "reviewed": true
+  },
+  {
+    "file": "before-wake.png",
+    "session_id": "9edda3ba374841a08c4442dfa2676622",
+    "source": "1794543735176415248-automatic-before-wake.png",
+    "sha256": "b5b85da4738076298c775c477544fb8bcd1fdbcd3991bf7d34018d6b2668123a",
+    "reviewed": true
+  },
+  {
+    "file": "after-wake.png",
+    "session_id": "9edda3ba374841a08c4442dfa2676622",
+    "source": "1794543822142194451-automatic-after-wake.png",
+    "sha256": "2289df6944aeb7ffb194030f5c8eb54f070468b4316f81ace54a25c19aba7601",
+    "reviewed": true
+  },
+  {
+    "file": "after-reboot.png",
+    "session_id": "4e47f275cb8447e2acd3e392ee29ca73",
+    "source": "1794553282193203512-automatic-after-reboot.png",
+    "sha256": "66202ee0f6219270e51b2d76c81be73fd27a9f1f17322c8b42e92a8af7ebd4d1",
+    "reviewed": true
+  }
+]

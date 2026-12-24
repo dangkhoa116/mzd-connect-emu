@@ -1,0 +1,245 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -238,6 +238,133 @@
+     return cmu_gpu_vg_event(opaque, value & 31);
+ }
+ 
++
++/* Physical-buffer-only CPU 2D diagnostic. Commands can use the legacy MMU,
++ * but virtual pixel buffers are rejected before reads/writes to avoid hidden
++ * physical aliases. Prepared RAM references remain pinned under the BQL.
++ */
++static bool cmu_gpu_draw_prepare(void *opaque, uint32_t address, size_t size)
++{
++    CmuGpuResetProbe *s = opaque;
++    MemoryRegionSection section;
++    CmuDrawTarget *target;
++    if (s->draw_count == CMU_2D_MAX_PIXELS || address < 0x10000000 ||
++        (uint64_t)address + size > 0x50000000) {
++        return false;
++    }
++    section = memory_region_find(get_system_memory(), address, size);
++    if (!section.mr) {
++        return false;
++    }
++    if (!memory_region_is_ram(section.mr) || memory_region_is_rom(section.mr) ||
++        !int128_ge(section.size, int128_make64(size))) {
++        memory_region_unref(section.mr);
++        return false;
++    }
++    target = &s->draw_targets[s->draw_count++];
++    target->mr = section.mr;
++    target->pointer = memory_region_get_ram_ptr(section.mr) + section.offset_within_region;
++    target->address = address;
++    return true;
++}
++
++static void cmu_gpu_draw_commit(void *opaque, const Cmu2dWrite *write)
++{
++    CmuGpuResetProbe *s = opaque;
++    CmuDrawTarget *target = &s->draw_targets[s->draw_index++];
++    assert(target->address == write->address);
++    if (write->bytes == 4) {
++        stl_le_p(target->pointer, write->value);
++    } else {
++        stw_le_p(target->pointer, write->value);
++    }
++    memory_region_set_dirty(target->mr,
++        target->pointer - memory_region_get_ram_ptr(target->mr), write->bytes);
++}
++
++static CmuFeResult cmu_gpu_2d_step(CmuGpuResetProbe *s)
++{
++    CmuFe *fe = &s->fe;
++    uint32_t header, values[1024];
++    uint64_t bytes;
++    unsigned count, address;
++    if (fe->result != CMU_FE_RUN && fe->result != CMU_FE_WAIT) {
++        return fe->result;
++    }
++    if ((fe->pc & 7) || (uint64_t)fe->pc + 8 > fe->limit ||
++        !cmu_gpu_fe_read(s, fe->pc, &header)) {
++        return fe->result = CMU_FE_BAD_FETCH;
++    }
++    fe->header = header;
++    if (header >> 27 == 1) {
++        /* Generic FE LOAD_STATE; fixed-point and reserved forms unsupported. */
++        if (header & 0x04000000) {
++            return fe->result = CMU_FE_UNSUPPORTED;
++        }
++        count = (header >> 16) & 0x3ff;
++        address = header & 0xffff;
++        bytes = ((uint64_t)count + 2) / 2 * 8;
++        if (!count || address + count > 0x10000 ||
++            (uint64_t)fe->pc + bytes > fe->limit) {
++            return fe->result = CMU_FE_BAD_FETCH;
++        }
++        for (unsigned i = 0; i < count; i++) {
++            if (!cmu_gpu_fe_read(s, fe->pc + 4 + i * 4, &values[i])) {
++                return fe->result = CMU_FE_BAD_FETCH;
++            }
++        }
++        for (unsigned i = 0; i < count; i++) {
++            unsigned reg = (address + i) * 4;
++            if (reg == 0x3800 && values[i] == 1) {
++                s->pipe_2d = true;
++            } else if (reg == 0x3804 && !(values[i] & ~0x7fu) &&
++                       (values[i] & 31) < 30) {
++                s->irq_status |= 1u << (values[i] & 31);
++                cmu_gpu_vg_irq(s);
++            } else if (!s->pipe_2d || !cmu_2d_state(&s->draw, reg, values[i])) {
++                return fe->result = CMU_FE_UNSUPPORTED;
++            }
++        }
++    } else if (header >> 27 == 4) {
++        Cmu2dResult result;
++        count = (header >> 8) & 255;
++        bytes = 8 + (uint64_t)count * 8;
++        if (!s->pipe_2d || !count || (header & ~0x0000ff00u) != 0x20000000 ||
++            (uint64_t)fe->pc + bytes > fe->limit) {
++            return fe->result = CMU_FE_UNSUPPORTED;
++        }
++        /* Pixel address conversion/alias semantics are deliberately narrower
++         * than command fetching. Only absolute DRAM buffers are accepted. */
++        if ((cmu_2d_reg(&s->draw, 0x1228) | cmu_2d_reg(&s->draw, 0x1200)) & 0x80000000) {
++            return fe->result = CMU_FE_UNSUPPORTED;
++        }
++        for (unsigned i = 0; i < count * 2; i++) {
++            if (!cmu_gpu_fe_read(s, fe->pc + 8 + i * 4, &values[i])) {
++                return fe->result = CMU_FE_BAD_FETCH;
++            }
++        }
++        s->draw_count = s->draw_index = 0;
++        s->draw_targets = g_new(CmuDrawTarget, CMU_2D_MAX_PIXELS);
++        result = cmu_2d_draw(&s->draw, header, values, count * 2,
++                              cmu_gpu_phys_read, cmu_gpu_draw_prepare,
++                              cmu_gpu_draw_commit, s);
++        for (unsigned i = 0; i < s->draw_count; i++) {
++            memory_region_unref(s->draw_targets[i].mr);
++        }
++        g_free(s->draw_targets);
++        s->draw_targets = NULL;
++        if (result != CMU_2D_OK) {
++            return fe->result = result == CMU_2D_BAD_ACCESS ?
++                                CMU_FE_BAD_FETCH : CMU_FE_UNSUPPORTED;
++        }
++    } else {
++        return cmu_fe_step(fe, cmu_gpu_fe_read, s);
++    }
++    fe->pc += bytes;
++    fe->instructions++;
++    return fe->result = CMU_FE_RUN;
++}
++
+ static void cmu_gpu_fe_tick(void *opaque)
+ {
+     CmuGpuResetProbe *s = opaque;
+@@ -260,7 +387,8 @@
+     }
+     /* Hard per-tick bound, including malicious LINK-only cycles. */
+     for (unsigned i = 0; i < 64 && result == CMU_FE_RUN; i++) {
+-        result = cmu_fe_step(&s->fe, cmu_gpu_fe_read, s);
++        result = s->draw_enabled ? cmu_gpu_2d_step(s) :
++                 cmu_fe_step(&s->fe, cmu_gpu_fe_read, s);
+         if (s->fe_logs++ < 12) {
+             fprintf(stderr, "CMU GPU%u FE: result=%u pc=0x%08x instructions=%" PRIu64
+                     " waits=%" PRIu64 " links=%" PRIu64 "\n", s->core, result,
+@@ -272,7 +400,7 @@
+         timer_mod(s->fe_timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 1);
+     } else {
+         fprintf(stderr, "CMU GPU%u FE stopped: result=%u pc=0x%08x header=0x%08x"
+-                " instructions=%" PRIu64 " (no completion IRQ)\n", s->core, result,
++                " instructions=%" PRIu64 " (unsupported commands never complete)\n", s->core, result,
+                 s->fe.pc, s->fe.header, s->fe.instructions);
+     }
+ }
+@@ -282,11 +410,11 @@
+ {
+     CmuGpuResetProbe *s = opaque;
+     uint32_t value = s->regs[offset / 4];
+-    if (s->vg_enabled && offset == 0x10) {
++    if ((s->vg_enabled || s->draw_enabled) && offset == 0x10) {
+         value = s->irq_status;
+         s->irq_status = 0; /* Read-to-clear, not write-one-to-clear. */
+         cmu_gpu_vg_irq(s);
+-    } else if (s->vg_enabled && offset == 0x14) {
++    } else if ((s->vg_enabled || s->draw_enabled) && offset == 0x14) {
+         value = s->irq_mask;
+     } else if (s->vg_enabled && offset == 0x1c) {
+         value = 1u << 28; /* Explicit partial FE2.0 diagnostic, no draw support. */
+@@ -323,7 +451,7 @@
+         }
+         return;
+     }
+-    if (s->vg_enabled && offset == 0x14) {
++    if ((s->vg_enabled || s->draw_enabled) && offset == 0x14) {
+         s->irq_mask = value;
+         cmu_gpu_vg_irq(s);
+         return;
+@@ -938,7 +1066,7 @@
+                                     &s->cmu_ipu.mmio);
+     }
+ 
+-    if (s->cmu_gpu_reset_probe || s->cmu_gpu_fe_probe || s->cmu_gpu_vg_control_probe) {
++    if (s->cmu_gpu_reset_probe || s->cmu_gpu_fe_probe || s->cmu_gpu_vg_control_probe || s->cmu_gpu_2d_draw_probe) {
+         const hwaddr bases[] = { FSL_IMX6_GPU_3D_ADDR, FSL_IMX6_GPU_2D_ADDR, FSL_IMX6_OPENVG_ADDR };
+         for (unsigned i = 0; i < ARRAY_SIZE(bases); i++) {
+             s->cmu_gpu[i].core = i;
+@@ -952,7 +1080,9 @@
+                 i == 2 ? FSL_IMX6_V2D_IRQ : i ? FSL_IMX6_R2D_IRQ : FSL_IMX6_GPU3D_IRQ);
+             s->cmu_gpu[i].chip_model_probe =
+                 i == 1 ? s->cmu_gpu_2d_model_probe : 0;
+-            s->cmu_gpu[i].fe_enabled = s->cmu_gpu_fe_probe;
++            s->cmu_gpu[i].draw_enabled = i == 1 && s->cmu_gpu_2d_draw_probe;
++            cmu_2d_init(&s->cmu_gpu[i].draw, true); /* Explicit PE20 subset. */
++            s->cmu_gpu[i].fe_enabled = s->cmu_gpu_fe_probe || s->cmu_gpu[i].draw_enabled;
+             s->cmu_gpu[i].fe.result = CMU_FE_END;
+             s->cmu_gpu[i].fe_timer = timer_new_ms(QEMU_CLOCK_VIRTUAL,
+                                                  cmu_gpu_fe_tick, &s->cmu_gpu[i]);
+@@ -990,6 +1120,8 @@
+ }
+ 
+ static const Property fsl_imx6_properties[] = {
++    DEFINE_PROP_BOOL("cmu-gpu-2d-draw-probe", FslIMX6State,
++                     cmu_gpu_2d_draw_probe, false),
+     DEFINE_PROP_BOOL("cmu-ipu-scanout-probe", FslIMX6State,
+                      cmu_ipu_scanout_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-vg-control-probe", FslIMX6State,
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -55,8 +55,15 @@
+ #include "hw/misc/cmu-gpu-fe.h"
+ #include "hw/misc/cmu-gpu-vg.h"
+ #include "hw/misc/cmu-gpu-mmu.h"
++#include "hw/misc/cmu-gpu-2d.h"
+ #include "hw/misc/cmu-ipu-scanout.h"
+ #include "ui/console.h"
++
++typedef struct CmuDrawTarget {
++    MemoryRegion *mr;
++    void *pointer;
++    uint32_t address;
++} CmuDrawTarget;
+ 
+ typedef struct CmuGpuResetProbe {
+     MemoryRegion mmio;
+@@ -69,6 +76,10 @@
+     qemu_irq irq;
+     uint32_t irq_status, irq_mask;
+     unsigned vg_logs;
++    bool draw_enabled, pipe_2d;
++    Cmu2d draw;
++    CmuDrawTarget *draw_targets;
++    unsigned draw_count, draw_index;
+     CmuFe fe;
+     QEMUTimer *fe_timer;
+ } CmuGpuResetProbe;
+@@ -109,7 +120,7 @@
+     MemoryRegion       caam;
+     bool               cmu_gpu_reset_probe, cmu_gpu_fe_probe;
+     uint32_t           cmu_gpu_2d_model_probe;
+-    bool               cmu_gpu_vg_control_probe;
++    bool               cmu_gpu_vg_control_probe, cmu_gpu_2d_draw_probe;
+     CmuGpuResetProbe   cmu_gpu[3];
+     bool               cmu_ipu_scanout_probe;
+     CmuIpuProbe        cmu_ipu;

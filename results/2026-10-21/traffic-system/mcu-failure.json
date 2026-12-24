@@ -1,0 +1,11 @@
+{
+  "reason": "unsupported-sfr-read",
+  "address": "0x01DF",
+  "instruction_pc": "0xD42AB",
+  "instructions": 163594897,
+  "spi_frames_each_way": 1378,
+  "reference": "Renesas R01UH0099EJ0110 table 4.8: blank locations reserved, no access allowed",
+  "cause": "Unresolved; do not invent a register value to conceal the access",
+  "linux_userspace_continued": true,
+  "complete_mcu_run": false
+}

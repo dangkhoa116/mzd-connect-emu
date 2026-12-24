@@ -1,0 +1,68 @@
+{
+  "ungated_master": {
+    "host_to_mcu": {
+      "complete_frames": 274,
+      "trailing_bytes": 0,
+      "invalid_frames": 0,
+      "first_invalid_frame_numbers": [],
+      "message_id_counts": {
+        "0x000": 7,
+        "0x002": 1,
+        "0x030": 6,
+        "0x043": 2,
+        "0x04a": 3,
+        "0x04b": 3,
+        "0x051": 1,
+        "0x05b": 1,
+        "0x3c1": 241,
+        "0x3c2": 9
+      }
+    },
+    "mcu_to_host": {
+      "complete_frames": 274,
+      "trailing_bytes": 0,
+      "invalid_frames": 9,
+      "first_invalid_frame_numbers": [
+        13,
+        14,
+        18,
+        19,
+        27,
+        28,
+        32,
+        33,
+        37
+      ],
+      "message_id_counts": {
+        "0x000": 6,
+        "0x002": 2,
+        "0x041": 1,
+        "0x0c0": 2,
+        "0x0e2": 1,
+        "0x3c1": 6,
+        "0x3c2": 247,
+        "0xffff": 9
+      }
+    },
+    "guest_hello_acked": false,
+    "guest_protocol_errors_observed": {
+      "checksum": 0,
+      "unexpected_ack": 53,
+      "unexpected_nak": 53,
+      "bridge_timeout": 0
+    },
+    "guest_log_coverage": "Selected startup and final log excerpts; counts are observations, not exhaustive totals",
+    "full_mcu_validated": false,
+    "physical_timing_validated": false,
+    "vivante_rendering": false
+  },
+  "ungated_master_scope": "Same original CPUs; fixed 65536 instruction frame gap without checking SS0/DMA readiness. 9 malformed MCU frames and repeated NAK. Superseded by gated master.",
+  "slow_word_sweep": {
+    "word_ticks_8": "valid first hello/ACK frames",
+    "word_ticks_16": "valid first hello/ACK frames",
+    "word_ticks_32": "one final byte floats high",
+    "word_ticks_64": "two final bytes float high",
+    "scope": "Standalone explicit file master, 20-byte bursts; no physical timing calibration"
+  },
+  "current_ui": "The validated gated transport still captures a black IntroAnimation surface; do not reuse the synthetic-peer HomeScreen image as an original-MCU result."
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "case": "smoke",
+    "guest_seconds_requested": 150,
+    "host_wall_seconds": 170.9616246430087,
+    "runner_exit_status": 0,
+    "workload_checks_passed": false,
+    "browser_error_occurrences_capped_at_16": 1,
+    "mcu_reason": "spi-transport-closed",
+    "mcu_instructions": 158763214,
+    "spi_frames_each_way": 1337,
+    "protocol_errors_observed": {
+      "checksum": 0,
+      "unexpected_ack": 0,
+      "unexpected_nak": 0,
+      "bridge_timeout": 0
+    },
+    "feed_selection": "auto"
+  },
+  {
+    "case": "auto-660",
+    "guest_seconds_requested": 660,
+    "host_wall_seconds": 683.2154206390114,
+    "runner_exit_status": 2,
+    "workload_checks_passed": false,
+    "browser_error_occurrences_capped_at_16": 11,
+    "mcu_reason": "unsupported-sfr-read",
+    "mcu_instructions": 163594897,
+    "spi_frames_each_way": 1378,
+    "protocol_errors_observed": {
+      "checksum": 0,
+      "unexpected_ack": 0,
+      "unexpected_nak": 0,
+      "bridge_timeout": 1
+    },
+    "feed_selection": "auto"
+  },
+  {
+    "case": "http-control",
+    "guest_seconds_requested": 150,
+    "host_wall_seconds": 170.64889019099064,
+    "runner_exit_status": 0,
+    "workload_checks_passed": true,
+    "browser_error_occurrences_capped_at_16": 0,
+    "mcu_reason": "spi-transport-closed",
+    "mcu_instructions": 157067197,
+    "spi_frames_each_way": 1327,
+    "protocol_errors_observed": {
+      "checksum": 0,
+      "unexpected_ack": 0,
+      "unexpected_nak": 0,
+      "bridge_timeout": 0
+    },
+    "feed_selection": "xhr-http"
+  }
+]

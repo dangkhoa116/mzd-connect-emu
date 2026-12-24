@@ -1,0 +1,179 @@
+{
+  "name": "CMU galcore 4.6.9.9754 section-relative trace",
+  "driver_sha256": "5cde9e54baf449d144f13bc9e2d412826c79b74a3de94593c9bc18ec99817822",
+  "init_driver_literal": 24,
+  "construct_call_offset": 916,
+  "construct_symbol_offset": 1708,
+  "init_prefix_sha256": "b8387a8457368b9170f41e82512bbcb822d2c367358843897350ac1f034041a2",
+  "probe_prefix_sha256": "b5103bf666aebd5b78a9fefc85968ba0891e32e0875cd2d644fb0e57f1684b41",
+  "construct_prefix_sha256": "dd38d831374c8c97b9b67943af09dcfff4a11006b0bb8859b255ef428cc721fd",
+  "sites": [
+    {
+      "name": "hardware-construct-entry",
+      "section": ".text",
+      "offset": 87368,
+      "instruction_sha256": "1113e21301d2283cbb294a220e5b95bd1c1d20963cfd186715ae2df01645bda6"
+    },
+    {
+      "name": "identify-return",
+      "section": ".text",
+      "offset": 87536,
+      "instruction_sha256": "6c0f7394e5c5d43e256879e1da3737ed2b4178ac7df525db54a80e625d2e53a0",
+      "object_r4": true
+    },
+    {
+      "name": "hardware-type-ready",
+      "section": ".text",
+      "offset": 87796,
+      "instruction_sha256": "d67ad3fa89b5502111ad451922524d0fec3e8bc09669028b9fc8c8ef37ed35b8",
+      "object_r4": true,
+      "type_ready": true
+    },
+    {
+      "name": "initialize-hardware-return",
+      "section": ".text",
+      "offset": 32216,
+      "instruction_sha256": "98d71e9d6e64d8041966b573f63316453ad03cd7edd0d006fa8bb6ce0757e860"
+    },
+    {
+      "name": "2d-kernel-construct-return",
+      "section": ".text",
+      "offset": 2704,
+      "instruction_sha256": "3a0f4a8f9f06089339636e956fdf8bb2d66793c808eb58251860e723e57e6268"
+    },
+    {
+      "name": "2d-type-check",
+      "section": ".text",
+      "offset": 2748,
+      "instruction_sha256": "b1c090daa43dacb5e2c1f0aa7e97e3ed4deff245793a6323d243e45dada0a939"
+    },
+    {
+      "name": "device-construct-return",
+      "section": ".devinit.text",
+      "offset": 920,
+      "instruction_sha256": "bc6af13b64b078874699db341acef932e72c93eabad7abba11544746a1917788"
+    },
+    {
+      "name": "device-start-return",
+      "section": ".devinit.text",
+      "offset": 936,
+      "instruction_sha256": "bc6af13b64b078874699db341acef932e72c93eabad7abba11544746a1917788"
+    },
+    {
+      "name": "probe-flattened-error",
+      "section": ".devinit.text",
+      "offset": 1304,
+      "instruction_sha256": "3effc6c360319cbf83d3d8a3b1789aa97e64d814b4122badff831e9be569f109"
+    },
+    {
+      "name": "probe-return",
+      "section": ".devinit.text",
+      "offset": 1288,
+      "instruction_sha256": "44a4b39dece73fa0af2834569b1d094e57bc1bed8dbe25d2694cf91060d952e9"
+    },
+    {
+      "name": "vg-kernel-construct-return",
+      "section": ".text",
+      "offset": 2928,
+      "instruction_sha256": "3a0f4a8f9f06089339636e956fdf8bb2d66793c808eb58251860e723e57e6268"
+    },
+    {
+      "name": "vg-kernel-inner-return",
+      "section": ".text",
+      "offset": 32172,
+      "instruction_sha256": "1317eca5e6ec8ba0559706181d9a9b1d1b4902a750479f3f850b44027041b3f8"
+    },
+    {
+      "name": "vg-hardware-construct-return",
+      "section": ".text",
+      "offset": 104720,
+      "instruction_sha256": "2e14e65895e102714d975935671c9bef7128ebbf04fd885f7f56c09008f47690"
+    },
+    {
+      "name": "vg-interrupt-construct-return",
+      "section": ".text",
+      "offset": 104748,
+      "instruction_sha256": "2e14e65895e102714d975935671c9bef7128ebbf04fd885f7f56c09008f47690"
+    },
+    {
+      "name": "vg-command-construct-return",
+      "section": ".text",
+      "offset": 104776,
+      "instruction_sha256": "2e14e65895e102714d975935671c9bef7128ebbf04fd885f7f56c09008f47690"
+    },
+    {
+      "name": "vg-mmu-construct-return",
+      "section": ".text",
+      "offset": 104800,
+      "instruction_sha256": "2e14e65895e102714d975935671c9bef7128ebbf04fd885f7f56c09008f47690"
+    },
+    {
+      "name": "vg-initialize-info-return",
+      "section": ".text",
+      "offset": 111748,
+      "instruction_sha256": "d015cfc0283f3beeb4fbdcb9a6ba3904ba020d5c23eeb389328a399c2e6c701c"
+    },
+    {
+      "name": "vg-restart-feature-check",
+      "section": ".text",
+      "offset": 117536,
+      "instruction_sha256": "33ac169735215d2648f0f0feaf0f40bef588e85598c75727a8bc4392f1f0ca2d"
+    },
+    {
+      "name": "vg-restart-command-return",
+      "section": ".text",
+      "offset": 118492,
+      "instruction_sha256": "bc6af13b64b078874699db341acef932e72c93eabad7abba11544746a1917788"
+    },
+    {
+      "name": "device-threads-return",
+      "section": ".text",
+      "offset": 4844,
+      "instruction_sha256": "bc6af13b64b078874699db341acef932e72c93eabad7abba11544746a1917788"
+    },
+    {
+      "name": "3d-isr-setup-return",
+      "section": ".text",
+      "offset": 4872,
+      "instruction_sha256": "bc6af13b64b078874699db341acef932e72c93eabad7abba11544746a1917788"
+    },
+    {
+      "name": "3d-power-on-return",
+      "section": ".text",
+      "offset": 4896,
+      "instruction_sha256": "bc6af13b64b078874699db341acef932e72c93eabad7abba11544746a1917788"
+    },
+    {
+      "name": "2d-isr-setup-return",
+      "section": ".text",
+      "offset": 4924,
+      "instruction_sha256": "bc6af13b64b078874699db341acef932e72c93eabad7abba11544746a1917788"
+    },
+    {
+      "name": "2d-power-on-return",
+      "section": ".text",
+      "offset": 4948,
+      "instruction_sha256": "bc6af13b64b078874699db341acef932e72c93eabad7abba11544746a1917788"
+    },
+    {
+      "name": "vg-isr-setup-return",
+      "section": ".text",
+      "offset": 4976,
+      "instruction_sha256": "bc6af13b64b078874699db341acef932e72c93eabad7abba11544746a1917788"
+    },
+    {
+      "name": "vg-power-on-return",
+      "section": ".text",
+      "offset": 5004,
+      "instruction_sha256": "70b5bdea9b3eaebf13120dbc07aad7f0f8b1e4816aa7dcea0017c3ebdbb08adb"
+    },
+    {
+      "name": "vg-power-command-ready",
+      "section": ".text",
+      "offset": 122624,
+      "instruction_sha256": "f08909438a184083e3fc1deb26c0fe73ac627240ffd50d281d812f126867cc82",
+      "command_pointer_fp_offset": -64
+    }
+  ],
+  "kernel_sha256": "57fe0cda7c1f994a6ca6b3cce7d9cf247f3b5607ebf1ddc12f02598662d5e240"
+}

@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-12",
+  "firmware": "ADR 74.00.333A",
+  "kit": "mzd-traffic-alert-1.5.2-G01-touch-20261111.zip",
+  "kit_sha256": "84b6b53af6311fea6e7d571190d9c2894961bd133c22d89065e2479d2b1a7edd",
+  "usb_image_sha256": "ffda034b7c59bcc0434908d3030bb9462d54bffbcb40a48be171699a6d987df5",
+  "qemu_sha256": "e072338b6349d84433572d18360887736a5a211531a997eb127c289158d64a1e",
+  "kernel_sha256": "deb3c034724e6af978b5405f9810e1cf39dbcca298311ddf8288a4b24c03f23c",
+  "initrd_sha256": "55452c6c0f9500899a4f287ad6f4e3f68e979e0e42a3c419b8f807883c8d855e",
+  "base_root_sha256": "a485de71bfef9f5bd45504dd3583d3bae197f3baedc6de405b465066fa7dea45",
+  "sessions": {
+    "install": "fe4bfd7b0cd94966b37a4b83973a28b3",
+    "restart_without_usb": "2eb50e727a3d48c6a53b2c740164dc8b"
+  },
+  "usb_evidence": {
+    "input_image_unchanged": true,
+    "matching_device_deleted_event": true,
+    "backend_deleted_after_event": true,
+    "original_usbmgr_mount_control_session": "5d7c6f1714f845df847a196ea69de0c5",
+    "original_usbmgr_mount_control_row": "/dev/sda1 /tmp/mnt/sda1 vfat ro,noatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0",
+    "fresh_mount_snapshot_retained_in_install_session": false
+  },
+  "installer": {
+    "actual_shared_and_app_dialog_visually_reviewed": true,
+    "native_pointer_selected_install": true,
+    "original_success_message_observed": true,
+    "success_message": "Installed 1.5.2. Remove the USB. Restarting...",
+    "automatic_board_reset_verified": false
+  },
+  "installed_files": [
+    {
+      "installed_path": "/data_persist/speedmap/hmi/speedmap.js",
+      "kit_path": "speedmap-kit/hmi/speedmap.js",
+      "sha256": "a19c8a689350e8541d3a9443dbf20b30943e5badd0eabc42c8633e20bd5948f9",
+      "matches_unchanged_kit": true,
+      "mode": "0755"
+    },
+    {
+      "installed_path": "/data_persist/speedmap/hmi/speedmap.css",
+      "kit_path": "speedmap-kit/hmi/speedmap.css",
+      "sha256": "bb0c38b79dea0fbe8b97196578d8d5e48051d1ff688f33b0af099b9c53765d83",
+      "matches_unchanged_kit": true,
+      "mode": "0755"
+    },
+    {
+      "installed_path": "/data_persist/speedmap/speedmapd.lua",
+      "kit_path": "speedmap-kit/daemon/speedmapd.lua",
+      "sha256": "7b960b1d6c8880758bd60b8423fec077731cab719905c581977e89630d040ae5",
+      "matches_unchanged_kit": true,
+      "mode": "0755"
+    },
+    {
+      "installed_path": "/data_persist/speedmap/speedmap-boot.sh",
+      "kit_path": "speedmap-kit/install/speedmap-boot.sh",
+      "sha256": "f1ce1394882637637b2ed0d937e787a3bd201ef71af001e345dcf3583ae1f671",
+      "matches_unchanged_kit": true,
+      "mode": "0755"
+    }
+  ],
+  "boot_hook": {
+    "path": "/jci/scripts/stage_wifi.sh",
+    "mode": "0755",
+    "single_app_hook": true,
+    "sha256": "a8aa5f2cc3b17be622fbf7d4ef3989a09f20993a5fc251d3355e15f719427e8b"
+  },
+  "loader": {
+    "single_marked_block": true,
+    "sha256": "a440dbad9b11e4a53fe01e633aac5993a4fba497f81b4cf9a41cad33f2d52469"
+  },
+  "restart": {
+    "same_state_directory": true,
+    "usb_attached": false,
+    "guest_sync_completed_before_stop": true,
+    "guest_sync_completed_after_review": true,
+    "boot_script_process_observed": true,
+    "daemon_process_observed": true,
+    "loopback_settings_service_observed": true,
+    "applications_entry_visually_reviewed": true,
+    "settings_screen_visually_reviewed": true
+  },
+  "adaptations": {
+    "original_kernel": false,
+    "original_init": false,
+    "vivante_execution": false,
+    "software_graphics": true,
+    "synthetic_vip_peer": true,
+    "generic_xhci_and_cfi_nor": true,
+    "state_area_size_override": 524288,
+    "stage_wifi_dependency_override": "jciMMUI",
+    "tau_timeout_override_ms": 10000,
+    "agent_transport": "virtio-serial",
+    "startup_diagnostics": false,
+    "intro_race_fix": true
+  },
+  "not_verified": [
+    "physical vehicle",
+    "GPS fix or live traffic data",
+    "WiFi/OTA download",
+    "automatic MCU/board reset after SafeReboot",
+    "full CMU hardware boot"
+  ],
+  "screenshots": {
+    "usb-launcher.png": "a715a409e1d82c8d7af5f000a84387a421eebddba9ed111d4d9b77dddfa28d63",
+    "traffic-install-menu.png": "86846b7f632f270951974b1996f279ccbeb6bae5912dd4a36ec831bb148741d1",
+    "applications-after-restart.png": "26c2a54daa8c5f7fb2ce7be239df7346756063bbcbdf10be19f408e9f9f9c332",
+    "traffic-settings-after-restart.png": "2cf19b38c5e766c4645c9c5d03b41fa4635315d79466186e7532db8b24148d8e"
+  },
+  "tests": {
+    "native_python_tests": 16,
+    "mcp_protocol_tools": 15,
+    "mcp_fixture_lifecycle": "pass; explicitly labelled double",
+    "actual_qmp_smoke": "pass; empty ARM guest separate from install run"
+  }
+}

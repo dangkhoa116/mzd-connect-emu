@@ -1,0 +1,7 @@
+{
+  "jci/audioplayer/libjciaudioplayer.so": "3eafa743283115766bc35987b1ca5285699c340aab6500181c4e06b2ece8e029",
+  "jci/lib/libjciaal.so": "8116eb33514e6dc9e145aa0b3b8934ee26464c6cd4ddb5d38d1b3f51c0203697",
+  "etc/asound.conf.RHD": "48a960bfb6abb4bcc0e942453c2ab85bcfee0a61703da932c909e5492012537b",
+  "etc/asound.conf.LHD": "3516692e624e43788d82be8c95531d92d3ea7b36eead73877726971b423c99fb",
+  "jci/am/audioconfigupdate.sh": "220410ea2a3504fd1e349b550d431166afb0c8852c983adc3d71a99b3d17ec07"
+}

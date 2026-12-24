@@ -1,0 +1,226 @@
+{
+  "native": {
+    "transport": "actual stdio initialize/list_tools/list_resources; no guest/browser started",
+    "tool_count": 34,
+    "tools": [
+      {
+        "name": "native_audio_focus_probe",
+        "input_schema_sha256": "c180ea55a183c67a3f0a8bb840f927ff1d24a2a0b0b3148e935c64b799137692"
+      },
+      {
+        "name": "native_audio_summary",
+        "input_schema_sha256": "65222b80b176b0425282efe21197acc52f4196c02b3ca7c5dd6c8d3b77095840"
+      },
+      {
+        "name": "native_audio_tones",
+        "input_schema_sha256": "adaaac0870784403321ce3d9c72379bab0dc57a61dcad4ecfadc382749a608b8"
+      },
+      {
+        "name": "native_capabilities",
+        "input_schema_sha256": "bc0f8808adc98fe7bb326917dfbf660a9f19e610cc85fb4396f357b10511b7d6"
+      },
+      {
+        "name": "native_collect",
+        "input_schema_sha256": "9119f8f0f5601fa3f900525bac8db750ebf5b9ad3dde27919e8a31fe22360475"
+      },
+      {
+        "name": "native_display_mode",
+        "input_schema_sha256": "e4b65d8bd4a2721ac0d7b6712ed30b7dc165c2848935ff831b195895d942a793"
+      },
+      {
+        "name": "native_display_setting",
+        "input_schema_sha256": "65a65c92c5f9970e684d2fffdd5191ddf5b00499c82fb5d4672cf2acdb95d035"
+      },
+      {
+        "name": "native_doctor",
+        "input_schema_sha256": "0ed89ce0b24d3b5d99a8f1d49b834d2bb57383a55d9d055fe819207b5ec3458f"
+      },
+      {
+        "name": "native_firmware_reboot",
+        "input_schema_sha256": "3c2c56a7edf6417f0fce6eeb8c332cb99fa47b7b280ae27088fe2706a12269da"
+      },
+      {
+        "name": "native_fixture_select",
+        "input_schema_sha256": "2f587d94220870f28332d64589f6be300de758bb95a6b9a6b6879bb6788a3ac7"
+      },
+      {
+        "name": "native_fixture_status",
+        "input_schema_sha256": "0fc245eb806af8e68d6a45ee31c416ff81aec9c91d77a9fa5f723908376dfa96"
+      },
+      {
+        "name": "native_gps_mode",
+        "input_schema_sha256": "feb694d19dc6c01c6f83d7e98e02f8091d7a19d7978d484d48378b0409e0b4ac"
+      },
+      {
+        "name": "native_installed_audit",
+        "input_schema_sha256": "bec05869c89fe0025124ab398532ecf2d283d50e6e652821a83d57649ea01dc9"
+      },
+      {
+        "name": "native_key",
+        "input_schema_sha256": "faa585018363875c6d87febe7d87e5959ebdadd0445ae387dc4c4a8613bdf3a4"
+      },
+      {
+        "name": "native_log",
+        "input_schema_sha256": "1bed191a322627ed2cc8b272335d8ba9f2b0382145362a96d7f1166d7eab5391"
+      },
+      {
+        "name": "native_network_link",
+        "input_schema_sha256": "4cfd326fc3217e0e65582d99b5c91defbd0b2cbe535eca590a9d96be03ebe4a2"
+      },
+      {
+        "name": "native_ota_check",
+        "input_schema_sha256": "7c64589674de69b29a95894ba823c76e0984a1facd23f8ca1f5a7619ca6eba12"
+      },
+      {
+        "name": "native_pause",
+        "input_schema_sha256": "4360257578afcc98782b34a44a53eff04849cd5f85be2be14fd48a55f6de74ad"
+      },
+      {
+        "name": "native_pointer",
+        "input_schema_sha256": "bf1ff6c575c1c5e096552edae7b4c35de4f7d53fad4e577674897cdc76798409"
+      },
+      {
+        "name": "native_reset",
+        "input_schema_sha256": "ce0eefa70dc2ddcd2ca03a9aa476abe99a070a7cb2e7d4691a743e3be2cc5c17"
+      },
+      {
+        "name": "native_screenshot",
+        "input_schema_sha256": "04c38b46b800901efd72b37b010a767e1295e34559772a7a1ca90286eccdb103"
+      },
+      {
+        "name": "native_start",
+        "input_schema_sha256": "7396e127e637d1ef1eb455827f90ca213bc9568147a94bae9e698294d266bc77"
+      },
+      {
+        "name": "native_status",
+        "input_schema_sha256": "f2c91fd9dca98ebba78b7f1e3fed2ac6e273d499173698fee884d858d70d56ef"
+      },
+      {
+        "name": "native_stop",
+        "input_schema_sha256": "ccad7827e032ae7108d7baf1d5d58496de095f5ad32b74411c4da38157ba3cec"
+      },
+      {
+        "name": "native_suspend_cycle",
+        "input_schema_sha256": "7ba24d46afce9aaab097411706bd788135aee1c7f0ed560abd73ca160144132c"
+      },
+      {
+        "name": "native_sync",
+        "input_schema_sha256": "135af5e5e7ad89bc28e1516427777be226597d26249613213237c39ca782ed14"
+      },
+      {
+        "name": "native_traffic_sound_test",
+        "input_schema_sha256": "44495821135944e8f8f45a8e242db17b62bedab96793d308c4271ad1de13db28"
+      },
+      {
+        "name": "native_usb_insert",
+        "input_schema_sha256": "48bfc7787df31d4f9524d8e23e9094cee395b7d58acf37eb3ae904b167402024"
+      },
+      {
+        "name": "native_usb_remove",
+        "input_schema_sha256": "12c3b9052aa83225838ba9ae40e6de6fe4e688564dfc57eaf18d510b313c941f"
+      },
+      {
+        "name": "native_usb_status",
+        "input_schema_sha256": "f29f3c43054a1796e5e23dbd84253998594dca84e632ae23119bdfb62fec55d9"
+      },
+      {
+        "name": "native_vehicle_event",
+        "input_schema_sha256": "13a1f9e9c77d09957cb347534fe8e47542c2604931d979dac6664ba95f1d4b26"
+      },
+      {
+        "name": "native_vip_button",
+        "input_schema_sha256": "990431cbe406036e358fa1f976b082cbb3a3d2bcf23be7eb5fc43141582d1e58"
+      },
+      {
+        "name": "native_vip_input",
+        "input_schema_sha256": "d095629d6e764838297c8d3472b0d08293e1995538567564337a521d61d59b60"
+      },
+      {
+        "name": "native_wait",
+        "input_schema_sha256": "e3bac74a824dba0e598906bbaa2aa52964a5cbd6df810dabf30ddc8681c6b246"
+      }
+    ],
+    "resources": [
+      "native://coverage",
+      "native://guide",
+      "native://status"
+    ]
+  },
+  "hmi_lab": {
+    "transport": "actual stdio initialize/list_tools/list_resources; no guest/browser started",
+    "tool_count": 16,
+    "tools": [
+      {
+        "name": "sim_click",
+        "input_schema_sha256": "4a518cdf7a829cf4dd573680048ce56c1f21044290f403e6db5d6236ba6e35ac"
+      },
+      {
+        "name": "sim_commander",
+        "input_schema_sha256": "c45dd728e50f02cab31c86a095e9f0c4378617d34e81e92db12b55db3b471404"
+      },
+      {
+        "name": "sim_doctor",
+        "input_schema_sha256": "d74d64b188407ff69cdb5759b41b77224e2b0880d93e064ef36bf279f1ddc973"
+      },
+      {
+        "name": "sim_events",
+        "input_schema_sha256": "52d2721e3dc9a9b0be8763351f505080a03050141669a4bb29a6566a2d2c9985"
+      },
+      {
+        "name": "sim_goto",
+        "input_schema_sha256": "d6ccc7167b6efb43fe309b34e7e11fc7a63712926d080c28151b4654f4c09a9d"
+      },
+      {
+        "name": "sim_radio",
+        "input_schema_sha256": "72c8b31de52bfba356599b21dfce1e2b25fe13903ec1257087a6bbfbfe136ab5"
+      },
+      {
+        "name": "sim_reset",
+        "input_schema_sha256": "b2a4faf560f2b0457630be2040e83d3597ac3ed557fe97121a763aafeb0079fb"
+      },
+      {
+        "name": "sim_screenshot",
+        "input_schema_sha256": "e9dd6a53a205d9ad937356d761c0b760177d1926470558d518e70560b0bdfb70"
+      },
+      {
+        "name": "sim_send",
+        "input_schema_sha256": "97590f8cd2775d3a92769f450046bfa5c43823ecac6c650aa0c5966d9d363223"
+      },
+      {
+        "name": "sim_set_addon",
+        "input_schema_sha256": "449b9f3662f129f7ef52d461ffe8e5de2ecfa62cfdb3681d65cbd770edca5c51"
+      },
+      {
+        "name": "sim_set_vehicle",
+        "input_schema_sha256": "72712a767b91849896140c5a57d7b48347c1ffa9c4d5d47a400a1556c9dcd2e3"
+      },
+      {
+        "name": "sim_start",
+        "input_schema_sha256": "23e03afacad98c9993aeca6842b103738b4cdc61e4a494338361011e3b7d729c"
+      },
+      {
+        "name": "sim_status",
+        "input_schema_sha256": "a2c1984a7071521f3ae1a1c5ce69cbce132ff50b9545dcf91d7689598fc72d4b"
+      },
+      {
+        "name": "sim_stop",
+        "input_schema_sha256": "6cd482de9f2b103fe6477828c1f951ce6730117f945a3540a69bfbeafe0364b4"
+      },
+      {
+        "name": "sim_tpms",
+        "input_schema_sha256": "224f023bb50855a9e6ddd5f11ee2662c95afbb275212ca4c542702288e75db93"
+      },
+      {
+        "name": "sim_wait",
+        "input_schema_sha256": "6c16f9ec5d07546669c02975e5bb1eecb129068e5c68af2cf446ed3d1c47f8df"
+      }
+    ],
+    "resources": [
+      "mzd://guide",
+      "mzd://status"
+    ]
+  },
+  "current_chat_tools_loaded": false,
+  "client_config_modified": false,
+  "availability_scope": "No native_* or sim_* advertised in this chat; tested as separately owned stdio subprocesses"
+}

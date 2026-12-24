@@ -1,0 +1,52 @@
+{
+  "kernel_release": "6.1.0-50-armmp",
+  "upstream": {
+    "url": "https://github.com/PatrikTheDev/MazdaConnect-QEMU.git",
+    "commit": "a7e5a7f3994ccd68bf75bde4d482b1785fec4148",
+    "license": "GPL-2.0-only"
+  },
+  "packages": [
+    {
+      "url": "https://snapshot.debian.org/archive/debian/20260908T000000Z/pool/main/l/linux/linux-image-6.1.0-50-armmp_6.1.176-1_armhf.deb",
+      "sha256": "ddd1d8dd0c6beabb9eb96bcfab26549eb30c63331bae31de481ffae4af0e982a",
+      "size": 43302144
+    },
+    {
+      "sha256": "882462d0dd96087a62c450db58e78dd9a813265f6e721b278ec30665de7d8cf5",
+      "url": "https://archive.debian.org/debian/pool/main/d/dbus/libdbus-1-3_1.12.28-0+deb11u1_armel.deb",
+      "size": 198348
+    },
+    {
+      "sha256": "6671ace07fadc6b167eac8bfa30f682a8fb689ac0ebe4d8852585e3798b6d662",
+      "url": "https://archive.debian.org/debian/pool/main/d/dbus/libdbus-1-dev_1.12.28-0+deb11u1_armel.deb",
+      "size": 240364
+    },
+    {
+      "sha256": "9918a0b08c8760da0b8624a5428126f1deb2deeb32100cbd1648e1971ffdc448",
+      "url": "https://archive.debian.org/debian/pool/main/libv/libvpx/libvpx-dev_1.9.0-1+deb11u3_armel.deb",
+      "size": 604540
+    },
+    {
+      "sha256": "a697a84afe530eb6f76b9ea67f1e8f221c98c0cb10744bcf0a1d855fb648f004",
+      "url": "https://snapshot.debian.org/archive/debian/20260908T000000Z/pool/main/l/linux/linux-headers-6.1.0-50-armmp_6.1.176-1_armhf.deb",
+      "size": 1660484
+    },
+    {
+      "sha256": "7f6f7bee50efbc36dc02c976be5982b96cf36abe544f03f09368e98cfcc5ac3b",
+      "url": "https://snapshot.debian.org/archive/debian/20260908T000000Z/pool/main/l/linux/linux-headers-6.1.0-50-common_6.1.176-1_all.deb",
+      "size": 10367932
+    },
+    {
+      "sha256": "667d2e1e94047031c3bcefa4bb67c2520bbc3cc1cce0aa592e67b108dbbead03",
+      "url": "https://snapshot.debian.org/archive/debian/20260908T000000Z/pool/main/l/linux/linux-kbuild-6.1_6.1.176-1_amd64.deb",
+      "size": 1414900
+    }
+  ],
+  "kernel_source": [
+    {
+      "url": "https://snapshot.debian.org/archive/debian/20260908T000000Z/pool/main/l/linux/linux-source-6.1_6.1.176-1_all.deb",
+      "sha256": "9305d1a151b8e83dcb88aa11361e7b9513f0c252bdf7f5647e4542762d99c094",
+      "size": 139131140
+    }
+  ]
+}

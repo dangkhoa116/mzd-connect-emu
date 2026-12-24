@@ -1,0 +1,86 @@
+[
+  {
+    "file": "control-dialog.png",
+    "source": "1794534824104064613-trace-dialog.png",
+    "session_id": "5112653491004704be653a730d1fa0d1",
+    "sha256": "78ede0e10137ffb457a4a5750dc6a6a90977b8a882decf2328eced4fe2129c4b",
+    "observation": "Reviewed original no-phone dialog"
+  },
+  {
+    "file": "control-vip-home.png",
+    "source": "1794534894193824447-vip-home-control.png",
+    "session_id": "5112653491004704be653a730d1fa0d1",
+    "sha256": "78ede0e10137ffb457a4a5750dc6a6a90977b8a882decf2328eced4fe2129c4b",
+    "observation": "VIP Home leaves dialog; original reader uses host device"
+  },
+  {
+    "file": "control-host-home.png",
+    "source": "1794534908434723440-lab-keyboard-home-control.png",
+    "session_id": "5112653491004704be653a730d1fa0d1",
+    "sha256": "b5b85da4738076298c775c477544fb8bcd1fdbcd3991bf7d34018d6b2668123a",
+    "observation": "Host Home appears in reader trace and returns to Home"
+  },
+  {
+    "file": "routed-dialog.png",
+    "source": "1794535224119729878-routed-dialog.png",
+    "session_id": "3a5208a8cd064b94b4a3ee2f61527185",
+    "sha256": "78ede0e10137ffb457a4a5750dc6a6a90977b8a882decf2328eced4fe2129c4b",
+    "observation": "VIP Enter opens original dialog"
+  },
+  {
+    "file": "routed-home.png",
+    "source": "1794535271441493654-routed-home-after-dialog.png",
+    "session_id": "3a5208a8cd064b94b4a3ee2f61527185",
+    "sha256": "b5b85da4738076298c775c477544fb8bcd1fdbcd3991bf7d34018d6b2668123a",
+    "observation": "VIP Home read at native TUI source 1 returns to Home"
+  },
+  {
+    "file": "applications.png",
+    "source": "1794535347200912806-routed-applications.png",
+    "session_id": "3a5208a8cd064b94b4a3ee2f61527185",
+    "sha256": "26c2a54daa8c5f7fb2ce7be239df7346756063bbcbdf10be19f408e9f9f9c332",
+    "observation": "Original Applications list includes installed Traffic Alert"
+  },
+  {
+    "file": "home-after-s2idle.png",
+    "source": "1794535436805816331-home-after-suspend-control.png",
+    "session_id": "3a5208a8cd064b94b4a3ee2f61527185",
+    "sha256": "b5b85da4738076298c775c477544fb8bcd1fdbcd3991bf7d34018d6b2668123a",
+    "observation": "VIP Home returns from Applications after real RTC s2idle"
+  },
+  {
+    "file": "stock-detail.png",
+    "source": "1794535681171403675-stock-monitor-detail.png",
+    "session_id": "3a5208a8cd064b94b4a3ee2f61527185",
+    "sha256": "7f6ba175a185d37f16aa3df2b5b17faf7e147ec1fd0ddad2bd73d32aabbe6a69",
+    "observation": "Original Vehicle Status Monitor detail"
+  },
+  {
+    "file": "single-back.png",
+    "source": "1794535718941092700-single-back-to-applications.png",
+    "session_id": "3a5208a8cd064b94b4a3ee2f61527185",
+    "sha256": "26c2a54daa8c5f7fb2ce7be239df7346756063bbcbdf10be19f408e9f9f9c332",
+    "observation": "One VIP Back returns to Applications, preserving list focus"
+  },
+  {
+    "file": "reboot-home.png",
+    "source": "1794536083490149422-reboot-home-settled.png",
+    "session_id": "3a5208a8cd064b94b4a3ee2f61527185",
+    "sha256": "b5b85da4738076298c775c477544fb8bcd1fdbcd3991bf7d34018d6b2668123a",
+    "observation": "Reviewed original Home after firmware SafeReboot and new kernel boot ID"
+  },
+  {
+    "file": "reboot-dialog.png",
+    "source": "1794536114159403089-reboot-dialog.png",
+    "session_id": "3a5208a8cd064b94b4a3ee2f61527185",
+    "sha256": "78ede0e10137ffb457a4a5750dc6a6a90977b8a882decf2328eced4fe2129c4b",
+    "observation": "Original dialog opened by VIP Enter after reboot"
+  },
+  {
+    "file": "reboot-vip-home.png",
+    "source": "1794536149202325703-reboot-vip-home.png",
+    "session_id": "3a5208a8cd064b94b4a3ee2f61527185",
+    "sha256": "8f12f12a8eae9618a637a51e88300ed441ebe2c5adacda9a1376639dfdd20506",
+    "observation": "VIP Home returns after reboot with alias rediscovered"
+  }
+]

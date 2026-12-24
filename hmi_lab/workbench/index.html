@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MZD Connect · Workbench</title><link rel="stylesheet" href="/simulator/style.css"><script defer src="/simulator/app.js"></script></head>
+<body>
+<header><div><span class="eyebrow">HMI LAB / CHROMIUM + MOCK MMUI</span><h1>MZD Workbench<span>01</span></h1></div><div class="status" id="connection">Đang kết nối…</div></header>
+<main>
+<section class="stage">
+<div class="bar"><span>HMI <b>800 × 480</b></span><div><a href="/jci/gui/index.html" target="_blank" rel="noopener">Mở riêng ↗</a><button id="reload">↻ Reload</button></div></div>
+<div class="screen"><iframe id="hmi" title="MZD Connect HMI" tabindex="0"></iframe><div id="missing" hidden><strong>Chưa có HMI gốc</strong><p>Chạy <code>python setup_gui.py đường/dẫn/jci-full.tar</code>, rồi nhấn Reload.</p><p>Công cụ điều khiển vẫn sẵn sàng.</p></div></div>
+<div class="commander">
+<div><span class="eyebrow">COMMANDER</span><p>N / M xoay · Mũi tên đẩy hướng trong HMI<br>Enter chọn · Esc quay lại · H về Home</p><label><input type="checkbox" id="auto" checked> Tự reload khi sửa JS / CSS / add-on</label></div>
+<div class="knob"><button data-key="home" title="Home (H)">⌂ Home</button><button data-key="up" title="Đẩy lên">↑</button><button data-key="back" title="Back (Esc)">↶ Back</button><button data-key="ccw" title="Xoay trái (←)">↶</button><button data-key="enter" class="dial" title="Nhấn (Enter)">ENTER</button><button data-key="cw" title="Xoay phải (→)">↷</button><button data-key="left" title="Đẩy trái">◀</button><button data-key="down" title="Đẩy xuống">↓</button><button data-key="right" title="Đẩy phải">▶</button></div>
+</div>
+<section class="logs"><div class="bar"><span>EVENT STREAM <b id="count">0</b></span><div><select id="source" aria-label="Lọc nguồn"><option value="">Tất cả nguồn</option><option>mmui</option><option>dbapi</option><option>appsdk</option><option>to-mmui</option><option>to-dbapi</option><option>to-appsdk</option><option>console</option><option>commander</option><option>vehicle</option></select><input id="filter" placeholder="Lọc sự kiện…" aria-label="Lọc sự kiện"><button id="pause">Tạm dừng</button><button id="clear">Xóa</button><button id="export">Xuất JSON</button></div></div><pre id="events" aria-label="Nhật ký sự kiện"></pre></section>
+</section>
+<aside>
+<section><div class="section-title"><h2>Điều hướng</h2><span>01</span></div><div class="nav"><button data-goto="system/HomeScreen">Home</button><button data-goto="system/Applications">Applications</button><button data-goto="system/Entertainment">Entertainment</button><button data-goto="system/Communication">Communication</button><button data-goto="fmradio/NowPlaying">FM Radio</button><button data-goto="syssettings/DisplayTab">Settings</button></div></section>
+<section><div class="section-title"><h2>Add-ons</h2><span>02</span></div><div id="addons">Đang tải…</div><small>Bật/tắt trong phiên chạy này. Reload HMI để áp dụng.</small></section>
+<section><div class="section-title"><h2>Dữ liệu xe / GPS</h2><span>03</span></div><form id="vehicle"><label>Tốc độ <span>km/h</span><input name="speed" type="number" min="0" max="300" value="0" required></label><label>Vòng tua <span>rpm</span><input name="rpm" type="number" min="0" max="9000" value="800" required></label><label>Nhiên liệu <span>%</span><input name="fuel" type="number" min="0" max="100" value="70" required></label><label>Vĩ độ<input name="latitude" type="number" min="-90" max="90" step="any" value="10.7769" required></label><label>Kinh độ<input name="longitude" type="number" min="-180" max="180" step="any" value="106.7009" required></label><button class="accent">Cập nhật dữ liệu</button></form><small>Feed cho add-on qua /api/vehicle và sự kiện mzd:vehicle. Chưa ánh xạ vào DBAPI của ứng dụng OEM.</small></section>
+<section><div class="section-title"><h2>TPMS / Radio</h2><span>04</span></div><div class="nav"><button data-tpms="normal">Lốp bình thường</button><button data-tpms="low">FL áp suất thấp</button><button data-tpms="hot">FL quá nhiệt</button><button data-tpms="offline">Mất kết nối</button></div><form id="radio"><label>FM <span>MHz</span><input name="freq" type="number" min="87.5" max="108" step="0.1" value="94.3" required></label><button>Dò tần số</button></form></section>
+<section><details><summary>Gửi thông điệp MMUI / DBAPI</summary><form id="message"><textarea aria-label="Thông điệp JSON" rows="7">{"sock":"mmui","msgType":"msg","uiaId":"system","msgId":"StatusMenuVisibleCarPlay","params":{"payload":{"appName":"carplay","state":"Visible"}}}</textarea><button>Gửi JSON</button></form></details></section>
+</aside>
+</main><div id="notice" role="status" hidden></div>
+</body></html>

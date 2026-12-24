@@ -1,0 +1,86 @@
+{
+  "scope": "Original library API functional pixels under an explicit captured-setup compatibility preset; unresolved hardware fields remain unresolved",
+  "source_sha256": {
+    "src/gpu-2d.h": "00add90004da02da021109b511d3ae4a685e247edb110e27dcc640f2cd1ed740",
+    "src/gpu-fe.h": "db7d0b82194da5d60e4b3b53d5e8e251ed4bdf0eabb510b9eccb9142cd2be26e",
+    "src/gpu-mmu.h": "fe21e21ccea2aea509bd07e3374f094453cc79dd162f432e9076904a910a2d5c",
+    "src/gpu-vg.h": "4d25d14f16b82ab7d67295ff0743d6be051ea45f847a6d5ae9a6f463dd84980f",
+    "src/ipu-scanout.h": "4d427415e17b479cda09dfe5c05837935694eb288dcdc08a4a6846fc97858d65",
+    "src/libgal-probe.c": "ff2328a4a109da3e515fe548881cffcebe4e8cf82d5b1ebb3f9339ef8480401f",
+    "src/libgal-ioctl-trace.c": "ace9fbf410964b555d250fb333f08ca883c616c019e4921c6e41bd6fed24e16c",
+    "patches/0001-imx6-tempm-synthetic-conversion.patch": "6bb3a700a80e1d11c66a315a9276ae9d97d7c332e5a9be9460253c4b8f3a44bf",
+    "patches/0002-imx6-caam-reset-control.patch": "68c037d4fa81c6e6b6fca422b94bef14e3994039c34ef9d93632e7dba0861b05",
+    "patches/0003-imx6-usdhc-stable-device-ids.patch": "3728a6c489e504eb5a1e2ca260ee7989c4634046de1c2fdc7a7ab361c3eae680",
+    "patches/0004-imx6-optional-vip-protocol-probe.patch": "a1a9b8b750b9c6202cd8576fe921a9e20cadf5534a242072cf45526301aacec0",
+    "patches/0005-imx6-optional-gpu-reset-probe.patch": "f387d5bddc9ed0ceee066ca63ceebd7f560aebc1310efdca322aca3495b1ff6e",
+    "patches/0006-imx-gpt-bounded-clock-diagnostics.patch": "895a28cf4b946d0cf490d4e64eba86250b1254d98565295c5fe766eaa038c036",
+    "patches/0007-imx6-bounded-gpu-front-end.patch": "c983114ab910452b614347b3828b7a6e53c5f048f2b532277fe7c51e7fc330c5",
+    "patches/0008-imx6-optional-2d-identity-probe.patch": "c1c5d39d117443921eee0ef3c2dd92dc8c8e73d78723cdf5d75059dcac4976f1",
+    "patches/0009-imx6-vg-control-and-legacy-mmu.patch": "7dd57085995c9676e166ec29ff78534651837606b2cd26506eb74db485aabb34",
+    "patches/0010-imx6-diagnostic-ipu-scanout.patch": "63041fc6366f98334c9c1b7ec1e0661a24982ef20451e9289b0c7212f28cc67c",
+    "patches/0011-imx6-bounded-2d-draw.patch": "5866863d58e6c66f6f9957117c3468fe528805933704ba487e2b776d9a7c964a",
+    "patches/0012-imx6-vg-power-stall-event.patch": "7eb54bfc390f7637b86990f80453e0b047db9b2f309207b7832045d4547ee961",
+    "patches/0013-imx6-libgal-2d-command-observation.patch": "fb7d5fa9396a14065d843001c6f1048c260a208b5f6e7db13adfd10e438edc2c",
+    "patches/0014-imx6-2d-cache-and-semaphore-control.patch": "5effa9ccee2be678e895ffefb2f1db73d0a25f9c621be7d954bf08cc032b5adb",
+    "patches/0015-imx6-original-2d-state-and-draw-attribution.patch": "6e08e0993e578414ccf027c93a796f90a85ce079bf693d8c9f86b48d23612a8e",
+    "patches/0016-imx6-captured-2d-setup-compatibility-probe.patch": "ce1924247a5069a19f851d6296bca5417cbcf2eb8f48208c142baad8b9ae6aaf",
+    "patches/0017-imx6-generic-fe-control-events.patch": "2262a5a2d06aa1c7f81c3c941d161daea46adc69b9bb580cd53af5224519bcc6",
+    "scripts/prepare-libgal-probe.py": "ee7f4e9a0e6ce95919e3add1b97e9fa29757e171f8ccaa796797dded546f9f1a",
+    "scripts/build-libgal-probe.py": "d22a9015e28ee38d60b23ba0659a216d61de91c4a4dd5517f21ac0dff0dcc1c1",
+    "scripts/trace-galcore.py": "9a155164d9ff571826df50f75cf205b48e438dcf2a227f79862dfeb218d4eeb6",
+    "scripts/apply-qemu-patches.py": "1675263a20d7210bcc99a9b9f91a3d5598a523e43013115ccaa18f0691152b66",
+    "scripts/check-vg-control.py": "2a193c060deadd956f4eb1adde5be559562acf29e43d7c8ba9d03620e6a196d4",
+    "scripts/check-ipu-scanout.py": "a0b6ee7932076a1cbfba61abf36120da8a70633fbff1b65e090f189ea21ef1d2"
+  },
+  "outcomes": {
+    "clear": {
+      "driver_probe_status": 0,
+      "workload_status": "passed-captured-setup",
+      "workload_exit_code": 0,
+      "hardware_draw_observed": true,
+      "captured_setup_used": true,
+      "pixels_validated": true
+    },
+    "blit": {
+      "driver_probe_status": 0,
+      "workload_status": "passed-captured-setup",
+      "workload_exit_code": 0,
+      "hardware_draw_observed": true,
+      "captured_setup_used": true,
+      "pixels_validated": true
+    },
+    "strict-control": {
+      "driver_probe_status": 0,
+      "workload_status": "unsupported-command",
+      "workload_exit_code": null,
+      "hardware_draw_observed": false,
+      "captured_setup_used": false,
+      "pixels_validated": false
+    },
+    "warmup-control": {
+      "driver_probe_status": 0,
+      "workload_status": "unsupported-command",
+      "workload_exit_code": null,
+      "hardware_draw_observed": false,
+      "captured_setup_used": false,
+      "pixels_validated": false
+    },
+    "feature-zero-control": {
+      "driver_probe_status": 0,
+      "workload_status": "failed",
+      "workload_exit_code": 20,
+      "hardware_draw_observed": false,
+      "captured_setup_used": false,
+      "pixels_validated": false
+    },
+    "shutdown-before-events": {
+      "driver_probe_status": 0,
+      "workload_status": "unsupported-command",
+      "workload_exit_code": null,
+      "hardware_draw_observed": true,
+      "captured_setup_used": true,
+      "pixels_validated": true
+    }
+  },
+  "firmware_or_serial_payloads_included": false
+}
