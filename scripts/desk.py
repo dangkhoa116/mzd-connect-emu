@@ -165,7 +165,9 @@ class Desk:
                             'longitude': round(car.longitude, 6), 'gps': car.sending} if car else self.driving,
                 'hud': self.sign, 'job': {key: self.job[key] for key in ('line', 'running', 'code', 'text')},
                 'phone': {'linked': phone.gateway, 'call': phone.call, 'number': phone.confirm,
-                          'visible': bool(phone.scan & 2), 'events': phone.events[-8:]} if phone else None}
+                          'visible': bool(phone.scan & 2), 'events': phone.events[-8:],
+                          'music': phone.music.now() if phone.gateway else None,
+                          'reply': phone.messages.reply()} if phone else None}
 
     def recorded(self):
         try:
@@ -392,10 +394,21 @@ class Desk:
             raise ValueError(event)
         self.car.set('tuner-event', event)
 
-    def do_phone(self, action):
-        if action not in ('connect', 'ring', 'answer', 'hangup', 'leave'):
+    def do_phone(self, action, text=''):
+        if action not in ('connect', 'ring', 'answer', 'hangup', 'leave', 'play', 'pause', 'next', 'previous', 'message'):
             raise ValueError(action)
         phone = self.phone
+        if action in ('play', 'pause', 'next', 'previous'):
+            if not phone.music.media:
+                return 'The car has not opened the music link yet'
+            return phone.play(action == 'play') if action in ('play', 'pause') else phone.skip(1 if action == 'next' else -1)
+        if action == 'message':
+            if type(text) is not str or not 0 < len(text.strip()) <= 160 or not text.isprintable():
+                return 'A message is one line of at most 160 characters'
+            if not phone.reporter or not phone.messages.wanted:
+                return 'The car does not listen for messages yet'
+            phone.message(text.strip())
+            return None
         if action == 'connect' and not phone.scan & 2:
             return 'First open Communication on the car and choose Add New Device'
         if action == 'ring':

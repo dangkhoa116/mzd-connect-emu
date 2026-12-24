@@ -30,9 +30,9 @@ SERVICES = ['settings', 'jciBLMSettings', 'jciDbapi', 'jciAppsdk', 'system_mazda
             'jciRM', 'jciDAB', 'jciVideoctrl']
 # Started by hand in the video guest: it opens the camera at once, and none is modelled.
 MANUAL = ['jciVideoctrl']
-# Phone, hands-free and phone book, for a guest with a Bluetooth stand-in.
+# Phone, hands-free, phone book, music and messages, for a guest with a Bluetooth stand-in.
 BLUETOOTH = ['stage_bt', 'dmserver', 'bds', 'dsp', 'jciAudioPlayer', 'jciBTHF', 'jciPA', 'jciBCA', 'natp', 'jciTTSPlayer', 'pbs',
-             'jciPB']
+             'jciPB', 'jciBTMUSIC', 'gracenote_server', 'jciMSGS', 'jciMSG']
 # Four 16x16 squares; repeated in check-compositor.py.
 TILE = [[(0x30, 0x60, 0x90), (0xf0, 0xd0, 0x10)], [(0x10, 0x90, 0x50), (0xa0, 0x20, 0xc0)]]
 

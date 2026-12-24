@@ -299,8 +299,10 @@ def hud(seconds=0):
         time.sleep(.5)
 
 
-def phone(action):
-    do('phone', action=action)
+def phone(action, text=None):
+    if (action == 'message') != (text is not None):
+        raise Refused('text belongs to the action message, and only to it')
+    do('phone', action=action, **({} if text is None else {'text': text}))
     time.sleep(2)
     return status()['phone']
 
@@ -355,7 +357,9 @@ TOOLS = [   # function, description, properties, required, hints
     (hud, 'What the car sends to the head-up display: arrow icon, distance, speed limit, road text; and its changes over some seconds.',
      {'seconds': count(0, 55, 'how long to look (0: now)')}, [], READS),
     (phone, 'A made-up Bluetooth phone. Pairing: on the car open Communication, Yes, Add New Device; connect; then Yes on the car.',
-     {'action': text('ring: calls the car; answer: the other side picks up the car\'s call; leave: goes away', enum=['connect', 'ring', 'answer', 'hangup', 'leave'])}, ['action'], {}),
+     {'action': text('ring: calls the car; answer: the other side picks up the car\'s call; leave: goes away; play, pause, next, previous: its music; message: somebody writes to it',
+                     enum=['connect', 'ring', 'answer', 'hangup', 'leave', 'play', 'pause', 'next', 'previous', 'message']),
+      'text': text('with message: one line', minLength=1, maxLength=160)}, ['action'], {}),
     (radio, 'A radio event: weak signal, traffic news, its end. News shows only while TA is on.',
      {'event': text('the event', enum=['weak', 'traffic', 'traffic-end'])}, ['event'], {}),
 ]

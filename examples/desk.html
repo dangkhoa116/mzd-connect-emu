@@ -127,6 +127,11 @@ dialog p { font-size: 15px; margin: 0 0 16px; }
       <button data-do="phone" data-action="answer" data-t="answer">Bên kia nghe</button><button data-do="phone" data-action="hangup" data-t="hangup">Gác máy</button>
       <button data-do="phone" data-action="leave" data-t="leave">Ngắt</button>
     </div>
+    <div class="row">
+      <button data-do="phone" data-action="play" data-t="play">Phát nhạc</button><button data-do="phone" data-action="pause" data-t="pause">Tạm dừng</button>
+      <button data-do="phone" data-action="previous" data-t="previous">Bài trước</button><button data-do="phone" data-action="next" data-t="next">Bài kế</button>
+    </div>
+    <form class="row" id="write"><input id="words" class="grow" maxlength="160" autocomplete="off" placeholder="Tôi tới trễ" data-hint="pwords" aria-label="Tin nhắn" data-label="lwords"><button id="post" data-ready data-t="post">Nhắn tin</button></form>
     <p id="phone"></p>
     <ul id="events"></ul>
   </section>
@@ -187,6 +192,15 @@ const words = {
     answer: "Bên kia nghe",
     hangup: "Gác máy",
     leave: "Ngắt",
+    play: "Phát nhạc",
+    pause: "Tạm dừng",
+    previous: "Bài trước",
+    next: "Bài kế",
+    post: "Nhắn tin",
+    pwords: "Tôi tới trễ",
+    lwords: "Tin nhắn",
+    playing: "Đang phát ",
+    reply: "Xe trả lời: ",
     weak: "Sóng yếu",
     traffic: "Tin giao thông",
     trafficend: "Hết tin",
@@ -277,6 +291,15 @@ const words = {
     answer: "Other side answers",
     hangup: "Hang up",
     leave: "Disconnect",
+    play: "Play music",
+    pause: "Pause",
+    previous: "Previous",
+    next: "Next",
+    post: "Send message",
+    pwords: "Running late",
+    lwords: "Message",
+    playing: "Playing ",
+    reply: "The car answered: ",
     weak: "Weak signal",
     traffic: "Traffic news",
     trafficend: "End of news",
@@ -345,6 +368,9 @@ const said_vi = [
   ["Turning the reverse camera on", "Đang bật camera lùi"],
   ["First open Communication on the car and choose Add New Device", "Trên màn hình xe, mở Communication rồi chọn Add New Device trước"],
   ["The phone is not connected, or a call is on", "Chưa kết nối điện thoại, hoặc đang có cuộc gọi"],
+  ["The car has not opened the music link yet", "Xe chưa mở kênh nhạc của điện thoại"],
+  ["A message is one line of at most 160 characters", "Tin nhắn là một dòng, tối đa 160 ký tự"],
+  ["The car does not listen for messages yet", "Xe chưa sẵn sàng nhận tin nhắn"],
   ["Pull out the stick that is in first", "Rút USB đang cắm ra trước"],
   ["Putting the stick in", "Đang cắm USB"],
   ["The stick is in, but the car did not take it. Pull it out and try again.", "Đã cắm nhưng xe không nhận USB. Rút ra rồi cắm lại."],
@@ -448,7 +474,8 @@ function show() {
   const text = job.line ? '# ' + job.line + '\n' + job.text + (job.running ? '' : '\n[' + t('exit') + ' ' + job.code + ']') : '';
   if (out.textContent !== text) { out.textContent = text; if (end) out.scrollTop = out.scrollHeight; }
   $('phone').textContent = !phone ? '' : phone.call ? t('call') + t(phone.call)
-    : phone.linked ? t('linked') : t('pair');
+    : phone.linked ? t('linked') + (phone.music && phone.music.playing ? '. ' + t('playing') + phone.music.song : '')
+      + (phone.reply ? '. ' + t('reply') + phone.reply.split('\n')[0] : '') : t('pair');
   $('events').replaceChildren(...(phone ? phone.events.slice(-5) : []).map(e => Object.assign(document.createElement('li'), { textContent: e[0] + ' s: ' + e[1] })));
   const h = last.hud;
   $('limit').style.visibility = h && h.speed_limit ? 'visible' : 'hidden';
@@ -507,7 +534,14 @@ $('shell').addEventListener('submit', event => {
   if ($('line').value.trim()) ask({ do: 'run', line: $('line').value });
 });
 $('cancel').addEventListener('click', () => ask({ do: 'cancel' }));
-document.querySelectorAll('[data-do]').forEach(b => b.addEventListener('click', () => ask({ ...b.dataset })));
+$('write').addEventListener('submit', event => {
+  event.preventDefault();
+  if ($('words').value.trim()) ask({ do: 'phone', action: 'message', text: $('words').value });
+});
+document.querySelectorAll('[data-do]').forEach(b => {
+  const { t: words, ...request } = b.dataset;       // data-t is the button's text
+  b.addEventListener('click', () => ask(request));
+});
 document.querySelectorAll('[data-key]').forEach(b => b.addEventListener('click', () => { send({ key: b.dataset.key }); b.blur(); }));
 $('save').addEventListener('click', () => screen.toBlob(blob => {
   const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'man-hinh-xe.png' });

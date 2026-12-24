@@ -7,7 +7,7 @@ car result.
 
 ## Run
 
-Build QEMU with patches up to `0038`. Linux host with `mke2fs`, `mkfs.vfat` and `mcopy`.
+Build QEMU with patches up to `0039`. Linux host with `mke2fs`, `mkfs.vfat` and `mcopy`.
 
 ```
 python3 scripts/run-firmware.py --up FIRMWARE.up --out DIR --prepare-only

@@ -171,3 +171,8 @@ Both change the host's speed only. [Speed](../docs/GPU-3D.md#speed).
   model do.
 
 [Network and sound](../docs/DESK.md#network-and-sound).
+
+- `0039`: the serial port asks for more input when its FIFO is empty, not after each byte. A stream
+  otherwise kept the guest in its interrupt.
+
+[Bluetooth phone](../docs/PHONE.md).

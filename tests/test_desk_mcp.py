@@ -98,6 +98,7 @@ class Mcp(unittest.TestCase):
         self.call('route', file='C:\\a.gpx')
         self.call('wifi', on=True)
         self.call('phone', action='connect')
+        self.call('phone', action='message', text='On my way')
         self.call('radio', event='weak')
         self.call('command_stop')
         self.call('car_start')
@@ -106,7 +107,8 @@ class Mcp(unittest.TestCase):
         self.call('car_stop')
         self.assertEqual(self.desk.asked, [
             {'do': 'drive', 'kmh': 50, 'gps': True}, {'do': 'reverse', 'on': True}, {'do': 'plug', 'folder': 'C:\\kits\\x'},
-            {'do': 'unplug'}, {'do': 'route', 'file': 'C:\\a.gpx'}, {'do': 'wifi', 'on': True}, {'do': 'phone', 'action': 'connect'}, {'do': 'radio', 'event': 'weak'}, {'do': 'cancel'},
+            {'do': 'unplug'}, {'do': 'route', 'file': 'C:\\a.gpx'}, {'do': 'wifi', 'on': True}, {'do': 'phone', 'action': 'connect'},
+            {'do': 'phone', 'action': 'message', 'text': 'On my way'}, {'do': 'radio', 'event': 'weak'}, {'do': 'cancel'},
             {'do': 'start'}, {'do': 'start', 'fresh': True}, {'do': 'stop'}])
 
     def test_run(self):
@@ -148,7 +150,7 @@ class Mcp(unittest.TestCase):
         """Wrong arguments never reach the desk; its reasons reach the agent."""
         for tool, given in (('drive', {}), ('drive', {'kmh': 300}), ('drive', {'kmh': True}), ('drive', {'lab': 1}), ('car_start_new', {}),
                             ('car_start_new', {'confirm': 'yes'}), ('press', {'keys': []}), ('press', {'keys': ['x']}), ('run', {'line': ''}),
-                            ('phone', {'action': 'x'}), ('car_wait', {'until': 'ready', 'seconds': 600}), ('grab', {})):
+                            ('phone', {'action': 'x'}), ('phone', {'action': 'message'}), ('phone', {'action': 'play', 'text': 'x'}), ('car_wait', {'until': 'ready', 'seconds': 600}), ('grab', {})):
             self.call(tool, good=False, **given)
         self.assertEqual((self.desk.asked, self.sent), ([], []))
         self.desk.reason = 'There is no stick in'

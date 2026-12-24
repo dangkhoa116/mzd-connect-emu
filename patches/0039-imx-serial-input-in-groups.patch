@@ -1,0 +1,18 @@
+--- a/hw/char/imx_serial.c
++++ b/hw/char/imx_serial.c
+@@ -208,7 +208,14 @@
+             }
+             imx_update(s);
+             imx_serial_rx_fifo_ageing_timer_restart(s);
+-            qemu_chr_fe_accept_input(&s->chr);
++            /*
++             * Ask for more only when all is read: each request wakes the main
++             * loop, and input that comes back one character at a time keeps
++             * the guest in its interrupt handler.
++             */
++            if (rx_used == 0) {
++                qemu_chr_fe_accept_input(&s->chr);
++            }
+         }
+         value = c;
+         break;

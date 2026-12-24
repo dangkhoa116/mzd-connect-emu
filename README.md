@@ -36,7 +36,7 @@ To drive, plug in a USB stick, install an add-on and read the head-up display fr
 | CarPlay and Android Auto picture | Original players and H.264 path with a synthetic stream; no phone | [Players](docs/GPU-COMPOSITOR.md#the-original-carplay-player-23-december-2026) |
 | Add-ons | Install from a USB stick, restart, drive with a made-up GPS or along a route file, update a map over WiFi, hear the voice over music, read the head-up display, also while a phone's navigation uses it, remove | [Add-on lab](docs/ADDON-LAB.md) |
 | Radio | Original FM and AM screens with a stand-in tuner: seek, scan, station list, AF, TA; no sound | [Radio](docs/RADIO.md) |
-| Bluetooth phone | Original pairing, call, contacts and phone book screens with a made-up phone; no sound, music or messages | [Phone](docs/PHONE.md) |
+| Bluetooth phone | Original pairing, call, contacts, music and message screens with a made-up phone; its music is heard, calls have no sound | [Phone](docs/PHONE.md) |
 | Navigation | Original service and NNG program start and judge the card; no maps, so no routes | [Navigation](docs/NAVIGATION.md) |
 | Reverse camera | Original driver, video controller and reverse view with a made-up camera | [Camera](docs/CAMERA.md) |
 | Head-up display | Turns and signs through the original services, drawn by a model | [HUD lab](docs/HUD-LAB.md) |

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 if sys.platform != 'win32':
     spec = importlib.util.spec_from_file_location('desk', Path(__file__).parents[1] / 'scripts/desk.py')
@@ -109,6 +110,36 @@ class Desk(unittest.TestCase):
         self.assertTrue(car.route)
         self.desk.do({'do': 'drive', 'heading': 0})
         self.assertEqual((car.route, self.desk.status()['route']['file']), ([], ''))
+
+    def test_phone(self):
+        self.ready()
+        phone = self.desk.phone = desk.Phone(self.work / 'unused')
+        phone.write = lambda data: None
+        for action in ('play', 'next', 'message'):
+            self.assertTrue(self.desk.do({'do': 'phone', 'action': action, **({'text': 'x'} if action == 'message' else {})}))
+        phone.gateway, phone.music.media, phone.messages.wanted, phone.reporter = True, object(), True, unittest.mock.Mock()
+        self.assertIsNone(self.desk.do({'do': 'phone', 'action': 'play'}))
+        self.assertIsNone(self.desk.do({'do': 'phone', 'action': 'previous'}))
+        self.assertEqual(self.desk.status()['phone']['music'], {'open': True, 'playing': True, 'song': 'Third Song'})
+        self.assertIsNone(self.desk.do({'do': 'phone', 'action': 'message', 'text': ' On my way '}))
+        self.assertEqual(phone.messages.kept['inbox'][0]['text'], 'On my way')
+        for bad in ('', ' ', 'a\nb', 'x' * 161, 5):
+            self.assertTrue(self.desk.do({'do': 'phone', 'action': 'message', 'text': bad}))
+        phone.reporter.report.assert_called_once()
+        with self.assertRaises(ValueError):
+            self.desk.do({'do': 'phone', 'action': 'sing'})
+
+    def test_buttons(self):
+        """Every plain button of the page asks for something that the desk knows, without its text's name."""
+        page, asked = desk.PAGE.read_text(encoding='utf-8'), []
+        self.assertIn('const { t: words, ...request } = b.dataset;', page)
+        self.desk.do_phone, self.desk.do_radio = lambda action: asked.append(action), lambda event: asked.append(event)
+        self.ready()
+        for tag in re.findall(r'<button (data-do=[^>]*)>', page):
+            request = dict(re.findall(r'data-(\w+)="([^"]*)"', tag))
+            request.pop('t')
+            self.assertIsNone(self.desk.do(request))
+        self.assertEqual(len(asked), 12)
 
     def test_two_languages(self):
         """The page has the same words in both languages, uses no others, and knows what the desk says."""

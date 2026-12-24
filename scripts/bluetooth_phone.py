@@ -2,22 +2,28 @@
 """A Bluetooth controller and one made-up phone behind the car's Bluetooth serial port.
 
 The car's own daemon (bds) talks H4 HCI to the socket. Everything on the other side is
-here: controller answers, pairing by number, L2CAP, SDP, RFCOMM, a hands-free gateway and
-a phone book. There is no radio, no cryptography (the link key is made up) and no sound.
+here: controller answers, pairing by number, L2CAP, SDP, RFCOMM, a hands-free gateway, a
+phone book, music (bluetooth_music.py) and messages (bluetooth_messages.py). There is no radio,
+no cryptography (the link key is made up) and no voice in a call.
 What is not understood is refused and listed in `refused`; payloads are never logged.
 """
 import queue
+import select
 import socket
 import struct
 import threading
 import time
+
+from bluetooth_messages import NEWS, SERVER, Messages, fields
+from bluetooth_music import Music
 
 CAR, PHONE = bytes.fromhex('0a0b0c0d0e0f'), bytes.fromhex('112233445566')      # little-endian
 NAME, NUMBER, KEY = 'LAB PHONE', 246810, bytes(range(16))
 HANDLE, SCO = 0x01, 0x02
 CONTACTS = [('Lab', 'Alice', '0900000001'), ('Lab', 'Binh', '0900000002'), ('Test', 'Garage', '0900000003')]
 FEATURES = bytes.fromhex('fffe2dfe9bff7983')     # classic only, with secure simple pairing
-HFP_AG, PBAP_PSE = 1, 2                          # RFCOMM channels
+HFP_AG, PBAP_PSE, MAP_MSE = 1, 2, 3              # RFCOMM channels
+PHONE_BOOK = bytes.fromhex('796135f0f0c511d809660800200c9a66')      # OBEX target
 MTU = 672
 AIR = .25                                        # seconds; the guest runs at about half the car's speed
 
@@ -79,8 +85,8 @@ def element(data, at=0):
     return kind, value, at + length
 
 
-def service(handle, classes, channel, profile, version, name, extra=None, obex=False):
-    protocols = [seq(uuid(0x0100)), seq(uuid(3), uint(channel, 1))] + ([seq(uuid(8))] if obex else [])
+def service(handle, classes, channel, profile, version, name, extra=None, obex=False, protocols=None):
+    protocols = protocols or [seq(uuid(0x0100)), seq(uuid(3), uint(channel, 1))] + ([seq(uuid(8))] if obex else [])
     return {0: uint(handle, 4), 1: seq(*map(uuid, classes)), 4: seq(*protocols), 5: seq(uuid(0x1002)),
             9: seq(seq(uuid(profile), uint(version))), 0x100: text(name), **(extra or {})}
 
@@ -88,6 +94,11 @@ def service(handle, classes, channel, profile, version, name, extra=None, obex=F
 RECORDS = [
     service(0x10001, [0x111f, 0x1203], HFP_AG, 0x111e, 0x0106, 'Voice Gateway', {0x301: uint(1, 1), 0x311: uint(0x21)}),
     service(0x10002, [0x112f], PBAP_PSE, 0x1130, 0x0101, 'Phonebook', {0x314: uint(1, 1)}, obex=True),
+    service(0x10003, [0x110a], 0, 0x110d, 0x0102, 'Music', {0x311: uint(1)},
+            protocols=[seq(uuid(0x0100), uint(0x19)), seq(uuid(0x19), uint(0x0102))]),
+    service(0x10004, [0x110c], 0, 0x110e, 0x0103, 'Remote Control', {0x311: uint(1)},
+            protocols=[seq(uuid(0x0100), uint(0x17)), seq(uuid(0x17), uint(0x0102))]),
+    service(0x10005, [0x1132], MAP_MSE, 0x1134, 0x0100, 'SMS', {0x315: uint(0, 1), 0x316: uint(2, 1)}, obex=True),
 ]
 
 
@@ -112,9 +123,173 @@ class Channel:
 
     def __init__(self, phone, psm, ours, theirs):
         self.phone, self.psm, self.ours, self.theirs, self.mtu = phone, psm, ours, theirs, MTU
+        self.ready, self.asks = False, b''      # ASKS: the phone opened it, to send this
 
     def send(self, data):
         self.phone.l2cap(self.theirs, data)
+
+
+class PhoneBook:
+    """What the car reads over OBEX. `get` gives (body, application parameters), or None to refuse."""
+
+    def __init__(self, phone):
+        self.phone = phone
+
+    def path(self, up, name):
+        return True
+
+    def put(self, kind, name, values, body):
+        return None
+
+    @staticmethod
+    def folder(name):
+        name = name.strip('/').removesuffix('.vcf')
+        if name in ('telecom/pb', 'pb'):
+            return [vcard('', 'Lab phone', '0900000000')] + [vcard(*c) for c in CONTACTS]
+        kinds = {'ich': 'RECEIVED', 'och': 'DIALED', 'mch': 'MISSED', 'cch': 'RECEIVED'}
+        kind = kinds.get(name.removeprefix('telecom/'))
+        return [vcard(*CONTACTS[0], kind)] if kind else None
+
+    def get(self, kind, name, values):
+        cards = self.folder(name) if kind == 'x-bt/phonebook' else None
+        if cards is None:
+            return None
+        count, start = (int.from_bytes(values.get(tag, usual), 'big') for tag, usual in ((4, b'\xff\xff'), (5, b'\0')))
+        extra = b'\x09\1\0' if name.removesuffix('.vcf').endswith('mch') else b''       # no new missed calls
+        if not count:
+            return b'', b'\x08\2' + struct.pack('>H', len(cards)) + extra
+        self.phone.note('phone book', name, 'sent')
+        return ''.join(cards[start:start + count]).encode(), extra
+
+
+def header(kind, value):
+    return bytes([kind]) + struct.pack('>H', 3 + len(value)) + value
+
+
+def headers(body):
+    """{kind: value} of an OBEX packet."""
+    found, at = {}, 0
+    while at < len(body):
+        kind = body[at]
+        length = {2: 2, 3: 5}.get(kind >> 6) or struct.unpack_from('>H', body, at + 1)[0]
+        if length < 2:
+            break
+        found[kind] = body[at + (3 if kind < 0x80 else 1):at + length]
+        at += length
+    return found
+
+
+class Obex:
+    """The server's end of one OBEX link. SHELF answers get, put and path."""
+    ROOM = 1024
+
+    def __init__(self, phone, dlci, target, shelf, name):
+        self.phone, self.dlci, self.target, self.shelf, self.name = phone, dlci, target, shelf, name
+        self.buffer = self.rest = self.body = b''
+        self.size, self.asked = self.ROOM, {}
+        self.getting = False
+
+    def feed(self, data):
+        self.buffer += data
+        while len(self.buffer) >= 3 and len(self.buffer) >= struct.unpack_from('>H', self.buffer, 1)[0]:
+            size = max(3, struct.unpack_from('>H', self.buffer, 1)[0])
+            packet, self.buffer = self.buffer[:size], self.buffer[size:]
+            self.request(packet[0], packet[3:])
+
+    def answer(self, reply, extra=b''):
+        self.phone.send(self.dlci, struct.pack('>BH', reply, 3 + len(extra)) + extra)
+
+    def refuse(self, code, *words):
+        self.phone.refuse(self.name, *words)
+        self.asked, self.body = {}, b''
+        self.answer(code)
+
+    def request(self, code, body):
+        flags = 0
+        if code == 0x80:
+            self.size, body = max(255, struct.unpack_from('>H', body, 2)[0]), body[4:]
+        elif code == 0x85:
+            flags, body = body[0], body[2:]
+        given = headers(body)
+        name = given.get(1, b'').decode('utf-16-be', 'replace').rstrip('\0')
+        if code == 0x80:
+            if given.get(0x46) != self.target:
+                self.phone.refuse('OBEX target')
+                return self.answer(0xc4, b'\x10\0' + struct.pack('>H', self.ROOM))
+            self.phone.note(self.name, 'open')
+            self.answer(0xa0, b'\x10\0' + struct.pack('>H', self.ROOM) + b'\xcb\0\0\0\1' + header(0x4a, self.target))
+        elif code in (0x81, 0xff):
+            self.asked, self.body, self.rest = {}, b'', b''
+            self.answer(0xa0)
+        elif code == 0x85:
+            self.answer(0xa0 if self.shelf.path(bool(flags & 1), name) else 0xc4)
+        elif code in (2, 0x82, 3, 0x83):
+            self.asked.update(given)
+            self.body += given.get(0x48, b'') + given.get(0x49, b'')
+            if code in (3, 0x83) and self.getting:
+                return self.part()
+            if not code & 0x80:
+                return self.answer(0x90)            # the request itself goes on
+            asked, put, self.asked, self.body = self.asked, self.body, {}, b''
+            kind = asked.get(0x42, b'').rstrip(b'\0').decode(errors='replace')
+            name = asked.get(1, b'').decode('utf-16-be', 'replace').rstrip('\0')
+            values = fields(asked.get(0x4c, b''))
+            if code == 0x82:
+                done = self.shelf.put(kind, name, values, put)
+                if done is None:
+                    return self.refuse(0xc4, 'put', kind)
+                return self.answer(0xa0, header(1, (done + '\0').encode('utf-16-be')) if done else b'')
+            found = self.shelf.get(kind, name, values)
+            if found is None:
+                return self.refuse(0xc4, 'request', kind)
+            self.rest, extra = found
+            self.part(header(0x4c, extra) if extra else b'')
+        else:
+            self.refuse(0xc6, f'operation {code:02x}')
+
+    def part(self, extra=b''):
+        room = min(self.size, self.ROOM) - 16 - len(extra)
+        part, self.rest = self.rest[:room], self.rest[room:]
+        self.getting = bool(self.rest)
+        self.answer(0x90 if self.rest else 0xa0, extra + header(0x48 if self.rest else 0x49, part))
+
+
+class News:
+    """The phone's own link to the car's message notification service: ask where it is, open it, report."""
+
+    def __init__(self, phone):
+        self.phone, self.dlci, self.ready, self.buffer, self.queue = phone, None, False, b'', []
+
+    def found(self, channel):
+        if self.dlci is None:
+            self.dlci = channel << 1 | 1
+            self.phone.serve[self.dlci] = self
+            self.phone.dial(self.dlci)
+
+    def opened(self):
+        self.phone.send(self.dlci, b'\x80' + struct.pack('>H', 26) + b'\x10\0' + struct.pack('>H', 1024) + header(0x46, NEWS))
+
+    def feed(self, data):
+        self.buffer += data
+        while len(self.buffer) >= 3 and len(self.buffer) >= struct.unpack_from('>H', self.buffer, 1)[0]:
+            size = max(3, struct.unpack_from('>H', self.buffer, 1)[0])
+            packet, self.buffer = self.buffer[:size], self.buffer[size:]
+            if packet[0] != 0xa0:
+                self.phone.refuse(f'the car answered news with {packet[0]:02x}')
+            elif not self.ready:
+                self.ready, self.link = True, headers(packet[7:]).get(0xcb, b'\0\0\0\1')
+                self.phone.note('message news open')
+                self.flush()
+
+    def report(self, body):
+        self.queue.append(body)
+        self.flush()
+
+    def flush(self):
+        while self.ready and self.queue:
+            packet = (b'\xcb' + self.link + header(0x42, b'x-bt/MAP-event-report\0') + header(0x4c, b'\x0f\1\0') +
+                      header(0x49, self.queue.pop(0)))
+            self.phone.send(self.dlci, b'\x82' + struct.pack('>H', 3 + len(packet)) + packet)
 
 
 class Phone(threading.Thread):
@@ -136,8 +311,10 @@ class Phone(threading.Thread):
         self.other = ''
         self.gateway = False        # the car finished the hands-free set-up
         self.clip = False
-        self.obex = b''
         self.confirm = None         # the number shown while pairing
+        self.serve = {}             # RFCOMM dlci -> what takes its bytes
+        self.music, self.messages = Music(self), Messages(self, CONTACTS)
+        self.reporter = None
 
     # --- log ---------------------------------------------------------------------------------
     def note(self, *words):
@@ -173,6 +350,10 @@ class Phone(threading.Thread):
 
     def write(self, data):
         self.link.sendall(data)
+
+    def room(self):
+        """False while the car does not take what was sent."""
+        return bool(select.select([], [self.link], [], 0)[1])
 
     def fly(self):
         """What the phone itself says arrives AIR seconds later, in order. The car's bds loses track of
@@ -224,8 +405,8 @@ class Phone(threading.Thread):
     def command(self, opcode, body):
         done, address = self.complete, body[:6]
         if opcode == 0x0c03:
-            self.connected = self.encrypted = self.voice = False
-            self.channels, self.dlc, self.mux, self.gateway = {}, {}, None, False
+            self.voice = False
+            self.unlinked()
             done(opcode)
         elif opcode >> 10 == 0x3f:              # the chip's own commands: speed, patches, address
             if opcode == 0xfc06 and len(body) == 6:
@@ -391,13 +572,17 @@ class Phone(threading.Thread):
         self.encrypted = True
         self.event(0x08, struct.pack('<BHB', 0, HANDLE, 1))
 
+    def unlinked(self):
+        self.connected = self.encrypted = self.gateway = False
+        self.channels, self.dlc, self.mux, self.serve, self.reporter = {}, {}, None, {}, None
+        self.music.reset()
+
     def dropped(self, handle, reason):
         if handle == SCO:
             self.voice = False
             self.note('voice channel closed')
         elif handle == HANDLE:
-            self.connected = self.encrypted = self.gateway = False
-            self.channels, self.dlc, self.mux = {}, {}, None
+            self.unlinked()
             self.note('link down')
         self.event(0x05, struct.pack('<BHB', 0, handle, reason))
 
@@ -416,7 +601,7 @@ class Phone(threading.Thread):
             self.signal(data)
         elif cid in self.channels:
             channel = self.channels[cid]
-            {1: self.sdp, 3: self.rfcomm}[channel.psm](channel, data)
+            self.SERVICES[channel.psm](self, channel, data)
         else:
             self.refuse(f'L2CAP channel {cid:04x}')
 
@@ -437,14 +622,14 @@ class Phone(threading.Thread):
                 self.l2cap(1, struct.pack('<BBH', kind, number, len(reply)) + reply)
             if code == 2:
                 psm, theirs = struct.unpack_from('<HH', body)
-                if psm not in (1, 3):
+                if psm not in self.SERVICES:
                     self.refuse(f'L2CAP service {psm:04x}')
                     answer(3, struct.pack('<HHHH', 0, theirs, 2, 0))
                     continue
                 ours, self.next_cid = self.next_cid, self.next_cid + 1
                 channel = self.channels[ours] = Channel(self, psm, ours, theirs)
                 answer(3, struct.pack('<HHHH', ours, theirs, 0, 0))
-                self.l2cap(1, struct.pack('<BBHHHBBH', 4, 0x70 + ours % 15, 8, theirs, 0, 1, 2, MTU))
+                self.configure(channel)
             elif code == 4:
                 ours = struct.unpack_from('<H', body)[0]
                 channel = self.channels.get(ours)
@@ -457,26 +642,81 @@ class Phone(threading.Thread):
                         channel.mtu = struct.unpack_from('<H', body, at + 2)[0]
                     at += 2 + body[at + 1]
                 answer(5, struct.pack('<HHH', channel.theirs, 0, 0))
+                if not channel.ready:
+                    channel.ready = True
+                    if channel.psm in (0x17, 0x19):
+                        self.music.opened(channel)
+                    elif channel.asks:
+                        channel.send(channel.asks)
+            elif code == 3:                     # the car's answer to our own request
+                theirs, ours, result = struct.unpack_from('<HHH', body)
+                channel = self.channels.get(ours)
+                if channel and result == 0:
+                    channel.theirs = theirs
+                    self.configure(channel)
+                elif channel and result != 1:
+                    del self.channels[ours]
+                    self.refuse(f'the car refused L2CAP service {channel.psm:04x}')
             elif code == 6:
                 ours, theirs = struct.unpack_from('<HH', body)
                 channel = self.channels.pop(ours, None)
                 answer(7, struct.pack('<HH', ours, theirs))
                 if channel and channel is self.mux:
-                    self.mux, self.dlc, self.gateway = None, {}, False
+                    self.mux, self.dlc, self.gateway, self.serve, self.reporter = None, {}, False, {}, None
+                elif channel and channel.psm in (0x17, 0x19):
+                    self.music.closed(channel)
             elif code == 8:
                 answer(9, body)
+            elif code == 9:
+                self.music.unheard = max(0, self.music.unheard - 1)
             elif code == 10:
                 kind = struct.unpack_from('<H', body)[0]
                 answer(11, struct.pack('<HH', kind, 0) + bytes(4) if kind == 2 else
                        struct.pack('<HH', kind, 0) + b'\2' + bytes(7) if kind == 3 else struct.pack('<HH', kind, 1))
-            elif code not in (1, 3, 5, 7, 9, 11):
+            elif code not in (1, 5, 7, 11):
                 self.refuse(f'L2CAP command {code:02x}')
                 answer(1, b'\0\0')
 
+    def echo(self):
+        """Ask the car for a sign of life. It answers when it has taken what came before."""
+        self.l2cap(1, struct.pack('<BBH', 8, 0x50, 0))
+
+    def configure(self, channel):
+        self.l2cap(1, struct.pack('<BBHHHBBH', 4, 0x70 + channel.ours % 15, 8, channel.theirs, 0, 1, 2, MTU))
+
+    def call_service(self, psm, asks):
+        """Open an L2CAP channel to the car and send ASKS on it."""
+        ours, self.next_cid = self.next_cid, self.next_cid + 1
+        channel = self.channels[ours] = Channel(self, psm, ours, 0)
+        channel.asks = asks
+        self.l2cap(1, struct.pack('<BBHHH', 2, 0x60 + ours % 15, 4, psm, ours))
+
     # --- SDP ---------------------------------------------------------------------------------
+    def news(self, wanted):
+        """The car wants news of messages, so look for its service. Told once a link."""
+        if wanted and not self.reporter:
+            self.reporter = News(self)
+            body = seq(uuid(0x1133)) + struct.pack('>H', 500) + seq(uint(4)) + b'\0'
+            self.call_service(1, struct.pack('>BHH', 6, 0x77, len(body)) + body)
+
+    def car_service(self, channel, data):
+        """The car's record of its notification service: the RFCOMM channel in it."""
+        self.l2cap(1, struct.pack('<BBHHH', 6, 0x55, 4, channel.theirs, channel.ours))
+        size = struct.unpack_from('>H', data, 5)[0]
+        try:
+            for record in element(data[7:7 + size])[1]:
+                for protocol in record[record.index(4) + 1]:
+                    if protocol[0] == 3 and self.reporter:
+                        return self.reporter.found(protocol[1])
+        except (ValueError, IndexError, TypeError):
+            pass
+        self.refuse('no message notification service in the car')
+
     def sdp(self, channel, data):
         kind, number, _ = struct.unpack_from('>BHH', data)
         body = data[5:]
+        if kind == 7 and channel.asks:
+            return self.car_service(channel, data)
         try:
             if kind in (2, 6):
                 _, wanted, at = element(body)
@@ -523,17 +763,30 @@ class Phone(threading.Thread):
         size = (data[2] | data[3] << 8) >> 1 if wide else data[2] >> 1
         body = data[4 if wide else 3:]
         if control == 0x3f:                     # open
-            if dlci == 0 or dlci in self.dlc and dlci >> 1 in (HFP_AG, PBAP_PSE):
+            if dlci == 0 or dlci in self.dlc and dlci >> 1 in (HFP_AG, PBAP_PSE, MAP_MSE):
                 self.frame(dlci, 0x73)
+                if dlci >> 1 == PBAP_PSE:
+                    self.serve[dlci] = Obex(self, dlci, PHONE_BOOK, PhoneBook(self), 'phone book')
+                elif dlci >> 1 == MAP_MSE:
+                    self.messages.place = ''
+                    self.serve[dlci] = Obex(self, dlci, SERVER, self.messages, 'messages')
                 if dlci:
                     self.note('RFCOMM channel', dlci >> 1, 'open')
                     self.frame(0, 0xef, bytes([0xe3, 5, dlci << 2 | 3, 0x8d]), command=True)
             else:
                 self.refuse(f'RFCOMM channel {dlci >> 1}')
                 self.frame(dlci, 0x1f)
+        elif control == 0x73:                   # the car took a channel that we opened
+            if dlci in self.serve:
+                self.frame(0, 0xef, bytes([0xe3, 5, dlci << 2 | 3, 0x8d]), command=True)
+                self.serve[dlci].opened()
+        elif control == 0x1f:
+            self.refuse(f'the car refused RFCOMM channel {dlci >> 1}')
         elif control == 0x53:                   # close
             self.frame(dlci, 0x73)
             self.dlc.pop(dlci, None)
+            if self.reporter and self.serve.pop(dlci, None) is self.reporter:
+                self.reporter = None
             if dlci >> 1 == HFP_AG:
                 self.gateway = False
                 self.note('hands-free closed')
@@ -547,10 +800,15 @@ class Phone(threading.Thread):
                 self.flush(dlci)
             if size:
                 self.frame(dlci, 0xff, command=True, credit=1)
-                (self.at if dlci >> 1 == HFP_AG else self.pbap)(dlci, body[:size])
+                self.serve[dlci].feed(body[:size]) if dlci in self.serve else self.at(dlci, body[:size])
 
     def control(self, body):
         kind, value = body[0], body[2:2 + (body[1] >> 1)]
+        if kind == 0x81:                        # the car's settings for a channel that we open
+            dlci, flow, _, _, mtu, _, credit = struct.unpack('<BBBBHBB', value)
+            if dlci in self.serve:
+                self.dlc[dlci].update(credit=credit if flow >> 4 == 0xe else 1 << 30, mtu=min(mtu, MTU - 8))
+                self.frame(dlci, 0x3f, command=True)
         if not kind & 2:                        # an answer
             return
         if kind == 0x83:                        # channel settings
@@ -562,6 +820,11 @@ class Phone(threading.Thread):
             self.refuse(f'RFCOMM command {kind:02x}')
             value, kind = bytes([kind]), 0x13
         self.frame(0, 0xef, bytes([kind & ~2, len(value) << 1 | 1]) + value, command=True)
+
+    def dial(self, dlci):
+        """Open an RFCOMM channel to a service of the car."""
+        self.dlc[dlci] = {'credit': 0, 'queue': b'', 'buffer': b'', 'mtu': 127}
+        self.frame(0, 0xef, bytes([0x83, 17]) + struct.pack('<BBBBHBB', dlci, 0xf0, 0, 0, MTU - 8, 0, 7), command=True)
 
     def send(self, dlci, data):
         if dlci in self.dlc:
@@ -668,80 +931,8 @@ class Phone(threading.Thread):
         if self.voice:
             self.dropped(SCO, 0x13)
 
-    # --- phone book --------------------------------------------------------------------------
-    def folder(self, name):
-        name = name.strip('/').removesuffix('.vcf')
-        if name in ('telecom/pb', 'pb'):
-            return [vcard('', 'Lab phone', '0900000000')] + [vcard(*c) for c in CONTACTS]
-        kinds = {'ich': 'RECEIVED', 'och': 'DIALED', 'mch': 'MISSED', 'cch': 'RECEIVED'}
-        kind = kinds.get(name.removeprefix('telecom/'))
-        return [vcard(*CONTACTS[0], kind)] if kind else None
-
-    def pbap(self, dlci, data):
-        self.obex += data
-        while len(self.obex) >= 3 and len(self.obex) >= struct.unpack_from('>H', self.obex, 1)[0]:
-            size = struct.unpack_from('>H', self.obex, 1)[0]
-            packet, self.obex = self.obex[:size], self.obex[size:]
-            self.request(dlci, packet[0], packet[3:])
-
-    rest = b''          # of a phone book that did not fit in one answer
-    obex_size = 1024
-
-    def request(self, dlci, code, body):
-        def answer(reply, extra=b''):
-            self.send(dlci, struct.pack('>BH', reply, 3 + len(extra)) + extra)
-        if code == 0x80:
-            self.obex_size, body = max(255, struct.unpack_from('>H', body, 2)[0]), body[4:]
-        elif code == 0x85:
-            body = body[2:]
-        headers, at = {}, 0
-        while at < len(body):
-            kind = body[at]
-            length = {0: 0, 1: 0, 2: 2, 3: 5}[kind >> 6]
-            length = length or struct.unpack_from('>H', body, at + 1)[0]
-            if length < 2:
-                break
-            headers[kind] = body[at + (3 if kind < 0x80 else 1):at + length]
-            at += length
-        if code == 0x80:
-            if headers.get(0x46) != bytes.fromhex('796135f0f0c511d809660800200c9a66'):
-                self.refuse('OBEX target')
-                return answer(0xc4, b'\x10\0' + struct.pack('>H', 1024))
-            self.note('phone book open')
-            return answer(0xa0, b'\x10\0' + struct.pack('>H', 1024) + b'\xcb\0\0\0\1' +
-                          b'\x4a\0\x13' + headers[0x46])
-        if code in (0x81, 0x85):
-            return answer(0xa0)
-        if code not in (0x03, 0x83):
-            self.refuse(f'OBEX request {code:02x}')
-            return answer(0xc6 if code != 0xff else 0xa0)
-        kind, extra = headers.get(0x42, b'').rstrip(b'\0').decode(), b''
-        if kind:
-            name = headers.get(1, b'').decode('utf-16-be').rstrip('\0')
-            wanted, values, at = headers.get(0x4c, b''), {}, 0
-            while at + 2 <= len(wanted):
-                values[wanted[at]] = int.from_bytes(wanted[at + 2:at + 2 + wanted[at + 1]], 'big')
-                at += 2 + wanted[at + 1]
-            cards = self.folder(name) if kind == 'x-bt/phonebook' else None
-            if cards is None:
-                self.refuse('phone book request', kind)
-                return answer(0xc4)
-            count, start = values.get(4, 65535), values.get(5, 0)
-            if name.rstrip('.vcf').endswith('mch'):
-                extra = b'\x09\1\0'             # no new missed calls
-            if not count:
-                extra = b'\x08\2' + struct.pack('>H', len(cards)) + extra
-                self.rest = b''
-            else:
-                self.rest = ''.join(cards[start:start + count]).encode()
-                self.note('phone book', name, 'sent')
-            extra = b'\x4c' + struct.pack('>H', 3 + len(extra)) + extra if extra else b''
-            if not count:
-                return answer(0xa0, extra)
-        room = min(self.obex_size, 1024) - 16 - len(extra)
-        part, self.rest = self.rest[:room], self.rest[room:]
-        answer(0x90 if self.rest else 0xa0,
-               extra + bytes([0x48 if self.rest else 0x49]) + struct.pack('>H', 3 + len(part)) + part)
+    SERVICES = {1: sdp, 3: rfcomm, 0x17: lambda self, *what: self.music.control(*what),
+                0x19: lambda self, *what: self.music.transport(*what)}
 
     # --- what the phone's owner does ---------------------------------------------------------
     def connect(self):
@@ -781,3 +972,22 @@ class Phone(threading.Thread):
         with self.lock:
             if self.connected:
                 self.dropped(HANDLE, 0x13)
+
+    def play(self, playing=True):
+        with self.lock:
+            if not self.music.media:
+                raise RuntimeError('no music link')
+            self.music.play(playing)
+
+    def skip(self, step=1):
+        with self.lock:
+            self.music.skip(step)
+
+    def message(self, text, contact=CONTACTS[0]):
+        """Somebody writes to the phone."""
+        with self.lock:
+            message = self.messages.add('inbox', contact, text)
+            self.note('new message', message['handle'][-4:])
+            if self.reporter and self.messages.wanted:
+                self.reporter.report(self.messages.report(message))
+            return message

@@ -37,6 +37,9 @@ straight line, so points far apart cut the curves.
 On the car's screen: Communication, Yes, Add New Device. Then **Connect** on the page and Yes on
 the car. **Call the car** rings; **Other side answers** picks up a call the car made.
 
+**Play music** plays on the phone; the car is heard when Entertainment, Bluetooth is chosen. **Send message**
+writes to the phone, and the car asks whether to read it. An answer from the car is shown on the page.
+
 ## Network and sound
 
 **WiFi** gives the car `wlan0` with this computer's own Internet access; `10.0.2.2` in the car is this
