@@ -14,7 +14,7 @@ export -f one model
 {
     for t in tests/test_*.py; do n=$(basename "$t" .py); echo "one $n python3 -m unittest tests.$n"; done
     for t in gpu-2d gpu-2d-raster gpu-3d gpu-fe gpu-filter gpu-filter-approx gpu-filter-copy \
-             gpu-mmu gpu-vg ipu-overlay ipu-scanout mcu-can vpu-bit; do echo "one $t bash -c 'model $t'"; done
+             gpu-mmu gpu-vg ipu-overlay ipu-scanout mcu-can mcu-can-live camera tuner vpu-bit; do echo "one $t bash -c 'model $t'"; done
 } | xargs -P "$(nproc | awk '{print ($1 > 6) ? 6 : $1}')" -d '\n' -I{} bash -c '{}' || fail=1
 for s in scripts/*.sh examples/*.sh; do bash -n "$s" || fail=1; done
 [ $fail = 0 ] && echo "All tests passed" || echo "Some tests failed"

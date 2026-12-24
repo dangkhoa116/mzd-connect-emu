@@ -5,6 +5,10 @@ path. The older paths below stay because their checks still run.
 
 **Run the original system**
 - [GPU-COMPOSITOR](GPU-COMPOSITOR.md): from an update file to Home, video, CarPlay picture
+- [RADIO](RADIO.md): the original radio screens with a stand-in tuner
+- [PHONE](PHONE.md): the original Bluetooth services and phone screens with a made-up phone
+- [NAVIGATION](NAVIGATION.md): the original navigation service and program; no maps
+- [CAMERA](CAMERA.md): the original reverse camera view with a made-up camera
 - [ADDON-LAB](ADDON-LAB.md): USB install, GPS and removal of an add-on
 - [SOFTWARE-SYSTEM](SOFTWARE-SYSTEM.md): older guest with Mesa graphics, base of the labs below
 - [SETUP](SETUP.md): oldest path, Opera alone under user-mode QEMU

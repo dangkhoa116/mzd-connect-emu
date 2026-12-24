@@ -14,6 +14,7 @@
 #include "mem.h"
 #include "int.h"
 #include "mcu-can.h"
+#include "mcu-can-live.h"
 
 int cmu_probe_requested;
 static int active, finished, can_modes;
@@ -44,6 +45,7 @@ static CmuCan can_bus[2];
 typedef struct { unsigned long long step; unsigned bus; CmuCanFrame frame; } CanInput;
 static CanInput can_input[256];
 static unsigned can_input_count, can_input_position;
+static int can_fd = -1;
 static int trace_can;
 static unsigned long long can_trace_until;
 typedef struct { unsigned source, destination, remaining, reload; } Dma;
@@ -200,6 +202,12 @@ void cmu_probe_begin(void)
             }
             if (ferror(input)) exit(64);
             fclose(input);
+        }
+        const char *live = getenv("CMU_MCU_CAN_FD");
+        if (live) {
+            long fd = strtol(live, &end, 10);
+            if (path || *end || fd < 3 || fd > 1048576) exit(64);
+            can_fd = fd;
         }
     }
     /* Supplied update's separate E2dataFlash image, not CPU-visible RAM. */
@@ -470,9 +478,18 @@ void cmu_probe_after_step(void)
             printf("CMU_MCU_CAN_RX bus=%u id=0x%x accepted=%u step=%llu\n", event->bus,
                    event->frame.id, accepted, steps);
         }
+        /* At most one live frame per this many steps: the firmware must empty four FIFO entries. */
+        if (can_fd >= 0 && steps % CMU_CAN_LIVE_STEPS == 0) {
+            unsigned bus;
+            CmuCanFrame frame;
+            int got = cmu_can_live_receive(can_fd, &bus, &frame);
+            if (got < 0) stop("can-bridge-closed");
+            if (got) cmu_can_receive(&can_bus[bus], &frame, steps & 65535);
+        }
         for (unsigned bus = 0; bus < 2; bus++) {
             CmuCanFrame emitted;
             if (cmu_can_tick(&can_bus[bus], &emitted)) {
+                if (can_fd >= 0) cmu_can_live_send(can_fd, bus, &emitted);
                 printf("CMU_MCU_CAN_TX bus=%u id=0x%x length=%u data=", bus, emitted.id, emitted.length);
                 for (unsigned i = 0; i < emitted.length; i++) printf("%02x", emitted.data[i]);
                 printf(" step=%llu\n", steps);

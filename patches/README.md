@@ -132,3 +132,19 @@ Exact scope, source evidence, tests and reproduction:
   outputs can be read back as their SION bit asks. Always on.
 
 [Add-on lab](../docs/ADDON-LAB.md).
+
+- `0031`: default-off `tuner` property of `cmu.vip-stub`, a stand-in AM/FM tuner with
+  made-up stations (`src/tuner.h`). With `peer`, waiting messages now go out within
+  3 ms instead of 50, or the car's own requests arrive half a minute late.
+
+[Radio, checks and limits](../docs/RADIO.md).
+
+- `0032`: `vendorid` and `productid` of `usb-storage`, default 0 (QEMU's own numbers).
+  The car's navigation service accepts only the SD card reader of the car's USB hub.
+
+[Navigation](../docs/NAVIGATION.md).
+
+- `0033`: a made-up reverse camera: ADV7182 video decoder on I2C, camera interface,
+  deinterlacer of the display unit, gear pin. `cmu-camera-probe`, off by default.
+
+[Reverse camera](../docs/CAMERA.md).

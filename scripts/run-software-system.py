@@ -3,6 +3,7 @@
 This is a software graphics compatibility path, not an original-CMU kernel boot.
 """
 import argparse
+import can_bridge
 import errno
 import hashlib
 import json
@@ -34,6 +35,9 @@ p.add_argument('--mcu-simulator', type=Path, help='GNU M16C simulator built with
 p.add_argument('--mcu-image', type=Path, help='Validated local VIP S-record, required with --mcu-simulator')
 p.add_argument('--mcu-steps', type=int, default=100000000, help='MCU instruction ceiling, 1..1000000000; separate from host time limit')
 p.add_argument('--mcu-can-input', type=Path, help='Explicit local CAN event file for the MCU peripheral model')
+p.add_argument('--mcu-can-interface', type=can_bridge.parse, action='append', default=[], metavar='BUS=NAME',
+                    help='Live SocketCAN interface on CAN0 or CAN1, for example 0=can0; receive only')
+p.add_argument('--mcu-can-transmit', action='store_true', help="Also send the firmware's frames; virtual interfaces only")
 p.add_argument('--mcu-can-ack-peers', type=lambda s: int(s, 0), default=0, help='Explicit virtual CAN ACK peer bitmask, 0..3')
 p.add_argument('--owner-pid', type=int, help='Stop/reap the guest when this native MCP parent exits')
 p.add_argument('--agent-serial', type=Path, help='Private Unix serial-control socket for native MCP')
@@ -58,6 +62,8 @@ if args.mcu_can_input or args.mcu_can_ack_peers:
         p.error('CAN stimuli require an MCU peer and ACK mask 0..3')
     if args.mcu_can_input and (not args.mcu_can_input.is_file() or args.mcu_can_input.stat().st_size > 32768):
         p.error('CAN input must be an existing file of at most 32768 bytes')
+if (args.mcu_can_interface and (args.mcu_can_input or not args.mcu_simulator)) or (args.mcu_can_transmit and not args.mcu_can_interface):
+    p.error('--mcu-can-interface needs an MCU peer and no --mcu-can-input; --mcu-can-transmit needs it')
 if args.mcu_simulator:
     import importlib.util
     spec = importlib.util.spec_from_file_location('mcu_image', Path(__file__).with_name('prepare-mcu-image.py'))
@@ -164,6 +170,7 @@ signal.signal(signal.SIGTERM, request_stop)
 signal.signal(signal.SIGINT, request_stop)
 mcu_process = None
 mcu_log = None
+can_live = None
 with (args.out / ('qemu.log' if args.agent_serial else 'serial.log')).open('w') as log:
     process = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT,
                                env=dict(os.environ, TMPDIR=str(args.out.resolve())))
@@ -186,10 +193,13 @@ with (args.out / ('qemu.log' if args.agent_serial else 'serial.log')).open('w') 
                 mcu_env['CMU_MCU_CAN_INPUT'] = str(args.mcu_can_input.resolve())
             if args.mcu_can_ack_peers:
                 mcu_env['CMU_MCU_CAN_ACK_PEERS'] = str(args.mcu_can_ack_peers)
+            if args.mcu_can_interface:
+                can_live = can_bridge.Bridge(dict(args.mcu_can_interface), args.mcu_can_transmit)
+                mcu_env['CMU_MCU_CAN_FD'] = str(can_live.fd)
             mcu_log = (args.out / 'mcu.log').open('w')
             mcu_process = subprocess.Popen([str(args.mcu_simulator.resolve()), '-m', 'm16c', str(args.mcu_image.resolve())],
                                            env=mcu_env, stdout=mcu_log, stderr=subprocess.STDOUT,
-                                           pass_fds=(connection.fileno(),))
+                                           pass_fds=(connection.fileno(), *((can_live.fd,) if can_live else ())))
         except BaseException:
             process.terminate()
             process.wait(timeout=5)
@@ -272,6 +282,9 @@ if mcu_process is not None:
     report['mcu_exit_code'] = mcu_process.returncode
     report['mcu_instruction_limit'] = args.mcu_steps
     report['mcu_can_ack_peer_mask'] = args.mcu_can_ack_peers
+    if can_live:
+        can_live.close()
+    report['mcu_can_live'] = can_live.counts if can_live else None
     report.update(mcu_hashes)
     report['mcu_timing'] = 'Instruction-time peripheral model; CPU pauses awaiting master packets only after SPI/DMA is armed; 8 ticks/byte, at least 65536 between frames; synthetic 100ms guest slots; no physical timing claim'
     report['mcu_link'] = None

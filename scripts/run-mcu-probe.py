@@ -1,5 +1,6 @@
 """Run original VIP CPU code with bounded, explicitly selected board diagnostics."""
 import argparse
+import can_bridge
 import hashlib
 import importlib.util
 import json
@@ -14,6 +15,9 @@ parser.add_argument('--steps', type=int, default=500000)
 parser.add_argument('--seconds', type=int, default=30)
 parser.add_argument('--can-modes', action='store_true')
 parser.add_argument('--can-input', type=Path, help='Explicit CAN events: instruction bus hex-id flags hex-data (or -), at most 256 lines')
+parser.add_argument('--can-interface', type=can_bridge.parse, action='append', default=[], metavar='BUS=NAME',
+                    help='Live SocketCAN interface on CAN0 or CAN1, for example 0=can0; receive only')
+parser.add_argument('--can-transmit', action='store_true', help="Also send the firmware's frames; virtual interfaces only")
 parser.add_argument('--can-ack-peers', type=lambda s: int(s, 0), default=0, help='Explicit virtual CAN ACK peer bitmask: bit 0 CAN0, bit 1 CAN1')
 parser.add_argument('--gpio-input', type=lambda s: int(s, 0),
                     help='Explicit synthetic byte input on every port; omit to stop on unconnected GPIO')
@@ -31,6 +35,10 @@ if args.can_input or args.can_ack_peers:
         parser.error('CAN stimuli require --can-modes and an ACK mask in 0..3')
     if args.can_input and (not args.can_input.is_file() or args.can_input.stat().st_size > 32768):
         parser.error('CAN input must be an existing file of at most 32768 bytes')
+if args.can_interface and (args.can_input or not args.can_modes):
+    parser.error('--can-interface needs --can-modes and no --can-input')
+if args.can_transmit and not args.can_interface:
+    parser.error('--can-transmit needs --can-interface')
 if args.out.exists() or not 1 <= args.steps <= 1000000000 or not 1 <= args.seconds <= 60:
     parser.error('Choose a fresh directory, 1..1000000000 steps and 1..60 wall seconds')
 if args.gpio_input is not None and not 0 <= args.gpio_input <= 255:
@@ -62,14 +70,20 @@ if args.spi_input is not None:
     env['CMU_MCU_SPI_INPUT'] = str(args.spi_input.resolve())
     env['CMU_MCU_SPI_WORD_TICKS'] = str(args.spi_word_ticks)
     env['CMU_MCU_SPI_FRAME_GAP_TICKS'] = str(args.spi_frame_gap_ticks)
+bridge = can_bridge.Bridge(dict(args.can_interface), args.can_transmit) if args.can_interface else None
+if bridge:
+    env['CMU_MCU_CAN_FD'] = str(bridge.fd)
 timed_out = False
 with (args.out / 'serial.log').open('w') as log:
     try:
         process = subprocess.run([str(args.simulator.resolve()), '-m', 'm16c', str(args.image.resolve())],
-                                 env=env, stdout=log, stderr=subprocess.STDOUT, timeout=args.seconds)
+                                 env=env, stdout=log, stderr=subprocess.STDOUT, timeout=args.seconds,
+                                 pass_fds=(bridge.fd,) if bridge else ())
         exit_code = process.returncode
     except subprocess.TimeoutExpired:
         timed_out, exit_code = True, None
+if bridge:
+    bridge.close()
 text = (args.out / 'serial.log').read_text(errors='replace')
 records = [line.removeprefix('CMU_MCU_RESULT ') for line in text.splitlines()
            if line.startswith('CMU_MCU_RESULT ')]
@@ -79,7 +93,7 @@ result = {'image': image, 'simulator_sha256': hashlib.sha256(args.simulator.read
           'cpu': cpu, 'firmware_modified': False, 'full_mcu_boot': False,
           'spi_connected_to_cmu': False, 'physical_timing_validated': False,
           'can_input_sha256': hashlib.sha256(args.can_input.read_bytes()).hexdigest() if args.can_input else None,
-          'can_ack_peer_mask': args.can_ack_peers,
+          'can_ack_peer_mask': args.can_ack_peers, 'can_live': bridge.counts if bridge else None,
           'spi_master_scenario': None if args.spi_input is None else {
               'input_sha256': hashlib.sha256(args.spi_input.read_bytes()).hexdigest(),
               'input_bytes': args.spi_input.stat().st_size, 'burst_bytes': 20,

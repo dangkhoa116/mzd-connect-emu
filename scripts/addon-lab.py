@@ -94,17 +94,19 @@ def degrees(value, width, signs):
 class Receiver(threading.Thread):
     """NMEA sentences for a car on a straight road to the east, one fix for each guest second."""
 
-    def __init__(self, folder, latitude, longitude, kmh, epoch):
+    def __init__(self, folder, latitude, longitude, kmh, epoch, phone=None):
         super().__init__(daemon=True)
         self.paths = folder / 'gps', folder / 'tick'
         self.latitude, self.longitude, self.kmh, self.epoch = latitude, longitude, kmh, epoch
         self.sending, self.sent, self.last = True, 0, None
+        self.phone = phone      # a bluetooth_phone.Phone
         self.asked = b''        # what the guest wrote to the chip
 
     def options(self):
-        """UART 3 is the receiver's port, UART 4 stays free, UART 5 carries the guest's seconds."""
+        """UART 3 is the receiver's port, UART 4 is the Bluetooth chip's, UART 5 carries the guest's seconds."""
         gps, tick = self.paths
-        return ['-chardev', f'socket,id=gps,path={gps},server=on,wait=off', '-serial', 'chardev:gps', '-serial', 'null',
+        return ['-chardev', f'socket,id=gps,path={gps},server=on,wait=off', '-serial', 'chardev:gps',
+                *(self.phone.options() if self.phone else ['-serial', 'null']),
                 '-chardev', f'socket,id=tick,path={tick},server=on,wait=off', '-serial', 'chardev:tick']
 
     def fix(self, uptime):
@@ -116,6 +118,8 @@ class Receiver(threading.Thread):
                 sentence('GPGSA,A,3,02,05,07,09,12,15,18,21,24,,,,1.6,0.9,1.3'))
 
     def run(self):
+        if self.phone:
+            self.phone.start()
         links = []
         for path in self.paths:
             while not path.exists():
@@ -161,9 +165,9 @@ class Receiver(threading.Thread):
 class Lab:
     """One guest with shell lines. ARGS as for run-firmware.py, with args.card."""
 
-    def __init__(self, args, folder, words='', stick=None, receiver=None):
+    def __init__(self, args, folder, words='', stick=None, receiver=None, extra=()):
         folder.mkdir()
-        extra = receiver.options() if receiver else []
+        extra = [*extra, *(receiver.options() if receiver else [])]
         if stick:
             extra += ['-drive', f'file={stick},format=raw,if=none,id=stick']
         self.guest = firmware.Guest(args, folder, ' cmuemu.addon cmuemu.shell' + words, extra)
@@ -193,6 +197,17 @@ class Lab:
         (self.folder / (name + '.png')).write_bytes(firmware.png(raw))
         return self.pixels
 
+    def steady(self, name='steady', limit=40):
+        """Wait until the screen stands still: two equal pictures one second apart."""
+        end, last = time.monotonic() + limit, None
+        while time.monotonic() < end:
+            pixels = self.picture(name)
+            if pixels == last:
+                return pixels
+            last = pixels
+            time.sleep(1)
+        raise Refused(f'The screen never stood still. See {self.folder}')
+
     def shell(self, line, limit=60):
         """(exit code, output) of one line in the guest."""
         self.count += 1
@@ -204,6 +219,23 @@ class Lab:
         text = self.guest.text().replace('\r', '')
         body, _, code = text.partition(f'CMUEMU_BEGIN {self.count}\n')[2].partition(end)
         return int(code.split()[0]), body
+
+    def keys(self, *codes):
+        code, text = self.shell('for k in ' + ' '.join(map(str, codes)) + '; do /tmp/lab/agent-input key $k || exit 1; sleep 1; done')
+        if code:
+            raise Refused(text)
+
+    def until(self, line, seconds=60):
+        """Wait for the car's own programs: LINE is a shell test that must become true."""
+        code, _ = self.shell(f'n=0; until {line}; do n=$((n+1)); [ $n -gt {seconds} ] && exit 1; sleep 1; done', 4 * seconds)
+        if code:
+            self.picture('refused')
+            (self.folder / 'refused.log').write_text(self.shell('grep -vE "SYSTEM,|VideoSignalEventWatcher" /tmp/syslog.log | tail -2000', 60)[1])
+            raise Refused(f'Never true: {line}. See {self.folder}')
+
+    def shown(self, name):
+        """Wait until NAME is the newest screen in the original page's log."""
+        self.until(f"grep -oE '>>> [A-Za-z.]*' /tmp/syslog.log | tail -1 | grep -q '[.]{name}$'")
 
     def plug(self):
         """Put the stick in, as a driver does. The car's own USB manager mounts it, read-only."""

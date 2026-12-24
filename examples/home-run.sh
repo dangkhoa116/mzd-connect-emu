@@ -23,8 +23,14 @@ profile=/tmp/lab/sm.conf
 if grep -q cmuemu.addon /proc/cmdline; then
     # The card keeps /data_persist and /data over a restart; / is read-only, as in the car.
     profile=/tmp/lab/sm-addon.conf
+    if grep -q cmuemu.bluetooth /proc/cmdline; then
+        profile=/tmp/lab/sm-bluetooth.conf
+        mkdir -p /tmp/inbox/telecom /dev/mqueue
+        mount -t mqueue none /dev/mqueue        # ready flags of dmserver and dsp
+    fi
     mount -t ext2 /dev/mmcblk0p2 /tmp/mnt/data_persist
     mount -t ext2 /dev/mmcblk0p3 /tmp/mnt/data
+    [ -L /tmp/mnt/data/navi ] || ln -fs /jci/nng /tmp/mnt/data/navi     # as start_normal_mode.sh does
     mount -o remount,ro / || echo CMUEMU_ROOT_STILL_WRITABLE
     # Another add-on's file is there first: it runs /tmp/screen.js for the CarPlay screen.
     mkdir -p /tmp/mnt/data/integration
@@ -66,7 +72,7 @@ export LD_LIBRARY_PATH=/jci/lib:/usr/lib:/lib WAYLAND_DISPLAY=wayland-0
 /jci/vim/vim_app > /tmp/vim.log 2>&1 &
 sleep 2
 /jci/nativegui/svcjcinativeguictrl > /tmp/nativegui.log 2>&1 &
-/jci/sm/sm -f $profile -e /tmp/smevents.log > /tmp/sm.log 2>&1 &
+/tmp/lab/car-limits /jci/sm/sm -f $profile -e /tmp/smevents.log > /tmp/sm.log 2>&1 &
 cp -a /jci/opera/opera_home /tmp/opera-home
 export OPERA_HOME=/tmp/opera-home/ OPERA_DIR=/jci/opera/opera_dir OPERA_FONTS=/jci/fonts
 export FREETYPE_FONT_SET=YES WAYLAND_IVI_SURFACE_ID=2

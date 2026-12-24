@@ -49,7 +49,7 @@ LIMIT = 2 << 30         # bytes in the root file system
 KEYS = window.KEYS
 # What the lab image is made from; a change here builds a new one.
 INPUTS = ['scripts/prepare-compositor-lab.py', 'scripts/prepare-galcore-trace.py', 'scripts/prepare-libgal-probe.py',
-          'scripts/restore-image-metadata.py', 'src/agent-input.c', 'src/input-devices.c', 'src/carplay-screen.c',
+          'scripts/restore-image-metadata.py', 'src/agent-input.c', 'src/input-devices.c', 'src/carplay-screen.c', 'src/car-limits.c',
           'examples/compositor-init.sh', 'examples/compositor-run.sh', 'examples/compositor-page.html',
           'examples/home-run.sh', 'examples/home-film.sh', 'examples/video-run.sh', 'examples/carplay-run.sh',
           'examples/video-page.js']
@@ -233,7 +233,6 @@ class Guest:
             for mark in marks:
                 if text.count(mark) >= count:
                     return mark
-            self.drain()
             time.sleep(.2)
         return None
 
@@ -244,14 +243,14 @@ class Guest:
                 raise Refused('QEMU did not start:\n' + (self.folder / 'device').read_text(errors='replace')[-1500:])
             time.sleep(.1)
         self.console.connect(str(self.folder / 'console'))
-        self.console.setblocking(False)
+        threading.Thread(target=self.drain, daemon=True).start()
 
     def drain(self):
-        """Empty the console socket; the log file keeps the text."""
+        """Empty the console socket until QEMU ends: it stops when some 280 characters wait. The log file keeps the text."""
         try:
             while self.console.recv(65536):
                 pass
-        except BlockingIOError:
+        except OSError:
             pass
 
     def grab(self, level=6):
@@ -302,7 +301,6 @@ def live(guest, view):
     while not guest.stop.wait(.2):
         if guest.process.poll() is not None:
             raise Refused(f'The guest ended by itself. See {guest.folder}')
-        guest.drain()
 
 
 def main():
@@ -341,6 +339,7 @@ def main():
         if state['version'] != TESTED:
             say(f'Warning: the models were only checked with {TESTED}')
         args.lab, args.kernel = build(firmware, out), firmware / 'boot/zImage'
+        args.vip = ('tuner',)       # made-up radio stations, docs/RADIO.md
         if args.prepare_only:
             return 0
         number = 1

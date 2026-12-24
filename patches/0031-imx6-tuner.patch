@@ -1,0 +1,153 @@
+diff --git a/hw/arm/fsl-imx6.c b/hw/arm/fsl-imx6.c
+index a4c9633..ba2c773 100644
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -22,6 +22,7 @@
+ #include "qemu/osdep.h"
+ #include "qapi/error.h"
+ #include "hw/arm/fsl-imx6.h"
++#include "hw/misc/cmu-tuner.h"
+ #include "hw/misc/unimp.h"
+ #include "hw/usb/imx-usb-phy.h"
+ #include "hw/boards.h"
+@@ -1085,16 +1086,19 @@ typedef struct CmuVipStub {
+     uint16_t next_id;
+     /* Optional application peer: answers waiting for the VIM's ACK. */
+     bool peer, waiting;
+-    uint8_t queue[8][20], last[20];
++    uint8_t queue[32][20], last[20];
+     unsigned head, queued;
++    /* Optional tuner unit behind the peer. */
++    bool tuner;
++    CmuTuner radio;
+ } CmuVipStub;
+ 
+ static void cmu_vip_reply(CmuVipStub *s, uint16_t id, const uint8_t *data, unsigned length)
+ {
+-    uint8_t *frame = s->queue[(s->head + s->queued) % 8];
++    uint8_t *frame = s->queue[(s->head + s->queued) % ARRAY_SIZE(s->queue)];
+     unsigned sum = 0;
+ 
+-    if (s->queued == 8) {
++    if (s->queued == ARRAY_SIZE(s->queue)) {
+         fprintf(stderr, "CMU VIP peer: queue full, reply %03x lost\n", id);
+         return;
+     }
+@@ -1121,12 +1125,44 @@ static void cmu_vip_request(CmuVipStub *s)
+     if (id == 0x144 && s->tx[2] == 1 && s->tx[3] <= 1) {
+         cmu_vip_reply(s, 0x144, s->tx + 3, 1);          /* VBS ready */
+     } else if (id == 0x1d5 && s->tx[2] == 2 && s->tx[3] == 0x95 && s->tx[4] == 1) {
+-        static const uint8_t tau[2] = { 0x08, 1 };
++        static const uint8_t tau[2] = { 0x08, 1 }, tuner[3] = { 0x0a, 2, 1 };
++
++        /* Tuner unit connected. With a tuner also destination code 2: AM from 531 kHz in steps of 9. */
++        cmu_vip_reply(s, 0x195, s->tuner ? tuner : tau, s->tuner ? sizeof(tuner) : sizeof(tau));
++    } else if (s->tuner && id == 0x1d5 && s->tx[2] == 2 && s->tx[3] == 0x98 && s->tx[4] == 1) {
++        cmu_tuner_status(&s->radio, s->radio.mode);
++    } else if (s->tuner && id >= 0x180 && id < 0x200 && s->tx[2] >= 3 && s->tx[2] <= 16) {
++        unsigned refused = s->radio.refused;
++
++        cmu_tuner_request(&s->radio, id, s->tx + 3, s->tx[2], qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL));
++        if (s->radio.refused != refused) {
++            fprintf(stderr, "CMU tuner: request %03x %02x %02x %02x not answered\n", id, s->tx[3], s->tx[4], s->tx[5]);
++        }
++    }
++}
+ 
+-        cmu_vip_reply(s, 0x195, tau, sizeof(tau));      /* tuner unit connected */
++static void cmu_vip_radio_send(void *opaque, uint16_t id, const uint8_t *data, unsigned length)
++{
++    cmu_vip_reply(opaque, id, data, length);
++}
++
++static void cmu_vip_radio_event(Object *obj, const char *value, Error **errp)
++{
++    CmuVipStub *s = (CmuVipStub *)obj;
++
++    if (!s->tuner || !cmu_tuner_event(&s->radio, value)) {
++        error_setg(errp, "tuner off, or event not one of: weak, traffic, traffic-end");
+     }
+ }
+ 
++static void cmu_vip_instance_init(Object *obj)
++{
++    CmuVipStub *s = (CmuVipStub *)obj;
++
++    cmu_tuner_init(&s->radio, cmu_vip_radio_send, s);
++    object_property_add_str(obj, "tuner-event", NULL, cmu_vip_radio_event);
++}
++
+ static void cmu_vip_packet(CmuVipStub *s)
+ {
+     unsigned sum = 0;
+@@ -1153,6 +1189,9 @@ static void cmu_vip_packet(CmuVipStub *s)
+ static void cmu_vip_tick(void *opaque)
+ {
+     CmuVipStub *s = opaque;
++    if (s->tuner) {
++        cmu_tuner_tick(&s->radio, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL));
++    }
+     if (!s->next_id && !s->position) {
+         s->next_id = s->queued ? 0x3ff : 0x31;
+     }
+@@ -1161,6 +1200,14 @@ static void cmu_vip_tick(void *opaque)
+     timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + (s->peer ? 50 : 200));
+ }
+ 
++/* Work is waiting: do not hold the guest's send queue for a whole idle period. */
++static void cmu_vip_soon(CmuVipStub *s)
++{
++    if (s->peer) {
++        timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 3);
++    }
++}
++
+ static uint32_t cmu_vip_transfer(SSIPeripheral *dev, uint32_t value)
+ {
+     CmuVipStub *s = (CmuVipStub *)dev;
+@@ -1190,16 +1237,20 @@ static uint32_t cmu_vip_transfer(SSIPeripheral *dev, uint32_t value)
+             s->next_id = 0;
+             if (s->waiting) {
+                 s->waiting = false;
+-                s->head = (s->head + 1) % 8;
++                s->head = (s->head + 1) % ARRAY_SIZE(s->queue);
+                 s->queued--;
+             }
+             memset(s->last, 0, sizeof(s->last));
++            if (s->queued) {
++                cmu_vip_soon(s);
++            }
+         } else if (id) {
+             if (s->peer && (sum & 0xff) == s->tx[19]) {
+                 cmu_vip_request(s);
+                 memcpy(s->last, s->tx, 20);
+             }
+             s->next_id = 0xc1;
++            cmu_vip_soon(s);
+         } else {
+             s->next_id = 0;
+         }
+@@ -1223,6 +1274,7 @@ static void cmu_vip_realize(SSIPeripheral *dev, Error **errp)
+ static const Property cmu_vip_properties[] = {
+     DEFINE_PROP_BOOL("enabled", CmuVipStub, enabled, false),
+     DEFINE_PROP_BOOL("peer", CmuVipStub, peer, false),
++    DEFINE_PROP_BOOL("tuner", CmuVipStub, tuner, false),
+ };
+ 
+ static void cmu_vip_class_init(ObjectClass *klass, void *data)
+@@ -1240,6 +1292,7 @@ static const TypeInfo cmu_vip_type_info = {
+     .name = "cmu.vip-stub",
+     .parent = TYPE_SSI_PERIPHERAL,
+     .instance_size = sizeof(CmuVipStub),
++    .instance_init = cmu_vip_instance_init,
+     .class_init = cmu_vip_class_init,
+ };
+ 
+@@ -1686,6 +1739,7 @@ static void fsl_imx6_realize(DeviceState *dev, Error **errp)
+     {
+         SSIBus *vip_bus = (SSIBus *)qdev_get_child_bus(DEVICE(&s->spi[1]), "spi");
+         DeviceState *vip = ssi_create_peripheral(vip_bus, "cmu.vip-stub");
++        object_property_add_alias(OBJECT(s), "tuner-event", OBJECT(vip), "tuner-event");
+         qdev_connect_gpio_out(vip, 0, qdev_get_gpio_in(DEVICE(&s->gpio[1]), 10));
+     }
+ 

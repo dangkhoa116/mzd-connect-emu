@@ -16,19 +16,20 @@ for holder in $(fuser /dev/video17 2> /dev/null); do
     sleep 3
 done
 grep -q 'jciVideoctrl,SM_SVC_CMD_STARTED' /tmp/smevents.log && echo CMUEMU_VIDEOCTRL_STARTED
-# What MMUI sends for a CarPlay session.
-carplay_page() {
-cat > /tmp/screen.js <<'EOF'
+# What MMUI sends for a session: the page's application and screen.
+phone_page() {
+cat > /tmp/screen.js <<EOF
 if (!window.labScreen) {
     window.labScreen = 1;
     framework.routeMmuiMsg({msgType: 'transition', enabled: true});
-    framework.routeMmuiMsg({msgType: 'ctxtChg', uiaId: 'carplay', ctxtId: 'CarPlayUI', contextSeq: 901, params: {}});
-    framework.routeMmuiMsg({msgType: 'focusStack', appIdList: [{id: 'carplay'}, {id: 'system'}]});
+    framework.routeMmuiMsg({msgType: 'ctxtChg', uiaId: '$1', ctxtId: '$2', contextSeq: 901, params: {}});
+    framework.routeMmuiMsg({msgType: 'focusStack', appIdList: [{id: '$1'}, {id: 'system'}]});
     framework.routeMmuiMsg({msgType: 'transition', enabled: false});
 }
 EOF
 sleep 8
 }
+carplay_page() { phone_page carplay CarPlayUI; }
 if grep -q cmuemu.carplay /proc/cmdline; then
     . /tmp/lab/carplay-run.sh
     return

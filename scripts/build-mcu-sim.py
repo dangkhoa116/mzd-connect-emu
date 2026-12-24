@@ -32,7 +32,8 @@ patch = repo / 'patches/gdb-13.2-m16c-board-probe.patch'
 subprocess.run(['git', 'apply', '--check', str(patch)], cwd=source, check=True)
 subprocess.run(['git', 'apply', str(patch)], cwd=source, check=True)
 shutil.copyfile(repo / 'src/mcu-probe.c', source / 'sim/m32c/cmu-probe.c')
-shutil.copyfile(repo / 'src/mcu-can.h', source / 'sim/m32c/mcu-can.h')
+for name in ('mcu-can.h', 'mcu-can-live.h'):
+    shutil.copyfile(repo / 'src' / name, source / 'sim/m32c' / name)
 commands = [[source / 'configure', '--target=m32c-elf', '--disable-gdb',
              '--disable-gdbserver', '--disable-binutils', '--disable-gas',
              '--disable-ld', '--disable-gprof', '--disable-nls', '--disable-werror',
@@ -64,6 +65,7 @@ result = {'source_url': 'https://ftp.gnu.org/gnu/gdb/gdb-13.2.tar.xz',
           'source_sha256': digest, 'patch_sha256': sha(patch),
           'board_sha256': sha(repo / 'src/mcu-probe.c'),
           'can_model_sha256': sha(repo / 'src/mcu-can.h'),
+          'can_live_sha256': sha(repo / 'src/mcu-can-live.h'),
           'test_sha256': {name: sha(repo / ('tests/mcu-' + name + '.c'))
                           for name in ('core', 'peripherals', 'can')},
           'license': 'GPL-3.0-or-later',

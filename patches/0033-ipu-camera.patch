@@ -1,0 +1,280 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -23,6 +23,8 @@
+ #include "qapi/error.h"
+ #include "hw/arm/fsl-imx6.h"
+ #include "hw/misc/cmu-tuner.h"
++#include "hw/misc/cmu-camera.h"
++#include "hw/i2c/i2c.h"
+ #include "hw/misc/unimp.h"
+ #include "hw/usb/imx-usb-phy.h"
+ #include "hw/boards.h"
+@@ -192,7 +194,7 @@
+  * foreground is composed only with cmu-ipu-overlay-probe.
+  */
+ enum { CMU_IPU_CTRL = 0x20003c, CMU_IPU_STAT = 0x200200, CMU_IPU_CUR = 0x20023c,
+-       CMU_IPU_GPR = 0x2000ac, CMU_IPU_TRIPLE = 0x200178, CMU_IPU_CUR3 = 0x200258, CMU_IPU_RDY2 = 0x200288 };
++       CMU_IPU_GPR = 0x2000ac, CMU_IPU_TRIPLE = 0x200178, CMU_IPU_DOUBLE = 0x200150, CMU_IPU_CUR3 = 0x200258, CMU_IPU_RDY2 = 0x200288 };
+ 
+ static void cmu_ipu_irq(CmuIpuProbe *s)
+ {
+@@ -286,6 +288,193 @@
+     }
+ }
+ 
++#define TYPE_CMU_CAMERA "cmu.camera"
++OBJECT_DECLARE_SIMPLE_TYPE(CmuCamera, CMU_CAMERA)
++struct CmuCamera {
++    I2CSlave parent_obj;
++    CmuDecoder decoder;
++    bool reverse;
++    qemu_irq gear;
++};
++
++/* Buffer for the next frame of a channel; false: none ready. With a single buffer the
++ * original driver never marks it before the first frame, so that one is always taken. */
++static bool cmu_ipu_take(CmuIpuProbe *s, unsigned channel, uint32_t *cpmem)
++{
++    uint32_t *r = s->store, bit = 1u << channel;
++    unsigned current = 0;
++
++    if ((r[CMU_IPU_DOUBLE / 4] | r[CMU_IPU_TRIPLE / 4]) & bit) {
++        if (!((s->ready[0] | s->ready[1] | r[CMU_IPU_RDY2 / 4]) & bit)) {
++            return false;
++        }
++        current = cmu_ipu_flip(s, channel);
++    }
++    s->ready[0] &= current ? ~0u : ~bit;
++    cmu_ipu_latch(s, channel, current, cpmem);
++    return true;
++}
++
++static void cmu_ipu_done(CmuIpuProbe *s, uint32_t channels)
++{
++    s->store[CMU_IPU_STAT / 4] |= channels;
++    s->store[CMU_IPU_STAT / 4 + 2] |= channels;
++    cmu_ipu_irq(s);
++}
++
++static void cmu_ipu_refuse(CmuIpuProbe *s, const char *what, CmuIpuResult result, const CmuIpuImage *in, const CmuIpuImage *out)
++{
++    if (s->logs++ < 16) {
++        fprintf(stderr, "CMU IPU %s stopped: result=%u in=%u,%ux%u,%08x out=%u,%ux%u,%08x\n", what, result,
++                in->format, in->width, in->height, in->base, out->format, out->width, out->height, out->base);
++    }
++}
++
++/* Deinterlacer: fields from channels 8 to 10, through the converter's viewfinder task, to channel 21. */
++static void cmu_ipu_fields(CmuIpuProbe *s)
++{
++    const uint32_t *r = s->store, *ic = &r[0x220000 / 4], in = 0x700, both = in | 1u << 21;
++    uint32_t cpmem[16];
++    CmuFields f = { .always_moving = (r[0x268004 / 4] & 0xc) == 8, .current_is_odd = r[0x268004 / 4] >> 30 & 1,
++                    .read = cmu_ipu_phys_read, .write = cmu_ipu_phys_write };
++    CmuIpuImage *fields[] = { &f.previous, &f.current, &f.next }, source, target = { 0 };
++    CmuIpuResult result = ic[0] & 0x1e00 ? CMU_IPU_UNSUPPORTED : CMU_IPU_OK;
++
++    if (!(r[0x200000 / 4] & 1u << 12) || !(ic[0] & 1u << 8) || (r[0x208004 / 4] & both) != both ||
++        (s->ready[0] & in) != in || !cmu_ipu_take(s, 21, cpmem)) {
++        return;
++    }
++    if (result == CMU_IPU_OK) {
++        result = cmu_ipu_image(cpmem, 0, &target);
++    }
++    for (unsigned i = 0; i < 3 && result == CMU_IPU_OK; i++) {
++        memcpy(cpmem, &r[(0x300000 + (8 + i) * 64) / 4], 64);
++        result = cmu_ipu_image(cpmem, 0, fields[i]);
++    }
++    s->ready[0] &= ~in;
++    if (result == CMU_IPU_OK) {
++        result = cmu_fields_image(&f, &source);
++    }
++    /* The driver's placeholder when it has no free buffer: the picture is lost. */
++    if (result == CMU_IPU_OK && target.base != 0xdeadbea0) {
++        result = cmu_ipu_convert(&source, &target, ic[2], s->work, CMU_IPU_WORK, cmu_fields_read, cmu_fields_write, &f);
++    }
++    if (result != CMU_IPU_OK) {
++        cmu_ipu_refuse(s, "deinterlacer", result, &f.current, &target);
++        return;
++    }
++    cmu_ipu_done(s, both);
++}
++
++/* Camera interface: whole frames to channel 0 at the NTSC rate, while the decoder
++ * has a signal and the interface, the channel and one of its buffers are ready. */
++static void cmu_ipu_camera(void *opaque)
++{
++    CmuIpuProbe *s = opaque;
++    uint32_t *r = s->store, cpmem[16], second = 0;
++    uint32_t window = r[(r[0x200000 / 4] & 2 ? 0x23800c : 0x23000c) / 4];
++    uint32_t left = window >> 16 & 0x1fff, top = window & 0xfff;
++    CmuIpuImage image = { 0 };
++    CmuIpuResult result;
++    uint8_t line[CMU_CAMERA_WIDTH * 2];
++
++    timer_mod(s->camera_timer, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + NANOSECONDS_PER_SECOND * 1001 / 30000);
++    s->camera_frames++;
++    if (!s->camera->decoder.signal || !(r[0x200000 / 4] & 3) || !(r[0x208004 / 4] & 1)) {
++        return;
++    }
++    if (!cmu_ipu_take(s, 0, cpmem)) {
++        return;
++    }
++    /* Two fields into one frame: every other line, the second field one line lower. */
++    if (cmu_ipu_field(cpmem, 0, 113, 1)) {
++        second = cmu_ipu_field(cpmem, 1, 58, 20) * 8;
++        cpmem[3] &= ~(1u << 17);
++        cpmem[9] &= ~0xfc000000u;
++        cpmem[10] &= ~0x3fffu;
++    }
++    result = cmu_ipu_image(cpmem, 0, &image);
++    if (result == CMU_IPU_OK && (image.format != CMU_IPU_UYVY || image.stride != second * 2)) {
++        result = CMU_IPU_UNSUPPORTED;
++    }
++    if (result == CMU_IPU_OK && (left & 1 || left + image.width > CMU_CAMERA_WIDTH || top + image.height > CMU_CAMERA_HEIGHT)) {
++        result = CMU_IPU_BAD_GEOMETRY;
++    }
++    for (unsigned y = 0; result == CMU_IPU_OK && y < image.height; y++) {
++        cmu_camera_line(top + y, s->camera_frames, line);
++        if (!cmu_ipu_phys_write(NULL, image.base + y * second, line + left * 2, image.width * 2)) {
++            result = CMU_IPU_READ_FAULT;
++        }
++    }
++    if (result != CMU_IPU_OK) {
++        cmu_ipu_refuse(s, "camera", result, &image, &image);
++        return;
++    }
++    cmu_ipu_done(s, 1);
++}
++
++static int cmu_camera_event(I2CSlave *i2c, enum i2c_event event)
++{
++    if (event == I2C_START_SEND) {
++        cmu_decoder_start(&CMU_CAMERA(i2c)->decoder);
++    }
++    return 0;
++}
++
++static int cmu_camera_send(I2CSlave *i2c, uint8_t value)
++{
++    cmu_decoder_write(&CMU_CAMERA(i2c)->decoder, value);
++    return 0;
++}
++
++static uint8_t cmu_camera_recv(I2CSlave *i2c)
++{
++    return cmu_decoder_read(&CMU_CAMERA(i2c)->decoder);
++}
++
++static bool cmu_camera_get_signal(Object *obj, Error **errp)
++{
++    return CMU_CAMERA(obj)->decoder.signal;
++}
++
++static void cmu_camera_set_signal(Object *obj, bool value, Error **errp)
++{
++    CMU_CAMERA(obj)->decoder.signal = value;
++}
++
++static bool cmu_camera_get_reverse(Object *obj, Error **errp)
++{
++    return CMU_CAMERA(obj)->reverse;
++}
++
++static void cmu_camera_set_reverse(Object *obj, bool value, Error **errp)
++{
++    CMU_CAMERA(obj)->reverse = value;
++    qemu_set_irq(CMU_CAMERA(obj)->gear, value);
++}
++
++static void cmu_camera_init(Object *obj)
++{
++    qdev_init_gpio_out(DEVICE(obj), &CMU_CAMERA(obj)->gear, 1);
++    CMU_CAMERA(obj)->decoder.signal = true;
++    object_property_add_bool(obj, "signal", cmu_camera_get_signal, cmu_camera_set_signal);
++    object_property_add_bool(obj, "reverse", cmu_camera_get_reverse, cmu_camera_set_reverse);
++}
++
++static void cmu_camera_class_init(ObjectClass *klass, void *data)
++{
++    I2CSlaveClass *k = I2C_SLAVE_CLASS(klass);
++
++    k->event = cmu_camera_event;
++    k->send = cmu_camera_send;
++    k->recv = cmu_camera_recv;
++}
++
++static const TypeInfo cmu_camera_info = {
++    .name = TYPE_CMU_CAMERA, .parent = TYPE_I2C_SLAVE, .instance_size = sizeof(CmuCamera),
++    .instance_init = cmu_camera_init, .class_init = cmu_camera_class_init,
++};
++
+ static void cmu_ipu_refresh(void *opaque)
+ {
+     CmuIpuProbe *s = opaque;
+@@ -352,6 +541,9 @@
+     if (s->work && (offset == 0x200268 || offset == 0x208004 || offset == 0x220000)) {
+         cmu_ipu_tasks(s);
+     }
++    if (s->camera) {
++        cmu_ipu_fields(s);
++    }
+     return true;
+ }
+ 
+@@ -1851,6 +2043,18 @@
+                                   "cmu.ipu2-converter-probe", FSL_IMX6_IPU_2_SIZE);
+             memory_region_add_subregion(get_system_memory(), FSL_IMX6_IPU_2_ADDR, &second->mmio);
+         }
++        if (s->cmu_camera_probe && s->cmu_ipu.work) {
++            I2CSlave *camera = i2c_slave_create_simple(s->i2c[1].bus, TYPE_CMU_CAMERA, CMU_CAMERA_ADDRESS);
++            object_property_add_alias(OBJECT(s), "camera-signal", OBJECT(camera), "signal");
++            object_property_add_alias(OBJECT(s), "reverse", OBJECT(camera), "reverse");
++            qdev_connect_gpio_out(DEVICE(camera), 0, qdev_get_gpio_in(DEVICE(&s->gpio[1]), 11));
++            /* The driver decides which of the two display units takes the picture. */
++            s->cmu_ipu.camera = s->cmu_ipu2.camera = CMU_CAMERA(camera);
++            s->cmu_ipu.camera_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, cmu_ipu_camera, &s->cmu_ipu);
++            s->cmu_ipu2.camera_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, cmu_ipu_camera, &s->cmu_ipu2);
++            timer_mod(s->cmu_ipu.camera_timer, 0);
++            timer_mod(s->cmu_ipu2.camera_timer, 0);
++        }
+         s->cmu_ipu.con = graphic_console_init(dev, 0, &cmu_ipu_gfx_ops, &s->cmu_ipu);
+         memory_region_init_io(&s->cmu_ipu.mmio, OBJECT(dev), &cmu_ipu_ops,
+                               &s->cmu_ipu, "cmu.ipu1-scanout-probe", FSL_IMX6_IPU_1_SIZE);
+@@ -1970,6 +2174,7 @@
+                      cmu_ipu_refresh_probe, false),
+     DEFINE_PROP_BOOL("cmu-ipu-overlay-probe", FslIMX6State,
+                      cmu_ipu_overlay_probe, false),
++    DEFINE_PROP_BOOL("cmu-camera-probe", FslIMX6State, cmu_camera_probe, false),
+     DEFINE_PROP_BOOL("cmu-ipu-scanout-probe", FslIMX6State,
+                      cmu_ipu_scanout_probe, false),
+     DEFINE_PROP_BOOL("cmu-gpu-vg-control-probe", FslIMX6State,
+@@ -2004,6 +2209,7 @@
+ static void fsl_imx6_register_types(void)
+ {
+     type_register_static(&cmu_vip_type_info);
++    type_register_static(&cmu_camera_info);
+     type_register_static(&fsl_imx6_type_info);
+ }
+ 
+--- a/include/hw/arm/fsl-imx6.h
++++ b/include/hw/arm/fsl-imx6.h
+@@ -128,6 +128,10 @@
+     void *scratch;
+     QemuConsole *con;
+     unsigned logs;
++    /* cmu-camera-probe only: frame timer, frames sent. */
++    QEMUTimer *camera_timer;
++    unsigned camera_frames;
++    struct CmuCamera *camera;
+ } CmuIpuProbe;
+ 
+ struct FslIMX6State {
+@@ -171,6 +175,7 @@
+     bool               cmu_ipu_scanout_probe;
+     bool               cmu_ipu_refresh_probe;
+     bool               cmu_ipu_overlay_probe;
++    bool               cmu_camera_probe;
+     bool               cmu_vpu_probe;
+     CmuVpuProbe        cmu_vpu;
+     CmuIpuProbe        cmu_ipu, cmu_ipu2;

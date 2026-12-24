@@ -32,12 +32,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('qemu', 'kernel', 'lab', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--android', action='store_true', help="the car's own Android Auto player instead")
     parser.add_argument('--timeout', type=float, default=480)
     args = parser.parse_args()
     if args.out.exists():
         parser.error('Select a fresh output directory')
     compositor.prepare(args)
-    result = home.run(args, 'carplay', ' cmuemu.video cmuemu.carplay', PICTURES, compositor.OPTIONS + h264.VPU)
+    result = home.run(args, 'carplay', ' cmuemu.video cmuemu.carplay' + ' cmuemu.android' * args.android, PICTURES, compositor.OPTIONS + h264.VPU)
     pictures, text = result.pop('pictures'), result.pop('text')
     device = (args.out / 'carplay' / 'device').read_text(errors='replace')
     sessions = [[int(n) for n in found]
@@ -47,15 +48,18 @@ def main():
                   vpu=[line for line in device.splitlines() if 'CMU VPU refused' in line],
                   timeouts=text.count('wait_for_comp_timeout'),
                   shown={name: h264.shown(pictures[name]) for name in PICTURES if pictures.get(name)},
-                  picture={name: video.compare(pictures[name]) for name in PICTURES if pictures.get(name)})
+                  # The film's own first 60 pictures are up to 5 of 255 off after coding; the first shot shows one of them.
+                  picture={name: video.compare(pictures[name], 8 if name == 'refused' else 4)
+                           for name in PICTURES if pictures.get(name)})
     good = {name: value['pass'] for name, value in result['picture'].items()}
     result['pass'] = bool(result['videoctrl'] and result['player'] and result['compositor'] and result['browser'] and
                           not result['stopped'] and not result['vpu'] and not result['timeouts'] and
-                          good == {'home': False, 'refused': False, 'carplay': True, 'stopped': False, 'again': True} and
+                          good == {'home': False, 'refused': args.android, 'carplay': True, 'stopped': False, 'again': True} and
                           all(60 < (result['shown'][name] or 0) < 280 for name in ('carplay', 'again')) and
                           result['sent'] == [90, 300, 300, 300] and len(sessions) == 4 and
-                          sessions[0][1] and sessions[2][1] and not any(sessions[1] + sessions[3]))
-    report = {'scope': 'Original AirPlay receive loop, CarPlay player, video controller and HMI; the phone, its pairing '
+                          bool(sessions[0][1]) != args.android and sessions[2][1] and not any(sessions[1] + sessions[3]))
+    report = {'scope': f'Original {"Android Auto player" if args.android else "AirPlay receive loop, CarPlay player"}, '
+                       'video controller and HMI; the phone, its pairing '
                        'and authentication are not there; not a car result',
               'qemu_sha256': hashlib.sha256(args.qemu.read_bytes()).hexdigest(),
               'lab': json.loads((args.lab / 'manifest.json').read_text()), 'guest': result, 'pass': result['pass']}

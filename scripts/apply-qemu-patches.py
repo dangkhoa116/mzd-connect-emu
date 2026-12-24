@@ -29,7 +29,7 @@ legacy_shared_hashes = {
                  '00add90004da02da021109b511d3ae4a685e247edb110e27dcc640f2cd1ed740'},
 }
 for name in ('gpu-fe.h', 'gpu-vg.h', 'gpu-mmu.h', 'gpu-2d.h', 'gpu-filter.h', 'gpu-3d.h',
-             'gpu-2d-raster.h', 'ipu-scanout.h', 'ipu-overlay.h', 'h264-tables.h', 'h264-decoder.h', 'vpu-bit.h'):
+             'gpu-2d-raster.h', 'ipu-scanout.h', 'ipu-overlay.h', 'h264-tables.h', 'h264-decoder.h', 'vpu-bit.h', 'tuner.h', 'camera.h'):
     header = source / ('include/hw/misc/cmu-' + name)
     expected_header = (repo / 'src' / name).read_bytes().replace(b'\r\n', b'\n')
     if header.exists() and header.read_bytes() != expected_header:
@@ -43,7 +43,8 @@ if commit != expected_commit:
 files = ['hw/misc/imx6_ccm.c', 'hw/arm/fsl-imx6.c', 'include/hw/arm/fsl-imx6.h',
          'hw/timer/imx_gpt.c', 'include/hw/timer/imx_gpt.h',
          'target/arm/kvm-consts.h', 'target/arm/tcg/psci.c', 'hw/rtc/pl031.c',
-         'hw/char/imx_serial.c', 'hw/gpio/imx_gpio.c', 'include/hw/gpio/imx_gpio.h']
+         'hw/char/imx_serial.c', 'hw/gpio/imx_gpio.c', 'include/hw/gpio/imx_gpio.h',
+         'hw/usb/dev-storage-classic.c', 'include/hw/usb/msd.h']
 original = {name: subprocess.check_output(['git', '-C', str(source), 'show', 'HEAD:' + name]) for name in files}
 with tempfile.TemporaryDirectory() as directory:
     work = Path(directory)

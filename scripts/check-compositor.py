@@ -67,7 +67,7 @@ def compare(pixels, tolerance=2.5):
     return result
 
 
-def monitor(path, name, **arguments):
+def monitor(path, name, /, **arguments):
     """One command through the QEMU monitor protocol."""
     with socket.socket(socket.AF_UNIX) as link:
         link.settimeout(10)
@@ -83,6 +83,7 @@ def monitor(path, name, **arguments):
                     raise RuntimeError(answer['error'])
                 if 'return' in answer:
                     break
+    return answer['return']
 
 
 def screendump(path, target):
@@ -109,7 +110,7 @@ def qemu_command(args, folder, words, console, properties):
             '-device', 'sd-card,drive=root,bus=/cmu-usdhc3/sd-bus',
             '-device', f'loader,file={args.out / "boot.bin"},addr=0x10001000,cpu-num=0,force-raw=on',
             *(part for item in properties for part in ('-global', 'driver=fsl-imx6,property=' + item)),
-            *(part for item in ('enabled', 'peer') for part in ('-global', f'driver=cmu.vip-stub,property={item},value=on'))]
+            *(part for item in ('enabled', 'peer', *getattr(args, 'vip', ())) for part in ('-global', f'driver=cmu.vip-stub,property={item},value=on'))]
 
 
 def prepare(args):

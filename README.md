@@ -30,17 +30,22 @@ window with buttons, keys and touch. Home takes two to three minutes. Details:
 | Area | State | More |
 | --- | --- | --- |
 | Home, menus, Settings | Original compositor, Opera and MMUI on the modelled GPU, no Mesa | [Compositor](docs/GPU-COMPOSITOR.md), [GPU](docs/GPU-3D.md) |
-| CarPlay picture | Original receiver, player and H.264 path with a synthetic stream; no phone | [CarPlay player](docs/GPU-COMPOSITOR.md#the-original-carplay-player-23-december-2026) |
+| CarPlay and Android Auto picture | Original players and H.264 path with a synthetic stream; no phone | [Players](docs/GPU-COMPOSITOR.md#the-original-carplay-player-23-december-2026) |
 | Add-ons | Install from a USB stick, restart, drive with a made-up GPS, remove | [Add-on lab](docs/ADDON-LAB.md) |
+| Radio | Original FM and AM screens with a stand-in tuner: seek, scan, station list, AF, TA; no sound | [Radio](docs/RADIO.md) |
+| Bluetooth phone | Original pairing, call, contacts and phone book screens with a made-up phone; no sound, music or messages | [Phone](docs/PHONE.md) |
+| Navigation | Original service and NNG program start and judge the card; no maps, so no routes | [Navigation](docs/NAVIGATION.md) |
+| Reverse camera | Original driver, video controller and reverse view with a made-up camera | [Camera](docs/CAMERA.md) |
 | Head-up display | Turns and signs through the original services, drawn by a model | [HUD lab](docs/HUD-LAB.md) |
 | Sound, buttons, sleep | Original audio services on a virtual card, encoder, RTC wake | [Device lab](docs/DEVICE-LAB.md) |
 | VIP controller | Original M16C firmware linked to the original Linux driver | [MCU](docs/MCU-SYSTEM.md) |
+| CAN buses | Bridge from the VIP model to a Linux CAN interface; receive-only by default; tried on virtual CAN only | [CAN](docs/MCU-CAN.md) |
 | Automation | 41 MCP tools for the guest | [MCP tools](docs/NATIVE-MCP.md) |
 | Fast UI tests | HMI in Chromium with a mock backend, 16 MCP tools | [HMI lab](hmi_lab/README.md) |
 
-**Not emulated:** Bluetooth and calls, a phone session (CarPlay, Android Auto), the
-radio tuner, native navigation, camera input, real CAN buses. The guest is much
-slower than the car. A pass here is not a car result: test on a car, with a way back.
+**Not emulated:** a phone session (CarPlay needs Apple's authentication chip, Android Auto needs
+Google's certificates), maps and routes, sound of the radio and of calls. The guest is much slower
+than the car. A pass here is not a car result: test on a car, with a way back.
 
 All documents: [docs/](docs/README.md). Recorded evidence: [results/](results/README.md).
 

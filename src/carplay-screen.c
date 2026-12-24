@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
- * The two ends of a CarPlay picture stream, for the lab guest only.
+ * The two ends of a CarPlay or Android Auto picture stream, for the lab guest only.
  *
  * receive PORT            Loads the ORIGINAL AirPlay and CarPlay libraries as carplayd
  *                         does and calls their exported functions in the order of a
@@ -8,7 +8,12 @@
  * send PORT FILE [N]      Stands in for the phone: N pictures of an H.264 file at 30 per
  *                         second, in the frames that receive loop reads.
  *
- * Pairing, authentication and discovery are left out: both ends use a fixed lab key.
+ * android PORT, send-android PORT FILE [N]
+ *                         The same for the ORIGINAL Android Auto player, called as
+ *                         aap_service does. Its stream is plain here: on the car aap_service
+ *                         has decrypted it by then.
+ *
+ * Pairing, authentication and discovery are left out: both CarPlay ends use a fixed lab key.
  * So is the control connection; what the loop asks of the phone there is only counted.
  */
 #define _GNU_SOURCE
@@ -16,6 +21,7 @@
 #include <dlfcn.h>
 #include <pthread.h>
 #include <signal.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -127,6 +133,66 @@ static void session(int connection)
     CALL(int, "NetSocket_Delete", (Handle))(network);
 }
 
+static int listen_on(const char *port)
+{
+    struct sockaddr_in at = address(port);
+    int listener = socket(AF_INET, SOCK_STREAM, 0), on = 1;
+
+    setsockopt(listener, SOL_SOCKET, SO_REUSEADDR, &on, sizeof(on));
+    if (bind(listener, (struct sockaddr *)&at, sizeof(at)) || listen(listener, 1))
+        failure("listen", 0);
+    printf("CARPLAY READY\n");
+    return listener;
+}
+
+static int next_connection(int listener)
+{
+    int connection = accept(listener, NULL, NULL);
+
+    if (connection < 0)
+        failure("accept", 0);
+    return connection;
+}
+
+static bool filled(int connection, void *data, size_t size)
+{
+    return recv(connection, data, size, MSG_WAITALL) == (ssize_t)size;
+}
+
+/* The player's exports in aap_service's order: init once, then play, data and stop for each session. */
+static __attribute__((noreturn)) void receive_android(const char *port)
+{
+    static const char *const libraries[] = {
+        "libgstreamer-0.10.so.0", "libgstapp-0.10.so.0", "libgstinterfaces-0.10.so.0", "libaap_vdplayer.so"
+    };
+    static uint8_t body[1 << 20];
+    /* Rate, picture and screen size; the player reads only the rate. */
+    uint32_t config[14] = { RATE, WIDTH, HEIGHT, WIDTH, HEIGHT };
+    Handle player = NULL;
+    int listener, code;
+
+    for (unsigned i = 0; i < sizeof(libraries) / sizeof(*libraries); i++)
+        load(libraries[i]);
+    code = CALL(int, "aap_plat_vplayer_init", (Handle *, int, int, void *))(&player, 0, 0, config);
+    if (code)
+        failure("player", code);
+    listener = listen_on(port);
+    for (;;) {
+        int connection = next_connection(listener);
+        uint32_t header[32];
+        unsigned refused = 0;
+
+        code = CALL(int, "aap_plat_vplayer_play", (Handle))(player);
+        printf("CARPLAY SESSION %d\n", code);
+        while (filled(connection, header, sizeof(header)) && header[0] <= sizeof(body) && filled(connection, body, header[0]))
+            refused += CALL(int, "aap_plat_vplayer_process_data",
+                            (Handle, void *, uint32_t, uint32_t, uint64_t))(player, body, header[0], 0, 0) != 0;
+        close(connection);
+        printf("CARPLAY SESSION_END %d refused=%u keyframes=0\n", code, refused);
+        CALL(int, "aap_plat_vplayer_stop", (Handle))(player);
+    }
+}
+
 static __attribute__((noreturn)) void receive(const char *port)
 {
     static const char *const libraries[] = {
@@ -134,8 +200,7 @@ static __attribute__((noreturn)) void receive(const char *port)
         "libAirPlaySupport.so", "libAirPlay.so"
     };
     static uint16_t config[0x1000];     /* carplayd's; the player reads two numbers */
-    struct sockaddr_in at = address(port);
-    int listener = socket(AF_INET, SOCK_STREAM, 0), on = 1, code;
+    int listener, code;
 
     for (unsigned i = 0; i < sizeof(libraries) / sizeof(*libraries); i++)
         load(libraries[i]);
@@ -144,17 +209,9 @@ static __attribute__((noreturn)) void receive(const char *port)
     code = CALL(int, "CarPlayScreenInit", (const void *))(config);
     if (code)
         failure("player", code);
-    setsockopt(listener, SOL_SOCKET, SO_REUSEADDR, &on, sizeof(on));
-    if (bind(listener, (struct sockaddr *)&at, sizeof(at)) || listen(listener, 1))
-        failure("listen", 0);
-    printf("CARPLAY READY\n");
-    for (;;) {
-        int connection = accept(listener, NULL, NULL);
-
-        if (connection < 0)
-            failure("accept", 0);
-        session(connection);
-    }
+    listener = listen_on(port);
+    for (;;)
+        session(next_connection(listener));
 }
 
 static void put32(uint8_t *to, uint32_t value)
@@ -208,9 +265,9 @@ static uint8_t *unit(uint8_t **at, uint8_t *end, uint32_t *size)
     return start;
 }
 
-static int transmit(const char *port, const char *name, int pictures)
+static int transmit(const char *port, const char *name, int pictures, bool plain)
 {
-    static uint8_t cipher[4096], configuration[256];
+    static uint8_t cipher[4096], configuration[256], start[4] = { 0, 0, 0, 1 };
     struct sockaddr_in at = address(port);
     int connection = socket(AF_INET, SOCK_STREAM, 0), sent = 0;
     uint8_t *data, *end, *from, *nal, *sps = NULL;
@@ -243,6 +300,14 @@ static int transmit(const char *port, const char *name, int pictures)
 
             if (sps_size + size + 11 > sizeof(configuration))
                 failure("configuration", sps_size + size);
+            if (plain) {
+                memcpy(to, start, 4);
+                memcpy(to + 4, sps, sps_size);
+                memcpy(to + 4 + sps_size, start, 4);
+                memcpy(to + 8 + sps_size, nal, size);
+                frame(connection, 0, configuration, sps_size + size + 8);
+                continue;
+            }
             *to++ = 1;
             memcpy(to, sps + 1, 3);
             to += 3;
@@ -263,9 +328,10 @@ static int transmit(const char *port, const char *name, int pictures)
             if (!body)
                 failure("memory", size);
             for (int i = 0; i < 4; i++)
-                body[i] = size >> (24 - 8 * i);
+                body[i] = plain ? start[i] : size >> (24 - 8 * i);
             memcpy(body + 4, nal, size);
-            CALL(int, "AES_CTR_Update", (void *, const void *, size_t, void *))(cipher, body, size + 4, body);
+            if (!plain)
+                CALL(int, "AES_CTR_Update", (void *, const void *, size_t, void *))(cipher, body, size + 4, body);
             frame(connection, 0, body, size + 4);
             free(body);
             sent++;
@@ -287,7 +353,11 @@ int main(int argc, char **argv)
     if (argc == 3 && !strcmp(argv[1], "receive"))
         receive(argv[2]);
     if ((argc == 4 || argc == 5) && !strcmp(argv[1], "send"))
-        return transmit(argv[2], argv[3], argc == 5 ? number(argv[4]) : 1 << 30);
-    printf("Usage: carplay-screen receive PORT | send PORT FILE [PICTURES]\n");
+        return transmit(argv[2], argv[3], argc == 5 ? number(argv[4]) : 1 << 30, false);
+    if (argc == 3 && !strcmp(argv[1], "android"))
+        receive_android(argv[2]);
+    if ((argc == 4 || argc == 5) && !strcmp(argv[1], "send-android"))
+        return transmit(argv[2], argv[3], argc == 5 ? number(argv[4]) : 1 << 30, true);
+    printf("Usage: carplay-screen receive|android PORT | send|send-android PORT FILE [PICTURES]\n");
     return 2;
 }

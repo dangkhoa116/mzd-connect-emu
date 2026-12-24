@@ -20,6 +20,7 @@ Default off (patch `0024`):
   converter of both IPUs.
 - `cmu.vip-stub` property `peer` (patch `0027`): the stand-in VIP also answers
   "VBS ready" and "tuner connected". No other request is answered.
+- `cmu.vip-stub` property `tuner` (patch `0031`, needs `peer`): [a radio tuner](RADIO.md).
 
 ## From an update file
 
@@ -118,7 +119,7 @@ Stand-ins and changes, all inside the guest:
 Left out: Bluetooth (`bds`, phone book, calls), storage and update scripts, Wi-Fi
 and voice recognition. `jciPA` and `jciVUI` stop by themselves; with the storage,
 USB and update scripts added, one of them killed every process in the guest.
-The radio has no tuner, so its screen stays empty.
+`check-home.py` has no tuner, so the radio screen stays empty there; see [Radio](RADIO.md).
 
 ## Video under the HMI, 23 December 2026
 
@@ -200,6 +201,18 @@ phone and Apple's chip), discovery, the control connection, sound and touch are 
 out. The three session members that the picture code reads are filled in by the lab
 at offsets read from the library [fw].
 
+### Android Auto
+
+`check-carplay.py --android` does the same with the car's own Android Auto player,
+`libaap_vdplayer.so`, called in the order of `aap_service`, with device 5 of the controller.
+
+- The film shows with 0 wrong pixels. After `DeselectDevice(5)` the player refuses the
+  rest and no film shows; after `SelectVideoDevice(5)` it shows again.
+- Unlike CarPlay's, this player starts allowed. It reads the reverse gear pin when it
+  starts and waits for the controller only if the car is in reverse [fw].
+- `aap_service` does not run. It holds the session with the phone, which needs Google's
+  certificates. The stream enters after its decryption.
+
 `tests/gpu-2d-raster.c` checks the 2D engine alone, including its refusals.
 
 ## Implemented
@@ -222,9 +235,8 @@ lab creates one with `uinput`.
 ## Not proven
 
 - **Much of the HMI.** One screen per menu was opened. Sound was not checked.
-- **CarPlay and Android Auto.** CarPlay's receiver, player, decoder and screen run
-  with a lab stream: no phone, no full session, no stream from a real phone. The
-  Android Auto player was not run. The camera has no input.
+- **CarPlay and Android Auto.** Both players, the decoder and the screen run
+  with a lab stream: no phone, no full session, no stream from a real phone.
 - **Glyphs** are compared only in the manual Mesa comparison.
 - **Chip identity** comes from public GC2000 r5108 and GC320 r5007 tables.
 - **Rounding, filter phase and edges** of the 2D core are assumptions.

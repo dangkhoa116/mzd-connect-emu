@@ -30,6 +30,9 @@ SERVICES = ['settings', 'jciBLMSettings', 'jciDbapi', 'jciAppsdk', 'system_mazda
             'jciRM', 'jciDAB', 'jciVideoctrl']
 # Started by hand in the video guest: it opens the camera at once, and none is modelled.
 MANUAL = ['jciVideoctrl']
+# Phone, hands-free and phone book, for a guest with a Bluetooth stand-in.
+BLUETOOTH = ['stage_bt', 'dmserver', 'bds', 'dsp', 'jciAudioPlayer', 'jciBTHF', 'jciPA', 'jciBCA', 'natp', 'jciTTSPlayer', 'pbs',
+             'jciPB']
 # Four 16x16 squares; repeated in check-compositor.py.
 TILE = [[(0x30, 0x60, 0x90), (0xf0, 0xd0, 0x10)], [(0x10, 0x90, 0x50), (0xa0, 0x20, 0xc0)]]
 
@@ -83,8 +86,8 @@ def main():
     if not (root / 'usr/lib/libwayland-client.so.0').is_symlink():
         parser.error('The firmware extraction lost its symbolic links')
     args.out.mkdir(parents=True)
-    devices, keys, image = (args.out / name for name in ('input-devices', 'agent-input', 'rootfs.ext2'))
-    for target in (devices, keys):
+    devices, keys, limits, image = (args.out / name for name in ('input-devices', 'agent-input', 'car-limits', 'rootfs.ext2'))
+    for target in (devices, keys, limits):
         subprocess.run([args.cc, '-static', '-Wall', '-Wextra', '-Werror', '-O2', '-march=armv7-a',
                         str(HERE.parent / 'src' / (target.name + '.c')), '-o', str(target)], check=True)
     # Against the car's own C library: it loads the car's libraries.
@@ -113,12 +116,15 @@ def main():
                      'emu-lab-input-devices': devices.read_bytes(), 'emu-lab-home-run.sh': text('home-run.sh'),
                      'emu-lab-film.sh': text('home-film.sh'), 'emu-lab-video-run.sh': text('video-run.sh'),
                      'emu-lab-video-page.js': text('video-page.js'), 'emu-lab-agent-input': keys.read_bytes(),
+                     'emu-lab-car-limits': limits.read_bytes(),
                      'emu-lab-carplay-run.sh': text('carplay-run.sh'), 'emu-lab-carplay-screen': screen.read_bytes(),
                      **{f'emu-lab-{name}.h264': (HERE.parent / 'tests/fixtures/h264' / (name + '.h264')).read_bytes()
                         for name in ('film', 'motion')},
                      'emu-lab-sm.conf': service_profile((root / 'jci/sm/sm.conf').read_bytes()),
                      # Add-ons start from the script of this service.
-                     'emu-lab-sm-addon.conf': service_profile((root / 'jci/sm/sm.conf').read_bytes(), ['stage_wifi', 'NNG'])})
+                     'emu-lab-sm-addon.conf': service_profile((root / 'jci/sm/sm.conf').read_bytes(), ['stage_wifi', 'NNG']),
+                     'emu-lab-sm-bluetooth.conf': service_profile((root / 'jci/sm/sm.conf').read_bytes(),
+                                                                  ['stage_wifi', 'NNG', *BLUETOOTH])})
     raw, original, entries, trailer = gal.prep.load_archive(args.initrd)
     present = {str(r['name']) for r in entries}
     if 'emu-galcore.ko' not in present or present & set(payloads):

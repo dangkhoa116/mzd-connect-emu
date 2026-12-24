@@ -108,6 +108,29 @@ that rate is not a physical CAN clock. Standard/extended IDs, RTR DLC and up to
 eight data bytes are preserved. Error frames, CAN FD and invalid frames are
 rejected. Hardware captures and vehicle identifiers remain private.
 
+## Live bus
+
+`--can-interface BUS=NAME` (`--mcu-can-interface` for the live guest) connects a SocketCAN
+interface to CAN0 or CAN1 while the original VIP firmware runs, with no limit on the number
+of frames:
+
+```sh
+python3 scripts/run-mcu-probe.py --simulator RUN --image vip.mot --can-modes --gpio-input 255 \
+  --timer0-instruction-ticks --can-interface 0=can0 --steps 1000000000 --seconds 60 --out runs/live
+```
+
+- **Receive-only.** The firmware's own frames are counted, not sent. Put the adapter itself in
+  listen-only mode (`ip link set can0 type can bitrate 500000 listen-only on`): its controller
+  would otherwise acknowledge frames.
+- `--can-transmit` works only with the kernel's virtual interfaces (`vcan`). Any other driver is refused:
+  frames of an emulated unit have no place on a real car's bus.
+- The firmware runs slower than the real chip. Frames it cannot take in time are dropped and
+  counted (`can_live` in `probe.json`).
+
+`tests/test_can_bridge.py` sends real frames over a `vcan` in a private network to the
+controller model, and checks the answer and that receive-only stays silent. Not done yet: a
+physical adapter, a car, and the original firmware behind the bridge.
+
 The ABI/unit fixtures validate decoding and bounded replay formatting. A real
 adapter capture and original-MCU/VBS consumer result must be recorded separately
 before claiming physical-bus behavior.
