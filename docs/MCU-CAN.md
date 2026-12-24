@@ -133,9 +133,36 @@ controller model, and checks the answer and that receive-only stays silent.
 `check-can-live.py --simulator RUN --image vip.mot --out DIR` puts the original firmware behind
 the bridge, on two `vcan`s, in a few seconds. Firmware 74.00.333A takes made-up frames 0x390 on CAN0
 with one more interrupt for each. Its own frames, on CAN1, reach the other bus only with
-`--can-transmit` and a peer that acknowledges. Whether it understood the made-up data was not checked.
+`--can-transmit` and a peer that acknowledges.
 
-Not done yet: a physical adapter and a car.
+### The whole chain
+
+`check-can-system.py` runs three complete guests side by side (about two minutes, 3 GB of memory): a silent bus,
+receive-only, and both ways. Made-up frames on CAN1 go through the original VIP firmware and the SPI link to the
+original Linux VIM and VBS. `GUEST` is made by `prepare-software-system.py` with `--mcu-bridge`
+([how](MCU-SYSTEM.md)); its `guest.json` names the kernel and the images.
+
+```sh
+python3 scripts/check-can-system.py --qemu qemu-system-arm --kernel VMLINUZ --initrd GUEST/initramfs-N.gz \
+  --root-image rootfs.ext2 --mesa-image mesa.ext2 --simulator RUN --image vip.mot --out runs/can-system
+```
+
+Result of 24 December 2026 (VIP firmware and Linux services 74.00.333A):
+
+| | Silent | Receive-only | Both ways |
+| --- | --- | --- | --- |
+| Frames put on the bus | 0 | 21,161 | 21,098 |
+| Taken by the firmware | 0 | 18,667 | 18,629 |
+| Kinds of SPI message to Linux that the silent bus never gives | 0 | 29 | 29 |
+| Vehicle-setting answers VBS passed on | 0 | 19 | 22 |
+| Firmware frames that reached the bus | 0 | 0 | 69 |
+
+The SPI link stayed free of errors. Nearly all frames not taken were dropped by the bridge, which counts
+them. The data was made up, so the settings service rejected many values as out of range: this
+shows the path, not the meaning of any frame. In one run with frames on CAN0 the firmware took
+them too, but gave Linux no new message.
+
+Not done yet: real frames, a physical adapter and a car.
 
 The ABI/unit fixtures validate decoding and bounded replay formatting. A real
 adapter capture and original-MCU/VBS consumer result must be recorded separately
