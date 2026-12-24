@@ -78,8 +78,26 @@ reported. `Lab.guide()` runs it and returns every frame the HUD gets.
 | Phone pauses 2.5 s | after 1.5 s the arrow goes, the limit stays |
 | Phone clears its route | the add-on's own sign, limit 60 |
 
-So the limit is off for a moment at every frame of the phone. Whether a real HUD shows that as
-a blink is not known: how the VIP controller passes frames on to the HUD is not modelled.
+So the limit is off for a moment at every frame of the phone.
+
+**What that does on the CAN bus.** `scripts/check-hud-can.py` plays both senders to the original VIP
+controller program in the [MCU model](GPU-MCU.md) and reads its CAN frames. The program does not pass
+frames on as they come. Every 400 ticks (about 400 ms) it sends CAN `0x3d1` with the arrow, distance
+and limit it holds at that moment.
+
+| Messages | CAN frames without the limit |
+| --- | --- |
+| Phone, then the add-on's answer 30 ticks later | 3 of 50, each one whole period |
+| The limit already in the phone's own arrow (control) | 0 of 50 |
+
+So now and then a sample falls in the 30 ms gap, and the limit is gone for about 400 ms: about 7 in 100
+frames expected, one every six seconds on average. That is a possible cause of a
+blinking sign, not a proven one: the HUD unit is not modelled, and it was not measured in a car.
+A run covers 4.9 s; soon after, the program reads register `0x01df`, which the model refuses.
+
+```sh
+python3 scripts/check-hud-can.py --simulator <mcu-sim>/build/sim/m32c/run --image <vip-image>/vip.mot --out runs/hud-can
+```
 
 **Pace of the link.** The car's VIM sends a frame only when the VIP controller calls [fw]. The
 original controller program, run in the [MCU model](GPU-MCU.md), calls again at once after a frame with

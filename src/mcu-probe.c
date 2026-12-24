@@ -41,6 +41,9 @@ static unsigned spi_shift, spi_shift_full, spi_tx_pending, spi_words;
 static int spi_fd = -1;
 static unsigned char spi_output[20];
 static unsigned spi_frames;
+/* Opt-in: the live master answers this long after the firmware's own call (P2.5 low). */
+static unsigned long long spi_answer, spi_called;
+static int spi_call;
 static CmuCan can_bus[2];
 typedef struct { unsigned long long step; unsigned bus; CmuCanFrame frame; } CanInput;
 static CanInput can_input[256];
@@ -220,6 +223,8 @@ void cmu_probe_begin(void)
         if (*end || fd < 3 || fd > 1048576) exit(64);
         spi_fd = fd;
         spi_gap = 65536;
+        const char *answer = getenv("CMU_MCU_SPI_ON_CALL");
+        if (answer) spi_answer = strtoull(answer, 0, 10);
         setvbuf(stdout, NULL, _IOLBF, 0);
     }
     if (spi_path) {
@@ -372,6 +377,10 @@ int cmu_probe_write(unsigned address, unsigned char value)
     if (address >= 0xe000) stop("unsupported-flash-write");
     if (!sfr(address)) return 0;
     writes[address]++;
+    if (address == 0x3e4 && !(value & 0x20) && (latches[address] & 0x20)) {
+        spi_call = 1;
+        spi_called = steps;
+    }
     if (can_modes && address >= 0xd200 && address < 0xd800) {
         unsigned bus = address >= 0xd500 ? 0 : 1;
         unsigned base = bus ? 0xd200 : 0xd500;
@@ -525,12 +534,14 @@ void cmu_probe_after_step(void)
      * armed. Periodic host slots alone are not proof of MCU readiness. GPIO
      * wire mapping/edge timing still needs a separate physical-board model.
      */
-    if (spi_fd >= 0 && spi_position == spi_length && steps >= spi_delay &&
+    if (spi_fd >= 0 && spi_position == spi_length &&
+        (spi_answer ? spi_call && steps >= spi_called + spi_answer : steps >= spi_delay) &&
         (latches[0x35b] & 0x18) == 0x18 && spi_shift_full &&
         (latches[0x18c] & 8) && dma[0].remaining == 19) {
         spi_socket_transfer(spi_input, 0);
-        spi_position = 0;
+        spi_position = spi_call = 0;
         spi_length = 20;
+        if (spi_answer) spi_delay = 0;
     }
     if (spi_position < spi_length && steps >= spi_delay && (latches[0x35b] & 8)) {
         unsigned bits = latches[0x353] & 15;
@@ -546,6 +557,8 @@ void cmu_probe_after_step(void)
             spi_output[spi_position - 1] = output;
             if (spi_position == 20) {
                 spi_socket_transfer(spi_output, 1);
+                if (spi_answer && send(spi_fd, &steps, sizeof(steps), MSG_NOSIGNAL) != sizeof(steps))
+                    stop("spi-master-gone");
                 spi_frames++;
             }
         }
