@@ -153,3 +153,8 @@ Exact scope, source evidence, tests and reproduction:
   fitted and keeps the last 128 frames the original services send to it (`hud-log`).
 
 [Sound and head-up display](../docs/ADDON-LAB.md#reading-sound-and-hud).
+
+- `0035`: with `peer`, the stand-in VIP calls the guest as the original controller program
+  does: at once after a frame with content, else every 6 ms (was 3 and 50).
+
+[How it was measured](../docs/ADDON-LAB.md#two-senders-on-one-hud).

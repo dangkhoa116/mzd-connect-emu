@@ -50,6 +50,7 @@ KEYS = window.KEYS
 # What the lab image is made from; a change here builds a new one.
 INPUTS = ['scripts/prepare-compositor-lab.py', 'scripts/prepare-galcore-trace.py', 'scripts/prepare-libgal-probe.py',
           'scripts/restore-image-metadata.py', 'src/agent-input.c', 'src/input-devices.c', 'src/carplay-screen.c', 'src/car-limits.c',
+          'src/lab-hud-guide.c',
           'examples/compositor-init.sh', 'examples/compositor-run.sh', 'examples/compositor-page.html',
           'examples/home-run.sh', 'examples/home-film.sh', 'examples/video-run.sh', 'examples/carplay-run.sh',
           'examples/video-page.js']

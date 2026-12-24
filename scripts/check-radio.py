@@ -20,6 +20,7 @@ spec.loader.exec_module(addon)
 
 UP, DOWN, LEFT, RIGHT, HOME, PRESS = 103, 108, 105, 106, 102, 28
 NAME = (70, 80, 420, 130)       # the station's line
+ROW = (140, 66, 500, 126)       # the first line of a list, red when chosen
 DIALOG = (60, 95, 700, 240)     # the traffic announcement's light grey box
 
 
@@ -51,6 +52,15 @@ def shell_until(lab, line, seconds=30):
         raise addon.Refused(f'Never true: {line}. See {lab.folder}')
 
 
+def entertainment(lab):
+    """From anywhere: Home, one to the left, press. Each only when the screen shows the step before."""
+    keys(lab, HOME)
+    lab.steady()
+    keys(lab, LEFT)
+    lab.steady()
+    keys(lab, PRESS)
+
+
 def light(pixels, box, low=150):
     left, top, right, bottom = box
     return sum(min(pixels[(y * 800 + x) * 3:(y * 800 + x) * 3 + 3]) > low for y in range(top, bottom) for x in range(left, right))
@@ -60,6 +70,12 @@ def grey(pixels, box):
     left, top, right, bottom = box
     points = [pixels[(y * 800 + x) * 3:(y * 800 + x) * 3 + 3] for y in range(top, bottom, 4) for x in range(left, right, 4)]
     return round(sum(35 < min(p) and max(p) - min(p) < 12 for p in points) / len(points), 2)
+
+
+def red(pixels, box):
+    left, top, right, bottom = box
+    points = (pixels[(y * 800 + x) * 3:(y * 800 + x) * 3 + 3] for y in range(top, bottom) for x in range(left, right))
+    return sum(p[0] > 60 and p[0] > 2 * max(p[1:]) for p in points)
 
 
 def event(lab, name):
@@ -81,7 +97,8 @@ def tuner(args):
             seen[name] = until(guest, want, app)
             checks[name] = bool(seen[name]) and seen[name][:2] == want
         guest.home()
-        step('fm', [89.0, 'LAB NEWS'], HOME, LEFT, PRESS)
+        entertainment(guest)
+        step('fm', [89.0, 'LAB NEWS'])
         time.sleep(3)
         seen['name line'] = light(guest.picture('fm'), NAME)
         step('seek', [91.5, 'LAB POP'], *[RIGHT] * 7, PRESS)
@@ -100,7 +117,9 @@ def tuner(args):
         time.sleep(3)
         seen['announcement'] = [grey(guest.picture('ta-off'), DIALOG)]
         event(guest, 'traffic-end')
-        keys(guest, LEFT, LEFT, PRESS)
+        keys(guest, LEFT, LEFT)
+        guest.steady()
+        keys(guest, PRESS)
         shell_until(guest, ask + 'GetTAOnOffStatus | grep -q "byte 1"')
         event(guest, 'traffic')
         time.sleep(4)
@@ -109,13 +128,16 @@ def tuner(args):
         checks['announcement'] = seen['announcement'][0] < .3 and seen['announcement'][1] > .7
         time.sleep(3)
         # Source list: AM is one below FM.
-        def shown(mark, name):
+        def shown(mark, name, ready=lambda pixels: True):
             shell_until(guest, f"grep -oE '{mark}' /tmp/syslog.log | tail -1 | grep -q '{name}'")
-            guest.steady()
-        keys(guest, HOME, LEFT, PRESS)
+            end = time.monotonic() + 40
+            while not ready(guest.steady()):    # the log is ahead of the screen
+                if time.monotonic() > end:
+                    raise addon.Refused(f'The screen never changed to {name}. See {guest.folder}')
+        entertainment(guest)
         shown('Context Change Focused AppId=[0-9]*.[a-z]*', 'fmradio')
         keys(guest, PRESS)
-        shown('Recv ctxtChg:[A-Za-z]*', 'Entertainment')
+        shown('Recv ctxtChg:[A-Za-z]*', 'Entertainment', lambda pixels: red(pixels, ROW) > 5000)
         step('am', [630.0, ''], DOWN, PRESS, app='AMRADIO')
         guest.picture('am')
     return {'seen': seen, 'checks': checks}
@@ -125,7 +147,7 @@ def control(args):
     (args.out / 'control').mkdir()
     with lab(args, 'control', ()) as guest:
         guest.home()
-        keys(guest, HOME, LEFT, PRESS)
+        entertainment(guest)
         time.sleep(15)
         got = station(guest)
         try:

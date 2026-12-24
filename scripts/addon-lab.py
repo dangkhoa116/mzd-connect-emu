@@ -330,11 +330,35 @@ class Lab:
 
     def hud(self):
         """What the head-up display shows now, from the frames the original services sent (cmu.vip-stub.hud)."""
-        text = compositor.monitor(self.folder / 'qmp', 'qom-get', path='/machine/soc', property='hud-log')
         receiver = HudReceiver()
-        for number, ms, data in (line.split() for line in text.splitlines()):
-            receiver.feed({'sequence': int(number), 'ms': int(ms), 'id': 0x145, 'payload': list(bytes.fromhex(data))})
+        for number, (ms, data) in self.hud_frames().items():
+            receiver.feed({'sequence': number, 'ms': ms, 'id': 0x145, 'payload': list(data)})
         return receiver.current
+
+    def hud_frames(self):
+        """The last 128 frames for the head-up display: {number: (guest ms, bytes)}."""
+        text = compositor.monitor(self.folder / 'qmp', 'qom-get', path='/machine/soc', property='hud-log')
+        return {int(number): (int(ms), bytes.fromhex(data)) for number, ms, data in map(str.split, text.splitlines())}
+
+    def guide(self, *words, limit=120):
+        """A second sender for the HUD: src/lab-hud-guide.c with WORDS. Returns all frames from its start to 4 s after its end."""
+        first, frames = max(self.hud_frames(), default=0) + 1, {}
+        self.shell('rm -f /tmp/guide.log; (LD_LIBRARY_PATH=/jci/lib:/usr/lib:/lib DBUS_SYSTEM_BUS_ADDRESS='
+                   f'unix:path=/tmp/dbus_service_socket /tmp/lab/hud-guide {" ".join(map(str, words))}; echo end $?) > /tmp/guide.log 2>&1 &')
+        end, done = time.monotonic() + limit, 0
+        while not done or time.monotonic() < done + 4:
+            if time.monotonic() > end:
+                raise Refused(f'The second sender did not end. See {self.folder}')
+            time.sleep(1.5)
+            frames.update(self.hud_frames())
+            if not done and 'end ' in self.shell('tail -n 1 /tmp/guide.log')[1]:
+                done = time.monotonic()
+        if 'end 0' not in self.shell('cat /tmp/guide.log')[1]:
+            raise Refused(f'The second sender failed. See {self.folder}')
+        numbers = sorted(number for number in frames if number >= first)
+        if numbers and numbers != list(range(first, numbers[-1] + 1)):
+            raise Refused('Frames for the HUD were lost between two readings')
+        return [frames[number] for number in numbers]
 
     def plug(self):
         """Put the stick in, as a driver does. The car's own USB manager mounts it, read-only."""

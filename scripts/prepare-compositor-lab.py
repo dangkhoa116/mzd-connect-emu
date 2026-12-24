@@ -90,17 +90,18 @@ def main():
     for target in (devices, keys, limits):
         subprocess.run([args.cc, '-static', '-Wall', '-Wextra', '-Werror', '-O2', '-march=armv7-a',
                         str(HERE.parent / 'src' / (target.name + '.c')), '-o', str(target)], check=True)
-    # Against the car's own C library: it loads the car's libraries.
-    screen = args.out / 'carplay-screen'
+    # Against the car's own C library: they load the car's libraries.
+    screen, guide = args.out / 'carplay-screen', args.out / 'hud-guide'
     crt = [subprocess.check_output([args.cc, '-print-file-name=' + n], text=True).strip()
            for n in ('crt1.o', 'crti.o', 'crtn.o')]
-    subprocess.run([args.cc, '-std=gnu11', '-Wall', '-Wextra', '-Werror', '-O1', '-marm', '-march=armv7-a',
-                    '-mfloat-abi=softfp', '-mfpu=vfpv3-d16', '-U_TIME_BITS', '-U_FILE_OFFSET_BITS',
-                    '-fno-stack-protector', '-fno-builtin', '-nostdlib', '-rdynamic', '-no-pie', '-fno-pie', '-Wl,--hash-style=both',
-                    '-Wl,--dynamic-linker=/lib/ld-linux.so.3', '-Wl,-rpath-link,' + str(root / 'lib'), crt[0], crt[1],
-                    str(HERE.parent / 'src/carplay-screen.c'),
-                    *(str(root / 'lib' / n) for n in ('libdl.so.2', 'libpthread.so.0', 'librt.so.1', 'libc.so.6')),
-                    '-lgcc', crt[2], '-o', str(screen)], check=True)
+    for target, source in (screen, 'carplay-screen.c'), (guide, 'lab-hud-guide.c'):
+        subprocess.run([args.cc, '-std=gnu11', '-Wall', '-Wextra', '-Werror', '-O1', '-marm', '-march=armv7-a',
+                        '-mfloat-abi=softfp', '-mfpu=vfpv3-d16', '-U_TIME_BITS', '-U_FILE_OFFSET_BITS',
+                        '-fno-stack-protector', '-fno-builtin', '-nostdlib', '-rdynamic', '-no-pie', '-fno-pie', '-Wl,--hash-style=both',
+                        '-Wl,--dynamic-linker=/lib/ld-linux.so.3', '-Wl,-rpath-link,' + str(root / 'lib'), crt[0], crt[1],
+                        str(HERE.parent / 'src' / source),
+                        *(str(root / 'lib' / n) for n in ('libdl.so.2', 'libpthread.so.0', 'librt.so.1', 'libc.so.6')),
+                        '-lgcc', crt[2], '-o', str(target)], check=True)
     with image.open('wb') as handle:
         handle.truncate(1 << 30)
     # Old ext2 driver: 128-byte inodes and no newer features.
@@ -118,6 +119,7 @@ def main():
                      'emu-lab-video-page.js': text('video-page.js'), 'emu-lab-agent-input': keys.read_bytes(),
                      'emu-lab-car-limits': limits.read_bytes(),
                      'emu-lab-carplay-run.sh': text('carplay-run.sh'), 'emu-lab-carplay-screen': screen.read_bytes(),
+                     'emu-lab-hud-guide': guide.read_bytes(),
                      **{f'emu-lab-{name}.h264': (HERE.parent / 'tests/fixtures/h264' / (name + '.h264')).read_bytes()
                         for name in ('film', 'motion')},
                      'emu-lab-sm.conf': service_profile((root / 'jci/sm/sm.conf').read_bytes()),

@@ -3,8 +3,8 @@
 
 Linux host only. --kit is the plain stick folder made by build_kit.py of mzd-traffic-alert
 (no map, no car key); the road is made here. The add-on, its installer and the car's
-programs are unchanged. Four guests: install; then, each from a copy of that card, the
-drive, and the removal with one more start.
+programs are unchanged. Five guests: install; then, each from a copy of that card, the
+drive, the HUD shared with another sender, and the removal with one more start.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -214,6 +214,52 @@ def drive(args, card):
     return result
 
 
+def told(frames):
+    """[ms, arrow, distance, limit, sync] of each display frame; the road's text pieces are counted in the last place."""
+    rows = []
+    for ms, data in frames:
+        if data[1] == 0x5e:
+            rows.append([ms, data[2], int.from_bytes(data[3:5], 'little'), int.from_bytes(data[6:8], 'little'), data[9], 0])
+        elif rows:
+            rows[-1][5] += 1
+    return rows
+
+
+def shared(rows, limit):
+    """What the HUD is told while a phone sends arrows without a limit and the add-on answers with its LIMIT."""
+    theirs = [i for i, row in enumerate(rows) if row[1] and not row[3]]
+    answered = [i for i in theirs if i + 1 < len(rows) and rows[i + 1][1:5] == [*rows[i][1:3], limit, rows[i][4]]]
+    waits = sorted(rows[i + 1][0] - rows[i][0] for i in answered)
+    arrowless = [row for row in rows[theirs[0]:theirs[-1]] if not row[1]] if theirs else []
+    return {'theirs': len(theirs), 'answered': len(answered), 'without the limit for ms': waits and [waits[0], waits[len(waits) // 2], waits[-1]],
+            'arrow gone in their pause': bool(arrowless), 'limit in their pause': sorted({row[3] for row in arrowless}),
+            'last': rows[-1][1:4] if rows else None}
+
+
+def share(args, card):
+    """A phone's navigation on the same HUD: src/lab-hud-guide.c, at the pace seen on a car with Android Auto."""
+    result, checks = {}, {}
+    guest, _ = lab(args, 'share', card, vip=('hud',), kmh=0)
+    with guest:
+        guest.home()
+        _, checks['gps'] = until(guest, lambda d: d['gps'].get('ok') and d.get('road', {}).get('limit') == 60, 90)
+        quiet = SETTINGS.replace('voice=say', 'voice=off')
+        guest.shell(f"wget -q -O - '{quiet.replace('hud=1', 'hud=0')}'")
+        time.sleep(3)
+        alone = result['alone'] = told(guest.guide(441, 12))        # control: the add-on's HUD switched off
+        checks['alone'] = len(alone) == 12 and all(row[1] == 3 and row[3] == 0 and row[5] == 3 for row in alone)
+        guest.shell(f"wget -q -O - '{quiet}'")
+        checks['own sign'] = hud(guest, lambda h: h['speed_limit'] == 60 and not h['icon'], 40)[1]
+        result['together'] = told(guest.guide(441, 40, 20, 2500, 'clear'))
+        both = result['summary'] = shared(result['together'], 60)
+        checks['every arrow answered'] = both['theirs'] == both['answered'] == 40
+        checks['no queue'] = both['without the limit for ms'][-1:] < [200]
+        checks['sign stays in their pause'] = both['arrow gone in their pause'] and both['limit in their pause'] == [60]
+        checks['own sign after their end'] = both['last'][0] == 0 and both['last'][2] == 60
+        result['state'] = guest.shell('cat /tmp/traffic-alert/hud.state')[1]
+    return {**result, 'checks': checks, 'pass': all(checks.values())}
+
+
 def near(text, car):
     """The HUD's line names the camera's limit and its distance, in steps of 50 m."""
     found = re.match(r'CAMERA 60 (\d+)M', text)
@@ -265,16 +311,17 @@ def main():
               'qemu_sha256': hashlib.sha256(args.qemu.read_bytes()).hexdigest(),
               'lab': json.loads((args.lab / 'manifest.json').read_text()), 'install': install(args, stick, card)}
     if report['install']['pass']:
-        copies = [args.out / name for name in ('drive.img', 'remove.img', 'remove-stick.img')]
-        for source, target in zip((card, card, stick), copies):
+        copies = [args.out / name for name in ('drive.img', 'remove.img', 'share.img', 'remove-stick.img')]
+        for source, target in zip((card, card, card, stick), copies):
             shutil.copyfile(source, target)
-        with ThreadPoolExecutor(2) as pool:
+        with ThreadPoolExecutor(3) as pool:
             driving = pool.submit(drive, args, copies[0])
-            removing = pool.submit(remove, args, copies[2], copies[1], report['install']['files'])
-            report['drive'], report['remove'] = driving.result(), removing.result()
+            removing = pool.submit(remove, args, copies[3], copies[1], report['install']['files'])
+            sharing = pool.submit(share, args, copies[2])
+            report['drive'], report['remove'], report['share'] = driving.result(), removing.result(), sharing.result()
         faces = [report['install']['dial'][0], report['remove']['dial'][0]]
         report['no_dial_without_it'] = max(faces) * 5 < report['drive']['dials']['camera'][0]
-    report['pass'] = bool(report.get('drive', {}).get('pass') and report['remove']['pass'] and report['no_dial_without_it'])
+    report['pass'] = bool(report.get('drive', {}).get('pass') and report['remove']['pass'] and report['share']['pass'] and report['no_dial_without_it'])
     (args.out / 'report.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
     for path in args.out.glob('*.img'):
         path.unlink()

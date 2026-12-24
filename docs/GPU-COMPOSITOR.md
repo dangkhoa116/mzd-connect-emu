@@ -22,6 +22,7 @@ Default off (patch `0024`):
   "VBS ready" and "tuner connected". No other request is answered.
 - `cmu.vip-stub` property `tuner` (patch `0031`, needs `peer`): [a radio tuner](RADIO.md).
 - `cmu.vip-stub` property `hud` (patch `0034`, needs `peer`): [a head-up display](ADDON-LAB.md#reading-sound-and-hud).
+  Patch `0035` gives the peer the original controller program's pace.
 
 ## From an update file
 

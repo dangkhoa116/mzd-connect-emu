@@ -1,0 +1,23 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -1428,14 +1428,17 @@
+     }
+     qemu_set_irq(s->irq, 0);
+     qemu_set_irq(s->irq, 1);
+-    timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + (s->peer ? 50 : 200));
++    timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + (s->peer ? 6 : 200));
+ }
+ 
+-/* Work is waiting: do not hold the guest's send queue for a whole idle period. */
++/*
++ * The guest sends only when called. The original VIP program calls at once after a
++ * frame with content and every 6 ticks of its clock (about 1 ms each) otherwise.
++ */
+ static void cmu_vip_soon(CmuVipStub *s)
+ {
+     if (s->peer) {
+-        timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 3);
++        timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 1);
+     }
+ }
+ 

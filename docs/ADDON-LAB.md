@@ -7,7 +7,7 @@ car result.
 
 ## Run
 
-Build QEMU with patches up to `0034`. Linux host with `mke2fs`, `mkfs.vfat` and `mcopy`.
+Build QEMU with patches up to `0035`. Linux host with `mke2fs`, `mkfs.vfat` and `mcopy`.
 
 ```
 python3 scripts/run-firmware.py --up FIRMWARE.up --out DIR --prepare-only
@@ -17,7 +17,7 @@ python3 scripts/check-traffic-alert.py --qemu QEMU --kernel DIR/firmware/boot/zI
 
 `STICK` is the plain stick folder from `tools/build_kit.py` of `mzd-traffic-alert`, with
 no map and no car key, but with its voice clips. The check makes its own straight road. Pictures and `report.json`
-are in `NEW_DIR`. About eight minutes here, two guests at a time.
+are in `NEW_DIR`. About nine minutes here, three guests at a time.
 
 ## What the car sees
 
@@ -44,6 +44,7 @@ are in `NEW_DIR`. About eight minutes here, two guests at a time.
 | 72 km/h | dial turns red |
 | No GPS | dial and HUD empty |
 | Road changes to 50, then CarPlay | HUD shows 50; dial over the film, bottom right; film 230,048 pixels checked, 0 wrong |
+| A phone's navigation on the same HUD | see [below](#two-senders-on-one-hud) |
 | Removal with `--purge`, restart | both files as before the install, nothing left or running, no dial |
 
 Before the install and after the removal the same place on Home has no dial (controls).
@@ -63,6 +64,30 @@ output. The raw frames, one a line (number, guest ms, bytes):
 The loopback card has one stream, like the codec: with its usual eight, the original mixer refused every
 second program. The music is a made-up tone that enters where the car's players end, not a real player.
 
+## Two senders on one HUD
+
+`src/lab-hud-guide.c` is a made-up phone navigation. It sends an arrow, a distance and a road name through
+the car's own client library, never a speed limit, every 441 ms: the pace a car with Android Auto
+reported. `Lab.guide()` runs it and returns every frame the HUD gets.
+
+| Step | What the HUD is told |
+| --- | --- |
+| Phone alone, the add-on's HUD off (control) | arrow, no limit, three pieces of road name |
+| Both | each of the 40 arrows comes again with limit 60, same distance and line number |
+| From the phone's frame to that answer | no limit for about 30 ms, at most 45: the phone's three pieces of text go first |
+| Phone pauses 2.5 s | after 1.5 s the arrow goes, the limit stays |
+| Phone clears its route | the add-on's own sign, limit 60 |
+
+So the limit is off for a moment at every frame of the phone. Whether a real HUD shows that as
+a blink is not known: how the VIP controller passes frames on to the HUD is not modelled.
+
+**Pace of the link.** The car's VIM sends a frame only when the VIP controller calls [fw]. The
+original controller program, run in the [MCU model](GPU-MCU.md), calls again at once after a frame with
+content and every 6 ticks of its clock when idle. A tick is about 1 ms, taken from its timer setting and
+an assumed 32 MHz clock. Patch `0035` gives the stand-in VIP this pace. Its earlier 50 ms was made up: it stretched the
+30 ms above to 212 ms and let frames queue for up to five seconds. The older
+[HUD lab](HUD-LAB.md) has an even slower stand-in: use it for the order of frames, not for times.
+
 ## What `jciLDS` waits for [fw]
 
 Three things kept it from reading, all found in its code:
@@ -78,7 +103,8 @@ Three things kept it from reading, all found in its code:
 
 - Sound ends at the card: no codec, amplifier, volume knob or loudness. The HUD's own picture is not
   modelled, only what it is told.
-- Not tested: sound during a call, voice or a real CarPlay session, another HUD sender, WiFi, the update over the air, signed
+- Not tested: sound during a call, voice or a real CarPlay session, the real CarPlay and Android Auto
+  HUD libraries in this guest, WiFi, the update over the air, signed
   customer kits, a map card, other firmware versions.
 - The receiver is always exact, with nine satellites. The chip's own commands get no answer.
 - The guest is slower than the car: no speed or memory result.
