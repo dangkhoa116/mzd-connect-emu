@@ -272,6 +272,8 @@ class Receiver(threading.Thread):
         if self.last is not None:
             self.move(max(0, uptime - self.last) * self.kmh / 3.6)
         self.last = uptime
+        if self.phone:
+            self.phone.second(uptime)
         if self.sending:
             try:
                 gps.sendall(self.fix(uptime).encode())
@@ -315,15 +317,15 @@ class Lab:
         (self.folder / (name + '.png')).write_bytes(firmware.png(raw))
         return self.pixels
 
-    def steady(self, name='steady', limit=40):
-        """Wait until the screen stands still: two equal pictures one second apart."""
+    def steady(self, name='steady', limit=40, gap=1):
+        """Wait until the screen stands still: two equal pictures GAP seconds apart."""
         end, last = time.monotonic() + limit, None
         while time.monotonic() < end:
             pixels = self.picture(name)
             if pixels == last:
                 return pixels
             last = pixels
-            time.sleep(1)
+            time.sleep(gap)
         raise Refused(f'The screen never stood still. See {self.folder}')
 
     def shell(self, line, limit=60):
@@ -353,7 +355,11 @@ class Lab:
 
     def shown(self, name):
         """Wait until NAME is the newest screen in the original page's log."""
-        self.until(f"grep -oE '>>> [A-Za-z.]*' /tmp/syslog.log | tail -1 | grep -q '[.]{name}$'")
+        # After the first look only what is new in the log: searching all of it each second starves the car.
+        log = '/tmp/syslog.log'
+        self.until(f"e=$(wc -c < {log}); [ $e -ge ${{s:-0}} ] || s=0; "
+                   f"q=$(tail -c +$((${{s:-0}}+1)) {log} | grep -oE '>>> [A-Za-z.]*' | tail -1); [ -z \"$q\" ] || p=$q; "
+                   f"s=$((e-300)); [ $s -gt 0 ] || s=0; [ \"${{p##*.}}\" = {name} ]")
 
     def hud(self):
         """What the head-up display shows now, from the frames the original services sent (cmu.vip-stub.hud)."""

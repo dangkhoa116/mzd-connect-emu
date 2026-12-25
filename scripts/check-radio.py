@@ -99,8 +99,10 @@ def tuner(args):
         guest.home()
         entertainment(guest)
         step('fm', [89.0, 'LAB NEWS'])
-        time.sleep(3)
-        seen['name line'] = light(guest.picture('fm'), NAME)
+        end = time.monotonic() + 20         # the log is ahead of the screen
+        while not (line := light(guest.steady('fm'), NAME)) and time.monotonic() < end:
+            time.sleep(1)
+        seen['name line'] = line
         step('seek', [91.5, 'LAB POP'], *[RIGHT] * 7, PRESS)
         # Weak signal: the same programme on its other frequency, only with AF on.
         event(guest, 'weak')

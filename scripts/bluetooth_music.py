@@ -233,9 +233,10 @@ class Music:
             threading.Thread(target=self.sender, args=(self.media,), daemon=True).start()
 
     def sender(self, channel):
-        """Packets at the speed of the clock. A phone that is late does not catch up by a burst."""
+        """Packets at the speed of the car's clock. With ours a slow guest gets more music for each of its
+        seconds, which makes it slower still. A phone that is late does not catch up by a burst."""
         song(self.number)
-        count, clock, due = 0, 0, time.monotonic()
+        count, clock, due = 0, 0, self.phone.clock()
         while True:
             with self.phone.lock:
                 if not self.streaming or channel is not self.media:
@@ -259,8 +260,10 @@ class Music:
                 elif int(before) != int(self.place):
                     self.tell(5, self.position())
             count, clock = count + 1, clock + room * 128
-            due = max(due + room * 128 / RATE, time.monotonic() - .5)
-            time.sleep(max(0, due - time.monotonic()))
+            now = self.phone.clock()
+            due = min(max(due + room * 128 / RATE, now - .5), now + 1)
+            while self.streaming and self.phone.clock() < due:
+                time.sleep(.01)
 
     # --- remote control (AVRCP) --------------------------------------------------------------
     EVENTS = (1, 2, 5, 8)               # playing, song, position, settings

@@ -65,7 +65,6 @@ def service_profile(stock, more=()):
                 service.remove(child)
         service.set('reset_board', 'no')
         service.set('retry_count', '0')
-        service.set('affinity_mask', '0x01')
         if service.get('name') in MANUAL:
             service.set('autorun', 'no')
         if service.get('name') == 'jciMMUI':

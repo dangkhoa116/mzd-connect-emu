@@ -84,7 +84,7 @@ def music(lab, phone, checks):
     lab.keys(HOME)
     shown(lab, 'HomeScreen')
     lab.keys(LEFT, PRESS)
-    time.sleep(4)
+    shown(lab, 'NowPlaying')            # the radio
     lab.keys(PRESS)
     shown(lab, 'Entertainment')
     lab.keys(DOWN, DOWN, DOWN, DOWN)
@@ -114,21 +114,26 @@ def music(lab, phone, checks):
     checks['the car plays on'] = after(phone, count, 'stream starts')
 
 
-def inbox(lab):
+def inbox(lab, phone):
+    """Open the inbox. The car loads the list anew each time; with music that takes half a minute."""
+    count = len(phone.events)
     lab.keys(HOME)
     shown(lab, 'HomeScreen')
     lab.keys(PRESS)
     shown(lab, 'Communication')
     lab.keys(DOWN, DOWN, DOWN, DOWN, PRESS)
     lab.shown('SMSInbox')
-    time.sleep(8)
+    loaded = after(phone, count, 'message list')
+    # Until the car has worked through the list a wheel turns beside "Updating", and keys get lost.
+    # The pictures are taken from outside: a search in the log would slow the car down.
+    lab.steady('inbox', 180, 3)
+    lab.steady('inbox', 180, 4)
+    return loaded
 
 
 def messages(lab, phone, checks):
     """The inbox, a new message, a reply and a deletion. Music may play meanwhile."""
-    count = len(phone.events)
-    inbox(lab)
-    checks['the inbox is loaded'] = after(phone, count, 'message list')
+    checks['the inbox is loaded'] = inbox(lab, phone)
     lab.picture('inbox')
     # On the inbox page a new message is only a mark; on any other page the car asks.
     lab.keys(HOME)
@@ -147,7 +152,7 @@ def messages(lab, phone, checks):
         lab.keys(PRESS)
     lab.shown('SMSMessageDetail')
     time.sleep(3)
-    inbox(lab)
+    inbox(lab, phone)
     lab.keys(DOWN, PRESS)
     shown(lab, 'SMSMessageDetail')
     lab.keys(*[RIGHT] * 4, PRESS)
@@ -160,7 +165,7 @@ def messages(lab, phone, checks):
     checks['the reply arrives'] = (after(phone, count, 'the car sends a message to ' + CONTACTS[0][2]) and
                                    phone.messages.kept['sent'][0]['text'].startswith('Yes'))
     # Control: Back in the question keeps the message.
-    inbox(lab)
+    inbox(lab, phone)
     lab.keys(DOWN, PRESS)
     shown(lab, 'SMSMessageDetail')
     lab.keys(*[RIGHT] * 6, PRESS)
@@ -231,6 +236,7 @@ def calls(lab, phone, checks):
     shown(lab, 'Communication')
     lab.keys(DOWN, PRESS)
     shown(lab, 'Contacts')
+    time.sleep(5)          # keys get lost while the list loads
     lab.keys(DOWN, DOWN, PRESS)
     shown(lab, 'ContactDetails')
     lab.keys(PRESS)

@@ -17,7 +17,7 @@ Bluetooth chip's serial port (UART 4): it answers as the controller and as one p
 
 ## Check
 
-`check-phone.py --qemu QEMU --kernel zImage --lab LAB --out DIR`, about ten minutes;
+`check-phone.py --qemu QEMU --kernel zImage --lab LAB --out DIR`, about fifteen minutes;
 `--parts calls`, `music` or `messages` for some of it. The sound card is recorded, and the notes of the
 right song must be in it. Control steps: a "No" to the number must leave the phone out, it cannot ring
 before pairing, there is silence before the music and in the pause, and "Back" deletes no message.
@@ -37,11 +37,12 @@ The guest needs the words `cmuemu.addon cmuemu.bluetooth`; `addon-lab.py` adds t
 - While the guest draws a new page it takes music slower than the clock. The kernel then keeps 64 KiB
   for `bds` and drops the rest, and `bds` ends. So the phone asks for a Bluetooth echo each half
   second and sends no music while the car is late: there can be gaps.
-- Now and then the car stops answering the phone for seconds, in the worst case over a minute, and goes on
-  by itself. Music has gaps then, and a call can ring without its page. The reason is not known. Each
-  part of the check has passed, but no run of all three parts in one go has: of the last four runs with
-  music and calls together, one passed. Run the parts one by one (`--parts calls`), and repeat a
-  failed one before you blame an add-on. A part that ends with a false check writes `failed.log`.
+- The guest runs at about half the car's speed, so the phone plays its music by the guest's clock. By our clock
+  a busy guest got more music for each of its seconds and became busier still, until the car's service
+  manager ended the message service and the inbox stayed at "Updating".
+- The whole car could stand still for up to minutes. That was the emulator's timer, not the car: it needs
+  patch `0040`. With an older QEMU, music or a call can still hang.
+- With both, six of six runs of all three parts passed. A part that ends with a false check writes `failed.log`.
 - The emergency call assistant (`jcibteca`) is left out. It needs the CarPlay service.
 - The speech program (`natp`) runs without its voices. A message opened from its notice is read aloud on
   a car; here there is silence, or the page says "Unable to Read Message". Press OK and open it from the inbox to answer:

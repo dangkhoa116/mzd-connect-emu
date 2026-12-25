@@ -300,6 +300,7 @@ class Phone(threading.Thread):
         self.path, self.link, self.buffer = path, None, b''
         self.lock = threading.RLock()
         self.start_time, self.events, self.refused = time.monotonic(), [], []
+        self.ticks = []         # (our time, the guest's)
         self.car, self.connected, self.encrypted, self.paired = CAR, False, False, False
         self.scan, self.inquiry_mode, self.voice = 0, 0, False
         self.air = queue.Queue()    # (when, packet) on its way to the car
@@ -317,6 +318,18 @@ class Phone(threading.Thread):
         self.reporter = None
 
     # --- log ---------------------------------------------------------------------------------
+    def second(self, uptime):
+        """The guest tells its clock, about once a second."""
+        self.ticks = [*self.ticks[-3:], (time.monotonic(), uptime)]
+
+    def clock(self):
+        """Seconds in the car's time, which runs slower than ours. It stands still when the guest is silent."""
+        ticks = self.ticks
+        if len(ticks) < 2:
+            return time.monotonic()
+        (first, begin), (last, end) = ticks[0], ticks[-1]
+        return end + min(2, (time.monotonic() - last) * (end - begin) / max(last - first, .001))
+
     def note(self, *words):
         self.events.append((round(time.monotonic() - self.start_time, 1), ' '.join(map(str, words))))
 
@@ -391,6 +404,13 @@ class Phone(threading.Thread):
 
     def event(self, code, body):
         self.write(bytes([4, code, len(body)]) + body)
+
+    steps = 0           # when the last of them arrives
+
+    def later(self, code, body):
+        """An event that comes AIR seconds after the one before it."""
+        self.steps = max(self.steps, time.monotonic()) + AIR
+        self.air.put((self.steps, bytes([4, code, len(body)]) + body))
 
     def complete(self, opcode, body=b'\0'):
         self.event(0x0e, struct.pack('<BH', 1, opcode) + body)
@@ -483,12 +503,15 @@ class Phone(threading.Thread):
             done(opcode, b'\0' + PHONE)
             self.paired, self.confirm = True, None
             self.note('paired')
-            self.event(0x36, b'\0' + PHONE)
-            self.event(0x18, PHONE + KEY + b'\5')
+            # One step after the other, as over the air. When all came at once, the car's bds could
+            # call the pairing done before it had the phone in its list, and never connected a service.
+            self.later(0x36, b'\0' + PHONE)
+            self.later(0x18, PHONE + KEY + b'\5')
             if self.asked:
-                self.event(0x06, struct.pack('<BH', 0, HANDLE))
+                self.later(0x06, struct.pack('<BH', 0, HANDLE))
             else:
-                self.encrypt()
+                self.encrypted = True
+                self.later(0x08, struct.pack('<BHB', 0, HANDLE, 1))
         elif opcode == 0x042d:
             done(opcode, b'\0' + PHONE)
             self.confirm = None

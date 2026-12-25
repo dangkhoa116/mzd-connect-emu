@@ -294,7 +294,8 @@ class BluetoothPhone(unittest.TestCase):
     def test_late_car(self):
         """Music waits for a car that does not answer the echoes, and goes on when it does."""
         self.stream()
-        phone, player, sent = self.car.phone, self.car.phone.music, []
+        phone, player, sent, now = self.car.phone, self.car.phone.music, [], [0]
+        phone.clock = lambda: now[0]
 
         def rounds(count, answers):
             before = len(sent)
@@ -302,6 +303,8 @@ class BluetoothPhone(unittest.TestCase):
             def sleep(_):
                 asked = [f for f in self.car.frames if f[:1] == b'\x08']
                 sent.extend(f for f in self.car.frames if f[:2] == b'\x80\x60')
+                # Just longer than a packet (byte 12: its frames), so one wait for each.
+                now[0] += (sent[-1][12] if sent else 1) * 128 / music.RATE + 1e-6
                 self.car.frames = []
                 for _ in asked if answers else ():
                     self.car.l2cap(1, b'\x09\x50\0\0')
@@ -324,6 +327,19 @@ class BluetoothPhone(unittest.TestCase):
         self.assertEqual(said[-3:], ['the car does not keep up', 'the car listens again', 'the car does not keep up'])
 
     # --- messages ----------------------------------------------------------------------------
+    def test_car_clock(self):
+        phone = bt.Phone(Path('unused'))
+        with unittest.mock.patch.object(bt.time, 'monotonic') as ours:
+            ours.return_value = 100.0
+            self.assertEqual(phone.clock(), 100)            # no guest has told its time: our own
+            for ours.return_value, uptime in ((100.0, 50.0), (102.0, 51.0), (104.0, 52.0)):
+                phone.second(uptime)
+            self.assertEqual(phone.clock(), 52)
+            ours.return_value = 105.0
+            self.assertEqual(phone.clock(), 52.5)           # half speed
+            ours.return_value = 160.0
+            self.assertEqual(phone.clock(), 54)             # a silent guest: it stands still
+
     def test_messages(self):
         car, phone = self.car, self.car.phone
         car.pair()

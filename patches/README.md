@@ -176,3 +176,9 @@ Both change the host's speed only. [Speed](../docs/GPU-3D.md#speed).
   otherwise kept the guest in its interrupt.
 
 [Bluetooth phone](../docs/PHONE.md).
+- `0040`: the kernel reads the GPT counter and writes counter + delay as its next wake-up. Another processor
+  can run in between here, so the target is already in the past, and the GPT stays silent until its
+  counter wraps (195 s). If the processor that keeps the time sleeps then, `jiffies`, the sound card
+  and the whole car stand still for seconds. Now a target that the counter passed between the read and
+  the write of one processor interrupts at once, as on the chip. Other targets in the past still do not.
+  `scripts/check-gpt-clock.py` tests both.

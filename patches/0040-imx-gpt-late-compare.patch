@@ -1,0 +1,87 @@
+--- a/hw/timer/imx_gpt.c
++++ b/hw/timer/imx_gpt.c
+@@ -20,6 +20,7 @@
+ #include "qemu/log.h"
+ #include "qemu/timer.h"
+ #include "hw/qdev-properties.h"
++#include "hw/core/cpu.h"
+ #include "trace.h"
+ 
+ static const char *imx_gpt_reg_name(uint32_t reg)
+@@ -314,6 +315,29 @@ static void imx_gpt_cmu_clock_probe(IMXGPTState *s)
+     s->cmu_clock_last_ns = now;
+ }
+ 
++/*
++ * A guest reads CNT, adds a delay and writes the sum to OCR1. On the chip the
++ * two accesses are some ten nanoseconds apart. Here another processor may run
++ * in between, and CNT passes the target before the write: the chip would have
++ * matched, but the comparison below waits for the next wrap of the counter.
++ * So remember what each processor read last. A target from that value up to
++ * now has been met. Any other target in the past stays without an interrupt.
++ */
++static unsigned imx_gpt_reader(void)
++{
++    return current_cpu ? current_cpu->cpu_index % (IMX_GPT_READERS - 1)
++                       : IMX_GPT_READERS - 1;
++}
++
++static bool imx_gpt_target_met(IMXGPTState *s)
++{
++    uint32_t seen = s->cmu_seen[imx_gpt_reader()];
++    uint32_t passed = imx_gpt_update_count(s) - seen;
++
++    return (s->cr & GPT_CR_EN) && (s->cr & GPT_CR_FRR) &&
++           passed <= INT32_MAX && s->ocr1 - seen <= passed;
++}
++
+ static uint64_t imx_gpt_read(void *opaque, hwaddr offset, unsigned size)
+ {
+     IMXGPTState *s = IMX_GPT(opaque);
+@@ -363,6 +387,7 @@ static uint64_t imx_gpt_read(void *opaque, hwaddr offset, unsigned size)
+     case 9: /* cnt */
+         imx_gpt_update_count(s);
+         imx_gpt_cmu_clock_probe(s);
++        s->cmu_seen[imx_gpt_reader()] = s->cnt;
+         reg_value = s->cnt;
+         break;
+ 
+@@ -407,6 +432,7 @@ static void imx_gpt_reset_common(IMXGPTState *s, bool is_soft_reset)
+ 
+     s->next_timeout = GPT_TIMER_MAX;
+     s->next_int = 0;
++    memset(s->cmu_seen, 0, sizeof(s->cmu_seen));
+     s->cmu_clock_seen = false;
+     s->cmu_clock_logs = 0;
+     s->cmu_compare_logs = 0;
+@@ -498,6 +524,10 @@ static void imx_gpt_write(void *opaque, hwaddr offset, uint64_t value,
+     case 4: /* OCR1 -- output compare register */
+         s->ocr1 = value;
+         imx_gpt_cmu_compare_probe(s);
++        if (imx_gpt_target_met(s)) {
++            s->sr |= GPT_SR_OF1;
++            imx_gpt_update_int(s);
++        }
+ 
+         ptimer_transaction_begin(s->timer);
+         /* In non-freerun mode, reset count when this register is written */
+--- a/include/hw/timer/imx_gpt.h
++++ b/include/hw/timer/imx_gpt.h
+@@ -43,6 +43,7 @@
+  */
+ 
+ #define GPT_TIMER_MAX  0XFFFFFFFFUL
++#define IMX_GPT_READERS 5
+ 
+ /* Control register.  Not all of these bits have any effect (yet) */
+ #define GPT_CR_EN     (1 << 0)  /* GPT Enable */
+@@ -117,6 +118,9 @@ struct IMXGPTState {
+ 
+     const IMXClk *clocks;
+ 
++    /* The counter as each processor read it last; the last entry: no processor. */
++    uint32_t cmu_seen[IMX_GPT_READERS];
++
+     /* Optional, bounded diagnostics only; not guest-visible timer state. */
+     bool cmu_clock_probe;
+     bool cmu_clock_seen;
