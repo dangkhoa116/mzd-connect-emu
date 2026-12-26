@@ -72,6 +72,24 @@ take about 40 % off. Old and new build in turn, two runs each, the control desk'
 `shift` (4 or 5) did not reach Home in 310 seconds either. `-march=native` is not used: it may
 change the rounding of the modelled shaders.
 
+On 26 December 2026 the rasterizer gained a shortcut for the compositor's
+two-instruction texture and colour multiply. It requires a fixed level of
+detail and the exact operands. Other shaders use the interpreter. The live
+window also reuses its last PNG when every RGB byte and the compression
+level match.
+
+On one 16-thread WSL host with 74.00.333A, two trips from Home to FM and
+back gave the following times from key press to last changed frame, sampled
+about every 100 ms. All seven settled PNGs including initial Home matched
+byte for byte. The small sample shows how much times vary between trips.
+
+| Action | Before | After |
+| --- | --- | --- |
+| Start to Home | 105.7 s | 106.5 s |
+| Move left to Entertainment | 1.05 s, 1.63 s | 1.13 s, 1.85 s |
+| Enter FM | 8.35 s, 8.64 s | 8.38 s, 7.49 s |
+| Home button | 4.64 s, 3.69 s | 4.02 s, 3.64 s |
+
 ## Implemented
 
 - Front end: LOAD_STATE (also fixed point), DRAW, indexed DRAW, STALL, events.

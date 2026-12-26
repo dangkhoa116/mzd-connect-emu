@@ -16,7 +16,8 @@ shared_headers = {}
 legacy_shared_hashes = {
     'gpu-3d.h': {'4b75b565b29438d0de3094eef9811368f55126975b37a1a98fa051ac4e5cbb4e',
                  '44e4c84c33a34230b3e22d0a544b309eb6b3d19ca9753bef0e2920236dc283ea',
-                 '51cde08f0bb166f0c5f1df6cc82fb2451dd4ce323d16a41d771b15e3013c4525'},
+                 '51cde08f0bb166f0c5f1df6cc82fb2451dd4ce323d16a41d771b15e3013c4525',
+                 'd4c6f37b5c9bc11060fd3ddead3b8e0039579afdd47739e755b7dc2d6aa2bdbc'},
     'gpu-2d-raster.h': {'5ebfa7caa152ccdfb4c42af2e7c30c036327148a5331218cb03b1f338d7c115d'},
     'gpu-filter.h': {'100af054e9ffcff4d10b06039308a29bc6e9b46b53e5036c7d856424b8b3558b',
                      'dc896e2d3d1fdba989550eda242bd9ada13548cc408bea0601df4fb8cd537841',

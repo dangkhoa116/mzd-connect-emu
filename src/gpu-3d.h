@@ -1520,11 +1520,48 @@ typedef struct Cmu3dTarget {
     int x0, y0, x1, y1;
     unsigned varyings;
     Cmu3dShader shader;
+    bool modulate;                 /* TEX t1, t1.xy followed by MUL t1, t1, t2 */
     unsigned samples, wide, high;   /* memory pixels of each pixel */
     uint8_t place[4], centre[16];   /* 1/16 pixel, x low: samples; shading point by coverage */
     int size;                       /* vertex output with the point size, or -1 */
     int8_t sprite[2][2];            /* varying and component of the point coordinate, or -1 */
 } Cmu3dTarget;
+
+/* Decode the compositor's common pair once per draw. With both LOD limits
+ * at zero and no anisotropy, a 2D sample is independent of its neighbours.
+ * Match all operand bits, including modifiers, address modes and swizzles. */
+static inline bool cmu_3d_modulates(const Cmu3d *g, const Cmu3dTarget *t)
+{
+    const Cmu3dShader *sh = &t->shader;
+    const uint32_t write_t1 = (15u << 23) | (1u << 16) | (1u << 12);
+    const uint32_t read_t1 = (1u << 12) | (1u << 11);
+    const uint32_t xyzw = 0xe4, xyyy = 0x54;
+    const uint32_t *code;
+    if (t->varyings != 2 || sh->start >= CMU_3D_INSTRUCTIONS ||
+        sh->end != sh->start + 2 || sh->first + sh->end > CMU_3D_INSTRUCTIONS ||
+        (cmu_3d_reg(g, 0x1010) & 1) || (cmu_3d_reg(g, 0x1004) & 63) != 1 ||
+        (cmu_3d_reg(g, 0x2000) & 0xff000007) != 2 || cmu_3d_reg(g, 0x20c0)) {
+        return false;
+    }
+    code = &g->state[(0xc000 + (sh->first + sh->start) * 16) / 4];
+    return code[0] == (write_t1 | 0x18) && code[1] == (xyyy << 22 | read_t1 | xyzw << 3) &&
+           !code[2] && !code[3] && code[4] == (write_t1 | 0x03) &&
+           code[5] == (xyzw << 22 | read_t1) && code[6] == (xyzw << 17 | 2u << 7 | 1u << 6) && !code[7];
+}
+
+static inline bool cmu_3d_modulate(Cmu3d *g, Cmu3dLane lane[4])
+{
+    for (unsigned n = 0; n < 4; n++) {
+        float *uv = lane[n].t[1], texel[4];
+        if (!cmu_3d_sample(g, 0, 0, uv[0], uv[1], 0, NULL, texel)) {
+            return false;
+        }
+        for (unsigned i = 0; i < 4; i++) {
+            uv[i] = texel[i] * lane[n].t[2][i];
+        }
+    }
+    return true;
+}
 
 static inline bool cmu_3d_output(Cmu3d *g, const Cmu3dTarget *t, uint32_t x, uint32_t y,
                                  float z, const float rgba[4], bool front)
@@ -1663,9 +1700,11 @@ static inline bool cmu_3d_quads(Cmu3d *g, const Cmu3dRaster *r, int64_t x0, int6
         down[i] = b->x - a->x;
         start[i] = -right[i] * a->x - down[i] * a->y + r->bias[i];
     }
+    /* Only the active registers are cleared below. Reuse the scratch space
+     * so hardened builds need not initialise 64 registers per lane per quad. */
+    Cmu3dLane lane[4];
     for (int64_t y = y0; y < y1; y += 2) {
         for (int64_t x = x0; x < x1; x += 2) {
-            Cmu3dLane lane[4];
             float depth[4][4];
             unsigned covered = 0, hits[4] = {0};        /* pixels; samples of each */
             for (unsigned n = 0; n < 4; n++) {
@@ -1688,7 +1727,7 @@ static inline bool cmu_3d_quads(Cmu3d *g, const Cmu3dRaster *r, int64_t x0, int6
                 int64_t px = x + (n & 1), py = y + (n >> 1), at[2];
                 unsigned place = t->samples > 1 && hits[n] ? t->centre[hits[n]] : 0x88;
                 double part[3], share[3], w = 0, z = shift;
-                for (unsigned k = 0; k < t->samples; k++) {
+                for (unsigned k = 0; t->samples > 1 && k < t->samples; k++) {
                     int64_t sx = px * 256 + (t->place[k] & 15) * 16, sy = py * 256 + (t->place[k] >> 4) * 16;
                     double deep = shift;
                     for (unsigned i = 0; i < 3 && hits[n] >> k & 1; i++) {
@@ -1714,6 +1753,9 @@ static inline bool cmu_3d_quads(Cmu3d *g, const Cmu3dRaster *r, int64_t x0, int6
                 lane[n].t[0][1] = (float)((double)at[1] / 256);
                 lane[n].t[0][2] = (float)z;
                 lane[n].t[0][3] = (float)w;
+                if (t->samples == 1) {     /* Both use the pixel centre. */
+                    depth[n][0] = (float)z;
+                }
                 for (unsigned v = 0; v < t->varyings; v++) {
                     for (unsigned k = 0; k < 4; k++) {
                         double sum = 0;
@@ -1725,7 +1767,11 @@ static inline bool cmu_3d_quads(Cmu3d *g, const Cmu3dRaster *r, int64_t x0, int6
                 }
             }
             /* Bypass: the first varying is the colour. */
-            if (!(cmu_3d_reg(g, 0x1010) & 1) && !cmu_3d_run(g, &t->shader, lane, 4)) {
+            if (t->modulate) {
+                if (!cmu_3d_modulate(g, lane)) {
+                    return false;
+                }
+            } else if (!(cmu_3d_reg(g, 0x1010) & 1) && !cmu_3d_run(g, &t->shader, lane, 4)) {
                 return false;
             }
             for (unsigned n = 0; n < 4; n++) {
@@ -2039,6 +2085,7 @@ static inline bool cmu_3d_setup(Cmu3d *g, Cmu3dTarget *t)
     }
     t->shader = (Cmu3dShader){ cmu_3d_reg(g, 0x101c) & 0xffff, cmu_3d_reg(g, 0x1018),
                                cmu_3d_reg(g, 0x1000), cmu_3d_reg(g, 0x100c) & 127, 0x7000, true };
+    t->modulate = cmu_3d_modulates(g, t);
     return true;
 }
 

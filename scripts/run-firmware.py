@@ -199,11 +199,17 @@ def build(firmware, out):
 
 def png(source, level=6):
     """The PNG of a screendump, which is removed; None if it is not a whole picture."""
+    pixels = read_dump(source)
+    return encode_png(pixels, level) if pixels else None
+
+
+def read_dump(source):
     pixels = compositor.picture(source)
     source.unlink(missing_ok=True)
-    if not pixels:
-        return None
+    return pixels
 
+
+def encode_png(pixels, level):
     def chunk(kind, data):
         return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
     rows = b''.join(b'\0' + pixels[y * 2400:(y + 1) * 2400] for y in range(480))
@@ -222,6 +228,7 @@ class Guest:
         self.process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=self.log, stderr=self.log)
         self.console = socket.socket(socket.AF_UNIX)
         self.monitor, self.stop = threading.Lock(), threading.Event()
+        self.last_frame = None
 
     def text(self):
         return self.serial.read_text(errors='replace') if self.serial.exists() else ''
@@ -262,7 +269,18 @@ class Guest:
                 compositor.screendump(self.folder / 'qmp', raw)
             except (OSError, ValueError, RuntimeError):
                 return None
-            return png(raw, level)
+            pixels = read_dump(raw)
+            if not pixels:
+                return None
+            # The live view polls even while the compositor is idle. Keep one
+            # exact frame per guest and respect the caller's compression level.
+            if self.last_frame is not None:
+                previous, quality, image = self.last_frame
+                if level == quality and pixels == previous:
+                    return image
+            image = encode_png(pixels, level)
+            self.last_frame = pixels, level, image
+            return image
 
     def shot(self, name):
         picture, target = self.grab(), self.folder / (name + '.png')

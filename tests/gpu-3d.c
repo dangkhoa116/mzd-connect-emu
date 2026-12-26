@@ -300,6 +300,41 @@ static void check_sampler(void)
     set(0x2000, 2 | 1 << 7 | 1 << 11 | 19 << 13);
     assert(!cmu_3d_sample(&gpu, 0, 0, 0.5f, 0.5f, 0, NULL, c) && !strcmp(gpu.why, "texture format or layout"));
 }
+static void check_modulate(void)
+{
+    Cmu3dTarget target;
+    Cmu3dLane interpreted[4] = {0}, fast[4];
+    draw_setup();
+    set(0x1000, 2); set(0x1008, 3); set(0x100c, 3);
+    code(1, 0x18, 0, 1, 15, (Src){1, 1, 0x54, 0}, NONE, NONE);
+    set(0xc014, cmu_3d_reg(&gpu, 0xc014) | 0xe4 << 3);
+    code(2, 3, 0, 1, 15, T(1), T(2), NONE);
+    set(0x2040, 4 << 16 | 4); set(0x21c0, 0x321000); set(0x2400, LINEAR);
+    for (unsigned i = 0; i < 64; i++) ram[LINEAR - BASE + i] = (uint8_t)(i * 37);
+    for (unsigned i = 0; i < 4; i++) {
+        interpreted[i].t[1][0] = (float)i * 0.35f;
+        interpreted[i].t[1][1] = (float)i * 0.2f - 0.1f;
+        for (unsigned k = 0; k < 4; k++) interpreted[i].t[2][k] = (float)(k + 1) * 0.25f;
+    }
+    for (unsigned filter = 1; filter <= 2; filter++) {
+        set(0x2000, 2 | 2 << 3 | 2 << 5 | filter << 7 | filter << 11 | 7 << 13);
+        assert(cmu_3d_setup(&gpu, &target) && target.modulate);
+        memcpy(fast, interpreted, sizeof fast);
+        Cmu3dLane reference[4];
+        memcpy(reference, interpreted, sizeof reference);
+        assert(cmu_3d_run(&gpu, &target.shader, reference, 4));
+        assert(cmu_3d_modulate(&gpu, fast));
+        for (unsigned n = 0; n < 4; n++) {
+            assert(!memcmp(fast[n].t[1], reference[n].t[1], sizeof fast[n].t[1]));
+        }
+    }
+    set(0x20c0, 64);
+    assert(cmu_3d_setup(&gpu, &target) && !target.modulate);
+    set(0x20c0, 0);
+    code(2, 3, 0, 1, 7, T(1), T(2), NONE);  /* preserve alpha */
+    assert(cmu_3d_setup(&gpu, &target) && !target.modulate);
+}
+
 static void check_yuv(void)
 {
     /* 8x4 planar and two-plane pictures give the same tiled YUY2. */
@@ -436,7 +471,7 @@ int main(void)
 {
     first = pthread_self();
     check_tiling(); check_state(); check_resolve(); check_shader(); check_draw();
-    check_primitives(); check_samples(); check_offset(); check_sampler(); check_yuv(); check_threads();
+    check_primitives(); check_samples(); check_offset(); check_sampler(); check_modulate(); check_yuv(); check_threads();
     puts("gpu-3d: tiling, tile status, resolve, state masks, shader, primitives, samples, textures, YUV, threads and refusals passed");
     return 0;
 }

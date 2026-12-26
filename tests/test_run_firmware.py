@@ -9,6 +9,7 @@ import struct
 import sys
 import tarfile
 import tempfile
+import threading
 import unittest
 import zipfile
 from unittest import mock
@@ -19,6 +20,27 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 FILE, LINK, HARD, DEVICE = tarfile.REGTYPE, tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.CHRTYPE
 VERSION = ('./jci/version.ini', FILE, b'JCI_SW_VER="MAZ_TEST"\nJCI_SW_VER_PATCH="A"\n')
+
+
+class LiveFrame(unittest.TestCase):
+    def test_reuse_only_unchanged_complete_frames_at_the_same_level(self):
+        guest = module.Guest.__new__(module.Guest)
+        guest.monitor = threading.Lock()
+        guest.last_frame = None
+        pixels = bytes(800 * 480 * 3)
+        changed = pixels[:-1] + b'\x01'
+        compressed = module.encode_png(changed, 6)
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(module.compositor, 'screendump'), \
+                mock.patch.object(module.compositor, 'picture', side_effect=[pixels, pixels, None, changed, changed]), \
+                mock.patch.object(module, 'encode_png', wraps=module.encode_png) as encode:
+            guest.folder = Path(folder)
+            first = guest.grab(1)
+            self.assertEqual(guest.grab(1), first)
+            self.assertIsNone(guest.grab(1))
+            self.assertNotEqual(guest.grab(1), first)
+            self.assertEqual(guest.grab(6), compressed)
+            self.assertEqual(encode.call_count, 3)
 
 
 def boot_image():
