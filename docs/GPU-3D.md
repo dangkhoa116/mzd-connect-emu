@@ -90,6 +90,18 @@ byte for byte. The small sample shows how much times vary between trips.
 | Enter FM | 8.35 s, 8.64 s | 8.38 s, 7.49 s |
 | Home button | 4.64 s, 3.69 s | 4.02 s, 3.64 s |
 
+The next change specializes full-mask, premultiplied source-over blending
+on BGRA8 targets and skips unused shader registers for the two-instruction
+case. The model test compares 65,536 inputs against the general equation.
+On the same host, an 800×480 textured quad took 36.7 ms of CPU per frame
+instead of 42.7 ms (medians of three runs of 16 frames, one thread).
+
+Repeating the two FM trips gave 7.74 and 7.47 s to enter FM, then 3.49 and
+3.00 s back to Home. All seven settled images matched. Start-up was 108 s,
+with no measurable improvement. These short runs include host load and
+guest scheduling. The live viewer now requests dumps only while a client
+waits for a frame and counts capture time toward its polling interval.
+
 ## Implemented
 
 - Front end: LOAD_STATE (also fixed point), DRAW, indexed DRAW, STALL, events.

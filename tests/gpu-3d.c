@@ -300,6 +300,31 @@ static void check_sampler(void)
     set(0x2000, 2 | 1 << 7 | 1 << 11 | 19 << 13);
     assert(!cmu_3d_sample(&gpu, 0, 0, 0.5f, 0.5f, 0, NULL, c) && !strcmp(gpu.why, "texture format or layout"));
 }
+static void check_source_over(void)
+{
+    Cmu3dTarget target;
+    draw_setup();
+    assert(cmu_3d_setup(&gpu, &target));
+    assert(target.format == 6 && target.mask == 15);
+    uint8_t *pixel = cmu_3d_pixel(&gpu, &target.color, 0, 0, true, false);
+    assert(pixel);
+    for (unsigned a = 0; a < 256; a++) {
+        for (unsigned d = 0; d < 256; d++) {
+            float rgba[4] = { (float)d / 256, (float)a / 511, 0.5f, (float)a / 255 };
+            uint32_t old = 0x01010101u * d ^ 0x6789abcd;
+            /* The general equation applies the RGB factors to alpha too. */
+            set(0x1428, 0x511);
+            cmu_3d_put(pixel, 4, old);
+            assert(cmu_3d_output(&gpu, &target, 0, 0, 0, rgba, true));
+            uint32_t want = cmu_3d_get(pixel, 4);
+            set(0x1428, 0x05110511);
+            cmu_3d_put(pixel, 4, old);
+            assert(cmu_3d_output(&gpu, &target, 0, 0, 0, rgba, true));
+            assert(cmu_3d_get(pixel, 4) == want);
+        }
+    }
+}
+
 static void check_modulate(void)
 {
     Cmu3dTarget target;
@@ -471,7 +496,8 @@ int main(void)
 {
     first = pthread_self();
     check_tiling(); check_state(); check_resolve(); check_shader(); check_draw();
-    check_primitives(); check_samples(); check_offset(); check_sampler(); check_modulate(); check_yuv(); check_threads();
+    check_primitives(); check_samples(); check_offset(); check_sampler(); check_source_over();
+    check_modulate(); check_yuv(); check_threads();
     puts("gpu-3d: tiling, tile status, resolve, state masks, shader, primitives, samples, textures, YUV, threads and refusals passed");
     return 0;
 }

@@ -1619,6 +1619,17 @@ static inline bool cmu_3d_output(Cmu3d *g, const Cmu3dTarget *t, uint32_t x, uin
     if (!p) {
         return false;
     }
+    /* Full BGRA8 source-over with premultiplied colour. Each byte is
+     * independent. Keep the same float division table and rounding. */
+    if (blend == 0x05110511 && t->format == 6 && t->mask == 15) {
+        float remain = 1 - s[3];
+        for (unsigned i = 0; i < 4; i++) {
+            float value = s[i] + g->byte[p[i]] * remain;
+            p[i] = (uint8_t)(cmu_3d_clamp(value) * 255 + 0.5f);
+        }
+        g->pixels++;
+        return true;
+    }
     old = cmu_3d_get(p, t->color.bytes);
     if (blend & 1) {
         uint32_t packed = cmu_3d_reg(g, 0x1424);
@@ -1737,22 +1748,26 @@ static inline bool cmu_3d_quads(Cmu3d *g, const Cmu3dRaster *r, int64_t x0, int6
                 }
                 at[0] = px * 256 + (place & 15) * 16;
                 at[1] = py * 256 + (place >> 4) * 16;
-                lane[n].pc = t->shader.start;
-                lane[n].depth = 0;
-                lane[n].done = lane[n].killed = false;
-                lane[n].front = front;
-                memset(lane[n].a, 0, sizeof lane[n].a);
-                memset(lane[n].t, 0, t->shader.temps * sizeof lane[n].t[0]);
+                lane[n].killed = false;
                 for (unsigned i = 0; i < 3; i++) {
                     part[i] = (double)cmu_3d_edge(&c[(i + 1) % 3], &c[(i + 2) % 3], at[0], at[1]) / (double)area;
                     share[i] = part[i] * c[i].w;
                     w += share[i];
                     z += part[i] * c[i].z;
                 }
-                lane[n].t[0][0] = (float)((double)at[0] / 256);
-                lane[n].t[0][1] = (float)((double)at[1] / 256);
-                lane[n].t[0][2] = (float)z;
-                lane[n].t[0][3] = (float)w;
+                /* Modulation only reads t1 and t2, both fully written below. */
+                if (!t->modulate) {
+                    lane[n].pc = t->shader.start;
+                    lane[n].depth = 0;
+                    lane[n].done = false;
+                    lane[n].front = front;
+                    memset(lane[n].a, 0, sizeof lane[n].a);
+                    memset(lane[n].t, 0, t->shader.temps * sizeof lane[n].t[0]);
+                    lane[n].t[0][0] = (float)((double)at[0] / 256);
+                    lane[n].t[0][1] = (float)((double)at[1] / 256);
+                    lane[n].t[0][2] = (float)z;
+                    lane[n].t[0][3] = (float)w;
+                }
                 if (t->samples == 1) {     /* Both use the pixel centre. */
                     depth[n][0] = (float)z;
                 }

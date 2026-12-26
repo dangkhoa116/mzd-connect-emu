@@ -39,6 +39,22 @@ class Page(unittest.TestCase):
         self.window.set_state('ready')
         self.assertEqual(self.ask('GET', '/frame?after=0')[2]['X-State'], 'ready')
 
+    def test_capture_only_while_requested(self):
+        calls = []
+        self.window.grab = lambda: calls.append(1) or self.picture
+        self.ask('GET', '/')
+        time.sleep(.1)
+        self.assertFalse(calls)
+        self.assertEqual(self.ask('GET', '/frame?after=0')[1], b'one')
+        time.sleep(.05)
+        count = len(calls)
+        self.picture = b'two'
+        time.sleep(.1)
+        self.assertEqual(len(calls), count)
+        # A new screenshot request must not get the old cached picture.
+        self.assertEqual(self.ask('GET', '/frame?after=0')[1], b'two')
+        self.assertEqual(self.ask('GET', '/frame?after=0')[2]['X-Frame'], '2')
+
     def test_input(self):
         self.assertEqual(self.send({'key': 'up'}), 409)
         self.window.set_state('ready')

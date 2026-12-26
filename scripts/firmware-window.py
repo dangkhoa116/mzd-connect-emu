@@ -42,6 +42,7 @@ class Window:
         self.grab, self.send, self.idle, self.pause = grab, send, idle, 1 / rate
         self.changed = threading.Condition()
         self.image, self.number, self.state = b'', 0, 'starting'
+        self.waiting, self.sampled = 0, 0.0
         self.last_seen, self.stop = None, threading.Event()
         window = self
 
@@ -129,21 +130,45 @@ class Window:
         """A picture newer than AFTER, or no picture after ten quiet seconds."""
         with self.changed:
             state = self.state
-            self.changed.wait_for(lambda: self.number != after or self.state != state, 10)
-            return (self.image if self.number != after else b''), self.number, self.state
+            # A reconnect or a single MCP screenshot may follow a long pause.
+            fresh = time.monotonic() - self.pause
+
+            def available():
+                return self.number != after and self.sampled >= fresh
+
+            self.waiting += 1
+            try:
+                self.changed.wait_for(lambda: available() or self.state != state, 10)
+                if available():
+                    return self.image, self.number, self.state
+                return b'', after, self.state
+            finally:
+                self.waiting -= 1
 
     def watch(self):
-        while not self.stop.wait(self.pause):
+        delay = self.pause
+        while not self.stop.wait(delay):
+            delay = self.pause
             if self.last_seen is None:
                 continue
             if self.idle and time.monotonic() - self.last_seen > self.idle:
                 self.stop.set()     # the page was closed
                 return
+            # The browser keeps a request open while it needs the next frame.
+            # A desk left running without a viewer needs no QMP dumps.
+            with self.changed:
+                if not self.waiting:
+                    continue
+            start = time.monotonic()
             image = self.grab()
-            if image and image != self.image:
+            if image:
                 with self.changed:
-                    self.image, self.number = image, self.number + 1
+                    self.sampled = time.monotonic()
+                    if image != self.image:
+                        self.image, self.number = image, self.number + 1
                     self.changed.notify_all()
+            # Count capture and compression inside the frame period.
+            delay = max(.001, self.pause - (time.monotonic() - start))
 
     def set_state(self, state):
         with self.changed:
