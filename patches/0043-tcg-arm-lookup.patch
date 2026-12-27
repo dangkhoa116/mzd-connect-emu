@@ -1,0 +1,228 @@
+--- a/accel/tcg/cpu-exec.c
++++ b/accel/tcg/cpu-exec.c
+@@ -232,4 +232,29 @@
+ }
+ 
++static inline bool tb_jmp_match(CPUJumpCache *jc, unsigned hash,
++                                TranslationBlock *tb, vaddr pc,
++                                uint64_t cs_base, uint32_t flags,
++                                uint32_t cflags)
++{
++    return tb && jc->array[hash].pc == (pc | jc->generation) &&
++           tb->cs_base == cs_base && tb->flags == flags &&
++           tb_cflags(tb) == cflags;
++}
++
++static inline TranslationBlock *tb_jmp_fill(CPUState *cpu, unsigned hash,
++                                            vaddr pc, uint64_t cs_base,
++                                            uint32_t flags, uint32_t cflags,
++                                            TranslationBlock *hint)
++{
++    CPUJumpCache *jc = cpu->tb_jmp_cache;
++    TranslationBlock *tb = tb_htable_lookup(cpu, pc, cs_base, flags, cflags,
++                                            jc->generation ? hint : NULL);
++    if (tb) {
++        jc->array[hash].pc = pc | jc->generation;
++        qatomic_set(&jc->array[hash].tb, tb);
++    }
++    return tb;
++}
++
+ /**
+  * tb_lookup:
+@@ -261,20 +286,12 @@
+ 
+     tb = qatomic_read(&jc->array[hash].tb);
+-    if (likely(tb &&
+-               jc->array[hash].pc == (pc | jc->generation) &&
+-               tb->cs_base == cs_base &&
+-               tb->flags == flags &&
+-               tb_cflags(tb) == cflags)) {
++    if (likely(tb_jmp_match(jc, hash, tb, pc, cs_base, flags, cflags))) {
+         goto hit;
+     }
+ 
+-    tb = tb_htable_lookup(cpu, pc, cs_base, flags, cflags,
+-                          jc->generation ? tb : NULL);
+-    if (tb == NULL) {
++    tb = tb_jmp_fill(cpu, hash, pc, cs_base, flags, cflags, tb);
++    if (!tb) {
+         return NULL;
+     }
+-
+-    jc->array[hash].pc = pc | jc->generation;
+-    qatomic_set(&jc->array[hash].tb, tb);
+ 
+ hit:
+@@ -391,4 +408,48 @@
+ }
+ 
++static const void * __attribute__((noinline))
++lookup_tb_ptr_full(CPUArchState *env)
++{
++    CPUState *cpu = env_cpu(env);
++    TranslationBlock *tb;
++    vaddr pc;
++    uint64_t cs_base;
++    uint32_t flags, cflags;
++
++    cpu_get_tb_cpu_state(env, &pc, &cs_base, &flags);
++
++    cflags = curr_cflags(cpu);
++    if (check_for_breakpoints(cpu, pc, &cflags)) {
++        cpu_loop_exit(cpu);
++    }
++
++    tb = tb_lookup(cpu, pc, cs_base, flags, cflags);
++    if (tb == NULL) {
++        return tcg_code_gen_epilogue;
++    }
++
++    if (qemu_loglevel_mask(CPU_LOG_TB_CPU | CPU_LOG_EXEC)) {
++        log_cpu_exec(pc, cpu, tb);
++    }
++
++    return tb->tc.ptr;
++}
++
++#if defined(TARGET_ARM) && TARGET_LONG_BITS == 32 && \
++    !defined(CONFIG_USER_ONLY) && !defined(CONFIG_DEBUG_TCG)
++#define CMU_A32_LOOKUP
++static bool cmu_arm_lookup;
++
++/* Keep the page walk and hash-table lookup off the cache hit stack. */
++static const void * __attribute__((noinline))
++cmu_lookup_miss(CPUState *cpu, vaddr pc, uint64_t cs_base, uint32_t flags,
++                TranslationBlock *hint, unsigned hash)
++{
++    TranslationBlock *tb = tb_jmp_fill(cpu, hash, pc, cs_base, flags,
++                                       cpu->tcg_cflags, hint);
++    return tb ? tb->tc.ptr : tcg_code_gen_epilogue;
++}
++#endif
++
+ /**
+  * helper_lookup_tb_ptr: quick check for next tb
+@@ -402,8 +463,4 @@
+ {
+     CPUState *cpu = env_cpu(env);
+-    TranslationBlock *tb;
+-    vaddr pc;
+-    uint64_t cs_base;
+-    uint32_t flags, cflags;
+ 
+     /*
+@@ -415,21 +472,40 @@
+      */
+     cpu->neg.can_do_io = true;
+-    cpu_get_tb_cpu_state(env, &pc, &cs_base, &flags);
+-
+-    cflags = curr_cflags(cpu);
+-    if (check_for_breakpoints(cpu, pc, &cflags)) {
+-        cpu_loop_exit(cpu);
+-    }
+-
+-    tb = tb_lookup(cpu, pc, cs_base, flags, cflags);
+-    if (tb == NULL) {
+-        return tcg_code_gen_epilogue;
+-    }
+-
+-    if (qemu_loglevel_mask(CPU_LOG_TB_CPU | CPU_LOG_EXEC)) {
+-        log_cpu_exec(pc, cpu, tb);
+-    }
+-
+-    return tb->tc.ptr;
++#ifdef CMU_A32_LOOKUP
++    /*
++     * With sabrelite QEMU uses its minimum system page size. Checking
++     * that here lets the compiler fold the jump-cache hash shifts.
++     * Start the cache load early, but only skip curr_cflags() and the
++     * breakpoint handler in the ordinary A32 case.
++     */
++    if (cmu_arm_lookup && TARGET_PAGE_BITS == TARGET_PAGE_BITS_MIN) {
++        vaddr pc = env->regs[15];
++        CPUJumpCache *jc = cpu->tb_jmp_cache;
++        unsigned hash = tb_jmp_cache_hash_func(pc);
++        TranslationBlock *tb = qatomic_read(&jc->array[hash].tb);
++        uint32_t cf = cpu->tcg_cflags;
++        CPUARMTBFlags f = env->hflags;
++
++        if (unlikely(!(cf & CF_PCREL) || arm_feature(env, ARM_FEATURE_M) ||
++                     EX_TBFLAG_ANY(f, AARCH64_STATE) ||
++                     EX_TBFLAG_ANY(f, SS_ACTIVE) ||
++                     !QTAILQ_EMPTY(&cpu->breakpoints) ||
++                     cpu->singlestep_enabled ||
++                     qatomic_read(&one_insn_per_tb) ||
++                     qemu_loglevel_mask(CPU_LOG_TB_CPU | CPU_LOG_EXEC |
++                                        CPU_LOG_TB_NOCHAIN))) {
++            return lookup_tb_ptr_full(env);
++        }
++
++        f = arm_a32_tb_flags(env, f);
++        DP_TBFLAG_AM32(f, THUMB, env->thumb);
++        DP_TBFLAG_AM32(f, CONDEXEC, env->condexec_bits);
++        if (likely(tb_jmp_match(jc, hash, tb, pc, f.flags2, f.flags, cf))) {
++            return tb->tc.ptr;
++        }
++        return cmu_lookup_miss(cpu, pc, f.flags2, f.flags, tb, hash);
++    }
++#endif
++    return lookup_tb_ptr_full(env);
+ }
+ 
+@@ -1091,4 +1167,7 @@
+ #endif /* !CONFIG_USER_ONLY */
+         assert(tcg_ops->translate_code);
++#ifdef CMU_A32_LOOKUP
++        cmu_arm_lookup = !g_strcmp0(g_getenv("CMU_TCG_LOOKUP"), "1");
++#endif
+         tcg_ops->initialize();
+         tcg_target_initialized = true;
+--- a/target/arm/helper.c
++++ b/target/arm/helper.c
+@@ -11535,17 +11535,5 @@
+             }
+         } else {
+-            /*
+-             * Note that XSCALE_CPAR shares bits with VECSTRIDE.
+-             * Note that VECLEN+VECSTRIDE are RES0 for M-profile.
+-             */
+-            if (arm_feature(env, ARM_FEATURE_XSCALE)) {
+-                DP_TBFLAG_A32(flags, XSCALE_CPAR, env->cp15.c15_cpar);
+-            } else {
+-                DP_TBFLAG_A32(flags, VECLEN, env->vfp.vec_len);
+-                DP_TBFLAG_A32(flags, VECSTRIDE, env->vfp.vec_stride);
+-            }
+-            if (env->vfp.xregs[ARM_VFP_FPEXC] & (1 << 30)) {
+-                DP_TBFLAG_A32(flags, VFPEN, 1);
+-            }
++            flags = arm_a32_tb_flags(env, flags);
+         }
+ 
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -3153,4 +3153,24 @@
+ }
+ 
++/* A-profile dynamic state shared by the dispatcher and the full lookup. */
++static inline CPUARMTBFlags arm_a32_tb_flags(CPUARMState *env,
++                                              CPUARMTBFlags flags)
++{
++    /*
++     * Note that XSCALE_CPAR shares bits with VECSTRIDE.
++     * Note that VECLEN+VECSTRIDE are RES0 for M-profile.
++     */
++    if (arm_feature(env, ARM_FEATURE_XSCALE)) {
++        DP_TBFLAG_A32(flags, XSCALE_CPAR, env->cp15.c15_cpar);
++    } else {
++        DP_TBFLAG_A32(flags, VECLEN, env->vfp.vec_len);
++        DP_TBFLAG_A32(flags, VECSTRIDE, env->vfp.vec_stride);
++    }
++    if (env->vfp.xregs[ARM_VFP_FPEXC] & (1 << 30)) {
++        DP_TBFLAG_A32(flags, VFPEN, 1);
++    }
++    return flags;
++}
++
+ void cpu_get_tb_cpu_state(CPUARMState *env, vaddr *pc,
+                           uint64_t *cs_base, uint32_t *flags);

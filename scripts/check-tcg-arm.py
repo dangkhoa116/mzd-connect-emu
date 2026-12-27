@@ -1,4 +1,4 @@
-"""Check A32 instruction remapping and icount device I/O without firmware."""
+"""Check ARM jump cache lookups, remapping and icount I/O without firmware."""
 import argparse
 import os
 from pathlib import Path
@@ -107,6 +107,60 @@ thumb_code:
 """
 
 
+# At the same address, ARM executes a MOV followed by ADD and BX LR.
+# Thumb sees BX LR (0x4770) immediately. A cache hit keyed only by PC
+# would change the count. Then time repeated indirect ARM/Thumb jumps
+# between distinct addresses with warm cache entries.
+LOOKUP_SOURCE = """
+    .syntax unified
+    .arm
+    .global _start
+_start:
+    adr r8, dual
+    add r5, r8, #1
+    mov r0, #0
+    mov r6, #512
+switch:
+    blx r8
+    blx r5
+    subs r6, r6, #1
+    bne switch
+    cmp r0, #512
+    bne failed
+
+    adr r4, thumb_loop
+    add r4, r4, #1
+    adr r5, arm_loop
+    mov r0, #0
+    ldr r6, =5000000
+    mov r7, r6
+    bx r4
+    .thumb
+    .balign 4
+thumb_loop:
+    adds r0, #1
+    bx r5
+    .arm
+    .balign 4
+arm_loop:
+    subs r6, r6, #1
+    bxne r4
+    cmp r0, r7
+    bne failed
+    ldr r1, =0x20026
+    b exit
+failed:
+    ldr r1, =0x20023
+exit:
+    mov r0, #0x18
+    svc 0x123456
+dual:
+    .word 0xe3a04770
+    add r0, r0, #1
+    bx lr
+"""
+
+
 # Read back each write to the GPT compare register. Fold every counter
 # sample into a signature so a change to virtual timing is visible too.
 IO_SOURCE = """
@@ -168,7 +222,7 @@ def check_io(cmd, folder):
     for mode in ('0', '1'):
         trace = Path(folder) / f'exec-{mode}.log'
         result = subprocess.run([*cmd, '-d', 'exec', '-D', trace], timeout=15,
-                                env=dict(os.environ, CMU_TCG_IO=mode),
+                                env=dict(os.environ, CMU_TCG_IO=mode, CMU_TCG_LOOKUP='1'),
                                 stderr=subprocess.PIPE, text=True, check=True)
         signature = result.stderr.splitlines()[-1]
         if len(signature) != 8 or not set(signature) <= set('ABCDEFGHIJKLMNOP'):
@@ -185,6 +239,20 @@ def child_cpu():
     return usage.ru_utime + usage.ru_stime
 
 
+def check_modes(cmd, option, **settings):
+    # Interleave modes. Report timings without a host-dependent pass threshold.
+    times = {'0': [], '1': []}
+    for mode in '011001':
+        env = {**os.environ, **settings, option: mode}
+        start = child_cpu()
+        result = subprocess.run(cmd, env=env, stderr=subprocess.PIPE, text=True, timeout=15)
+        if result.returncode:
+            raise SystemExit(f'{option}={mode} failed ({result.returncode})\n{result.stderr}')
+        times[mode].append(child_cpu() - start)
+    for mode, values in times.items():
+        print(f'{option}={mode}: PASS, median CPU {statistics.median(values):.3f} s')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--qemu', required=True)
@@ -195,17 +263,9 @@ def main():
         cmd = [args.qemu, '-M', 'sabrelite', '-smp', '1', '-m', '1G', '-display', 'none',
                '-serial', 'none', '-monitor', 'none', '-nic', 'none', '-semihosting',
                '-icount', 'shift=3,align=off,sleep=off', '-device', f'loader,file={elf},cpu-num=0']
-        # Interleave modes. Report timings without a host-dependent pass threshold.
-        times = {'0': [], '1': []}
-        for mode in '011001':
-            start = child_cpu()
-            result = subprocess.run(cmd, env=dict(os.environ, CMU_TCG_LAZY=mode),
-                                    stderr=subprocess.PIPE, text=True, timeout=15)
-            if result.returncode:
-                raise SystemExit(f'CMU_TCG_LAZY={mode} failed ({result.returncode})\n{result.stderr}')
-            times[mode].append(child_cpu() - start)
-        for mode, values in times.items():
-            print(f'CMU_TCG_LAZY={mode}: PASS, median CPU {statistics.median(values):.3f} s')
+        check_modes(cmd, 'CMU_TCG_LAZY', CMU_TCG_LOOKUP='1')
+        build(elf, LOOKUP_SOURCE)
+        check_modes(cmd, 'CMU_TCG_LOOKUP', CMU_TCG_LAZY='1')
         build(elf, IO_SOURCE)
         check_io(cmd, folder)
 

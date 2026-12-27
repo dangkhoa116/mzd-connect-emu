@@ -191,3 +191,7 @@ Both change the host's speed only. [Speed](../docs/GPU-3D.md#speed).
   `CMU_TCG_IO=1`, repeated device accesses can end their translation block
   at the I/O instruction. Device reads and writes still go to the device.
   `scripts/check-tcg-arm.py` compares GPT reads, writes and replay counts.
+- `0043` shortens ARM jump cache lookups with `CMU_TCG_LOOKUP=1`. It checks
+  the translation state and generation on each hit. The regular dispatcher
+  handles breakpoints, single stepping and execution logs. See the ARM and
+  Thumb checks in `scripts/check-tcg-arm.py`.

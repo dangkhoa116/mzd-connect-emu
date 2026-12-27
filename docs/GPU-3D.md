@@ -145,7 +145,7 @@ the next translation can end at that instruction. Each device access
 still runs. The hints store block lengths and no device values.
 
 Set `CMU_TCG_IO=1` to try this option alone. [desk-fast.cmd](../desk-fast.cmd)
-enables both `0041` and `0042`. The standard launcher leaves both off.
+enables patches `0041` through `0043`. All three default to off.
 The ARM check above also runs 128 loops writing and reading GPT compare
 values and sampling the timer. Replays fell from 385 to 26 with the same
 counter signature. This test checks the amount of work independently
@@ -164,6 +164,43 @@ time to the capture fell from 96.66 to 87.20 s. Two trips into FM
 averaged 7.29 s off and 6.42 s on. In the first pair they took 6.47 s
 and 6.51 s. Menu timings vary across runs. The seven settled pictures
 matched byte for byte in all four runs.
+
+### ARM indirect jumps
+
+Set `CMU_TCG_LOOKUP=1` to enable patch `0043`. On the emulated i.MX6,
+`helper_lookup_tb_ptr` starts reading the jump cache while it assembles
+the ARM translation flags. The fast path checks the PC, generation, ARM
+or Thumb state, conditional execution, floating-point state and block
+validity. A miss still goes through QEMU's physical-page checks. Debugging,
+execution logging and other page sizes use the regular dispatcher.
+
+The ARM check above calls the same address in ARM and Thumb modes, then
+makes 10 million indirect jumps. Across seven interleaved runs, median
+host CPU time was 129 ms with patch `0042`, 133 ms with `0043` disabled
+and 113 ms with it enabled.
+
+With `0041` and `0042` enabled, we compared the previous build with the
+new fast mode on 74.00.333A. The first pair sampled QEMU's CPU use up
+to the first Home capture.
+
+| Measurement | Through 0042 | Through 0043 |
+| --- | ---: | ---: |
+| CPU samples in `helper_lookup_tb_ptr` | 16.24% | 14.20% |
+| CPU samples in the four lookup functions combined | 28.62% | 24.59% |
+| Host CPU time to Home | 103.99 s | 93.87 s |
+| Elapsed time to Home | 98.72 s | 88.29 s |
+
+The combined row counts the helper, `cpu_get_tb_cpu_state`,
+`tb_lookup_cmp` and `tb_htable_lookup` (inlined into `cmu_lookup_miss`
+in the new build). Both guests reported Home at 78 s. All seven captured
+frames matched across two trips to FM and back. Entering FM averaged
+7.17 s before and 7.11 s after, within normal run-to-run variation.
+
+In a second pair without sampling, the new build ran first and took
+91.04 s to Home. The previous build then took 206.99 s, over twice
+its first measurement. Guest time was 78 s and 77 s respectively.
+The cause of this large variation is unknown. These runs do not
+establish a repeatable percentage improvement in boot time.
 
 ## Implemented
 
