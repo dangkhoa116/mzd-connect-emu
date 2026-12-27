@@ -187,3 +187,7 @@ Both change the host's speed only. [Speed](../docs/GPU-3D.md#speed).
   A stale entry must pass the usual physical-page and CPU-state checks before
   reuse. Page invalidations and code removal still clear pointers. See
   [Speed](../docs/GPU-3D.md#speed) and `scripts/check-tcg-arm.py`.
+- `0042` adds optional ARM instruction-counting I/O hints. With
+  `CMU_TCG_IO=1`, repeated device accesses can end their translation block
+  at the I/O instruction. Device reads and writes still go to the device.
+  `scripts/check-tcg-arm.py` compares GPT reads, writes and replay counts.

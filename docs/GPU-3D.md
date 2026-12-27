@@ -105,7 +105,7 @@ waits for a frame and counts capture time toward its polling interval.
 ### ARM jump cache
 
 Patch `0041` is off by default. On a 64-bit host, set `CMU_TCG_LAZY=1`
-before starting QEMU or use [desk-fast.cmd](../desk-fast.cmd). The usual
+before starting QEMU to try this option alone. The usual
 TLB flush still invalidates guest translations. The vCPU changes a tag
 instead of clearing all 16,384 jump-cache slots. A block from a previous
 generation is only a candidate. Its physical address, second page if
@@ -134,6 +134,36 @@ row averages two trips for each menu action.
 The guest reached Home at 78 s in all three runs. Host CPU time up to
 that point was 102.31, 93.30 and 91.48 s respectively. All seven settled
 images per run matched byte for byte. Keep the option off for a baseline.
+
+### Repeated device I/O
+
+With `-icount`, QEMU runs an I/O instruction at the end of a translated
+block. If it encounters a device access earlier, it rewinds and replays
+that instruction. Patch `0042` learns where this happens repeatedly.
+After eight replays at the same position, it retires the block so that
+the next translation can end at that instruction. Each device access
+still runs. The hints store block lengths and no device values.
+
+Set `CMU_TCG_IO=1` to try this option alone. [desk-fast.cmd](../desk-fast.cmd)
+enables both `0041` and `0042`. The standard launcher leaves both off.
+The ARM check above also runs 128 loops writing and reading GPT compare
+values and sampling the timer. Replays fell from 385 to 26 with the same
+counter signature. This test checks the amount of work independently
+of host CPU speed.
+
+On the same Ryzen host running 74.00.333A, we ran two pairs of tests.
+Each start time is one boot to the first Home capture.
+
+| Other settings | I/O hints off | I/O hints on |
+| --- | ---: | ---: |
+| CPU sampling on, jump cache tags off | 91.71 s | 84.68 s |
+| Same binary, sampling off, jump cache tags on | 92.04 s | 82.62 s |
+
+In the second pair both guests reported Home at 78 s. Total host CPU
+time to the capture fell from 96.66 to 87.20 s. Two trips into FM
+averaged 7.29 s off and 6.42 s on. In the first pair they took 6.47 s
+and 6.51 s. Menu timings vary across runs. The seven settled pictures
+matched byte for byte in all four runs.
 
 ## Implemented
 

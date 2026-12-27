@@ -1,4 +1,4 @@
-"""Exercise A32 instruction remapping and time TLB flushes without firmware."""
+"""Check A32 instruction remapping and icount device I/O without firmware."""
 import argparse
 import os
 from pathlib import Path
@@ -107,6 +107,79 @@ thumb_code:
 """
 
 
+# Read back each write to the GPT compare register. Fold every counter
+# sample into a signature so a change to virtual timing is visible too.
+IO_SOURCE = """
+    .syntax unified
+    .arm
+    .global _start
+_start:
+    ldr r4, =0x02098000
+    ldr r0, =0x289
+    str r0, [r4]
+    mov r5, #128
+    mov r6, #0
+    mov r7, #0
+loop:
+    add r7, r7, #1
+    str r7, [r4, #16]
+    ldr r1, [r4, #16]
+    cmp r1, r7
+    bne failed
+    ldr r0, [r4, #36]
+    eor r6, r0, r6, ror #7
+    subs r5, r5, #1
+    bne loop
+    cmp r6, #0
+    beq failed
+    mov r5, #8
+    adr r1, signature
+encode:
+    and r2, r6, #15
+    add r2, r2, #65
+    strb r2, [r1], #1
+    lsr r6, r6, #4
+    subs r5, r5, #1
+    bne encode
+    adr r1, signature
+    mov r0, #4
+    svc 0x123456
+    ldr r1, =0x20026
+    b exit
+failed:
+    ldr r1, =0x20023
+exit:
+    mov r0, #0x18
+    svc 0x123456
+signature:
+    .space 12
+"""
+
+
+def build(elf, source):
+    subprocess.run(['arm-linux-gnueabi-gcc', '-mcpu=cortex-a9', '-nostdlib', '-static',
+                    '-Wl,--build-id=none,-Ttext=0x10010000', '-x', 'assembler', '-', '-o', elf],
+                   input=source, text=True, check=True)
+
+
+def check_io(cmd, folder):
+    replays = []
+    signatures = []
+    for mode in ('0', '1'):
+        trace = Path(folder) / f'exec-{mode}.log'
+        result = subprocess.run([*cmd, '-d', 'exec', '-D', trace], timeout=15,
+                                env=dict(os.environ, CMU_TCG_IO=mode),
+                                stderr=subprocess.PIPE, text=True, check=True)
+        signature = result.stderr.splitlines()[-1]
+        if len(signature) != 8 or not set(signature) <= set('ABCDEFGHIJKLMNOP'):
+            raise SystemExit(f'Missing GPT signature: {result.stderr}')
+        signatures.append(signature)
+        replays.append(trace.read_bytes().count(b'cpu_io_recompile:'))
+    if signatures[0] != signatures[1] or not 0 < replays[1] < replays[0]:
+        raise SystemExit(f'GPT signatures {signatures}, I/O replays {replays}')
+    print(f'GPT {signatures[0]}: PASS, I/O replays {replays[0]} -> {replays[1]}')
+
+
 def child_cpu():
     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     return usage.ru_utime + usage.ru_stime
@@ -117,10 +190,8 @@ def main():
     parser.add_argument('--qemu', required=True)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as folder:
-        elf = Path(folder) / 'remap.elf'
-        subprocess.run(['arm-linux-gnueabi-gcc', '-mcpu=cortex-a9', '-nostdlib', '-static',
-                        '-Wl,--build-id=none,-Ttext=0x10010000', '-x', 'assembler', '-', '-o', elf],
-                       input=SOURCE, text=True, check=True)
+        elf = Path(folder) / 'test.elf'
+        build(elf, SOURCE)
         cmd = [args.qemu, '-M', 'sabrelite', '-smp', '1', '-m', '1G', '-display', 'none',
                '-serial', 'none', '-monitor', 'none', '-nic', 'none', '-semihosting',
                '-icount', 'shift=3,align=off,sleep=off', '-device', f'loader,file={elf},cpu-num=0']
@@ -135,6 +206,8 @@ def main():
             times[mode].append(child_cpu() - start)
         for mode, values in times.items():
             print(f'CMU_TCG_LAZY={mode}: PASS, median CPU {statistics.median(values):.3f} s')
+        build(elf, IO_SOURCE)
+        check_io(cmd, folder)
 
 
 if __name__ == '__main__':

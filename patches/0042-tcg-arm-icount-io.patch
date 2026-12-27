@@ -1,0 +1,87 @@
+--- a/accel/tcg/translate-all.c
++++ b/accel/tcg/translate-all.c
+@@ -287,4 +287,60 @@
+ }
+ 
++#if defined(TARGET_ARM) && TARGET_LONG_BITS == 32 && !defined(CONFIG_USER_ONLY)
++/*
++ * icount permits device I/O on the last instruction of a TB. If an earlier
++ * instruction keeps forcing an I/O replay, end the next translation there.
++ * These are only length hints: no host code, guest data or device responses
++ * are cached. Even after remapping, a stale hint can only shorten a TB.
++ */
++typedef struct CmuIOHint {
++    tb_page_addr_t start;
++    uint32_t flags;
++    unsigned length, hits;
++} CmuIOHint;
++
++enum { CMU_IO_THRESHOLD = 8 };
++static __thread CmuIOHint cmu_io_hints[256];
++static __thread int cmu_io_mode;
++
++static CmuIOHint *cmu_io_slot(tb_page_addr_t start)
++{
++    size_t slot = (start >> 2) ^ (start >> 12);
++
++    return &cmu_io_hints[slot % ARRAY_SIZE(cmu_io_hints)];
++}
++
++static void cmu_io_observe(TranslationBlock *tb, uintptr_t retaddr)
++{
++    tb_page_addr_t start = tb_page_addr0(tb);
++    uint32_t cf = tb_cflags(tb);
++    CmuIOHint *h;
++    uint64_t data[TARGET_INSN_START_WORDS];
++    int left;
++    unsigned length;
++
++    if (!cmu_io_mode) {
++        cmu_io_mode = !g_strcmp0(g_getenv("CMU_TCG_IO"), "1") ? 1 : -1;
++    }
++    if (cmu_io_mode < 0 || start == -1 ||
++        (cf & ~CF_CLUSTER_MASK) != (CF_USE_ICOUNT | CF_PCREL)) {
++        return;
++    }
++    left = cpu_unwind_data_from_tb(tb, retaddr, data);
++    if (left <= 1) {
++        return;
++    }
++    length = tb->icount - left + 1;
++    h = cmu_io_slot(start);
++    if (h->start != start || h->flags != tb->flags || h->length != length) {
++        *h = (CmuIOHint){ start, tb->flags, length, 0 };
++    }
++    if (h->hits < CMU_IO_THRESHOLD && ++h->hits == CMU_IO_THRESHOLD) {
++        /* Unlink all direct chains. The current access still replays once. */
++        tb_phys_invalidate(tb, -1);
++    }
++}
++#endif
++
+ /* Called with mmap_lock held for user mode emulation.  */
+ TranslationBlock *tb_gen_code(CPUState *cpu,
+@@ -313,4 +369,15 @@
+     if (max_insns == 0) {
+         max_insns = TCG_MAX_INSNS;
++#if defined(TARGET_ARM) && TARGET_LONG_BITS == 32 && !defined(CONFIG_USER_ONLY)
++        if (cmu_io_mode > 0 &&
++            (cflags & ~CF_CLUSTER_MASK) == (CF_USE_ICOUNT | CF_PCREL)) {
++            CmuIOHint *h = cmu_io_slot(phys_pc);
++
++            if (h->hits == CMU_IO_THRESHOLD && h->start == phys_pc &&
++                h->flags == flags) {
++                max_insns = h->length;
++            }
++        }
++#endif
+     }
+     QEMU_BUILD_BUG_ON(CF_COUNT_MASK + 1 != TCG_MAX_INSNS);
+@@ -624,4 +691,7 @@
+     }
+     cpu_restore_state_from_tb(cpu, tb, retaddr);
++#if defined(TARGET_ARM) && TARGET_LONG_BITS == 32
++    cmu_io_observe(tb, retaddr);
++#endif
+ 
+     /*

@@ -27,8 +27,8 @@ window with buttons, keys and touch. Home takes two to three minutes. Details:
 
 To drive, plug in a USB stick, install an add-on and read the head-up display from one page, use the
 [control desk](docs/DESK.md): `python3 scripts/desk.py --out ~/cmu`, or `desk.cmd` on Windows.
-For the optional [ARM jump cache optimization](docs/GPU-3D.md#speed), use
-`desk-fast.cmd` on Windows or set `CMU_TCG_LAZY=1` on Linux or WSL.
+For the optional [ARM translation optimizations](docs/GPU-3D.md#speed), use
+`desk-fast.cmd` on Windows or set `CMU_TCG_LAZY=1 CMU_TCG_IO=1` on Linux or WSL.
 
 ## What works
 

@@ -17,12 +17,12 @@ From Windows, double-click `desk.cmd`; the first time drop the `.up` file on it.
 Its black window is the desk itself: closing it turns the car off. Turn the car off on the page
 first, so that its card is surely written.
 
-For the optional [ARM jump cache optimization](GPU-3D.md#speed), rebuild
-QEMU with patch `0041` and open `desk-fast.cmd` on Windows. On Linux or
-WSL use `CMU_TCG_LAZY=1 python3 scripts/desk.py --out DIR`. Both launchers
-use the same card. Turn off the car and close the previous desk before
-switching. The regular launcher keeps the original behaviour unless you set
-`CMU_TCG_LAZY=1` yourself.
+For the optional [ARM translation optimizations](GPU-3D.md#speed), rebuild
+QEMU through patch `0042` and open `desk-fast.cmd` on Windows. On Linux or
+WSL use `CMU_TCG_LAZY=1 CMU_TCG_IO=1 python3 scripts/desk.py --out DIR`.
+Both launchers use the same card. Turn off the car and close the previous
+desk before switching. The regular launcher leaves both options off unless
+you set them yourself. Use just `CMU_TCG_IO=1` to try the I/O change alone.
 
 ## Install and try an add-on
 
