@@ -1,0 +1,99 @@
+--- a/accel/tcg/cpu-exec.c
++++ b/accel/tcg/cpu-exec.c
+@@ -196,5 +196,6 @@
+ static TranslationBlock *tb_htable_lookup(CPUState *cpu, vaddr pc,
+                                           uint64_t cs_base, uint32_t flags,
+-                                          uint32_t cflags)
++                                          uint32_t cflags,
++                                          TranslationBlock *hint)
+ {
+     TranslationBlock *tb;
+@@ -213,4 +214,9 @@
+     }
+     desc.page_addr0 = phys_pc;
++    /* After a TLB flush, revalidate both physical pages and all flags
++     * before reusing an old entry, just as for a hash-table lookup. */
++    if (hint && tb_lookup_cmp(hint, &desc)) {
++        return hint;
++    }
+     h = tb_hash_func(phys_pc, (cflags & CF_PCREL ? 0 : pc),
+                      flags, cs_base, cflags);
+@@ -256,5 +262,5 @@
+     tb = qatomic_read(&jc->array[hash].tb);
+     if (likely(tb &&
+-               jc->array[hash].pc == pc &&
++               jc->array[hash].pc == (pc | jc->generation) &&
+                tb->cs_base == cs_base &&
+                tb->flags == flags &&
+@@ -263,10 +269,11 @@
+     }
+ 
+-    tb = tb_htable_lookup(cpu, pc, cs_base, flags, cflags);
++    tb = tb_htable_lookup(cpu, pc, cs_base, flags, cflags,
++                          jc->generation ? tb : NULL);
+     if (tb == NULL) {
+         return NULL;
+     }
+ 
+-    jc->array[hash].pc = pc;
++    jc->array[hash].pc = pc | jc->generation;
+     qatomic_set(&jc->array[hash].tb, tb);
+ 
+@@ -1003,5 +1010,5 @@
+                 h = tb_jmp_cache_hash_func(pc);
+                 jc = cpu->tb_jmp_cache;
+-                jc->array[h].pc = pc;
++                jc->array[h].pc = pc | jc->generation;
+                 qatomic_set(&jc->array[h].tb, tb);
+             }
+@@ -1089,4 +1096,9 @@
+ 
+     cpu->tb_jmp_cache = g_new0(CPUJumpCache, 1);
++#if defined(TARGET_ARM) && TARGET_LONG_BITS == 32 && !defined(CONFIG_USER_ONLY)
++    if (sizeof(vaddr) == 8 && !g_strcmp0(g_getenv("CMU_TCG_LAZY"), "1")) {
++        cpu->tb_jmp_cache->generation = UINT64_C(1) << 32;
++    }
++#endif
+     tlb_init(cpu);
+ #ifndef CONFIG_USER_ONLY
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -366,4 +366,5 @@
+ static void tlb_flush_by_mmuidx_async_work(CPUState *cpu, run_on_cpu_data data)
+ {
++    CPUJumpCache *jc = cpu->tb_jmp_cache;
+     uint16_t asked = data.host_int;
+     uint16_t all_dirty, work, to_clean;
+@@ -388,5 +389,18 @@
+     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+ 
+-    tcg_flush_jmp_cache(cpu);
++    /*
++     * Only defer this CPU-local jump-cache flush. Page invalidation,
++     * TB removal and code-buffer reclamation still clear pointers.
++     * Never reuse a generation until every old tag is unreachable.
++     */
++    if (jc && jc->generation) {
++        jc->generation += UINT64_C(1) << 32;
++        if (!jc->generation) {
++            tcg_flush_jmp_cache(cpu);
++            jc->generation = UINT64_C(1) << 32;
++        }
++    } else {
++        tcg_flush_jmp_cache(cpu);
++    }
+ 
+     if (to_clean == ALL_MMUIDX_BITS) {
+--- a/accel/tcg/tb-jmp-cache.h
++++ b/accel/tcg/tb-jmp-cache.h
+@@ -25,4 +25,10 @@
+ typedef struct CPUJumpCache {
+     struct rcu_head rcu;
++    /*
++     * Zero selects eager invalidation. For A32 on 64-bit hosts the upper
++     * half of each cached pc can instead hold a per-vCPU TLB generation.
++     * Only the owning vCPU reads or advances it.
++     */
++    uint64_t generation;
+     struct {
+         TranslationBlock *tb;

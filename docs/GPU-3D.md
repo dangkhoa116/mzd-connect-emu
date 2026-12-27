@@ -102,6 +102,39 @@ with no measurable improvement. These short runs include host load and
 guest scheduling. The live viewer now requests dumps only while a client
 waits for a frame and counts capture time toward its polling interval.
 
+### ARM jump cache
+
+Patch `0041` is off by default. On a 64-bit host, set `CMU_TCG_LAZY=1`
+before starting QEMU or use [desk-fast.cmd](../desk-fast.cmd). The usual
+TLB flush still invalidates guest translations. The vCPU changes a tag
+instead of clearing all 16,384 jump-cache slots. A block from a previous
+generation is only a candidate. Its physical address, second page if
+present, execution flags and validity must all match. Tag wrap clears
+the entire cache. The guest clock and `-icount` settings stay the same.
+
+Run `python3 scripts/check-tcg-arm.py --qemu local/qemu-build/qemu-system-arm`
+after rebuilding. It runs a small ARM program in both modes without firmware,
+including a Thumb-2 instruction whose second page changes mapping.
+
+On a Ryzen 7 5800H under WSL the remap test took 202 ms of CPU with
+the option off and 73 ms with it on (medians of three runs). This gain
+in TLB handling did not consistently translate into a faster UI.
+
+In a first pair of boots with 74.00.333A, guest time to Home differed by
+25 s, making the two wall times hard to compare. With no other emulator
+running, the same QEMU binary gave these results in launch order. Each
+row averages two trips for each menu action.
+
+| Mode | Start to Home | Enter FM | Back to Home |
+| --- | ---: | ---: | ---: |
+| On | 97.66 s | 6.47 s | 2.92 s |
+| Off | 88.83 s | 6.29 s | 3.04 s |
+| On again | 87.03 s | 6.05 s | 3.01 s |
+
+The guest reached Home at 78 s in all three runs. Host CPU time up to
+that point was 102.31, 93.30 and 91.48 s respectively. All seven settled
+images per run matched byte for byte. Keep the option off for a baseline.
+
 ## Implemented
 
 - Front end: LOAD_STATE (also fixed point), DRAW, indexed DRAW, STALL, events.

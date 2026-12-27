@@ -182,3 +182,8 @@ Both change the host's speed only. [Speed](../docs/GPU-3D.md#speed).
   and the whole car stand still for seconds. Now a target that the counter passed between the read and
   the write of one processor interrupts at once, as on the chip. Other targets in the past still do not.
   `scripts/check-gpt-clock.py` tests both.
+- `0041` adds opt-in generation tags to the ARM jump cache on 64-bit hosts.
+  With `CMU_TCG_LAZY=1`, a full TLB invalidation retires the current generation.
+  A stale entry must pass the usual physical-page and CPU-state checks before
+  reuse. Page invalidations and code removal still clear pointers. See
+  [Speed](../docs/GPU-3D.md#speed) and `scripts/check-tcg-arm.py`.
