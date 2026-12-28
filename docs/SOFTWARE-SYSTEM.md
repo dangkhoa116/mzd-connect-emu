@@ -85,6 +85,10 @@ All output directories must be fresh. `--guest-seconds` controls the guest
 observation period; the runner's `--seconds` bounds host time. QEMU writes both
 disks through disposable snapshots and has no network device. Filesystems are
 found by UUID, because VirtIO discovery can reverse `vda`/`vdb` order.
+With `CMU_FAST_DISK=1`, each VirtIO block device gets two queues for the two
+vCPUs. With `--state-dir`, the raw data disk also requests unmap and tries
+`io_uring`. Rebuild the initramfs to mount this volume with discard when
+the guest advertises support. The root overlay and temporary snapshots stay intact.
 The runner writes logs and a scope report. The analyzer checks the actual
 384,000-pixel pattern, extracts the final rendered image, service lifecycle
 events, observed GUI health responses and guest process RSS samples.

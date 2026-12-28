@@ -1,0 +1,191 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -1494,12 +1494,177 @@
+     return out;
+ }
+ 
++#include "migration/vmstate.h"
++
++/*
++ * Local idle-Home checkpoints only, paired with the same QEMU binary.
++ * Save pointer-free device data. Host mappings, render workers, callbacks
++ * and graphics contexts belong to the new process. No active video stream.
++ */
++#define CMU_LOCAL(t, f) VMSTATE_BUFFER_UNSAFE(f, t, 1, sizeof(((t *)0)->f))
++
++static bool cmu_has_camera(void *opaque, int version)
++{
++    return ((CmuIpuProbe *)opaque)->camera_timer != NULL;
++}
++
++static const VMStateDescription cmu_vm_vip = {
++    .name = "cmu/vip",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .fields = (const VMStateField[]){
++        CMU_LOCAL(CmuVipStub, tx),
++        CMU_LOCAL(CmuVipStub, rx),
++        CMU_LOCAL(CmuVipStub, position),
++        CMU_LOCAL(CmuVipStub, messages),
++        CMU_LOCAL(CmuVipStub, next_id),
++        CMU_LOCAL(CmuVipStub, waiting),
++        CMU_LOCAL(CmuVipStub, queue),
++        CMU_LOCAL(CmuVipStub, last),
++        CMU_LOCAL(CmuVipStub, head),
++        CMU_LOCAL(CmuVipStub, queued),
++        CMU_LOCAL(CmuVipStub, shown),
++        CMU_LOCAL(CmuVipStub, shows),
++        CMU_LOCAL(CmuVipStub, radio.band),
++        CMU_LOCAL(CmuVipStub, radio.mode),
++        CMU_LOCAL(CmuVipStub, radio.af),
++        CMU_LOCAL(CmuVipStub, radio.reg),
++        CMU_LOCAL(CmuVipStub, radio.ta),
++        CMU_LOCAL(CmuVipStub, radio.playing),
++        CMU_LOCAL(CmuVipStub, radio.step),
++        CMU_LOCAL(CmuVipStub, radio.due),
++        CMU_LOCAL(CmuVipStub, radio.now),
++        CMU_LOCAL(CmuVipStub, radio.refused),
++        VMSTATE_TIMER_PTR(timer, CmuVipStub),
++        VMSTATE_END_OF_LIST()
++    },
++};
++
++static const VMStateDescription cmu_vm_soc = {
++    .name = "cmu/soc",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .fields = (const VMStateField[]){
++        CMU_LOCAL(FslIMX6State, cmu_iomuxc_regs),
++        CMU_LOCAL(FslIMX6State, cmu_caam_regs),
++        /* Upstream UART v3 omits the RX/TX enable register. */
++        CMU_LOCAL(FslIMX6State, uart[0].ucr2),
++        CMU_LOCAL(FslIMX6State, uart[1].ucr2),
++        CMU_LOCAL(FslIMX6State, uart[2].ucr2),
++        CMU_LOCAL(FslIMX6State, uart[3].ucr2),
++        CMU_LOCAL(FslIMX6State, uart[4].ucr2),
++        CMU_LOCAL(FslIMX6State, gpt.cmu_seen),
++        VMSTATE_END_OF_LIST()
++    },
++};
++
++static const VMStateDescription cmu_vm_gpu = {
++    .name = "cmu/gpu",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .fields = (const VMStateField[]){
++        CMU_LOCAL(CmuGpuResetProbe, regs),
++        CMU_LOCAL(CmuGpuResetProbe, vg),
++        CMU_LOCAL(CmuGpuResetProbe, mmu),
++        CMU_LOCAL(CmuGpuResetProbe, irq_status),
++        CMU_LOCAL(CmuGpuResetProbe, irq_mask),
++        CMU_LOCAL(CmuGpuResetProbe, pipe_2d),
++        CMU_LOCAL(CmuGpuResetProbe, semaphore_valid),
++        CMU_LOCAL(CmuGpuResetProbe, semaphore_token),
++        CMU_LOCAL(CmuGpuResetProbe, filter_kernel),
++        CMU_LOCAL(CmuGpuResetProbe, draw),
++        CMU_LOCAL(CmuGpuResetProbe, filter),
++        CMU_LOCAL(CmuGpuResetProbe, fe),
++        VMSTATE_TIMER_PTR(fe_timer, CmuGpuResetProbe),
++        VMSTATE_END_OF_LIST()
++    },
++};
++
++static const VMStateDescription cmu_vm_render = {
++    .name = "cmu/render",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .fields = (const VMStateField[]){
++        CMU_LOCAL(Cmu3d, state),
++        CMU_LOCAL(Cmu3d, cache),
++        CMU_LOCAL(Cmu3d, draws),
++        CMU_LOCAL(Cmu3d, resolves),
++        CMU_LOCAL(Cmu3d, pixels),
++        CMU_LOCAL(Cmu3d, serial),
++        VMSTATE_END_OF_LIST()
++    },
++};
++
++static const VMStateDescription cmu_vm_ipu = {
++    .name = "cmu/ipu",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .fields = (const VMStateField[]){
++        CMU_LOCAL(CmuIpuProbe, restarted),
++        CMU_LOCAL(CmuIpuProbe, frames),
++        CMU_LOCAL(CmuIpuProbe, current),
++        CMU_LOCAL(CmuIpuProbe, foreground),
++        CMU_LOCAL(CmuIpuProbe, foreground_shown),
++        CMU_LOCAL(CmuIpuProbe, cpmem),
++        CMU_LOCAL(CmuIpuProbe, enabled),
++        CMU_LOCAL(CmuIpuProbe, ready),
++        CMU_LOCAL(CmuIpuProbe, camera_frames),
++        VMSTATE_BUFFER_POINTER_UNSAFE(store, CmuIpuProbe, 1, FSL_IMX6_IPU_1_SIZE),
++        VMSTATE_TIMER_PTR(timer, CmuIpuProbe),
++        VMSTATE_TIMER_PTR_TEST(camera_timer, CmuIpuProbe, cmu_has_camera),
++        VMSTATE_END_OF_LIST()
++    },
++};
++
++static const VMStateDescription cmu_vm_vpu = {
++    .name = "cmu/vpu",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .fields = (const VMStateField[]){
++        CMU_LOCAL(CmuVpu, reg),
++        CMU_LOCAL(CmuVpu, irq),
++        CMU_LOCAL(CmuVpu, pending),
++        CMU_LOCAL(CmuVpu, pictures),
++        CMU_LOCAL(CmuVpu, refused),
++        VMSTATE_END_OF_LIST()
++    },
++};
++
++#undef CMU_LOCAL
++
++static void cmu_register_home(FslIMX6State *s)
++{
++    CmuIpuProbe *ipu[] = { &s->cmu_ipu, &s->cmu_ipu2 };
++
++    vmstate_register_any(NULL, &cmu_vm_soc, s);
++    for (unsigned i = 0; i < ARRAY_SIZE(ipu); i++) {
++        if (ipu[i]->store) {
++            vmstate_register_any(NULL, &cmu_vm_ipu, ipu[i]);
++        }
++    }
++    for (unsigned i = 0; i < ARRAY_SIZE(s->cmu_gpu); i++) {
++        CmuGpuResetProbe *gpu = &s->cmu_gpu[i];
++        if (gpu->fe_timer) {
++            vmstate_register_any(NULL, &cmu_vm_gpu, gpu);
++        }
++        if (gpu->gl) {
++            vmstate_register_any(NULL, &cmu_vm_render, gpu->gl);
++        }
++    }
++    if (s->cmu_vpu.vpu) {
++        vmstate_register_any(NULL, &cmu_vm_vpu, s->cmu_vpu.vpu);
++    }
++}
++
+ static void cmu_vip_realize(SSIPeripheral *dev, Error **errp)
+ {
+     CmuVipStub *s = (CmuVipStub *)dev;
+     qdev_init_gpio_out(DEVICE(dev), &s->irq, 1);
+     s->next_id = 2;
+     s->timer = timer_new_ms(QEMU_CLOCK_VIRTUAL, cmu_vip_tick, s);
++    if (!g_strcmp0(g_getenv("CMU_HOME_CACHE"), "1")) {
++        vmstate_register_any(NULL, &cmu_vm_vip, s);
++    }
+     if (s->enabled) {
+         timer_mod(s->timer, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 1000);
+     }
+@@ -2167,6 +2332,10 @@
+         }
+     }
+ 
++    if (!g_strcmp0(g_getenv("CMU_HOME_CACHE"), "1")) {
++        cmu_register_home(s);
++    }
++
+     /* CAAM memory */
+     if (!memory_region_init_rom(&s->caam, OBJECT(dev), "imx6.caam",
+                                 FSL_IMX6_CAAM_MEM_SIZE, errp)) {

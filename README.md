@@ -29,6 +29,9 @@ To drive, plug in a USB stick, install an add-on and read the head-up display fr
 [control desk](docs/DESK.md): `python3 scripts/desk.py --out ~/cmu`, or `desk.cmd` on Windows.
 For the optional [ARM translation optimizations](docs/GPU-3D.md#speed), use
 `desk-fast.cmd` on Windows or set `CMU_TCG_LAZY=1 CMU_TCG_IO=1 CMU_TCG_LOOKUP=1` on Linux or WSL.
+The fast launcher also enables `CMU_FAST_DISK=1`. For repeatable FM tests,
+[`desk-home.cmd`](docs/DESK.md#repeatable-fm-tests) starts from a separate Home
+checkpoint and **discards session changes at the next start**.
 
 ## What works
 

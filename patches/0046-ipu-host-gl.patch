@@ -1,0 +1,34 @@
+--- a/hw/arm/fsl-imx6.c
++++ b/hw/arm/fsl-imx6.c
+@@ -21,6 +21,31 @@
+ 
+ #include "qemu/osdep.h"
+ #include "qapi/error.h"
++#ifdef __linux__
++#include <dlfcn.h>
++
++/* IPU updates are serialized by the BQL. A missing renderer, unsupported
++ * format or device error falls through to the original CPU converter. */
++static bool cmu_ipu_accel(const uint8_t *src, uint32_t *dst, size_t pixels,
++                          unsigned bytes)
++{
++    static bool tried;
++    static bool (*convert)(const uint8_t *, uint32_t *, size_t, unsigned);
++
++    if (!tried) {
++        tried = true;
++        if (!g_strcmp0(g_getenv("CMU_GL"), "1")) {
++            void *lib = dlopen("$ORIGIN/cmu-ipu-gl.so", RTLD_NOW | RTLD_LOCAL);
++            convert = lib ? dlsym(lib, "cmu_gl_convert") : NULL;
++            if (!convert) {
++                fprintf(stderr, "CMU IPU GL unavailable: %s\n", dlerror());
++            }
++        }
++    }
++    return convert && convert(src, dst, pixels, bytes);
++}
++#define CMU_IPU_ACCEL cmu_ipu_accel
++#endif
+ #include "hw/arm/fsl-imx6.h"
+ #include "hw/misc/cmu-tuner.h"
+ #include "hw/misc/cmu-camera.h"

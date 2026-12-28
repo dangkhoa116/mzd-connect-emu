@@ -14,7 +14,15 @@ fi
 python3 "$repo_dir/scripts/apply-qemu-patches.py" --source "$source_dir"
 mkdir -p "$build_dir"
 cd "$build_dir"
+optional=()
+if pkg-config --exists 'liburing >= 0.3'; then
+ optional+=(--enable-linux-io-uring)
+fi
 "$source_dir/configure" --target-list=arm-softmmu --without-default-features \
- --enable-fdt --enable-pixman --enable-slirp --enable-lto -Doptimization=3 --disable-docs --disable-werror --disable-tools --disable-user "$@"
+ --enable-fdt --enable-pixman --enable-slirp --enable-lto -Doptimization=3 --disable-docs --disable-werror --disable-tools --disable-user "${optional[@]}" "$@"
 ninja -j "${CMU_BUILD_JOBS:-4}" qemu-system-arm
+if pkg-config --exists epoxy; then
+ cc -O3 -shared -fPIC "$repo_dir/src/ipu-gl.c" -o cmu-ipu-gl.so.tmp $(pkg-config --cflags --libs epoxy)
+ mv -f cmu-ipu-gl.so.tmp cmu-ipu-gl.so
+fi
 printf 'Built: %s/qemu-system-arm\n' "$build_dir"

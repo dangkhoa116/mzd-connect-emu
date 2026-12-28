@@ -12,6 +12,7 @@ header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; bord
 header h1 { margin: 0; font-size: 16px; font-weight: 600; }
 #state { flex: 1; color: var(--soft); }
 #state.bad { color: #f0a0a6; }
+#disposable { margin: 12px 20px 0; color: #f5ca85; }
 main { display: grid; grid-template-columns: minmax(480px, 1.55fr) minmax(330px, 1fr); gap: 24px; padding: 20px; max-width: 1500px; margin: auto; }
 #left { position: sticky; top: 20px; align-self: start; min-width: 0; }
 @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } #left { position: static; } }
@@ -67,6 +68,7 @@ dialog p { font-size: 15px; margin: 0 0 16px; }
   <button id="fresh" data-t="new">Bật xe mới</button>
   <button id="stop" data-t="off">Tắt</button>
 </header>
+<p id="disposable" hidden data-t="disposable"></p>
 <main>
 <div id="left">
   <canvas id="screen" width="800" height="480" aria-label="Màn hình xe" data-label="lscreen"></canvas>
@@ -155,6 +157,7 @@ const words = {
   vi: {
     title: "Bàn điều khiển Mazda Connect giả lập",
     name: "Mazda Connect giả lập",
+    disposable: "Chế độ thử FM. Mỗi lần bật xe sẽ trở về Home và bỏ các thay đổi của lần trước. Bật xe mới để tạo lại bản lưu.",
     on: "Bật",
     new: "Bật xe mới",
     off: "Tắt",
@@ -254,6 +257,7 @@ const words = {
   en: {
     title: "Mazda Connect emulator desk",
     name: "Mazda Connect emulator",
+    disposable: "FM test mode. Each start restores Home and discards previous changes. Start a new car to rebuild the checkpoint.",
     on: "Start",
     new: "Start a new car",
     off: "Turn off",
@@ -437,6 +441,7 @@ function show() {
   const ready = now === 'ready', d = last.driving, job = last.job || {}, phone = last.phone;
   document.querySelectorAll('[data-key], [data-ready], [data-do]').forEach(b => { b.disabled = !ready; });
   $('start').hidden = $('fresh').hidden = now !== 'off';
+  $('disposable').hidden = !last.disposable;
   $('start').textContent = t(last.kept ? 'on' : 'new');
   if (!last.kept) $('fresh').hidden = true;
   $('stop').hidden = now !== 'starting' && now !== 'ready';

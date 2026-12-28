@@ -18,12 +18,45 @@ Its black window is the desk itself: closing it turns the car off. Turn the car 
 first, so that its card is surely written.
 
 For the optional [ARM translation optimizations](GPU-3D.md#speed), rebuild
-QEMU through patch `0044` and open `desk-fast.cmd` on Windows. On Linux or
-WSL use `CMU_TCG_LAZY=1 CMU_TCG_IO=1 CMU_TCG_LOOKUP=1 python3 scripts/desk.py --out DIR`.
+QEMU through patch `0047` and open `desk-fast.cmd` on Windows. On Linux or
+WSL use `CMU_FAST_DISK=1 CMU_TCG_LAZY=1 CMU_TCG_IO=1 CMU_TCG_LOOKUP=1 python3 scripts/desk.py --out DIR`.
 Both launchers use the same card. Turn off the car and close the previous
 desk before switching. The regular launcher leaves all three options off unless
 you set them yourself. Set just `CMU_TCG_LOOKUP=1` to try faster ARM block lookup alone.
 Both launchers use the updated 2D and 3D renderer after rebuilding.
+
+The original firmware uses the i.MX6 SD controller and ext2. The fast launcher
+keeps the sparse raw card, requests unmap for zero writes and tries `aio=io_uring`
+on a temporary file in the same directory. Install `liburing-dev` before building
+for this option. Unsupported hosts use threads. Set `CMU_FAST_DISK=0` for the
+original disk settings. Temporary test images retain their write overlays.
+
+## Repeatable FM tests
+
+Open `desk-home.cmd` or add `CMU_HOME_CACHE=1 CMU_MTTCG=1` to the fast command
+above. The first start boots a new car, syncs the card and saves an idle Home.
+Each subsequent start restores the same RAM and makes a writable copy of its card.
+**Session changes are discarded at the next start.** Use the regular or fast
+launcher for persistent installations. **Start a new car** rebuilds the checkpoint.
+Keep `DIR/desk-disposable` private. Its files contain guest memory and firmware.
+Only load checkpoints created locally. Allow about 1.3 GiB extra on Linux.
+
+MTTCG runs each Cortex-A9 on a separate thread with periodic kernel ticks.
+It uses QEMU's virtual clock without instruction counting. Set `CMU_MTTCG=0`
+for the original clock, especially when testing timing. Changing the clock,
+firmware or QEMU binary rebuilds the checkpoint.
+
+To check a prepared lab, run `scripts/check-home-cache.py` with Python 3
+and the same `--qemu`, `--kernel` and `--lab` as the compositor check.
+It uses a temporary car and compares Home and FM across two processes.
+Set `CMU_MTTCG=1` to check the two-thread configuration.
+
+Optional `CMU_GL=1` uses OpenGL 4.3 for IPU pixel conversion only. The Vivante
+renderer stays on CPU. Install `libepoxy-dev` before building. The guest's
+`device` log identifies the renderer. WSL tries D3D12 and prefers NVIDIA.
+Readback can cost more than CPU conversion, so this option defaults to off.
+Check the converter with `EGL_PLATFORM=surfaceless python3 scripts/check-ipu-gl.py local/qemu-build/cmu-ipu-gl.so`
+on a hardware-backed EGL system.
 
 ## Install and try an add-on
 

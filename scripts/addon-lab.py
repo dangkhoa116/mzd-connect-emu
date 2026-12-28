@@ -43,6 +43,7 @@ def partitions(target, size, parts):
     with target.open('xb') as disk:
         disk.truncate(size * MIB)
         table, start = bytearray(512), 1
+        empty = bytes(MIB)
         for index, (kind, source) in enumerate(parts):
             length = source.stat().st_size // MIB
             struct.pack_into('<B3sB3sII', table, 446 + index * 16, 0, b'\xfe\xff\xff', kind, b'\xfe\xff\xff',
@@ -50,7 +51,10 @@ def partitions(target, size, parts):
             with source.open('rb') as part:
                 disk.seek(start * MIB)
                 while block := part.read(MIB):      # holes stay holes
-                    disk.seek(MIB, 1) if not any(block) else disk.write(block)
+                    if block == empty:
+                        disk.seek(MIB, 1)
+                    else:
+                        disk.write(block)
             start += length
         if start > size:
             raise ValueError('The partitions do not fit')

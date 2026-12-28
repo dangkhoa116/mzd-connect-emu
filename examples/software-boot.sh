@@ -12,7 +12,14 @@ for name in dev proc sys; do /busybox mount --bind /$name /newroot/$name || exit
 /busybox mount -t tmpfs -o size=192m tmpfs /newroot/tmp || exit 1
 if /busybox grep -q ' cmu_state=1\( \|$\)' /proc/cmdline; then
  /busybox mkdir -p /newroot/tmp/cmu-state /newroot/tmp/mnt/data /newroot/tmp/mnt/data_persist
- /busybox mount -t ext4 "$(/busybox findfs LABEL=CMUSTATE)" /newroot/tmp/cmu-state || exit 1
+ state=$(/busybox findfs LABEL=CMUSTATE) || exit 1
+ if /busybox grep -q ' cmu_discard=1\( \|$\)' /proc/cmdline &&
+    /busybox test "$(/busybox cat /sys/class/block/${state##*/}/queue/discard_max_bytes)" -gt 0; then
+  /busybox mount -t ext4 -o discard "$state" /newroot/tmp/cmu-state ||
+   /busybox mount -t ext4 "$state" /newroot/tmp/cmu-state || exit 1
+ else
+  /busybox mount -t ext4 "$state" /newroot/tmp/cmu-state || exit 1
+ fi
  for name in data data_persist; do
   /busybox test -d "/newroot/tmp/cmu-state/$name" || exit 1
   /busybox mount --bind "/newroot/tmp/cmu-state/$name" "/newroot/tmp/mnt/$name" || exit 1

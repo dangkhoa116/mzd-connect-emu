@@ -225,7 +225,14 @@ class Guest:
                                           ['-chardev', link, '-serial', 'chardev:console', *extra],
                                           compositor.OPTIONS + ['cmu-vpu-probe,value=on'] + compositor.RASTER)
         self.log = (folder / 'device').open('wb')
-        self.process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=self.log, stderr=self.log)
+        env = os.environ.copy()
+        if env.get('CMU_GL') == '1':
+            env.setdefault('EGL_PLATFORM', 'surfaceless')
+            if Path('/dev/dxg').exists():
+                env.setdefault('MESA_LOADER_DRIVER_OVERRIDE', 'd3d12')
+                env.setdefault('GALLIUM_DRIVER', 'd3d12')
+                env.setdefault('MESA_D3D12_DEFAULT_ADAPTER_NAME', 'NVIDIA')
+        self.process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=self.log, stderr=self.log, env=env)
         self.console = socket.socket(socket.AF_UNIX)
         self.monitor, self.stop = threading.Lock(), threading.Event()
         self.last_frame = None

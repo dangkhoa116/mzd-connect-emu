@@ -9,12 +9,17 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import socket
 import struct
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from qemu_storage import writable_options  # noqa: E402
 
 TILE = [[(0x30, 0x60, 0x90), (0xf0, 0xd0, 0x10)], [(0x10, 0x90, 0x50), (0xa0, 0x20, 0xc0)]]
 SOLID = {'solid': (40, 40, 240, 160, (0xe0, 0x30, 0x20), 1), 'half': (300, 40, 500, 160, (0x20, 0xc0, 0x40), .5),
@@ -98,15 +103,20 @@ def picture(path):
 
 
 def qemu_command(args, folder, words, console, properties):
+    multi = os.environ.get('CMU_MTTCG') == '1'
+    timing = (['-accel', 'tcg,thread=multi'] if multi else
+              ['-icount', 'shift=3,align=off,sleep=off'])
+    disk = getattr(args, 'card', None)
+    path = str(disk or args.lab / 'rootfs.ext2').replace(',', ',,')
+    options = writable_options(args.qemu, disk) if disk else ',snapshot=on'
     return [str(args.qemu), '-M', 'sabrelite', '-smp', '2', '-m', '1G', '-display', 'none', '-monitor', 'none',
             '-qmp', f'unix:{folder / "qmp"},server,nowait', '-serial', 'null', *console,
             '-nic', 'none', '-kernel', str(args.kernel), '-initrd', str(args.lab / 'initramfs.gz'),
-            '-icount', 'shift=3,align=off,sleep=off', '-append',
+            *timing, '-append',
             'console=ttymxc1,115200 loglevel=4 panic=0 rdinit=/emu-comp-init LD_LIBRARY_PATH=/lib:/ '
-            'lpj=8495104' + words,
+            'lpj=8495104' + (' nohz=off' if multi else '') + words,
             # snapshot=on: the image is never changed. Only an add-on lab's own card is.
-            '-drive', (f'file={args.card},format=raw,if=none,id=root' if getattr(args, 'card', None) else
-                       f'file={args.lab / "rootfs.ext2"},format=raw,if=none,id=root,snapshot=on'),
+            '-drive', f'file={path},format=raw,if=none,id=root{options}',
             '-device', 'sd-card,drive=root,bus=/cmu-usdhc3/sd-bus',
             '-device', f'loader,file={args.out / "boot.bin"},addr=0x10001000,cpu-num=0,force-raw=on',
             *(part for item in properties for part in ('-global', 'driver=fsl-imx6,property=' + item)),

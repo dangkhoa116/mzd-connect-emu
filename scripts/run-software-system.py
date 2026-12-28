@@ -17,6 +17,8 @@ import subprocess
 import sys
 import time
 
+from qemu_storage import writable_options
+
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--qemu', default='qemu-system-arm')
 p.add_argument('--kernel', type=Path, required=True)
@@ -100,20 +102,23 @@ if args.firmware_reboot:
     cmd[-1] += ' cmu_pid1_reboot=1'
 if state_disks:
     cmd[-1] += ' cmu_state=1'
+    if os.environ.get('CMU_FAST_DISK') == '1':
+        cmd[-1] += ' cmu_discard=1'
 if args.lab_server_port is not None:
     bridge = shlex.join([sys.executable, str(Path(__file__).resolve().parents[1] / 'native_mcp/fixture_bridge.py'), str(args.lab_server_port)])
     cmd += ['-netdev', 'user,id=labnet,restrict=on,guestfwd=tcp:10.0.2.100:8443-cmd:' + bridge.replace(',', ',,'),
             '-device', 'virtio-net-device,netdev=labnet,id=labnic,mac=52:54:00:12:34:56']
+queues = ',num-queues=2' if os.environ.get('CMU_FAST_DISK') == '1' else ''
 for name, path in (('root', args.root_image), ('mesa', args.mesa_image)):
     disk = state_disks.root if name == 'root' and state_disks else path.resolve()
     fmt = 'qcow2' if name == 'root' and state_disks else 'raw'
     snapshot = 'off' if name == 'root' and state_disks else 'on'
     cmd += ['-drive', f'file={str(disk).replace(",", ",,")},format={fmt},snapshot={snapshot},if=none,id={name}',
-            '-device', f'virtio-blk-device,drive={name}']
+            '-device', f'virtio-blk-device,drive={name}{queues}']
 if state_disks:
     cmd += ['-drive', 'file=' + str(state_disks.data).replace(',', ',,') +
-            ',format=raw,snapshot=off,if=none,id=persistent',
-            '-device', 'virtio-blk-device,drive=persistent']
+            ',format=raw,snapshot=off,if=none,id=persistent' + writable_options(args.qemu, state_disks.data),
+            '-device', 'virtio-blk-device,drive=persistent' + queues]
 if args.usb_storage:
     cmd += ['-device', 'qemu-xhci,id=nativeusb']
 if args.update_flash:

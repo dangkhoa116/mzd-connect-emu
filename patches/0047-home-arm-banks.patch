@@ -1,0 +1,44 @@
+--- a/target/arm/helper.c
++++ b/target/arm/helper.c
+@@ -118,6 +118,23 @@
+     return true;
+ }
+ 
++/*
++ * Local TCG checkpoints carry both AArch32 register banks. The KVM
++ * conversion unconditionally sets NS on import. Keep the actual bank
++ * recorded by cpreg_to_kvm_id for the i.MX6 Cortex-A9 instead, on both
++ * the pre-save and post-load paths (including DACR and TTBR).
++ */
++static uint32_t cmu_migration_cpreg(uint64_t id)
++{
++    uint32_t key = kvm_to_cpreg_id(id);
++
++    if (!(key & CP_REG_AA64_MASK) && !(id & CP_REG_NS_MASK) &&
++        tcg_enabled() && !g_strcmp0(g_getenv("CMU_HOME_CACHE"), "1")) {
++        key &= ~CP_REG_NS_MASK;
++    }
++    return key;
++}
++
+ bool write_cpustate_to_list(ARMCPU *cpu, bool kvm_sync)
+ {
+     /* Write the coprocessor state from cpu->env to the (index,value) list. */
+@@ -125,7 +142,7 @@
+     bool ok = true;
+ 
+     for (i = 0; i < cpu->cpreg_array_len; i++) {
+-        uint32_t regidx = kvm_to_cpreg_id(cpu->cpreg_indexes[i]);
++        uint32_t regidx = cmu_migration_cpreg(cpu->cpreg_indexes[i]);
+         const ARMCPRegInfo *ri;
+         uint64_t newval;
+ 
+@@ -170,7 +187,7 @@
+     bool ok = true;
+ 
+     for (i = 0; i < cpu->cpreg_array_len; i++) {
+-        uint32_t regidx = kvm_to_cpreg_id(cpu->cpreg_indexes[i]);
++        uint32_t regidx = cmu_migration_cpreg(cpu->cpreg_indexes[i]);
+         uint64_t v = cpu->cpreg_values[i];
+         const ARMCPRegInfo *ri;
+ 

@@ -149,6 +149,14 @@ static inline CmuIpuResult cmu_ipu_scanout(const uint32_t cpmem[16], unsigned bu
             return CMU_IPU_READ_FAULT;
         }
     }
+#ifdef CMU_IPU_ACCEL
+    if (CMU_IPU_ACCEL(source, target, decoded.pixels, decoded.bytes_per_pixel)) {
+        if (layout) {
+            *layout = decoded;
+        }
+        return CMU_IPU_OK;
+    }
+#endif
     for (size_t i = 0; i < decoded.pixels; i++) {
         const uint8_t *p = source + i * decoded.bytes_per_pixel;
         uint32_t rgb;

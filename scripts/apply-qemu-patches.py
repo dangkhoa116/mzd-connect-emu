@@ -14,6 +14,7 @@ repo = Path(__file__).resolve().parents[1]
 # Refuse to overwrite an unknown copy, just as for the tracked patch targets.
 shared_headers = {}
 legacy_shared_hashes = {
+    'ipu-scanout.h': {'4d427415e17b479cda09dfe5c05837935694eb288dcdc08a4a6846fc97858d65'},
     'gpu-3d.h': {'4b75b565b29438d0de3094eef9811368f55126975b37a1a98fa051ac4e5cbb4e',
                  '44e4c84c33a34230b3e22d0a544b309eb6b3d19ca9753bef0e2920236dc283ea',
                  '51cde08f0bb166f0c5f1df6cc82fb2451dd4ce323d16a41d771b15e3013c4525',
@@ -74,9 +75,11 @@ with tempfile.TemporaryDirectory() as directory:
         print('Complete QEMU patch series already applied')
     elif actual in prefixes:
         for name, data in expected.items():
-            (source / name).write_bytes(data)
+            if actual[name] != data:
+                (source / name).write_bytes(data)
         print('Applied complete QEMU patch series from a verified prefix')
     else:
         parser.error('Source does not match a known patch prefix; preserve local edits and use a fresh pinned checkout')
     for header, expected_header in shared_headers.items():
-        header.write_bytes(expected_header)
+        if not header.exists() or header.read_bytes() != expected_header:
+            header.write_bytes(expected_header)

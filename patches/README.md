@@ -199,3 +199,9 @@ Both change the host's speed only. [Speed](../docs/GPU-3D.md#speed).
   the page differs from the requested instruction. This runs only on
   misses in the optional `0043` path. Matching candidates still need the
   full physical-page and translation-state checks.
+- `0045` saves the local radio, display, GPU, UART and timer state for
+  `CMU_HOME_CACHE=1`. Only idle Home checkpoints from the same build are supported.
+- `0046` lets `CMU_GL=1` try a host OpenGL converter for IPU scanout.
+  The CPU converter handles missing drivers and unsupported frames.
+- `0047` preserves both Cortex-A9 coprocessor register banks when loading
+  and saving a local Home checkpoint with `CMU_HOME_CACHE=1`.

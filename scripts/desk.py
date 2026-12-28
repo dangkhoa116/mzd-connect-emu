@@ -30,6 +30,7 @@ addon = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(addon)
 sys.path.insert(0, str(HERE))
 from bluetooth_phone import Phone  # noqa: E402
+from home_cache import HomeCache  # noqa: E402
 
 firmware, compositor, Refused = addon.firmware, addon.compositor, addon.Refused
 PAGE = HERE.parent / 'examples/desk.html'
@@ -141,7 +142,8 @@ class Car(addon.Lab):
 
 class Desk:
     def __init__(self, args):
-        self.args, self.folder = args, args.work / 'desk'
+        self.disposable = os.getenv('CMU_HOME_CACHE') == '1'
+        self.args, self.folder = args, args.work / ('desk-disposable' if self.disposable else 'desk')
         self.card = self.folder / 'card.img'
         self.lock = threading.Lock()        # one change of the guest or the stick at a time
         self.car = self.receiver = self.phone = self.view = None
@@ -157,7 +159,8 @@ class Desk:
     # --- what the page reads -----------------------------------------------------------------
     def status(self):
         car, phone = self.receiver, self.phone
-        return {'state': self.state, 'note': self.note, 'busy': self.busy, 'kept': self.card.is_file(),
+        kept = (self.folder / 'home/key').is_file() if self.disposable else self.card.is_file()
+        return {'state': self.state, 'note': self.note, 'busy': self.busy, 'kept': kept, 'disposable': self.disposable,
                 'version': self.args.version, 'stick': self.stick, 'reverse': self.reverse,
                 'route': {'file': self.route_name, 'points_left': len(car.route) if car else 0},
                 'wifi': self.wifi, 'sound': {'recording': self.recording, 'seconds': round(self.recorded() / addon.RATE, 1)},
@@ -192,6 +195,8 @@ class Desk:
             self.view.set_state(state)
 
     def grab(self):
+        if self.disposable and self.state != 'ready':
+            return None
         car = self.car
         return car.guest.grab(1) if car else None
 
@@ -293,9 +298,16 @@ class Desk:
 
     def begin(self, fresh):
         try:
-            self.folder.mkdir(exist_ok=True)
+            self.folder.mkdir(mode=0o700, exist_ok=True)
+            cache = HomeCache(self.folder, self.args) if self.disposable else None
+            restore = False
             lab, made = self.args.lab.name, self.folder / 'card.json'
-            if fresh or not self.card.is_file():
+            if cache:
+                self.card.unlink(missing_ok=True)
+                restore = cache.prepare(self.card, fresh)
+                if not restore:
+                    addon.card(self.args.lab, self.folder)
+            elif fresh or not self.card.is_file():
                 self.card.unlink(missing_ok=True)
                 addon.card(self.args.lab, self.folder)
                 made.write_text(json.dumps({'lab': lab}) + '\n')
@@ -309,10 +321,19 @@ class Desk:
             self.phone = Phone(guest / 'bluetooth')
             self.receiver = addon.Receiver(guest, now['latitude'], now['longitude'], now['kmh'], int(time.time()), self.phone)
             self.receiver.heading, self.receiver.sending = now['heading'], now['gps']
-            self.car = Car(args, guest, ' cmuemu.bluetooth', receiver=self.receiver, extra=CAMERA)
-            self.car.home()
+            extra = [*CAMERA, '-incoming', 'defer'] if restore else CAMERA
+            car = Car(args, guest, ' cmuemu.bluetooth', receiver=self.receiver, extra=extra)
+            self.car = car
+            if restore:
+                cache.restore(car)
+            else:
+                car.home()
+                if cache:
+                    cache.save(car, self.card)
+            if self.car is not car or self.state == 'stopping':
+                return
             self.set_state('ready')
-            threading.Thread(target=self.follow, args=(self.car,), daemon=True).start()
+            threading.Thread(target=self.follow, args=(car,), daemon=True).start()
         except (Refused, RuntimeError, OSError, ValueError) as reason:
             if self.state == 'starting':        # else it was stopped
                 self.end()
