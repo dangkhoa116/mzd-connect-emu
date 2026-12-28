@@ -109,7 +109,8 @@ thumb_code:
 
 # At the same address, ARM executes a MOV followed by ADD and BX LR.
 # Thumb sees BX LR (0x4770) immediately. A cache hit keyed only by PC
-# would change the count. Then time repeated indirect ARM/Thumb jumps
+# would change the count. Next call two ARM functions at different offsets
+# sharing one sabrelite jump-cache slot. Then time indirect ARM/Thumb jumps
 # between distinct addresses with warm cache entries.
 LOOKUP_SOURCE = """
     .syntax unified
@@ -126,6 +127,18 @@ switch:
     subs r6, r6, #1
     bne switch
     cmp r0, #512
+    bne failed
+
+    ldr r4, =first
+    ldr r5, =second
+    mov r0, #0
+    mov r6, #512
+collision:
+    blx r4
+    blx r5
+    subs r6, r6, #1
+    bne collision
+    cmp r0, #1536
     bne failed
 
     adr r4, thumb_loop
@@ -157,6 +170,15 @@ exit:
 dual:
     .word 0xe3a04770
     add r0, r0, #1
+    bx lr
+    .ltorg
+    .balign 1024
+first:
+    add r0, r0, #1
+    bx lr
+    .space 0x124 - 8
+second:
+    add r0, r0, #2
     bx lr
 """
 

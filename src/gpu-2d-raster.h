@@ -61,6 +61,12 @@ static inline bool cmu_2r_is_yuv(unsigned format)      /* YUY2, UYVY, YV12, NV12
 static inline void cmu_2r_unpack(const Cmu2rSurface *s, uint32_t global, uint32_t value, float bgra[4])
 {
     unsigned at[4], bits[4];
+#ifdef __SSE2__
+    if (!s->swizzle && (s->format == 5 || s->format == 6)) {
+        _mm_storeu_ps(bgra, cmu_3d_bytes4(s->format == 5 ? value | 0xff000000u : value));
+        return;
+    }
+#endif
     if (s->format == 16) {      /* A8 takes its colour from the global source. */
         for (unsigned i = 0; i < 3; i++) {
             bgra[i] = (float)(global >> (i * 8) & 255) / 255.0f;
@@ -77,6 +83,11 @@ static inline void cmu_2r_unpack(const Cmu2rSurface *s, uint32_t global, uint32_
 static inline uint32_t cmu_2r_pack(const Cmu2rSurface *s, const float bgra[4])
 {
     unsigned at[4], bits[4];
+#ifdef __SSE2__
+    if (!s->swizzle && (s->format == 5 || s->format == 6)) {
+        return cmu_3d_pack4(_mm_loadu_ps(bgra)) & (s->format == 5 ? 0xffffffu : ~0u);
+    }
+#endif
     uint32_t value = 0;
     cmu_2r_layout(s->format, s->swizzle, at, bits);
     for (unsigned i = 0; i < 4; i++) {

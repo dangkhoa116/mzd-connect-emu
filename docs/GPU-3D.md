@@ -145,7 +145,7 @@ the next translation can end at that instruction. Each device access
 still runs. The hints store block lengths and no device values.
 
 Set `CMU_TCG_IO=1` to try this option alone. [desk-fast.cmd](../desk-fast.cmd)
-enables patches `0041` through `0043`. All three default to off.
+enables patches `0041` through `0044`. All three switches default to off.
 The ARM check above also runs 128 loops writing and reading GPT compare
 values and sampling the timer. Replays fell from 385 to 26 with the same
 counter signature. This test checks the amount of work independently
@@ -201,6 +201,53 @@ In a second pair without sampling, the new build ran first and took
 its first measurement. Guest time was 78 s and 77 s respectively.
 The cause of this large variation is unknown. These runs do not
 establish a repeatable percentage improvement in boot time.
+
+### Compositor and jump-cache collisions
+
+The single-sample TEX + MUL path now uses the same edge values for
+coverage and interpolation. All four lanes still sample before any
+output writes. SSE2 builds process four colour channels together,
+with a portable fallback. Unscaled copies of matching 32-bit formats
+can use four adjacent pixels within one tile row and page. Workers
+wake the caller for page requests and completion after a short spin.
+These renderer changes apply to both launchers after a rebuild.
+
+Run the synthetic 800×480 textured quad on Linux or WSL without firmware.
+
+```sh
+gcc -O3 -ftrivial-auto-var-init=zero tests/gpu-3d.c -pthread -lm -o /tmp/cmu-gpu
+/tmp/cmu-gpu --bench
+```
+
+On the Ryzen host, one thread took 34.87 ms of CPU per frame before
+and 26.52 ms after (median of three runs, 16 frames each). With six
+workers, median elapsed time fell from 6.79 to 5.46 ms per frame and
+total CPU from 43.87 to 29.54 ms (four runs, 32 frames each).
+The output buffers matched byte for byte.
+
+Patch `0044` uses the existing `CMU_TCG_LOOKUP` switch. On a cache
+miss it discards a candidate with a different offset within the
+target page before reading the block. The normal physical-page checks
+still apply. The ARM test calls two functions that share a cache slot.
+
+On firmware 74.00.333A we ran two pairs of boots in fast mode, first
+with CPU sampling and then in reverse order without sampling. Each run
+included two trips from Home into FM and back. Menu times measure the
+last changed frame after each key press, sampled about every 100 ms.
+CPU time covers the whole sequence including settling after each key.
+
+| Mean per run or action | Previous build (0043) | Renderer and 0044 |
+| --- | ---: | ---: |
+| Boot to Home | 77.24 s | 78.05 s |
+| Host CPU for both trips | 73.56 s | 64.25 s |
+| Enter FM | 5.99 s | 5.94 s |
+| Back to Home | 3.02 s | 2.77 s |
+
+All seven settled frames matched byte for byte across the four runs.
+The CPU reduction was consistent. The two pairs gave opposite results
+for FM entry and boot time. Neither shows a clear speedup. With only
+the renderer changed, the sampled run used 64.94 s of CPU for both
+trips, so most of the menu CPU savings came from rendering.
 
 ## Implemented
 

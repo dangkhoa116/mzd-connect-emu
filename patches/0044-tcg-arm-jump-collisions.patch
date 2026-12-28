@@ -1,0 +1,24 @@
+--- a/accel/tcg/cpu-exec.c
++++ b/accel/tcg/cpu-exec.c
+@@ -445,8 +445,19 @@
+ cmu_lookup_miss(CPUState *cpu, vaddr pc, uint64_t cs_base, uint32_t flags,
+                 TranslationBlock *hint, unsigned hash)
+ {
+-    TranslationBlock *tb = tb_jmp_fill(cpu, hash, pc, cs_base, flags,
+-                                       cpu->tcg_cflags, hint);
++    CPUJumpCache *jc = cpu->tb_jmp_cache;
++    TranslationBlock *tb;
++
++    /*
++     * Different offsets in a target page cannot name the same physical
++     * instruction. Reject such a collision before touching the old TB.
++     * A matching offset is only a hint. Still validate both pages and
++     * the complete translation state in tb_htable_lookup().
++     */
++    if (hint && ((jc->array[hash].pc ^ pc) & ~TARGET_PAGE_MASK)) {
++        hint = NULL;
++    }
++    tb = tb_jmp_fill(cpu, hash, pc, cs_base, flags, cpu->tcg_cflags, hint);
+     return tb ? tb->tc.ptr : tcg_code_gen_epilogue;
+ }
+ #endif

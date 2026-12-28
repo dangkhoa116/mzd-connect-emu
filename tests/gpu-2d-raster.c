@@ -257,8 +257,28 @@ static void check_threads(void)
     }
 }
 
+static void check_channels(void)
+{
+    for (unsigned f = 5; f <= 6; f++) {
+        Cmu2rSurface s = { .format = f };
+        for (unsigned i = 0; i < 256; i++) {
+            float rgba[4];
+            uint32_t value = 0x01010101u * i ^ 0x7f1234ab;
+            cmu_2r_unpack(&s, 0, value, rgba);
+            for (unsigned k = 0; k < 4; k++) {
+                unsigned byte = (k == 3 && f == 5) ? 255 : (value >> (8 * k)) & 255;
+                assert(rgba[k] == (float)byte / 255);
+            }
+            assert(cmu_2r_pack(&s, rgba) == (value & (f == 5 ? 0xffffffu : ~0u)));
+        }
+        float edge[4] = {NAN, -1, 0.5f, 2};
+        assert(cmu_2r_pack(&s, edge) == (f == 5 ? 0x800000u : 0xff800000u));
+    }
+}
+
 int main(void)
 {
+    check_channels();
     check_clear();
     check_copy();
     check_blend();

@@ -195,3 +195,7 @@ Both change the host's speed only. [Speed](../docs/GPU-3D.md#speed).
   the translation state and generation on each hit. The regular dispatcher
   handles breakpoints, single stepping and execution logs. See the ARM and
   Thumb checks in `scripts/check-tcg-arm.py`.
+- `0044` skips a stale ARM jump-cache candidate when its offset within
+  the page differs from the requested instruction. This runs only on
+  misses in the optional `0043` path. Matching candidates still need the
+  full physical-page and translation-state checks.

@@ -23,6 +23,9 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef __SSE2__
+#include <emmintrin.h>
+#endif
 /* Include gpu-fe.h first: cmu_3d_step extends its command decoder. */
 
 /* Host pointer of the 4 KiB page holding a GPU address, or NULL. */
@@ -142,6 +145,12 @@ static inline uint8_t *cmu_3d_memory(Cmu3d *g, uint32_t address, unsigned size, 
 static inline uint32_t cmu_3d_get(const uint8_t *p, unsigned bytes)
 {
     uint32_t value = 0;
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    if (bytes == 4) {
+        memcpy(&value, p, 4);
+        return value;
+    }
+#endif
     for (unsigned i = 0; i < bytes; i++) {
         value |= (uint32_t)p[i] << (8 * i);
     }
@@ -149,6 +158,12 @@ static inline uint32_t cmu_3d_get(const uint8_t *p, unsigned bytes)
 }
 static inline void cmu_3d_put(uint8_t *p, unsigned bytes, uint32_t value)
 {
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    if (bytes == 4) {
+        memcpy(p, &value, 4);
+        return;
+    }
+#endif
     for (unsigned i = 0; i < bytes; i++) {
         p[i] = (uint8_t)(value >> (8 * i));
     }
@@ -263,6 +278,25 @@ static inline float cmu_3d_clamp(float value)
 {
     return value > 0 ? value < 1 ? value : 1 : 0;       /* NaN becomes 0. */
 }
+#ifdef __SSE2__
+/* Four channels in memory order. Divide exactly as in the byte table.
+ * MAXPS returns its second operand for NaN, as required by clamp. */
+static inline __m128 cmu_3d_bytes4(uint32_t packed)
+{
+    __m128i bytes = _mm_cvtsi32_si128((int)packed);
+    __m128i words = _mm_unpacklo_epi8(bytes, _mm_setzero_si128());
+    __m128i channels = _mm_unpacklo_epi16(words, _mm_setzero_si128());
+    return _mm_div_ps(_mm_cvtepi32_ps(channels), _mm_set1_ps(255.0f));
+}
+static inline uint32_t cmu_3d_pack4(__m128 value)
+{
+    value = _mm_min_ps(_mm_max_ps(value, _mm_setzero_ps()), _mm_set1_ps(1.0f));
+    value = _mm_add_ps(_mm_mul_ps(value, _mm_set1_ps(255.0f)), _mm_set1_ps(0.5f));
+    __m128i words = _mm_packs_epi32(_mm_cvttps_epi32(value), _mm_setzero_si128());
+    return (uint32_t)_mm_cvtsi128_si32(_mm_packus_epi16(words, _mm_setzero_si128()));
+}
+#endif
+
 static inline uint32_t cmu_3d_pack(unsigned format, const float bgra[4], uint32_t old, unsigned mask)
 {
     unsigned bits[4], shift = 0;
@@ -336,7 +370,7 @@ typedef struct Cmu3dPool {
     unsigned count;
     Cmu3dWorker *workers[CMU_3D_MAX_THREADS];
     pthread_mutex_t lock, ask;
-    pthread_cond_t wake;
+    pthread_cond_t wake, progress;
     /* Under lock. */
     uint64_t job;
     bool open;
@@ -386,7 +420,10 @@ static inline uint8_t *cmu_3d_worker_page(void *opaque, uint32_t address, bool w
     pthread_mutex_lock(&pool->ask);
     pool->address = address;
     pool->write = write;
+    pthread_mutex_lock(&pool->lock);
     __atomic_store_n(&pool->asked, 1, __ATOMIC_RELEASE);
+    pthread_cond_signal(&pool->progress);
+    pthread_mutex_unlock(&pool->lock);
     while (__atomic_load_n(&pool->asked, __ATOMIC_ACQUIRE) != 2) {
         cmu_3d_relax(&turns);
     }
@@ -428,7 +465,11 @@ static inline void *cmu_3d_worker(void *opaque)
                                                                    __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {
                 }
             }
-            __atomic_add_fetch(&pool->done, 1, __ATOMIC_ACQ_REL);
+            if (__atomic_add_fetch(&pool->done, 1, __ATOMIC_ACQ_REL) == pool->blocks) {
+                pthread_mutex_lock(&pool->lock);
+                pthread_cond_signal(&pool->progress);
+                pthread_mutex_unlock(&pool->lock);
+            }
         }
         __atomic_sub_fetch(&pool->active, 1, __ATOMIC_ACQ_REL);
     }
@@ -452,6 +493,7 @@ static inline bool cmu_3d_threads(Cmu3d *g, unsigned count)
     pthread_mutex_init(&pool->lock, NULL);
     pthread_mutex_init(&pool->ask, NULL);
     pthread_cond_init(&pool->wake, NULL);
+    pthread_cond_init(&pool->progress, NULL);
     sigfillset(&all);
     pthread_sigmask(SIG_SETMASK, &all, &old);
     while (pool->count < count) {
@@ -523,6 +565,17 @@ static inline bool cmu_3d_share(Cmu3d *g, Cmu3dBlock block, const void *what, un
             g->why_value = value;
             __atomic_store_n(&pool->asked, 2, __ATOMIC_RELEASE);
             turns = 0;
+        } else if (turns >= 256) {
+            /* Bursts of page requests need a quick response. During long
+             * draws, sleep until a page is needed or the last block ends.
+             * Recheck under the signalers' lock to avoid a lost wakeup. */
+            pthread_mutex_lock(&pool->lock);
+            while (__atomic_load_n(&pool->asked, __ATOMIC_ACQUIRE) != 1 &&
+                   __atomic_load_n(&pool->done, __ATOMIC_ACQUIRE) < blocks) {
+                pthread_cond_wait(&pool->progress, &pool->lock);
+            }
+            pthread_mutex_unlock(&pool->lock);
+            turns = 0;
         } else {
             cmu_3d_relax(&turns);
         }
@@ -567,6 +620,8 @@ static inline bool cmu_3d_resolve_block(Cmu3d *g, const void *what, unsigned blo
     uint32_t config = cmu_3d_reg(g, 0x1604), clear = cmu_3d_reg(g, 0x163c);
     unsigned from = config & 31, to = config >> 8 & 31, mode = clear >> 16 & 3;
     unsigned half_x = config >> 5 & 1, half_y = config >> 6 & 1;
+    bool copy4 = !mode && !half_x && !half_y && from == to && r->s[0].bytes == 4 &&
+                 !(config >> 29 & 1) && !(r->s[0].tiled && (cmu_3d_reg(g, 0x1654) & 2));
     uint32_t low[2] = { 0, 0 }, high[2] = { r->width, r->height };
     if (r->columns) {
         uint32_t x = (r->x0[0] / CMU_3D_BLOCK_X + block % r->columns) * CMU_3D_BLOCK_X;
@@ -585,6 +640,23 @@ static inline bool cmu_3d_resolve_block(Cmu3d *g, const void *what, unsigned blo
             uint32_t address = cmu_3d_address(&r->s[1], (r->x0[1] + x) >> half_x, row);
             uint32_t value = cmu_3d_reg(g, 0x1640);
             uint8_t *p;
+            /* Four adjacent pixels are contiguous even in split supertiles
+             * when the run starts at a tile boundary. Preserve the forward
+             * order for aliased surfaces and never batch across a page. */
+            if (copy4 && !((r->x0[0] + x) & 3) && !((r->x0[1] + x) & 3) && x + 4 <= high[0]) {
+                uint32_t src = cmu_3d_address(&r->s[0], r->x0[0] + x, r->y0[0] + y);
+                if ((src & 4095) <= 4080 && (address & 4095) <= 4080) {
+                    const uint8_t *q = cmu_3d_memory(g, src, 16, false);
+                    if (!q || !(p = cmu_3d_memory(g, address, 16, true))) {
+                        return false;
+                    }
+                    for (unsigned i = 0; i < 16; i += 4) {
+                        cmu_3d_put(p + i, 4, cmu_3d_get(q + i, 4));
+                    }
+                    x += 3;
+                    continue;
+                }
+            }
             if (!mode) {
                 float sum[4] = {0}, one[4];
                 unsigned count = 0;
@@ -898,11 +970,38 @@ static inline int cmu_3d_wrap(unsigned wrap, int c, int n)
     return c < 0 ? 0 : n - 1;
 }
 
+/* Nearest filtering and bilinear filtering exactly at a texel centre
+ * need just one lookup. Do not fetch any zero-weight neighbour. */
+static inline bool cmu_3d_point_sample(Cmu3d *g, const Cmu3dTexture *t,
+                                      unsigned face, int x, int y, float rgba[4])
+{
+    x = cmu_3d_wrap(t->wrap[0], x, t->limit[0]);
+    y = cmu_3d_wrap(t->wrap[1], y, t->limit[1]);
+    uint32_t address = cmu_3d_address(&t->s, (uint32_t)x, (uint32_t)y) + face * t->face;
+    const uint8_t *p = cmu_3d_memory(g, address, t->s.bytes, false);
+    if (!p) {
+        return false;
+    }
+    float channel[6] = {0, 0, 0, g->byte[p[0]], 1, 0};
+    if (t->s.bytes == 4) {
+        for (unsigned i = 0; i < 4; i++) {
+            channel[i] = g->byte[p[i]];
+        }
+    }
+    for (unsigned i = 0; i < 4; i++) {
+        rgba[i] = channel[t->from[i]];
+    }
+    return true;
+}
+
 /* The same sums as cmu_3d_texel would give, for a fast texture. */
 static inline bool cmu_3d_blend(Cmu3d *g, const Cmu3dTexture *t, unsigned face, int x, int y,
                                 const float weight[4], float rgba[4])
 {
     float sum[6] = {0};
+#ifdef __SSE2__
+    __m128 channels = _mm_setzero_ps();
+#endif
     int at[2][2];
     Cmu3dSurface s = t->s;
     s.base[0] += face * t->face;
@@ -922,12 +1021,22 @@ static inline bool cmu_3d_blend(Cmu3d *g, const Cmu3dTexture *t, unsigned face, 
         if (s.bytes == 1) {
             sum[3] += g->byte[p[0]] * weight[n];
         } else {
+#ifdef __SSE2__
+            __m128 texel = cmu_3d_bytes4(cmu_3d_get(p, 4));
+            channels = _mm_add_ps(channels, _mm_mul_ps(texel, _mm_set1_ps(weight[n])));
+#else
             for (unsigned k = 0; k < 4; k++) {
                 sum[k] += g->byte[p[k]] * weight[n];
             }
+#endif
         }
         sum[4] += weight[n];
     }
+#ifdef __SSE2__
+    if (s.bytes == 4) {
+        _mm_storeu_ps(sum, channels);
+    }
+#endif
     for (unsigned k = 0; k < 4; k++) {
         rgba[k] = sum[t->from[k]];
     }
@@ -946,9 +1055,8 @@ static inline bool cmu_3d_level(Cmu3d *g, unsigned unit, unsigned face, unsigned
         u = v = 0;
     }
     if (!linear) {
-        static const float one[4] = { 1, 0, 0, 0 };
         if (fast->fast) {
-            return cmu_3d_blend(g, fast, face, (int)floorf(u), (int)floorf(v), one, rgba);
+            return cmu_3d_point_sample(g, fast, face, (int)floorf(u), (int)floorf(v), rgba);
         }
         return cmu_3d_texel(g, unit, face, level, (int)floorf(u), (int)floorf(v), rgba);
     }
@@ -957,6 +1065,9 @@ static inline bool cmu_3d_level(Cmu3d *g, unsigned unit, unsigned face, unsigned
     fu = u - floorf(u);
     fv = v - floorf(v);
     if (fast->fast) {
+        if (fu == 0 && fv == 0) {
+            return cmu_3d_point_sample(g, fast, face, (int)floorf(u), (int)floorf(v), rgba);
+        }
         const float weight[4] = { (1 - fu) * (1 - fv), fu * (1 - fv), (1 - fu) * fv, fu * fv };
         return cmu_3d_blend(g, fast, face, (int)floorf(u), (int)floorf(v), weight, rgba);
     }
@@ -1623,10 +1734,16 @@ static inline bool cmu_3d_output(Cmu3d *g, const Cmu3dTarget *t, uint32_t x, uin
      * independent. Keep the same float division table and rounding. */
     if (blend == 0x05110511 && t->format == 6 && t->mask == 15) {
         float remain = 1 - s[3];
+#ifdef __SSE2__
+        __m128 dst = cmu_3d_bytes4(cmu_3d_get(p, 4));
+        __m128 value = _mm_add_ps(_mm_loadu_ps(s), _mm_mul_ps(dst, _mm_set1_ps(remain)));
+        cmu_3d_put(p, 4, cmu_3d_pack4(value));
+#else
         for (unsigned i = 0; i < 4; i++) {
             float value = s[i] + g->byte[p[i]] * remain;
             p[i] = (uint8_t)(cmu_3d_clamp(value) * 255 + 0.5f);
         }
+#endif
         g->pixels++;
         return true;
     }
@@ -1695,10 +1812,95 @@ typedef struct Cmu3dRaster {
     unsigned columns;           /* blocks side by side */
 } Cmu3dRaster;
 
+/* The compositor's TEX + MUL shader needs two texture coordinates and
+ * four colour components. With one sample, coverage and interpolation
+ * use the same edge values at the pixel centre. Bias only the coverage
+ * test. Keep the order of the double sums and the float conversions. */
+static inline bool cmu_3d_composite(Cmu3d *g, const Cmu3dRaster *r,
+                                    int64_t x0, int64_t y0, int64_t x1, int64_t y1)
+{
+    const Cmu3dCorner *c = r->c;
+    int64_t row[3], dx[3], dy[3];
+    double attr[3][6];
+    for (unsigned i = 0; i < 3; i++) {
+        const Cmu3dCorner *a = &c[(i + 1) % 3], *b = &c[(i + 2) % 3];
+        row[i] = cmu_3d_edge(a, b, x0 * 256 + 128, y0 * 256 + 128);
+        dx[i] = (a->y - b->y) * 256;
+        dy[i] = (b->x - a->x) * 256;
+        for (unsigned k = 0; k < 6; k++) {
+            attr[i][k] = k < 2 ? c[i].vertex->v[0][k] : c[i].vertex->v[1][k - 2];
+        }
+    }
+    for (int64_t y = y0; y < y1; y += 2) {
+        int64_t edge[3];
+        for (unsigned i = 0; i < 3; i++) {
+            edge[i] = row[i];
+            row[i] += 2 * dy[i];
+        }
+        for (int64_t x = x0; x < x1; x += 2) {
+            int64_t e[3][4];
+            float depth[4], rgba[4][4];
+            unsigned mask = 15;
+            for (unsigned i = 0; i < 3; i++) {
+                e[i][0] = edge[i];
+                e[i][1] = edge[i] + dx[i];
+                e[i][2] = edge[i] + dy[i];
+                e[i][3] = e[i][2] + dx[i];
+                edge[i] += 2 * dx[i];
+                for (unsigned n = 0; n < 4; n++) {
+                    if (e[i][n] + r->bias[i] < 0) {
+                        mask &= ~(1u << n);
+                    }
+                }
+            }
+            if (x < r->low[0]) mask &= 10;
+            if (y < r->low[1]) mask &= 12;
+            if (x + 1 >= r->high[0]) mask &= 5;
+            if (y + 1 >= r->high[1]) mask &= 3;
+            if (!mask) {
+                continue;
+            }
+            /* Sample all four lanes before any writes, including helper
+             * lanes on the edges, just like the shader interpreter. */
+            for (unsigned n = 0; n < 4; n++) {
+                double sum[6] = {0}, w = 0, z = r->shift;
+                float texel[4];
+                for (unsigned i = 0; i < 3; i++) {
+                    double part = (double)e[i][n] / (double)r->area;
+                    double share = part * c[i].w;
+                    w += share;
+                    z += part * c[i].z;
+                    for (unsigned k = 0; k < 6; k++) {
+                        sum[k] += share * attr[i][k];
+                    }
+                }
+                depth[n] = (float)z;
+                if (!cmu_3d_sample(g, 0, 0, (float)(sum[0] / w), (float)(sum[1] / w), 0, NULL, texel)) {
+                    return false;
+                }
+                for (unsigned k = 0; k < 4; k++) {
+                    rgba[n][k] = texel[k] * (float)(sum[k + 2] / w);
+                }
+            }
+            for (unsigned n = 0; n < 4; n++) {
+                if ((mask & (1u << n)) &&
+                    !cmu_3d_output(g, r->t, (uint32_t)x + (n & 1), (uint32_t)y + (n >> 1),
+                                   depth[n], rgba[n], r->front)) {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+
 /* The quads from X0, Y0 (even) up to X1, Y1. */
 static inline bool cmu_3d_quads(Cmu3d *g, const Cmu3dRaster *r, int64_t x0, int64_t y0, int64_t x1, int64_t y1)
 {
     const Cmu3dTarget *t = r->t;
+    if (t->modulate && t->samples == 1) {
+        return cmu_3d_composite(g, r, x0, y0, x1, y1);
+    }
     const Cmu3dCorner *c = r->c;
     const int64_t area = r->area, *low = r->low, *high = r->high;
     const double shift = r->shift;

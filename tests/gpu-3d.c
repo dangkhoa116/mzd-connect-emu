@@ -7,6 +7,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 enum { BASE = 0x100000, SIZE = 0x400000, COLOR0 = BASE, COLOR1 = BASE + 0x10000,
        LINEAR = BASE + 0x40000, STATUS = BASE + 0x80000, VERTEX = BASE + 0x90000,
@@ -274,6 +275,29 @@ static void check_offset(void)
         assert(cmu_3d_draw(&gpu, 5, 0, 2, false, 0) && (gpu.pixels != 0) == (n < 0));
     }
 }
+/* Copy through an odd tail and a page boundary, then a forward alias.
+ * A bulk copy with memmove semantics would change the second result. */
+static void check_resolve_runs(void)
+{
+    Cmu3dResolve r = { .width = 15, .height = 1, .total = 1 };
+    reset();
+    set(0x1604, 0x606);
+    r.s[0].base[0] = LINEAR + 4088;
+    r.s[1].base[0] = COLOR0 + 4092;
+    r.s[0].bytes = r.s[1].bytes = 4;
+    uint8_t *src = ram + r.s[0].base[0] - BASE;
+    uint8_t *dst = ram + r.s[1].base[0] - BASE;
+    for (unsigned i = 0; i < 64; i++) src[i] = (uint8_t)(i * 17);
+    assert(cmu_3d_resolve_block(&gpu, &r, 0));
+    assert(!memcmp(src, dst, 60) && dst[60] == 0);
+    r.s[1].base[0] = r.s[0].base[0] + 4;
+    assert(cmu_3d_resolve_block(&gpu, &r, 0));
+    for (unsigned i = 1; i <= 15; i++) assert(!memcmp(src, src + i * 4, 4));
+    r.s[0].base[0] = BASE + SIZE - 8;
+    r.s[1].base[0] = COLOR0;
+    assert(!cmu_3d_resolve_block(&gpu, &r, 0));
+    assert(gpu.why_value == BASE + SIZE && !strcmp(gpu.why, "GPU address is not RAM"));
+}
 static void check_sampler(void)
 {
     static const float ways[6][3] = { {1, 0.5f, -0.25f}, {-1, 0.5f, -0.25f}, {0.5f, 1, -0.25f},
@@ -325,16 +349,62 @@ static void check_source_over(void)
     }
 }
 
-static void check_modulate(void)
+static void compositor_setup(unsigned width, unsigned height, uint32_t texture)
 {
-    Cmu3dTarget target;
-    Cmu3dLane interpreted[4] = {0}, fast[4];
     draw_setup();
     set(0x1000, 2); set(0x1008, 3); set(0x100c, 3);
     code(1, 0x18, 0, 1, 15, (Src){1, 1, 0x54, 0}, NONE, NONE);
     set(0xc014, cmu_3d_reg(&gpu, 0xc014) | 0xe4 << 3);
     code(2, 3, 0, 1, 15, T(1), T(2), NONE);
-    set(0x2040, 4 << 16 | 4); set(0x21c0, 0x321000); set(0x2400, LINEAR);
+    set(0x2040, height << 16 | width); set(0x21c0, 0x321000); set(0x2400, texture);
+}
+
+/* Compare a clipped, perspective-correct triangle against the full
+ * interpreter, including depth writes and the lanes outside the clip. */
+static void check_composite(void)
+{
+    static const unsigned formats[] = {1, 7, 8, 9, 10};
+    static uint8_t expected[0x90000];
+    Cmu3dVertex v[3] = { { .p = {-1, -1, -0.4f, 1} },
+                         { .p = {1.8f, -1.6f, 0.2f, 2} },
+                         { .p = {-0.25f, 0.5f, 0.1f, 0.5f} } };
+    for (unsigned n = 0; n < 3; n++) {
+        v[n].v[0][0] = n == 1 ? 1.2f : -0.1f;
+        v[n].v[0][1] = n == 2 ? 1.1f : 0.1f;
+        for (unsigned k = 0; k < 4; k++) v[n].v[1][k] = (float)(k + n + 1) / 6;
+    }
+    for (unsigned i = 0; i < 10; i++) {
+        uint64_t pixels = 0;
+        for (unsigned fast = 0; fast < 2; fast++) {
+            Cmu3dTarget t;
+            compositor_setup(8, 8, LINEAR);
+            set(0x2000, 2 | (i % 3) << 3 | 1 << 7 | (1 + i % 2) << 11 | formats[i / 2] << 13);
+            set(0x1428, 0x05110511);
+            set(0x1400, 0x1701); set(0x1414, 128); set(0x1480, STATUS); set(0x1484, STATUS + 0x8000);
+            for (unsigned k = 0; k < 256; k++) ram[LINEAR - BASE + k] = (uint8_t)(k * 37);
+            assert(cmu_3d_setup(&gpu, &t) && t.modulate);
+            t.x0 = 3; t.y0 = 7; t.x1 = 55; t.y1 = 39;
+            if (!fast) {
+                t.modulate = false;
+                cmu_3d_texture(&gpu, 0, 0);
+                gpu.textures[0][0].fast = false;
+            }
+            assert(cmu_3d_triangle(&gpu, &t, v) && gpu.pixels);
+            if (!fast) {
+                pixels = gpu.pixels;
+                memcpy(expected, ram, sizeof expected);
+            } else {
+                assert(pixels == gpu.pixels && !memcmp(expected, ram, sizeof expected));
+            }
+        }
+    }
+}
+
+static void check_modulate(void)
+{
+    Cmu3dTarget target;
+    Cmu3dLane interpreted[4] = {0}, fast[4];
+    compositor_setup(4, 4, LINEAR);
     for (unsigned i = 0; i < 64; i++) ram[LINEAR - BASE + i] = (uint8_t)(i * 37);
     for (unsigned i = 0; i < 4; i++) {
         interpreted[i].t[1][0] = (float)i * 0.35f;
@@ -356,8 +426,18 @@ static void check_modulate(void)
     set(0x20c0, 64);
     assert(cmu_3d_setup(&gpu, &target) && !target.modulate);
     set(0x20c0, 0);
+    /* A sample at the exact centre of the last valid texel must not
+     * touch the next page. A fractional step right needs that page. */
+    set(0x2040, 1 << 16 | 2);
+    set(0x2400, BASE + SIZE - 4);
+    cmu_3d_put(ram + SIZE - 4, 4, 0xff123456);
+    float rgba[4];
+    assert(cmu_3d_sample(&gpu, 0, 0, 0.25f, 0.5f, 0, NULL, rgba));
+    assert(rgba[0] == gpu.byte[0x12] && rgba[1] == gpu.byte[0x34] && rgba[2] == gpu.byte[0x56] && rgba[3] == 1);
     code(2, 3, 0, 1, 7, T(1), T(2), NONE);  /* preserve alpha */
     assert(cmu_3d_setup(&gpu, &target) && !target.modulate);
+    assert(!cmu_3d_sample(&gpu, 0, 0, 0.375f, 0.5f, 0, NULL, rgba));
+    assert(gpu.why_value == BASE + SIZE);
 }
 
 static void check_yuv(void)
@@ -492,12 +572,53 @@ static void check_draw(void)
     draw_setup(); set(0x680, 0x1000);
     assert(!cmu_3d_draw(&gpu, 5, 0, 2, false, 0) && !strcmp(gpu.why, "GPU address is not RAM") && !gpu.pixels);
 }
-int main(void)
+/* Optional timing run. Keep speed thresholds out of the correctness suite. */
+static void benchmark(unsigned threads)
+{
+    enum { W = 800, H = 480, TEXTURE = BASE + 0x280000 };
+    Cmu3dVertex v[4] = {0};
+    Cmu3dTarget t;
+    unsigned frames = threads ? 32 : 16;
+    struct timespec begin, end;
+    compositor_setup(W, H, TEXTURE);
+    set(0x2000, 0x8f152); set(0x1428, 0x5110511);
+    set(0x1460, BIG); set(0x1464, BIG + 0xc0000); set(0x1434, 832 * 4);
+    set(0xc08, bits(W)); set(0xc0c, bits(H));
+    set(0xa00, bits(W / 2)); set(0xa04, bits(H / 2));
+    set(0xa0c, bits(W / 2)); set(0xa10, bits(H / 2));
+    for (int i = 0; i < 4; i++) {
+        v[i].p[0] = 2 * (i & 1) - 1; v[i].p[1] = 2 * (i >> 1) - 1; v[i].p[3] = 1;
+        v[i].v[0][0] = (i & 1) * 0.96f; v[i].v[0][1] = (i >> 1) * 0.93f;
+        for (int k = 0; k < 4; k++) v[i].v[1][k] = 0.2f * (k + 1);
+    }
+    for (unsigned i = TEXTURE - BASE; i < SIZE; i++) ram[i] = (uint8_t)(i * 47);
+    assert(cmu_3d_setup(&gpu, &t) && t.modulate);
+    if (threads) assert(cmu_3d_threads(&gpu, threads));
+    clock_gettime(CLOCK_MONOTONIC, &begin);
+    clock_t start = clock();
+    for (unsigned i = 0; i < frames; i++) {
+        assert(cmu_3d_triangle(&gpu, &t, v));
+        assert(cmu_3d_triangle(&gpu, &t, v + 1));
+    }
+    double cpu = (double)(clock() - start) / CLOCKS_PER_SEC;
+    clock_gettime(CLOCK_MONOTONIC, &end);
+    double elapsed = end.tv_sec - begin.tv_sec + (end.tv_nsec - begin.tv_nsec) * 1e-9;
+    assert(gpu.pixels == (uint64_t)W * H * frames);
+    printf("%u frames, %u workers, %.2f ms elapsed and %.2f ms CPU per frame\n",
+           frames, threads, elapsed * 1000 / frames, cpu * 1000 / frames);
+}
+
+int main(int argc, char **argv)
 {
     first = pthread_self();
+    if (argc == 2 && !strcmp(argv[1], "--bench")) {
+        benchmark(0);
+        benchmark(6);
+        return 0;
+    }
     check_tiling(); check_state(); check_resolve(); check_shader(); check_draw();
     check_primitives(); check_samples(); check_offset(); check_sampler(); check_source_over();
-    check_modulate(); check_yuv(); check_threads();
+    check_modulate(); check_composite(); check_resolve_runs(); check_yuv(); check_threads();
     puts("gpu-3d: tiling, tile status, resolve, state masks, shader, primitives, samples, textures, YUV, threads and refusals passed");
     return 0;
 }

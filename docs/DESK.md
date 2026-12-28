@@ -18,11 +18,12 @@ Its black window is the desk itself: closing it turns the car off. Turn the car 
 first, so that its card is surely written.
 
 For the optional [ARM translation optimizations](GPU-3D.md#speed), rebuild
-QEMU through patch `0043` and open `desk-fast.cmd` on Windows. On Linux or
+QEMU through patch `0044` and open `desk-fast.cmd` on Windows. On Linux or
 WSL use `CMU_TCG_LAZY=1 CMU_TCG_IO=1 CMU_TCG_LOOKUP=1 python3 scripts/desk.py --out DIR`.
 Both launchers use the same card. Turn off the car and close the previous
 desk before switching. The regular launcher leaves all three options off unless
 you set them yourself. Set just `CMU_TCG_LOOKUP=1` to try faster ARM block lookup alone.
+Both launchers use the updated 2D and 3D renderer after rebuilding.
 
 ## Install and try an add-on
 
