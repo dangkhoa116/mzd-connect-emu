@@ -109,6 +109,37 @@ static void check_blend(void)
     set(0x1210, 1);
     assert(draw(4, 0, 5, 1) && at(4, 0, 4) == 0x80081018);
 }
+/* Compare page and tile runs to the ordinary fetch/blend/write loop. */
+static void check_over_rows(void)
+{
+    static const unsigned opacity[] = {0, 1, 127, 128, 254, 255};
+    static uint8_t expected[0x6000];
+    for (unsigned layout = 0; layout < 16; layout++) {
+        reset((5 + (layout & 1)) << 24 | (layout & 4) << 5,
+              2 << 12 | (5 + (layout >> 1 & 1)) | (layout & 8) << 5);
+        set(0x1200, SRC + 4084); set(0x1228, DST + 4076);
+        set(0x127c, 1); set(0x1280, 0x31000200); set(0x12d0, 0x100);
+        Cmu2rRect r = { .x0 = 1, .x1 = 59, .y0 = 0, .y1 = 35, .sx = 2,
+                         .factor = {65536, 65536}, .rop = {0xcc, 0xcc}, .needs = true };
+        assert(cmu_2r_surface(&gpu, false, &r.s) && cmu_2r_surface(&gpu, true, &r.t));
+        for (unsigned j = 0; j < sizeof opacity / sizeof *opacity; j++) {
+            set(0x12c8, opacity[j] << 24);
+            for (unsigned pass = 0; pass < 2; pass++) {
+                for (unsigned i = 0; i < sizeof expected; i += 4) {
+                    cmu_3d_put(ram + i, 4, i % 20 ? i * 2654435761u : 0);
+                    cmu_3d_put(ram + DST - BASE + i, 4, 0xff113047u ^ (i * 1031));
+                }
+                gpu.pixels = 0;
+                /* Key lookup with identical tables forces the generic path. */
+                r.key = !pass;
+                assert(cmu_2r_draw(&gpu, &r) && gpu.pixels == 58 * 35);
+                if (!pass) memcpy(expected, ram + DST - BASE, sizeof expected);
+                else assert(!memcmp(expected, ram + DST - BASE, sizeof expected));
+            }
+        }
+    }
+}
+
 static void check_filter(void)
 {
     /* Every phase takes the centre tap: a copy with half-pixel origin. */
@@ -282,6 +313,7 @@ int main(void)
     check_clear();
     check_copy();
     check_blend();
+    check_over_rows();
     check_filter();
     check_turns();
     check_operations();

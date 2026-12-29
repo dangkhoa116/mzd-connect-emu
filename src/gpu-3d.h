@@ -1733,8 +1733,17 @@ static inline bool cmu_3d_output(Cmu3d *g, const Cmu3dTarget *t, uint32_t x, uin
     /* Full BGRA8 source-over with premultiplied colour. Each byte is
      * independent. Keep the same float division table and rounding. */
     if (blend == 0x05110511 && t->format == 6 && t->mask == 15) {
+        if (s[3] == 0 && s[0] == 0 && s[1] == 0 && s[2] == 0) {
+            g->pixels++;
+            return true;
+        }
         float remain = 1 - s[3];
 #ifdef __SSE2__
+        if (remain == 0) {
+            cmu_3d_put(p, 4, cmu_3d_pack4(_mm_loadu_ps(s)));
+            g->pixels++;
+            return true;
+        }
         __m128 dst = cmu_3d_bytes4(cmu_3d_get(p, 4));
         __m128 value = _mm_add_ps(_mm_loadu_ps(s), _mm_mul_ps(dst, _mm_set1_ps(remain)));
         cmu_3d_put(p, 4, cmu_3d_pack4(value));
@@ -1822,6 +1831,7 @@ static inline bool cmu_3d_composite(Cmu3d *g, const Cmu3dRaster *r,
     const Cmu3dCorner *c = r->c;
     int64_t row[3], dx[3], dy[3];
     double attr[3][6];
+    bool white = true;
     for (unsigned i = 0; i < 3; i++) {
         const Cmu3dCorner *a = &c[(i + 1) % 3], *b = &c[(i + 2) % 3];
         row[i] = cmu_3d_edge(a, b, x0 * 256 + 128, y0 * 256 + 128);
@@ -1829,6 +1839,7 @@ static inline bool cmu_3d_composite(Cmu3d *g, const Cmu3dRaster *r,
         dy[i] = (b->x - a->x) * 256;
         for (unsigned k = 0; k < 6; k++) {
             attr[i][k] = k < 2 ? c[i].vertex->v[0][k] : c[i].vertex->v[1][k - 2];
+            if (k >= 2 && attr[i][k] != 1) white = false;
         }
     }
     for (int64_t y = y0; y < y1; y += 2) {
@@ -1870,7 +1881,7 @@ static inline bool cmu_3d_composite(Cmu3d *g, const Cmu3dRaster *r,
                     double share = part * c[i].w;
                     w += share;
                     z += part * c[i].z;
-                    for (unsigned k = 0; k < 6; k++) {
+                    for (unsigned k = 0; k < (white ? 2u : 6u); k++) {
                         sum[k] += share * attr[i][k];
                     }
                 }
@@ -1878,9 +1889,10 @@ static inline bool cmu_3d_composite(Cmu3d *g, const Cmu3dRaster *r,
                 if (!cmu_3d_sample(g, 0, 0, (float)(sum[0] / w), (float)(sum[1] / w), 0, NULL, texel)) {
                     return false;
                 }
-                for (unsigned k = 0; k < 4; k++) {
-                    rgba[n][k] = texel[k] * (float)(sum[k + 2] / w);
-                }
+                /* All four white components would sum to w exactly. */
+                float one = white && (!isfinite(w) || w == 0) ? NAN : 1;
+                for (unsigned k = 0; k < 4; k++)
+                    rgba[n][k] = texel[k] * (white ? one : (float)(sum[k + 2] / w));
             }
             for (unsigned n = 0; n < 4; n++) {
                 if ((mask & (1u << n)) &&

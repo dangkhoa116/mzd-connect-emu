@@ -43,11 +43,14 @@ class Window:
         self.changed = threading.Condition()
         self.image, self.number, self.state = b'', 0, 'starting'
         self.waiting, self.sampled = 0, 0.0
+        self.active_until = 0.0
+        self.active_pause = min(self.pause, 1 / 30)
         self.last_seen, self.stop = None, threading.Event()
         window = self
 
         class Handler(BaseHTTPRequestHandler):
             protocol_version = 'HTTP/1.1'
+            disable_nagle_algorithm = True
 
             def log_message(self, *_):
                 pass
@@ -117,6 +120,7 @@ class Window:
                     self.answer(409)
                 else:
                     window.send(line)
+                    window.interact()
                     self.answer(204)
 
         self.server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
@@ -131,13 +135,16 @@ class Window:
         with self.changed:
             state = self.state
             # A reconnect or a single MCP screenshot may follow a long pause.
-            fresh = time.monotonic() - self.pause
+            now = time.monotonic()
+            fresh = now - self.period(now)
 
             def available():
                 return self.number != after and self.sampled >= fresh
 
             self.waiting += 1
             try:
+                if self.waiting == 1 and not available():
+                    self.changed.notify_all()
                 self.changed.wait_for(lambda: available() or self.state != state, 10)
                 if available():
                     return self.image, self.number, self.state
@@ -145,21 +152,30 @@ class Window:
             finally:
                 self.waiting -= 1
 
+    def period(self, now):
+        return self.active_pause if now < self.active_until else self.pause
+
+    def interact(self):
+        """Wake a waiting viewer and sample faster during a screen change."""
+        with self.changed:
+            self.active_until = time.monotonic() + 4
+            self.changed.notify_all()
+
     def watch(self):
-        delay = self.pause
-        while not self.stop.wait(delay):
-            delay = self.pause
-            if self.last_seen is None:
-                continue
-            if self.idle and time.monotonic() - self.last_seen > self.idle:
-                self.stop.set()     # the page was closed
-                return
-            # The browser keeps a request open while it needs the next frame.
-            # A desk left running without a viewer needs no QMP dumps.
+        start = 0.0
+        while not self.stop.is_set():
             with self.changed:
-                if not self.waiting:
+                now = time.monotonic()
+                if self.idle and self.last_seen is not None and now - self.last_seen > self.idle:
+                    self.stop.set()
+                    return
+                # No QMP work without a viewer. Include capture and compression
+                # in the period and recheck the deadline on input or reconnect.
+                delay = start + self.period(now) - now
+                if not self.waiting or delay > 0:
+                    self.changed.wait(delay if self.waiting else self.pause)
                     continue
-            start = time.monotonic()
+                start = now
             image = self.grab()
             if image:
                 with self.changed:
@@ -167,8 +183,6 @@ class Window:
                     if image != self.image:
                         self.image, self.number = image, self.number + 1
                     self.changed.notify_all()
-            # Count capture and compression inside the frame period.
-            delay = max(.001, self.pause - (time.monotonic() - start))
 
     def set_state(self, state):
         with self.changed:

@@ -235,6 +235,7 @@ class Guest:
         self.process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=self.log, stderr=self.log, env=env)
         self.console = socket.socket(socket.AF_UNIX)
         self.monitor, self.stop = threading.Lock(), threading.Event()
+        self.serial_ready = threading.Event()
         self.last_frame = None
 
     def text(self):
@@ -264,7 +265,7 @@ class Guest:
         """Empty the console socket until QEMU ends: it stops when some 280 characters wait. The log file keeps the text."""
         try:
             while self.console.recv(65536):
-                pass
+                self.serial_ready.set()
         except OSError:
             pass
 

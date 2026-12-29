@@ -341,10 +341,68 @@ typedef struct Cmu2rRect {
     bool raw, needs, clear;
 } Cmu2rRect;
 
+#ifdef __SSE2__
+/* The compositor walks the same two rows for an entire source-over blit.
+ * Keep the generic path for rotations, colour keys and other blend modes. */
+static inline bool cmu_2r_over_rows(Cmu3d *g, const Cmu2rRect *r, int first, int end)
+{
+    uint32_t opacity = cmu_3d_reg(g, 0x12c8) >> 24;
+    __m128 scale = _mm_set1_ps(g->byte[opacity]);
+    uint32_t mask = r->t.format == 5 ? 0xffffffu : ~0u;
+    for (int y = first; y < end; y++) {
+        uint32_t sy = (uint32_t)(r->sy + y - r->top);
+        for (int x = r->x0; x < r->x1; ) {
+            uint32_t sx = (uint32_t)(r->sx + x - r->left);
+            uint32_t a = cmu_3d_address(&r->s.at, sx, sy);
+            uint32_t b = cmu_3d_address(&r->t.at, (uint32_t)x, (uint32_t)y);
+            unsigned n = (unsigned)(r->x1 - x);
+            /* Contiguous only up to the first page or 4x4 tile boundary. */
+            if (r->s.at.tiled && n > 4 - (sx & 3)) n = 4 - (sx & 3);
+            if (r->t.at.tiled && n > 4 - (x & 3u)) n = 4 - (x & 3u);
+            if (n > (4096 - (a & 4095)) / 4) n = (4096 - (a & 4095)) / 4;
+            if (n > (4096 - (b & 4095)) / 4) n = (4096 - (b & 4095)) / 4;
+            const uint8_t *src = cmu_3d_memory(g, a, 4, false);
+            uint8_t *dst = src ? cmu_3d_memory(g, b, 4, true) : NULL;
+            if (!dst) return false;
+            for (unsigned i = 0; i < n; i++) {
+                uint32_t word = cmu_3d_get(src + 4 * i, 4);
+                if (r->s.format == 5) word |= 0xff000000u;
+                uint8_t *p = dst + 4 * i;
+                if (opacity == 255 && (word >> 24) == 255) {
+                    cmu_3d_put(p, 4, word & mask);
+                } else if (!word || !opacity) {
+                    if (mask != ~0u) p[3] = 0;
+                } else {
+                    __m128 s = _mm_mul_ps(cmu_3d_bytes4(word), scale);
+                    __m128 remain = _mm_sub_ps(_mm_set1_ps(1), _mm_shuffle_ps(s, s, 255));
+                    __m128 d = cmu_3d_bytes4(cmu_3d_get(p, 4));
+                    cmu_3d_put(p, 4, cmu_3d_pack4(_mm_add_ps(s, _mm_mul_ps(d, remain))) & mask);
+                }
+            }
+            x += (int)n;
+            g->pixels += n;
+        }
+    }
+    return true;
+}
+#endif
+
 static inline bool cmu_2r_rows(Cmu3d *g, const void *what, unsigned block)
 {
     const Cmu2rRect *r = what;
     float color[4];
+#ifdef __SSE2__
+    if (!r->clear && !r->key && !r->mirror && r->needs && r->rop[0] == 0xcc &&
+        !r->s.turn && !r->t.turn && !r->s.swizzle && !r->t.swizzle &&
+        (r->s.format == 5 || r->s.format == 6) && (r->t.format == 5 || r->t.format == 6) &&
+        r->factor[0] == 65536 && r->factor[1] == 65536 &&
+        (cmu_3d_reg(g, 0x127c) & 1) && cmu_3d_reg(g, 0x1280) == 0x31000200 &&
+        cmu_3d_reg(g, 0x12d0) == 0x100) {
+        int first = r->y0 + (int)block * CMU_2R_ROWS;
+        int end = first + CMU_2R_ROWS;
+        return cmu_2r_over_rows(g, r, first, end < r->y1 ? end : r->y1);
+    }
+#endif
     for (int y = r->y0 + (int)block * CMU_2R_ROWS; y < r->y1 && y < r->y0 + (int)(block + 1) * CMU_2R_ROWS; y++) {
         uint32_t from_y = (uint32_t)(r->sy + (int)((int64_t)(r->mirror & 2 ? r->bottom - 1 - y : y - r->top) * r->factor[1] >> 16));
         for (int x = r->x0; x < r->x1; x++) {

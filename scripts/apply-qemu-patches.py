@@ -15,13 +15,15 @@ repo = Path(__file__).resolve().parents[1]
 shared_headers = {}
 legacy_shared_hashes = {
     'ipu-scanout.h': {'4d427415e17b479cda09dfe5c05837935694eb288dcdc08a4a6846fc97858d65'},
-    'gpu-3d.h': {'4b75b565b29438d0de3094eef9811368f55126975b37a1a98fa051ac4e5cbb4e',
+    'gpu-3d.h': {'b87fc99465d9ba012a96ba8684019e91f836dff0df9dfa6b382ee19180015853',
+                 '4b75b565b29438d0de3094eef9811368f55126975b37a1a98fa051ac4e5cbb4e',
                  '44e4c84c33a34230b3e22d0a544b309eb6b3d19ca9753bef0e2920236dc283ea',
                  '51cde08f0bb166f0c5f1df6cc82fb2451dd4ce323d16a41d771b15e3013c4525',
                  'd4c6f37b5c9bc11060fd3ddead3b8e0039579afdd47739e755b7dc2d6aa2bdbc',
                  '766bb2b67c2902dafe0a9d41b29afd0db4614bcf87acba37fbf48bda4186299a',
                  '5a3ff27939a546828c17bae024c835d0e228bc09d7059ea84c0cf9e248e4114f'},
-    'gpu-2d-raster.h': {'5ebfa7caa152ccdfb4c42af2e7c30c036327148a5331218cb03b1f338d7c115d',
+    'gpu-2d-raster.h': {'7d39ba6045448550a803fda7350ac4e8c3368a166f5f292389e4a4e54aa8b16b',
+                        '5ebfa7caa152ccdfb4c42af2e7c30c036327148a5331218cb03b1f338d7c115d',
                         '4e3674e11e798f7e632c4de89dcecefd9c8ecfa4dc8b1826b9d89ddc031f3e2e'},
     'gpu-filter.h': {'100af054e9ffcff4d10b06039308a29bc6e9b46b53e5036c7d856424b8b3558b',
                      'dc896e2d3d1fdba989550eda242bd9ada13548cc408bea0601df4fb8cd537841',

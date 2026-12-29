@@ -15,7 +15,7 @@ spec.loader.exec_module(module)
 class Page(unittest.TestCase):
     def setUp(self):
         self.picture, self.lines = b'one', []
-        self.window = module.Window(0, lambda: self.picture, self.lines.append, idle=.6, rate=50)
+        self.window = module.Window(0, lambda: self.picture, self.lines.append, idle=.6)
         self.addCleanup(self.window.close)
 
     def ask(self, method, path, body=None, host=None, **headers):
@@ -57,8 +57,12 @@ class Page(unittest.TestCase):
 
     def test_input(self):
         self.assertEqual(self.send({'key': 'up'}), 409)
+        self.assertEqual(self.window.active_until, 0)
+        self.assertEqual(self.window.period(time.monotonic()), .1)
         self.window.set_state('ready')
         self.assertEqual(self.send({'key': 'up'}), 204)
+        self.assertEqual(self.window.period(time.monotonic()), 1 / 30)
+        self.assertEqual(self.window.period(self.window.active_until), .1)
         self.assertEqual(self.send({'x': 799, 'y': 0}), 204)
         for bad in ({'key': '103\nkey 1'}, {'key': 1}, {'x': 800, 'y': 0}, {'x': -1, 'y': 0}, {'x': 1.5, 'y': 0},
                     {'x': True, 'y': 0}, {'x': 1}, {'key': 'up', 'x': 1}, [], None, 'up'):

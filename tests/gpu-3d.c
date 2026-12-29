@@ -373,12 +373,16 @@ static void check_composite(void)
         v[n].v[0][1] = n == 2 ? 1.1f : 0.1f;
         for (unsigned k = 0; k < 4; k++) v[n].v[1][k] = (float)(k + n + 1) / 6;
     }
-    for (unsigned i = 0; i < 10; i++) {
+    for (unsigned i = 0; i < 20; i++) {
+        if (i == 10) {
+            for (unsigned n = 0; n < 3; n++)
+                for (unsigned k = 0; k < 4; k++) v[n].v[1][k] = 1;
+        }
         uint64_t pixels = 0;
         for (unsigned fast = 0; fast < 2; fast++) {
             Cmu3dTarget t;
             compositor_setup(8, 8, LINEAR);
-            set(0x2000, 2 | (i % 3) << 3 | 1 << 7 | (1 + i % 2) << 11 | formats[i / 2] << 13);
+            set(0x2000, 2 | (i % 3) << 3 | 1 << 7 | (1 + i % 2) << 11 | formats[i % 10 / 2] << 13);
             set(0x1428, 0x05110511);
             set(0x1400, 0x1701); set(0x1414, 128); set(0x1480, STATUS); set(0x1484, STATUS + 0x8000);
             for (unsigned k = 0; k < 256; k++) ram[LINEAR - BASE + k] = (uint8_t)(k * 37);

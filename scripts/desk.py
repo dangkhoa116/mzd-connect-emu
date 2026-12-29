@@ -115,7 +115,10 @@ class Car(addon.Lab):
             while not re.search(re.escape(end) + r'\d+\n', text):
                 if time.monotonic() > stop or self.guest.process.poll() is not None or self.guest.stop.is_set():
                     raise Refused('The car does not answer')
-                time.sleep(.1)
+                # A key or tap shares this serial port. Release the turn as
+                # soon as short background queries finish.
+                self.guest.serial_ready.wait(.1)
+                self.guest.serial_ready.clear()
                 with self.guest.serial.open('rb') as log:
                     log.seek(start)
                     text = log.read().decode(errors='replace').replace('\r', '')

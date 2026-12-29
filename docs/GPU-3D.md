@@ -249,6 +249,35 @@ for FM entry and boot time. Neither shows a clear speedup. With only
 the renderer changed, the sampled run used 64.94 s of CPU for both
 trips, so most of the menu CPU savings came from rendering.
 
+### Desk response time
+
+The SSE2 renderer now blends ordinary 32-bit source-over spans up to the
+next page or tile boundary. Opaque and fully transparent pixels need no
+destination blend. The 3D compositor skips colour interpolation for white
+vertices. Rebuild QEMU to pick up the shared headers. The live viewer also
+samples at up to 30 Hz for four seconds after input, then returns to 10 Hz.
+It skips capture when nobody is waiting.
+
+On 74.00.333A we restored a separate Home checkpoint for each build with
+two TCG threads. For each of three restores per build we made three trips
+through Desk's HTTP API. After the first Home frame we pressed Left, Enter,
+Home and repeated, waiting 550 ms after each target. Each time measures the
+input request to the first received PNG matching the target screen. These
+means exclude browser paint and later tooltip changes. Earlier measurements
+above used the last changed frame and a different clock.
+
+| Action | Previous build | Updated build |
+| --- | ---: | ---: |
+| First Left after restore | 0.62 s | 0.69 s |
+| First FM entry | 3.05 s | 3.04 s |
+| Later Left | 0.57 s | 0.40 s |
+| Later FM entry | 1.61 s | 1.20 s |
+| Return to Home, all trips | 1.56 s | 1.15 s |
+
+All nine trips in each build reached matching frames. First input after
+restore was slower in this sample. Each QEMU process starts with a cold
+translation cache. The timings include guest scheduling and can vary.
+
 ## Implemented
 
 - Front end: LOAD_STATE (also fixed point), DRAW, indexed DRAW, STALL, events.

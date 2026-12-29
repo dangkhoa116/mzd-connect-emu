@@ -43,6 +43,16 @@ class LiveFrame(unittest.TestCase):
             self.assertEqual(encode.call_count, 3)
 
 
+class SerialWakeup(unittest.TestCase):
+    def test_data_wakes_desk(self):
+        guest = module.Guest.__new__(module.Guest)
+        guest.serial_ready = threading.Event()
+        guest.console = mock.Mock()
+        guest.console.recv.side_effect = [b'CMUEMU_END 3 0\n', b'']
+        guest.drain()
+        self.assertTrue(guest.serial_ready.is_set())
+
+
 def boot_image():
     kernel = bytearray(64)
     kernel[0x24:0x28] = struct.pack('<I', 0x016f2818)
